@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { HOT } from './data/hotTopics.js';
 import Flow from './Flow.jsx';
+import { HOT_MIN } from './data/hotMinute.js';
 
 const MKEY = 'hot-mastered';
 const readM = () => { try { return JSON.parse(localStorage.getItem(MKEY) || '[]'); } catch { return []; } };
@@ -38,6 +39,8 @@ function Timer() {
 export function HotDialog() {
   const [h, open] = useHot(); const [m, toggle] = useMastered();
   const [tab, setTab] = useState('say'); const [shown, setShown] = useState(false);
+  const [lang, setLangS] = useState(() => { try { return localStorage.getItem('ans-lang') || 'en'; } catch { return 'en'; } });
+  const setLang = l => { setLangS(l); try { localStorage.setItem('ans-lang', l); } catch {} };
   const ref = useRef(null);
   useEffect(() => { setTab('say'); setShown(false); ref.current?.scrollTo?.(0, 0); }, [h?.id]);
   useEffect(() => {
@@ -48,8 +51,8 @@ export function HotDialog() {
   }, [!!h]);
   if (!h) return null;
   const i = HOT.indexOf(h); const prev = HOT[i - 1], next = HOT[i + 1];
-  const tabs = [['say', '🗣 Spoken answer'], ['decide', '🧭 Decide'], ['flow', '🗺 Diagram'], ['table', '⚖️ Trade-offs'], ['traps', '🚩 Pitfalls'], ['follow', '❓ Follow-ups']];
-  const words = h.say.split(/\s+/).length;
+  const tabs = [['say', '🗣 1-min answer'], ['decide', '🧭 Decide'], ['flow', '🗺 Diagram'], ['table', '⚖️ Trade-offs'], ['traps', '🚩 Pitfalls'], ['follow', '❓ Follow-ups']];
+  const text = HOT_MIN[h.id]?.[lang] || h.say; const words = text.split(/\s+/).length;
   return (
     <div className="hot-wrap" role="presentation">
       <div className="hot-scrim" onClick={() => open(null)} aria-hidden="true" />
@@ -62,8 +65,8 @@ export function HotDialog() {
         <div className="hot-tabs" role="tablist">{tabs.map(([k, t]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{t}</button>)}</div></div>
         <div className="hot-b">
           {tab === 'say' && <>
-            <div className="hot-row"><Timer /><span className="rp-note">Answer out loud first, then reveal.</span></div>
-            {shown ? <><blockquote className="hot-say">“{h.say}”</blockquote><p className="sp-wc">{words} words · about {Math.round(words / 2.5)} seconds</p></>
+            <div className="hot-row"><Timer /><div className="seg" role="group" aria-label="Answer language"><button type="button" className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')}>English</button><button type="button" className={lang === 'hi' ? 'on' : ''} onClick={() => setLang('hi')}>Hinglish</button></div><span className="rp-note">Answer out loud first, then reveal.</span></div>
+            {shown ? <><blockquote className="hot-say" lang={lang === 'hi' ? 'hi-Latn' : 'en'}>“{text}”</blockquote><p className="sp-wc">{words} words · about one minute spoken{lang === 'hi' ? ' · interview mein English version bolo, Hinglish samajhne ke liye hai' : ''}</p></>
               : <button type="button" className="sp-reveal" onClick={() => setShown(true)}>Reveal the architect’s 1-minute answer</button>}
             <h4>Numbers worth quoting</h4><ul className="hot-nums">{h.numbers.map(x => <li key={x}>{x}</li>)}</ul>
           </>}
