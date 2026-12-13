@@ -14,7 +14,7 @@ export default function Search() {
   return (
     <div className="wrap">
       <h1 className="page">Search: {q}</h1>
-      <p className="lead">{hits.length ? `${hits.length}${hits.length === 60 ? '+' : ''} results across the book, patterns, story and glossary.` : 'No results. Try a shorter word, such as "cache", "saga" or "token".'}</p>
+      <p className="lead">{hits.length ? `${hits.length}${hits.length === 60 ? '+' : ''} results across the book, interview kit, patterns, story and glossary.` : 'No results. Try a shorter word, such as "cache", "saga" or "token".'}</p>
       <div className="hits">{hits.map((h, i) => <Link className="hit" key={i} to={h.href}><small>{h.kind}</small><b>{hl(h.title, q)}</b><p>{hl(h.snip, q)}</p></Link>)}</div>
     </div>
   );

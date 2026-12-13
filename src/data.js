@@ -23,6 +23,14 @@ export const bookGroups = [
   { name: 'GenAI engineering and agents', ids: book.filter(c => +c.num >= 32).map(c => c.id) },
 ];
 
+const kitRaw = import.meta.glob('./data/kit/*.md', { query: '?raw', import: 'default', eager: true });
+export const kit = Object.entries(kitRaw).sort(([a], [b]) => a.localeCompare(b)).map(([path, raw]) => {
+  const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  const meta = {}; (m ? m[1] : '').split('\n').forEach(l => { const i = l.indexOf(':'); if (i > 0) meta[l.slice(0, i).trim()] = l.slice(i + 1).trim(); });
+  return { id: path.split('/').pop().replace(/\.md$/, ''), title: meta.title, group: meta.group, summary: meta.summary, md: m ? m[2] : raw };
+});
+export const kitGroups = [...new Set(kit.map(k => k.group))].map(name => ({ name, items: kit.filter(k => k.group === name) }));
+
 const strip = md => md.replace(/[*_`>#|]/g, ' ').replace(/\s+/g, ' ').trim();
 function sections(md) {
   const out = []; const parts = ('\n' + md).split(/\n### /);
@@ -33,6 +41,7 @@ function sections(md) {
 export const index = [
   ...book.flatMap(c => sections(c.md).map(s => ({ kind: 'Book', title: (c.num ? c.num + ' · ' : '') + c.title + (s.head ? ' › ' + s.head : ''), href: '/book/' + c.id + (s.head ? '#' + slug(s.head) : ''), text: s.text }))),
   ...story.flatMap(c => sections(c.md).map(s => ({ kind: 'Story', title: (c.num ? 'Chapter ' + c.num + ' · ' : '') + c.title + (s.head ? ' › ' + s.head : ''), href: '/story/' + c.id + (s.head ? '#' + slug(s.head) : ''), text: s.text }))),
+  ...kit.flatMap(c => sections(c.md).map(s => ({ kind: 'Kit', title: c.title + (s.head ? ' › ' + s.head : ''), href: '/kit/' + c.id + (s.head ? '#' + slug(s.head) : ''), text: s.text }))),
   ...patterns.map(p => ({ kind: 'Pattern', title: p.n + '. ' + p.name, href: '/patterns/' + p.n, text: [p.what, p.simple, p.story, p.prob, p.how, p.when, p.trade, p.ex].join(' ') })),
   ...glossary.map(([t, d]) => ({ kind: 'Term', title: t, href: '/glossary#' + termId(t), text: d })),
 ];
