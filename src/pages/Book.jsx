@@ -3,6 +3,7 @@ import { Link, NavLink, useNavigate, useParams } from 'react-router-dom';
 import ChapterBody, { heads } from '../ChapterBody.jsx';
 import { ChapterDeepButton } from '../FrameworksPanel.jsx';
 import { OVERVIEW } from '../data/overview.js';
+import { ARCH_LENS } from '../data/archLens.js';
 import { HotChips, useHot, useMastered } from '../HotTopics.jsx';
 import { HOT } from '../data/hotTopics.js';
 import { book, bookGroups, POSTER, posterFile, useCase, slug } from '../data.js';
@@ -112,9 +113,17 @@ export function BookChapter() {
         {OVERVIEW[c.id] && <>
           <p className="ol-more"><b>In more detail: </b>{OVERVIEW[c.id].more}</p>
           <div className="ol-grid">
-            <div><h4>Why it matters</h4><p>{OVERVIEW[c.id].why}</p></div>
+            {!ARCH_LENS[c.id] && <div><h4>Why it matters</h4><p>{OVERVIEW[c.id].why}</p></div>}
             <div><h4>Interviewers check</h4><ul>{OVERVIEW[c.id].check.map(x => <li key={x}>{x}</li>)}</ul></div>
           </div>
+          {ARCH_LENS[c.id] && <div className="lens" aria-label="Think like an AI Architect">
+            <h4><span aria-hidden="true">🏛️</span> Think like an AI Architect</h4>
+            <div className="lens-g">
+              <div className="l1"><b>Why it matters to the business</b><p>{ARCH_LENS[c.id].why}</p></div>
+              <div className="l2"><b>The decision you own</b><p>{ARCH_LENS[c.id].decision}</p></div>
+              <div className="l3"><b>If you get it wrong</b><p>{ARCH_LENS[c.id].risk}</p></div>
+            </div>
+          </div>}
           <p className="ol-hook"><span aria-hidden="true">💡</span> <b>Remember:</b> {OVERVIEW[c.id].hook}</p>
         </>}
       </section>}

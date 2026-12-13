@@ -627,3 +627,10 @@ section.oneline{max-width:none}
 .qa-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px}
 .qa-long{margin:0;padding:12px 16px;background:#14212a;border-left:4px solid var(--cy);border-radius:0 10px 10px 0;font-size:16px;line-height:1.7;font-style:italic}
 .qa-body .md{padding:0}
+.lens{margin-top:12px;border:1px solid #2f4b5a;background:#0e1a20;border-radius:12px;padding:12px 14px}
+.lens h4{margin:0 0 10px;font-size:14px;letter-spacing:.03em;color:var(--cy)}
+.lens-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px}
+.lens-g>div{border-left:3px solid var(--c);padding:4px 0 4px 10px}
+.lens-g b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--c);margin-bottom:3px}
+.lens-g p{margin:0;font-size:15px;line-height:1.55;color:#dcd9cf}
+.lens .l1{--c:var(--y)}.lens .l2{--c:var(--gr)}.lens .l3{--c:#ff7a7a}
