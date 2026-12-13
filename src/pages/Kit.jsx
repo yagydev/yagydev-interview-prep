@@ -27,7 +27,7 @@ export function KitIndex() {
   return (
     <div className="wrap two"><KitSide /><main>
       <h1 className="page">Interview kit</h1>
-      <p className="lead">Interview-day material beside the book: the FDE loop and answer frameworks, banking and retail case studies and role plays, your project stories, hands-on builds you can demo, a question bank drawn from interview reports, the LLM and Transformer question banks, and a study plan.</p>
+      <p className="lead">Interview-day material beside the book: the FDE loop and answer frameworks, banking and retail case studies and role plays, your project stories, hands-on builds you can demo, a question bank drawn from interview reports, the LLM and Transformer question banks, 20 core .NET, cloud and architecture Q&A sets, and a study plan.</p>
       <MobilePick />
       {kitGroups.map(g => <section key={g.name}><h2 className="sec">{g.name}</h2>
         <div className="cards">{g.items.map(k => <Link key={k.id} to={'/kit/' + k.id}><b>{k.title}</b><span>{k.summary}</span></Link>)}</div></section>)}

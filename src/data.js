@@ -24,7 +24,7 @@ export const bookGroups = [
 ];
 
 const kitRaw = import.meta.glob('./data/kit/*.md', { query: '?raw', import: 'default', eager: true });
-const kitOrder = ['FDE interview (Microsoft style)', 'Case studies and role plays', 'Your project stories', 'Hands-on projects', 'Question bank', 'LLM and Transformer (topic-wise)', 'Study plans'];
+const kitOrder = ['FDE interview (Microsoft style)', 'Case studies and role plays', 'Your project stories', 'Hands-on projects', 'Question bank', 'LLM and Transformer (topic-wise)', 'Core .NET, cloud and architecture (Q&A)', 'Study plans'];
 const gi = g => { const i = kitOrder.indexOf(g); return i < 0 ? kitOrder.length : i; };
 export const kit = Object.entries(kitRaw).sort(([a], [b]) => a.localeCompare(b)).map(([path, raw]) => {
   const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
