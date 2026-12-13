@@ -544,7 +544,7 @@ section.oneline{max-width:none}
 .sp-steps{display:flex;flex-wrap:wrap;gap:6px}.sp-steps span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--mute)}.sp-steps span.ok{border-color:var(--gr);color:var(--gr)}
 .sp-sec{margin-top:26px}
 .flow-box{background:#121210;border:1px solid var(--line);border-radius:14px;padding:14px;overflow-x:auto}
-.mm{min-width:0;display:flex;justify-content:center}.mm svg{max-width:100%;height:auto}
+.mm{min-width:0;display:flex;justify-content:center}.mm{justify-content:flex-start}.mm svg{height:auto;flex:none}
 .sp-q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
 .sp-q.open{border-color:#4a3f00}
 .sp-q header{display:flex;gap:10px;align-items:center;flex-wrap:wrap}

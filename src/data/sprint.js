@@ -186,18 +186,15 @@ export const SPRINT = [
         'Real-time sync costs more than nightly|Re-embedding everything on model change is expensive',
         'Row hashing meant a 200,000-row source reloaded only the 40 rows that changed.'),
     ],
-    flow: `flowchart TB
+    flow: `flowchart LR
   subgraph ING["Ingestion plane offline"]
-    direction LR
     S["Sources"] --> PA["Parse + OCR"] --> CH["Chunk by structure"] --> MD["Metadata<br/>version, ACL, page"] --> EM["Embed"] --> IX[("Hybrid index")]
   end
   subgraph QRY["Query plane online"]
-    direction LR
     U["User + identity"] --> RW["Rewrite query"] --> RT["Hybrid retrieve<br/>ACL filter"] --> RR["Rerank"] --> PR["Grounded prompt"] --> AN["Answer + citations"]
   end
   IX --> RT
   subgraph GOV["Governance plane"]
-    direction LR
     G1["Auth, guardrails"]
     G2["Tracing, cost"]
     G3["Golden-set evals"]
