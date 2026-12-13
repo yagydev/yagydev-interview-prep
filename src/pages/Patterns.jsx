@@ -1,5 +1,5 @@
 import { Link, NavLink, useParams } from 'react-router-dom';
-import { parts, patterns, byN, glossary, trail, termId } from '../data.js';
+import { parts, patterns, byN, glossary, trail, termId, IMG } from '../data.js';
 
 function Side({ k }) {
   return (
@@ -46,7 +46,7 @@ export function PatternsHome() {
     <div className="wrap two"><Side /><main>
       <h1 className="page">System design patterns</h1>
       <p className="lead">{patterns.length} patterns in {parts.length} parts. Each one: what it is, in simple words, an everyday analogy, a story to remember it, a flowchart, the architect-level detail, and the terms explained. New here? Start with the <Link to="/trail">story trail</Link>.</p>
-      <figure><img src="/img/overview.webp" alt="Where the patterns sit in a typical system" /></figure>
+      <figure><img src={IMG + 'overview.webp'} alt="Where the patterns sit in a typical system" /></figure>
       <div className="cards">{parts.map((g, i) => <Link key={g.name} to={'/patterns/part/' + (i + 1)}><b>Part {i + 1} · {g.name}</b><span>{g.pats.map(p => p.name).join(' · ')}</span></Link>)}</div>
     </main></div>
   );

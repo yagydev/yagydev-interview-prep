@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { book, story, patterns, glossary, parts } from '../data.js';
+import { book, story, patterns, glossary, parts, IMG } from '../data.js';
 
 export default function Home() {
   const chapters = book.filter(c => c.num);
@@ -12,7 +12,7 @@ export default function Home() {
           <p>One place for everything: a 42-chapter book, 47 system design patterns with diagrams and stories, one connected story to remember it all, and a plain-English glossary.</p>
           <div className="cta"><Link to="/book">Read the book</Link><Link to="/trail" className="alt">Start the story trail</Link></div>
         </div>
-        <img src="/img/overview.webp" alt="Where the patterns sit in a typical system: users, CDN, load balancer, gateway, services, cache, database, queue and workers" />
+        <img src={IMG + 'overview.webp'} alt="Where the patterns sit in a typical system: users, CDN, load balancer, gateway, services, cache, database, queue and workers" />
       </div></section>
       <div className="wrap">
         <div className="stats">

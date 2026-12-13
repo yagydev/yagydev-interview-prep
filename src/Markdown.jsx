@@ -1,7 +1,7 @@
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Link } from 'react-router-dom';
-import { slug, story } from './data.js';
+import { slug, story, IMG } from './data.js';
 
 const text = c => (Array.isArray(c) ? c.map(text).join('') : typeof c === 'string' ? c : c?.props ? text(c.props.children) : '');
 function H3({ children }) {
@@ -14,6 +14,7 @@ function Journey() {
 }
 const components = {
   h3: H3,
+  img: ({ src, alt }) => <img src={src?.startsWith('/img/') ? IMG + src.slice(5) : src} alt={alt} />,
   table: ({ children }) => <div className="tbl"><table>{children}</table></div>,
   a: ({ href, children }) => href?.startsWith('/') ? <Link to={href}>{children}</Link> : <a href={href} target="_blank" rel="noreferrer">{children}</a>,
   p: ({ children }) => text(children).trim() === '::journey::' ? <Journey /> : <p>{children}</p>,

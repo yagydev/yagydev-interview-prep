@@ -5,6 +5,8 @@ import glossary from './data/glossary.json';
 import trail from './data/trail.json';
 
 export { book, story, parts, glossary, trail };
+export const IMG = import.meta.env.BASE_URL + 'img/';
+for (const g of parts) for (const p of g.pats) p.img = p.img.replace(/^\/img\//, IMG);
 export const patterns = parts.flatMap(p => p.pats);
 export const byN = n => patterns[n - 1];
 export const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
