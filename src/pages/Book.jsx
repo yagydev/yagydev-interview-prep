@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useNavigate, useParams } from 'react-router-dom';
 import ChapterBody, { heads } from '../ChapterBody.jsx';
+import { ChapterDeepButton } from '../FrameworksPanel.jsx';
 import { book, bookGroups, POSTER, posterFile, useCase, slug } from '../data.js';
 
 const KEY = 'learned-chapters';
@@ -69,6 +70,7 @@ export function BookChapter() {
             <button type="button" className={'learn' + (isL ? ' on' : '')} aria-pressed={isL} onClick={() => toggle(c.id)}>{isL ? '✓ Learned' : 'Mark as learned'}</button></div></div>
       </div>
       {c.summary && <p className="oneline"><b style={{ color: 'var(--y)' }}>In one line: </b>{c.summary}</p>}
+      <ChapterDeepButton id={c.id} />
       {hs.length > 1 && <nav className="onpage" aria-label="On this page">{hs.map(h => <a key={h} href={'#' + slug(h)}>{h}</a>)}</nav>}
       <div className={'chapter' + (c.num ? ' has-poster' : '')}>
         {c.num && <figure className="poster">

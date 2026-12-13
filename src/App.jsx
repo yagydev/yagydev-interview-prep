@@ -8,7 +8,7 @@ import Glossary from './pages/Glossary.jsx';
 import Search from './pages/Search.jsx';
 import Posters from './pages/Posters.jsx';
 import { KitIndex, KitPage } from './pages/Kit.jsx';
-import FrameworksPanel, { PanelButton } from './FrameworksPanel.jsx';
+import FrameworksPanel, { PanelButton, EdgeTab } from './FrameworksPanel.jsx';
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -61,6 +61,7 @@ export default function App() {
         <Route path="*" element={<div className="wrap"><h1 className="page">Page not found</h1><p><Link to="/">Go home</Link></p></div>} />
       </Routes>
       <FrameworksPanel />
+      <EdgeTab />
       <footer>Interview Prep · AI Architect, Solution Architect, FDE · yagydev.com</footer>
     </>
   );
