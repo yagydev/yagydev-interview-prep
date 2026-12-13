@@ -319,9 +319,21 @@ body.panel-open{overflow:hidden}
 @media(max-width:600px){.rp-open{order:3}}
 .tag.t0{background:#2a2300;color:var(--y)}.tag.t1{background:#0f2433;color:var(--cy)}.tag.t2{background:#0f2a1a;color:var(--gr)}.tag.t3{background:#2a1533;color:var(--pu)}.tag.t4{background:#331f0a;color:var(--or)}.tag.t5{background:#330f1f;color:var(--pk)}
 .rp-k{display:block;color:var(--mute);font-size:12.5px;margin-bottom:2px}
-.deep-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;width:100%;max-width:980px;margin:0 0 12px;padding:12px 16px;background:linear-gradient(90deg,#1d1c19,#2a2300);border:1px solid var(--y);border-radius:12px;color:var(--ink);cursor:pointer}
+.deep-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;width:100%;max-width:none;margin:0 0 12px;padding:12px 16px;background:linear-gradient(90deg,#1d1c19,#2a2300);border:1px solid var(--y);border-radius:12px;color:var(--ink);cursor:pointer}
 .deep-btn b{color:var(--y);font-size:16px}.deep-btn span{color:var(--mute);font-size:14px}
 .deep-btn:hover{background:#2a2300}
 .edge-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:30;writing-mode:vertical-rl;background:var(--y);color:#0b0b0a;border:0;border-radius:10px 0 0 10px;padding:16px 9px;font-weight:800;cursor:pointer;box-shadow:-2px 0 12px #0008;font-size:14px}
 .edge-tab:hover{padding-right:13px}
 @media(max-width:600px){.edge-tab{display:none}}
+/* expanded topic summary */
+section.oneline{max-width:none}
+.oneline p{margin:0}
+.oneline .ol-1{font-size:17px}.oneline .ol-1 b{color:var(--y)}
+.oneline .ol-more{margin-top:10px;color:#e8e5da;line-height:1.6}.oneline .ol-more b{color:var(--y)}
+.ol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px;margin-top:12px}
+.ol-grid>div{background:#0b0b0a99;border:1px solid #4a3f00;border-radius:10px;padding:10px 14px}
+.ol-grid h4{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--cy)}
+.ol-grid>div:last-child h4{color:var(--gr)}
+.ol-grid p,.ol-grid li{font-size:15px;color:#dcd9cf}
+.ol-grid ul{margin:0;padding-left:18px}
+.oneline .ol-hook{margin-top:10px;font-size:15px;color:#f1efe8}.ol-hook b{color:var(--y)}

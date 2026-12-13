@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useNavigate, useParams } from 'react-router-dom';
 import ChapterBody, { heads } from '../ChapterBody.jsx';
 import { ChapterDeepButton } from '../FrameworksPanel.jsx';
+import { OVERVIEW } from '../data/overview.js';
 import { book, bookGroups, POSTER, posterFile, useCase, slug } from '../data.js';
 
 const KEY = 'learned-chapters';
@@ -69,7 +70,17 @@ export function BookChapter() {
           <div className="meta">{mins} min read · {hs.length} sections
             <button type="button" className={'learn' + (isL ? ' on' : '')} aria-pressed={isL} onClick={() => toggle(c.id)}>{isL ? '✓ Learned' : 'Mark as learned'}</button></div></div>
       </div>
-      {c.summary && <p className="oneline"><b style={{ color: 'var(--y)' }}>In one line: </b>{c.summary}</p>}
+      {c.summary && <section className="oneline" aria-label="Topic summary">
+        <p className="ol-1"><b>In one line: </b>{c.summary}</p>
+        {OVERVIEW[c.id] && <>
+          <p className="ol-more"><b>In more detail: </b>{OVERVIEW[c.id].more}</p>
+          <div className="ol-grid">
+            <div><h4>Why it matters</h4><p>{OVERVIEW[c.id].why}</p></div>
+            <div><h4>Interviewers check</h4><ul>{OVERVIEW[c.id].check.map(x => <li key={x}>{x}</li>)}</ul></div>
+          </div>
+          <p className="ol-hook"><span aria-hidden="true">💡</span> <b>Remember:</b> {OVERVIEW[c.id].hook}</p>
+        </>}
+      </section>}
       <ChapterDeepButton id={c.id} />
       {hs.length > 1 && <nav className="onpage" aria-label="On this page">{hs.map(h => <a key={h} href={'#' + slug(h)}>{h}</a>)}</nav>}
       <div className={'chapter' + (c.num ? ' has-poster' : '')}>
