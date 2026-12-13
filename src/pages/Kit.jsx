@@ -23,22 +23,68 @@ function Refs({ id }) {
   return <aside className="refs" aria-label="Further reading"><h4>Further reading</h4><ul>{r.refs.map(x => <li key={x.url}><a href={x.url} target="_blank" rel="noreferrer">{x.title}</a> <small>{x.src}</small></li>)}</ul></aside>;
 }
 
+const GICON = { 'FDE interview (Microsoft style)': '🎯', 'Case studies and role plays': '🧩', 'Your project stories': '📖', 'Hands-on projects': '🛠', 'Question bank': '❓', 'LLM and Transformer (topic-wise)': '🧠', 'Core .NET, cloud and architecture (Q&A)': '🧱', 'Study plans': '🗓' };
+const short = t => t.replace(/^Q&A:\s*/, '').replace(/^"|"$/g, '');
+const OKEY = 'kit-side-open';
+const readOpen = () => { try { return JSON.parse(localStorage.getItem(OKEY) || 'null'); } catch { return null; } };
+
+function Hl({ s, t }) {
+  if (!t) return s; const i = s.toLowerCase().indexOf(t); if (i < 0) return s;
+  return <>{s.slice(0, i)}<mark>{s.slice(i, i + t.length)}</mark>{s.slice(i + t.length)}</>;
+}
+
 function KitSide() {
+  const { id } = useParams();
   const [f, setF] = useState('');
   const [learned] = useLearnedKit();
-  const t = f.toLowerCase();
-  return (
-    <aside className="side">
-      <div className="progress" aria-label={learned.length + ' of ' + kit.length + ' pages done'}><span style={{ width: (100 * learned.length / kit.length) + '%' }} /></div>
-      <small className="progress-t">{learned.length} of {kit.length} pages done</small>
-      <NavLink to={'/kit/' + PIC.id} className="side-pic">🖼 {PIC.title}</NavLink>
-      <input type="search" placeholder="Filter pages" value={f} onChange={e => setF(e.target.value)} aria-label="Filter pages" />
-      {kitGroups.map(g => {
-        const list = g.items.filter(k => !t || k.title.toLowerCase().includes(t));
-        return list.length ? <div key={g.name}><h4>{g.name}</h4>{list.map(k => <NavLink key={k.id} to={'/kit/' + k.id}>{k.title}{learned.includes(k.id) && <i className="tick">✓</i>}</NavLink>)}</div> : null;
-      })}
+  const [mob, setMob] = useState(false);
+  useEffect(() => { setMob(false); }, [id]);
+  useEffect(() => { document.body.classList.toggle('panel-open', mob); return () => document.body.classList.remove('panel-open'); }, [mob]);
+  const cur = kit.find(k => k.id === id);
+  const [open, setOpen] = useState(() => readOpen() || (cur ? [cur.group] : [kitGroups[0].name]));
+  useEffect(() => { if (cur && !open.includes(cur.group)) setOpen(o => [...o, cur.group]); }, [id]);
+  useEffect(() => { try { localStorage.setItem(OKEY, JSON.stringify(open)); } catch {} }, [open]);
+  useEffect(() => { requestAnimationFrame(() => document.querySelector('.kside a.active')?.scrollIntoView({ block: 'nearest' })); }, [id]);
+  const t = f.trim().toLowerCase();
+  const toggle = g => setOpen(o => o.includes(g) ? o.filter(x => x !== g) : [...o, g]);
+  const all = open.length === kitGroups.length;
+  const groups = kitGroups.map((g, gi) => ({ ...g, icon: GICON[g.name] || '📚', list: g.items.filter(k => !t || (k.title + ' ' + (k.summary || '')).toLowerCase().includes(t)) }));
+  const hits = groups.reduce((n, g) => n + g.list.length, 0);
+  return (<>
+    <button type="button" className="ks-mobbtn" onClick={() => setMob(true)} aria-expanded={mob}>☰ <b>Kit pages</b><span>{cur ? short(cur.title) : 'Browse all ' + kit.length}</span><em>{learned.length}/{kit.length}</em></button>
+    {mob && <div className="ks-scrim" onClick={() => setMob(false)} aria-hidden="true" />}
+    <aside className={'side kside' + (mob ? ' open' : '')} aria-label="Interview kit pages">
+      {mob && <button type="button" className="ks-close" onClick={() => setMob(false)} aria-label="Close pages">✕</button>}
+      <div className="ks-head">
+        <div className="ks-prog"><b>{learned.length}<small>/{kit.length}</small></b><div><div className="progress"><span style={{ width: (100 * learned.length / kit.length) + '%' }} /></div><small>pages done</small></div></div>
+        <div className="ks-search"><input type="search" placeholder="Find a page or topic…" value={f} onChange={e => setF(e.target.value)} aria-label="Find a page" />{t && <small>{hits} match{hits === 1 ? '' : 'es'}</small>}</div>
+        {!t && <button type="button" className="ks-all" onClick={() => setOpen(all ? (cur ? [cur.group] : []) : kitGroups.map(g => g.name))}>{all ? 'Collapse all' : 'Expand all'}</button>}
+      </div>
+      <nav className="ks-body">
+        <NavLink to="/kit" end className="ks-home">🏠 Kit overview</NavLink>
+        <NavLink to={'/kit/' + PIC.id} className="ks-feat">🖼 <span>AI in 18 pictures</span><em>visual</em></NavLink>
+        {groups.map(g => {
+          if (t && !g.list.length) return null;
+          const isOpen = !!t || open.includes(g.name); const done = g.items.filter(k => learned.includes(k.id)).length; const here = cur?.group === g.name;
+          return (
+            <section key={g.name} className={'ks-g' + (here ? ' here' : '')}>
+              <button type="button" className="ks-gh" aria-expanded={isOpen} onClick={() => !t && toggle(g.name)}>
+                <span className="ks-i" aria-hidden="true">{g.icon}</span><span className="ks-gn">{g.name}</span>
+                <span className={'ks-gc' + (done === g.items.length ? ' full' : '')}>{done}/{g.items.length}</span><span className="ks-car" aria-hidden="true">▸</span>
+              </button>
+              {isOpen && <ul>{g.list.map(k => { const n = qCount(k); const d = learned.includes(k.id); return (
+                <li key={k.id}><NavLink to={'/kit/' + k.id} title={k.title}>
+                  <span className={'ks-dot' + (d ? ' d' : '')} aria-label={d ? 'done' : 'not done'}>{d ? '✓' : ''}</span>
+                  <span className="ks-t"><Hl s={short(k.title)} t={t} /></span>
+                  {n >= 8 && <span className="ks-q">{n}</span>}
+                </NavLink></li>); })}</ul>}
+            </section>
+          );
+        })}
+        {t && !hits && <p className="ks-none">No page matches “{f}”. Try the <Link to={'/search?q=' + encodeURIComponent(f)}>full search</Link>.</p>}
+      </nav>
     </aside>
-  );
+  </>);
 }
 function MobilePick({ value }) {
   const nav = useNavigate();
@@ -53,7 +99,6 @@ export function KitIndex() {
     <div className="wrap two"><KitSide /><main>
       <h1 className="page">Interview kit</h1>
       <p className="lead">Interview-day material beside the book: the FDE loop and answer frameworks, banking and retail case studies and role plays, your project stories, hands-on builds you can demo, question banks, 20 core .NET, cloud and architecture Q&A sets, and a study plan. Q&A pages have a Read and a Practice mode, a filter, and progress you can tick off.</p>
-      <MobilePick />
       <Link to={'/kit/' + PIC.id} className="pic-banner"><b>🖼 {PIC.title}</b><span>{PIC.summary}</span><em>Open the visual revision sheet ⟩</em></Link>
       {kitGroups.map(g => { const done = g.items.filter(k => learned.includes(k.id)).length; return <section key={g.name}>
         <h2 className="sec">{g.name} <small className="kq-c">{done}/{g.items.length} done</small></h2>
@@ -81,7 +126,6 @@ export function KitPage() {
   return (
     <div className="wrap two"><KitSide /><main>
       <div className="crumb"><Link to="/kit">Interview kit</Link> › {k.group}</div>
-      <MobilePick value={k.id} />
       <h1 className="page">{k.title}</h1>
       <div className="meta">{n >= 8 ? n + ' questions · ' : ''}{mins} min read
         <button type="button" className={'learn' + (isL ? ' on' : '')} aria-pressed={isL} onClick={() => toggle(k.id)}>{isL ? '✓ Done' : 'Mark as done'}</button></div>

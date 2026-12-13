@@ -466,3 +466,44 @@ section.oneline{max-width:none}
   .pa.h::before{content:"⟱"}.pa.h{font-size:0}.pa.h::before{font-size:30px}
 }
 @media print{.pics{border:0;padding:0}.snake{grid-template-columns:1fr 22px 1fr 22px 1fr}.pn>a{break-inside:avoid}.pa{font-size:20px}}
+
+/* kit sidebar */
+.kside{padding-right:4px!important;display:flex!important;flex-direction:column;gap:0}
+@media(max-width:979px){.kside{display:none!important}}
+.ks-head{position:sticky;top:0;z-index:2;background:var(--bg);padding:0 0 10px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.ks-prog{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.ks-prog b{font-size:22px;color:var(--gr);line-height:1}.ks-prog b small{font-size:13px;color:var(--mute)}
+.ks-prog>div{flex:1}.ks-prog .progress{margin:0 0 3px}.ks-prog>div>small{font-size:12px;color:var(--mute)}
+.ks-search{position:relative}.ks-search input{width:100%;height:40px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 10px;font-size:15px}
+.ks-search small{position:absolute;right:30px;top:12px;font-size:12px;color:var(--mute)}
+.ks-all{justify-self:end;background:none;border:0;color:var(--cy);font-size:13px;cursor:pointer;padding:2px 4px}
+.ks-body{padding-top:8px}
+.kside .ks-home,.kside .ks-feat{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;font-size:14px;color:var(--ink);text-decoration:none}
+.kside .ks-feat{background:#2a2300;color:var(--y);font-weight:700;margin:4px 0 10px}
+.ks-feat span{flex:1}.ks-feat em{font-style:normal;font-size:11px;padding:1px 7px;border-radius:999px;background:var(--y);color:#0b0b0a}
+.kside .ks-home.active{background:var(--panel2);color:var(--y)}
+.ks-g{border-radius:10px;margin:2px 0}
+.ks-g.here{background:#15140f}
+.ks-gh{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;padding:9px 8px;border-radius:8px;cursor:pointer;font-size:13.5px;font-weight:700;color:var(--ink)}
+.ks-gh:hover{background:var(--panel)}.ks-gh:focus-visible{outline:2px solid var(--y)}
+.ks-i{width:22px;text-align:center}.ks-gn{flex:1;line-height:1.3}
+.ks-gc{font-size:11.5px;font-weight:600;color:var(--mute);background:var(--panel2);border-radius:999px;padding:1px 7px}.ks-gc.full{background:var(--gr);color:#0b0b0a}
+.ks-car{color:var(--mute);transition:transform .15s;font-size:12px}.ks-gh[aria-expanded=true] .ks-car{transform:rotate(90deg)}
+.ks-g ul{list-style:none;margin:0 0 6px;padding:0 0 0 14px;border-left:1px solid var(--line);margin-left:18px}
+.kside .ks-g li a{display:flex;align-items:flex-start;gap:8px;padding:6px 8px;border-radius:7px;font-size:13.5px;line-height:1.35;color:#d8d5cb;text-decoration:none;position:relative}
+.kside .ks-g li a:hover{background:var(--panel);color:#fff}
+.kside .ks-g li a.active{background:#2a2300;color:var(--y);font-weight:600}
+.kside .ks-g li a.active::before{content:"";position:absolute;left:-16px;top:6px;bottom:6px;width:3px;border-radius:2px;background:var(--y)}
+.ks-dot{flex:none;width:15px;height:15px;margin-top:2px;border-radius:50%;border:1.5px solid #555;font-size:10px;display:grid;place-items:center;color:#0b0b0a}
+.ks-dot.d{background:var(--gr);border-color:var(--gr)}
+.ks-t{flex:1}.ks-t mark{background:var(--y);color:#0b0b0a;border-radius:3px;padding:0 1px}
+.ks-q{flex:none;font-size:11px;color:var(--cy);background:#0f2433;border-radius:999px;padding:1px 6px;margin-top:1px}
+.ks-none{font-size:14px;color:var(--mute);padding:8px}
+.ks-mobbtn,.ks-close{display:none}
+@media(max-width:979px){
+  .ks-mobbtn{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 14px;padding:10px 12px;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);cursor:pointer;text-align:left;font-size:15px}
+  .ks-mobbtn b{color:var(--y)}.ks-mobbtn span{flex:1;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ks-mobbtn em{font-style:normal;font-size:12px;color:var(--gr)}
+  .kside.open{display:flex!important;position:fixed;top:0;bottom:0;left:0;width:min(360px,88vw);z-index:46;background:var(--bg);padding:14px 12px;overflow:auto;max-height:none;border-right:1px solid var(--line)}
+  .ks-scrim{position:fixed;inset:0;background:#000a;z-index:45}
+  .ks-close{display:block;align-self:flex-end;width:40px;height:40px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);margin-bottom:8px;cursor:pointer}
+}
