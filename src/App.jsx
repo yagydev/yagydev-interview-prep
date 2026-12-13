@@ -1,0 +1,59 @@
+import { useEffect, useState } from 'react';
+import { Routes, Route, NavLink, Link, useLocation, useNavigate } from 'react-router-dom';
+import Home from './pages/Home.jsx';
+import { BookIndex, BookChapter } from './pages/Book.jsx';
+import { StoryIndex, StoryChapter } from './pages/Story.jsx';
+import { PatternsHome, PatternsPart, PatternPage, Trail } from './pages/Patterns.jsx';
+import Glossary from './pages/Glossary.jsx';
+import Search from './pages/Search.jsx';
+
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      const go = () => document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
+      requestAnimationFrame(() => requestAnimationFrame(go));
+    } else window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  return null;
+}
+
+function TopBar() {
+  const nav = useNavigate(); const loc = useLocation();
+  const [q, setQ] = useState(new URLSearchParams(loc.search).get('q') || '');
+  useEffect(() => { if (!loc.pathname.startsWith('/search')) setQ(''); }, [loc.pathname]);
+  const links = [['/book', 'Book'], ['/patterns', 'Patterns'], ['/trail', 'Story trail'], ['/story', 'KisaanMela story'], ['/glossary', 'Glossary']];
+  return (
+    <header className="top"><div className="in">
+      <Link to="/" className="brand"><i />Interview Prep</Link>
+      <nav className="nav" aria-label="Main">{links.map(([to, t]) => <NavLink key={to} to={to}>{t}</NavLink>)}</nav>
+      <form role="search" onSubmit={e => { e.preventDefault(); if (q.trim()) nav('/search?q=' + encodeURIComponent(q.trim())); }}>
+        <input className="search" type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search everything" aria-label="Search everything" />
+      </form>
+    </div></header>
+  );
+}
+
+export default function App() {
+  return (
+    <>
+      <ScrollManager />
+      <TopBar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/book" element={<BookIndex />} />
+        <Route path="/book/:id" element={<BookChapter />} />
+        <Route path="/story" element={<StoryIndex />} />
+        <Route path="/story/:id" element={<StoryChapter />} />
+        <Route path="/patterns" element={<PatternsHome />} />
+        <Route path="/patterns/part/:k" element={<PatternsPart />} />
+        <Route path="/patterns/:n" element={<PatternPage />} />
+        <Route path="/trail" element={<Trail />} />
+        <Route path="/glossary" element={<Glossary />} />
+        <Route path="/search" element={<Search />} />
+        <Route path="*" element={<div className="wrap"><h1 className="page">Page not found</h1><p><Link to="/">Go home</Link></p></div>} />
+      </Routes>
+      <footer>Interview Prep · AI Architect, Solution Architect, FDE · yagydev.com</footer>
+    </>
+  );
+}

@@ -1,0 +1,43 @@
+import book from './data/book.json';
+import story from './data/story.json';
+import parts from './data/patterns.json';
+import glossary from './data/glossary.json';
+import trail from './data/trail.json';
+
+export { book, story, parts, glossary, trail };
+export const patterns = parts.flatMap(p => p.pats);
+export const byN = n => patterns[n - 1];
+export const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const termId = t => 'g-' + slug(t);
+
+export const bookGroups = [
+  { name: 'Start here', ids: book.filter(c => !c.num).map(c => c.id) },
+  { name: 'Cloud, RAG and AI foundations', ids: book.filter(c => +c.num >= 1 && +c.num <= 13).map(c => c.id) },
+  { name: 'Engineering and architecture', ids: book.filter(c => +c.num >= 14 && +c.num <= 31).map(c => c.id) },
+  { name: 'GenAI engineering and agents', ids: book.filter(c => +c.num >= 32).map(c => c.id) },
+];
+
+const strip = md => md.replace(/[*_`>#|]/g, ' ').replace(/\s+/g, ' ').trim();
+function sections(md) {
+  const out = []; const parts = ('\n' + md).split(/\n### /);
+  out.push({ head: '', text: strip(parts[0]) });
+  for (const p of parts.slice(1)) { const i = p.indexOf('\n'); out.push({ head: p.slice(0, i).trim(), text: strip(p.slice(i)) }); }
+  return out;
+}
+export const index = [
+  ...book.flatMap(c => sections(c.md).map(s => ({ kind: 'Book', title: (c.num ? c.num + ' · ' : '') + c.title + (s.head ? ' › ' + s.head : ''), href: '/book/' + c.id + (s.head ? '#' + slug(s.head) : ''), text: s.text }))),
+  ...story.flatMap(c => sections(c.md).map(s => ({ kind: 'Story', title: (c.num ? 'Chapter ' + c.num + ' · ' : '') + c.title + (s.head ? ' › ' + s.head : ''), href: '/story/' + c.id + (s.head ? '#' + slug(s.head) : ''), text: s.text }))),
+  ...patterns.map(p => ({ kind: 'Pattern', title: p.n + '. ' + p.name, href: '/patterns/' + p.n, text: [p.what, p.simple, p.story, p.prob, p.how, p.when, p.trade, p.ex].join(' ') })),
+  ...glossary.map(([t, d]) => ({ kind: 'Term', title: t, href: '/glossary#' + termId(t), text: d })),
+];
+export function search(q) {
+  const t = q.trim().toLowerCase(); if (t.length < 2) return [];
+  const words = t.split(/\s+/);
+  return index.map(e => {
+    const T = e.title.toLowerCase(), X = e.text.toLowerCase();
+    if (!words.every(w => T.includes(w) || X.includes(w))) return null;
+    const score = words.reduce((s, w) => s + (T.includes(w) ? 5 : 0) + (X.split(w).length - 1), 0) + (e.kind === 'Term' && T === t ? 50 : 0);
+    const i = X.indexOf(words[0]); const snip = (i > 60 ? '…' : '') + e.text.slice(Math.max(0, i - 60), i + 160) + '…';
+    return { ...e, score, snip };
+  }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 60);
+}

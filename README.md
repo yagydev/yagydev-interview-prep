@@ -1,0 +1,47 @@
+# Interview Prep · AI Architect & Solution Architect
+
+A React web app for interview preparation, served at **prep.yagydev.com**.
+
+- **The Complete Poster Book**: 42 chapters, each with in one line, concepts in depth, real example, architect's view, watch out and interview answers.
+- **System design patterns**: 47 patterns in 9 parts, each with what it is, simple words, an analogy, a KisaanMela story, a flowchart, problem / how / when / trade-offs / example, links to connected patterns, and the technical terms explained.
+- **Story trail**: all 47 patterns as one connected journey.
+- **The KisaanMela story**: every interview topic told as one product growing from one server to a national AI platform.
+- **Glossary**: 182 terms in plain words, linked to where they are used.
+- **Search** across everything.
+
+## Run locally
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build in dist/
+```
+
+## Project layout
+
+```
+src/
+  App.jsx            routes + top bar + search box
+  Markdown.jsx       renders book and story chapters (GitHub-flavoured markdown)
+  data.js            loads content, builds the search index
+  data/              content as JSON (book, story, patterns, glossary, trail)
+  pages/             Home, Book, Story, Patterns (+ trail), Glossary, Search
+  styles.css         black + yellow theme
+public/img/          48 pattern flowcharts (WebP)
+vercel.json          SPA routing for Vercel
+```
+
+To edit content, change the JSON files in `src/data/` (book and story chapters are markdown strings inside them).
+
+## Deploy to Vercel at prep.yagydev.com
+
+1. Push this repo to GitHub (e.g. `yagydev/interview-prep`).
+2. In Vercel: **Add New → Project → Import** the repo. Framework preset: **Vite** (build `npm run build`, output `dist`). Deploy.
+3. In the project: **Settings → Domains → Add** `prep.yagydev.com`.
+4. At your DNS provider for yagydev.com, add the record Vercel shows, normally:
+
+   | Type | Name | Value |
+   | --- | --- | --- |
+   | CNAME | prep | cname.vercel-dns.com |
+
+5. Wait for Vercel to show the domain as valid (HTTPS is issued automatically). Every push to `main` then redeploys.

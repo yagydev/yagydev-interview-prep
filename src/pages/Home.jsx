@@ -1,0 +1,39 @@
+import { Link } from 'react-router-dom';
+import { book, story, patterns, glossary, parts } from '../data.js';
+
+export default function Home() {
+  const chapters = book.filter(c => c.num);
+  const pick = ['8', '2', '32', '14', '22', '39'].map(n => chapters.find(c => c.num === n)).filter(Boolean);
+  return (
+    <>
+      <section className="hero"><div className="in">
+        <div>
+          <h1>Crack AI Architect and Solution Architect interviews</h1>
+          <p>One place for everything: a 42-chapter book, 47 system design patterns with diagrams and stories, one connected story to remember it all, and a plain-English glossary.</p>
+          <div className="cta"><Link to="/book">Read the book</Link><Link to="/trail" className="alt">Start the story trail</Link></div>
+        </div>
+        <img src="/img/overview.webp" alt="Where the patterns sit in a typical system: users, CDN, load balancer, gateway, services, cache, database, queue and workers" />
+      </div></section>
+      <div className="wrap">
+        <div className="stats">
+          <div><b>{chapters.length}</b><span>book chapters</span></div>
+          <div><b>{patterns.length}</b><span>design patterns with diagrams</span></div>
+          <div><b>{story.filter(c => c.num).length}</b><span>story chapters</span></div>
+          <div><b>{glossary.length}</b><span>terms explained</span></div>
+        </div>
+        <h2 className="sec">Pick your path</h2>
+        <div className="cards">
+          <Link to="/book"><b>The Complete Poster Book</b><span>Every topic in depth: concepts, real examples, the architect's view, traps and interview answers.</span></Link>
+          <Link to="/patterns"><b>System design patterns</b><span>47 patterns in 9 parts, each with what it is, simple words, an analogy, a story and a flowchart.</span></Link>
+          <Link to="/trail"><b>Story trail</b><span>All 47 patterns as one connected journey: each fix causes the next problem.</span></Link>
+          <Link to="/story"><b>The KisaanMela story</b><span>Every interview topic told as one product growing from one server to a national AI platform.</span></Link>
+          <Link to="/glossary"><b>Glossary</b><span>Every technical term in plain words, linked to where it is used.</span></Link>
+        </div>
+        <h2 className="sec">Most asked chapters</h2>
+        <div className="cards">{pick.map(c => <Link key={c.id} to={'/book/' + c.id}><b>{c.num} · {c.title}</b><span>{c.summary}</span></Link>)}</div>
+        <h2 className="sec">Pattern families</h2>
+        <div className="cards">{parts.map((g, i) => <Link key={g.name} to={'/patterns/part/' + (i + 1)}><b>Part {i + 1} · {g.name}</b><span>{g.pats.map(p => p.name).join(' · ')}</span></Link>)}</div>
+      </div>
+    </>
+  );
+}
