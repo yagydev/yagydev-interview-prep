@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import Markdown from './Markdown.jsx';
 import { slug } from './data.js';
+import { BOOK_LONG } from './data/bookLong.js';
 
 /* Turns a chapter's markdown into scannable pieces:
    "**Label:** a → b → c"  -> a numbered flow
@@ -59,11 +60,22 @@ function Card({ label, body, extra, wide }) {
   );
 }
 
+function Timer() {
+  const [t, setT] = useState(0); const [run, setRun] = useState(false);
+  useEffect(() => { if (!run) return; const h = setInterval(() => setT(x => { if (x <= 1) { setRun(false); return 0; } return x - 1; }), 1000); return () => clearInterval(h); }, [run]);
+  return <button type="button" className={'sp-timer' + (run ? ' on' : '')} onClick={e => { e.preventDefault(); if (run) { setRun(false); setT(0); } else { setT(75); setRun(true); } }}>{run ? `⏱ ${t}s · stop` : '🎙 Practise: 75 s'}</button>;
+}
+
 function QA({ q, a, open }) {
+  const long = BOOK_LONG[q]; const [tab, setTab] = useState(long ? 'long' : 'short');
+  const words = long ? long.split(/\s+/).length : 0;
   return (
     <details className="qa" open={open || undefined} key={String(open)}>
       <summary><span className="qmark">Q</span><span><Inline md={q} /></span><em>Try it, then tap to see the answer</em></summary>
-      <Markdown md={a} />
+      <div className="qa-body">
+        {long && <div className="qa-bar"><div className="seg" role="group" aria-label="Answer length"><button type="button" className={tab === 'long' ? 'on' : ''} onClick={() => setTab('long')}>Full answer (1 min+)</button><button type="button" className={tab === 'short' ? 'on' : ''} onClick={() => setTab('short')}>Short version</button></div><Timer /></div>}
+        {tab === 'long' && long ? <><blockquote className="qa-long">“{long}”</blockquote><p className="sp-wc">{words} words · about {Math.round(words / 2.6)} seconds spoken at a calm pace</p></> : <Markdown md={a} />}
+      </div>
     </details>
   );
 }
