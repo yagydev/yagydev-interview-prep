@@ -9,7 +9,7 @@ export default function Home() {
       <section className="hero"><div className="in">
         <div>
           <h1>Crack AI Architect and Solution Architect interviews</h1>
-          <p>One place for everything: a 42-chapter book, 47 system design patterns with diagrams and stories, one connected story to remember it all, and a plain-English glossary.</p>
+          <p>One place for everything: a 42-chapter book with its 42 cheat sheet posters, 47 system design patterns with diagrams and stories, one connected story to remember it all, and a plain-English glossary.</p>
           <div className="cta"><Link to="/book">Read the book</Link><Link to="/trail" className="alt">Start the story trail</Link></div>
         </div>
         <img src={IMG + 'overview.webp'} alt="Where the patterns sit in a typical system: users, CDN, load balancer, gateway, services, cache, database, queue and workers" />
@@ -24,6 +24,7 @@ export default function Home() {
         <h2 className="sec">Pick your path</h2>
         <div className="cards">
           <Link to="/book"><b>The Complete Poster Book</b><span>Every topic in depth: concepts, real examples, the architect's view, traps and interview answers.</span></Link>
+          <Link to="/posters"><b>The posters</b><span>All 42 one-page cheat sheet posters, from AWS vs Azure to agent frameworks in production.</span></Link>
           <Link to="/patterns"><b>System design patterns</b><span>47 patterns in 9 parts, each with what it is, simple words, an analogy, a story and a flowchart.</span></Link>
           <Link to="/trail"><b>Story trail</b><span>All 47 patterns as one connected journey: each fix causes the next problem.</span></Link>
           <Link to="/story"><b>The KisaanMela story</b><span>Every interview topic told as one product growing from one server to a national AI platform.</span></Link>

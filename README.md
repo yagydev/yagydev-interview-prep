@@ -3,6 +3,7 @@
 A React web app for interview preparation, served at **prep.yagydev.com**.
 
 - **The Complete Poster Book**: 42 chapters, each with in one line, concepts in depth, real example, architect's view, watch out and interview answers.
+- **The posters**: all 42 one-page cheat sheet posters in a gallery, and each one shown at the top of its book chapter.
 - **System design patterns**: 47 patterns in 9 parts, each with what it is, simple words, an analogy, a KisaanMela story, a flowchart, problem / how / when / trade-offs / example, links to connected patterns, and the technical terms explained.
 - **Story trail**: all 47 patterns as one connected journey.
 - **The KisaanMela story**: every interview topic told as one product growing from one server to a national AI platform.
@@ -25,9 +26,10 @@ src/
   Markdown.jsx       renders book and story chapters (GitHub-flavoured markdown)
   data.js            loads content, builds the search index
   data/              content as JSON (book, story, patterns, glossary, trail)
-  pages/             Home, Book, Story, Patterns (+ trail), Glossary, Search
+  pages/             Home, Book, Posters, Story, Patterns (+ trail), Glossary, Search
   styles.css         black + yellow theme
 public/img/          48 pattern flowcharts (WebP)
+public/posters/      42 posters (01.webp … 42.webp, 1800px wide) + thumb/ (480px)
 vercel.json          SPA routing for Vercel
 ```
 

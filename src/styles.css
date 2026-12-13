@@ -135,3 +135,13 @@ dl.kv dt{font-weight:700;font-size:14px}dl.kv dd{margin:0;font-size:15px}
 .hits p{margin:4px 0 0;color:var(--mute);font-size:14px}
 mark{background:#5a4b00;color:#fff;border-radius:3px}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;text-align:center;padding:24px}
+
+figure.poster{max-width:860px;background:#fff;padding:6px}
+figure.poster img{max-width:100%}
+figure.poster figcaption{color:#333;font-size:14px;padding:8px 4px 2px}
+figure.poster figcaption a{color:#0b0b0a}
+.posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.posters a{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.posters a:hover{border-color:var(--y)}
+.posters img{display:block;width:100%;aspect-ratio:480/678;object-fit:cover;object-position:top;background:#fff}
+.posters span{padding:10px 12px;font-size:14px}.posters b{color:var(--y);margin-right:6px}

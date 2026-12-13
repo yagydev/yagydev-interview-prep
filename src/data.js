@@ -6,6 +6,8 @@ import trail from './data/trail.json';
 
 export { book, story, parts, glossary, trail };
 export const IMG = import.meta.env.BASE_URL + 'img/';
+export const POSTER = import.meta.env.BASE_URL + 'posters/';
+export const posterFile = num => (num ? String(num).padStart(2, '0') + '.webp' : null);
 for (const g of parts) for (const p of g.pats) p.img = p.img.replace(/^\/img\//, IMG);
 export const patterns = parts.flatMap(p => p.pats);
 export const byN = n => patterns[n - 1];

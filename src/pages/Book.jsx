@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate, useParams } from 'react-router-dom';
 import Markdown from '../Markdown.jsx';
-import { book, bookGroups } from '../data.js';
+import { book, bookGroups, POSTER, posterFile } from '../data.js';
 
 const byId = id => book.find(c => c.id === id);
 const label = c => (c.num ? c.num + ' · ' : '') + c.title;
@@ -49,6 +49,12 @@ export function BookChapter() {
       <MobilePick value={c.id} />
       <h1 className="page">{c.title}</h1>
       {c.summary && <p className="oneline"><b style={{ color: 'var(--y)' }}>In one line: </b>{c.summary}</p>}
+      {c.num && <figure className="poster">
+        <a href={POSTER + posterFile(c.num)} target="_blank" rel="noreferrer" title="Open the poster full size">
+          <img src={POSTER + posterFile(c.num)} alt={'Poster ' + c.num + ': ' + c.title} loading="lazy" />
+        </a>
+        <figcaption>Poster {c.num} · <a href={POSTER + posterFile(c.num)} target="_blank" rel="noreferrer">open full size</a> · <Link to="/posters">all posters</Link></figcaption>
+      </figure>}
       <Markdown md={md} />
       <nav className="pager">
         {prev ? <Link to={'/book/' + prev.id}><small>Previous</small>{label(prev)}</Link> : <span />}
