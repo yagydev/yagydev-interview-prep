@@ -6,6 +6,8 @@ import trail from './data/trail.json';
 
 export { book, story, parts, glossary, trail };
 export const IMG = import.meta.env.BASE_URL + 'img/';
+import usecases from './data/usecases.json';
+export const useCase = id => usecases[id];
 export const POSTER = import.meta.env.BASE_URL + 'posters/';
 export const posterFile = num => (num ? String(num).padStart(2, '0') + '.webp' : null);
 for (const g of parts) for (const p of g.pats) p.img = p.img.replace(/^\/img\//, IMG);

@@ -4,6 +4,7 @@ A React web app for interview preparation, served at **prep.yagydev.com**.
 
 - **The Complete Poster Book**: 42 chapters, each with in one line, concepts in depth, real example, architect's view, watch out and interview answers.
 - **The posters**: all 42 one-page cheat sheet posters in a gallery, and each one shown at the top of its book chapter.
+- **Story and real-world scenario** on every chapter (`src/data/usecases.json`), so each topic is understood in plain words before the detail.
 - **System design patterns**: 47 patterns in 9 parts, each with what it is, simple words, an analogy, a KisaanMela story, a flowchart, problem / how / when / trade-offs / example, links to connected patterns, and the technical terms explained.
 - **Story trail**: all 47 patterns as one connected journey.
 - **The KisaanMela story**: every interview topic told as one product growing from one server to a national AI platform.

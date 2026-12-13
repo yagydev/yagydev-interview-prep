@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate, useParams } from 'react-router-dom';
 import Markdown from '../Markdown.jsx';
-import { book, bookGroups, POSTER, posterFile } from '../data.js';
+import { book, bookGroups, POSTER, posterFile, useCase } from '../data.js';
 
 const byId = id => book.find(c => c.id === id);
 const label = c => (c.num ? c.num + ' · ' : '') + c.title;
@@ -42,6 +42,7 @@ export function BookChapter() {
   const { id } = useParams(); const i = book.findIndex(c => c.id === id); const c = book[i];
   if (!c) return <div className="wrap"><h1 className="page">Chapter not found</h1><Link to="/book">All chapters</Link></div>;
   const prev = book[i - 1], next = book[i + 1];
+  const uc = useCase(c.id);
   const md = c.md.replace(/^\*\*In one line:\*\*[^\n]*\n*/, '');
   return (
     <div className="wrap two"><BookSide /><main>
@@ -49,13 +50,21 @@ export function BookChapter() {
       <MobilePick value={c.id} />
       <h1 className="page">{c.title}</h1>
       {c.summary && <p className="oneline"><b style={{ color: 'var(--y)' }}>In one line: </b>{c.summary}</p>}
-      {c.num && <figure className="poster">
-        <a href={POSTER + posterFile(c.num)} target="_blank" rel="noreferrer" title="Open the poster full size">
-          <img src={POSTER + posterFile(c.num)} alt={'Poster ' + c.num + ': ' + c.title} loading="lazy" />
-        </a>
-        <figcaption>Poster {c.num} · <a href={POSTER + posterFile(c.num)} target="_blank" rel="noreferrer">open full size</a> · <Link to="/posters">all posters</Link></figcaption>
-      </figure>}
-      <Markdown md={md} />
+      <div className={'chapter' + (c.num ? ' has-poster' : '')}>
+        {c.num && <figure className="poster">
+          <a href={POSTER + posterFile(c.num)} target="_blank" rel="noreferrer" title="Open the poster full size">
+            <img src={POSTER + posterFile(c.num)} alt={'Poster ' + c.num + ': ' + c.title} loading="lazy" />
+          </a>
+          <figcaption>Poster {c.num} · <a href={POSTER + posterFile(c.num)} target="_blank" rel="noreferrer">open full size</a> · <Link to="/posters">all posters</Link></figcaption>
+        </figure>}
+        <div className="body">
+          {uc && <section className="usecase" aria-label="Story and real-world scenario">
+            <div className="story"><b>Story to understand it</b><p>{uc.story}</p></div>
+            <div className="scenario"><b>Where you will see it</b><p>{uc.scenario}</p></div>
+          </section>}
+          <Markdown md={md} />
+        </div>
+      </div>
       <nav className="pager">
         {prev ? <Link to={'/book/' + prev.id}><small>Previous</small>{label(prev)}</Link> : <span />}
         {next ? <Link to={'/book/' + next.id}><small>Next</small>{label(next)}</Link> : <span />}
