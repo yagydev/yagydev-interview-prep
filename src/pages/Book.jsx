@@ -113,17 +113,13 @@ export function BookChapter() {
         {OVERVIEW[c.id] && <>
           <p className="ol-more"><b>In more detail: </b>{OVERVIEW[c.id].more}</p>
           <div className="ol-grid">
-            {!ARCH_LENS[c.id] && <div><h4>Why it matters</h4><p>{OVERVIEW[c.id].why}</p></div>}
+            <div className="why"><h4>Why it matters</h4>{ARCH_LENS[c.id] ? <>
+              <p>{ARCH_LENS[c.id].why}</p>
+              <p><b className="wd">Key decision:</b> {ARCH_LENS[c.id].decision}</p>
+              <p><b className="wr">If it goes wrong:</b> {ARCH_LENS[c.id].risk}</p>
+            </> : <p>{OVERVIEW[c.id].why}</p>}</div>
             <div><h4>Interviewers check</h4><ul>{OVERVIEW[c.id].check.map(x => <li key={x}>{x}</li>)}</ul></div>
           </div>
-          {ARCH_LENS[c.id] && <div className="lens" aria-label="Think like an AI Architect">
-            <h4><span aria-hidden="true">🏛️</span> Think like an AI Architect</h4>
-            <div className="lens-g">
-              <div className="l1"><b>Why it matters to the business</b><p>{ARCH_LENS[c.id].why}</p></div>
-              <div className="l2"><b>The decision you own</b><p>{ARCH_LENS[c.id].decision}</p></div>
-              <div className="l3"><b>If you get it wrong</b><p>{ARCH_LENS[c.id].risk}</p></div>
-            </div>
-          </div>}
           <p className="ol-hook"><span aria-hidden="true">💡</span> <b>Remember:</b> {OVERVIEW[c.id].hook}</p>
         </>}
       </section>}
