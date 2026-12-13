@@ -4,6 +4,7 @@ import ChapterBody, { heads } from '../ChapterBody.jsx';
 import { ChapterDeepButton } from '../FrameworksPanel.jsx';
 import { OVERVIEW } from '../data/overview.js';
 import { ARCH_LENS } from '../data/archLens.js';
+import { CHECK_ANS } from '../data/checkAnswers.js';
 import { HotChips, useHot, useMastered } from '../HotTopics.jsx';
 import { HOT } from '../data/hotTopics.js';
 import { book, bookGroups, POSTER, posterFile, useCase, slug } from '../data.js';
@@ -91,6 +92,20 @@ export function BookIndex() {
   );
 }
 
+const STOP = new Set('the a an of and or to in on for is what how why when do you your with vs which explain define between from it its this that are be does use would can'.split(' '));
+const toks = s => s.toLowerCase().replace(/[^a-z0-9@ ]/g, ' ').split(/\s+/).filter(w => w.length > 1 && !STOP.has(w));
+function jumpTo(q) {
+  const qt = toks(q); const root = document.querySelector('.cbody'); if (!root) return;
+  let best = null, bs = 0;
+  root.querySelectorAll('h2,h3,.ccard,tr,li,p,summary').forEach(el => {
+    const t = el.textContent.toLowerCase(); if (t.length > 900) return;
+    const sc = qt.reduce((a, w) => a + (t.includes(w) ? 1 : w.length > 4 && t.includes(w.slice(0, 5)) ? 0.5 : 0), 0) / (qt.length || 1) - t.length / 20000;
+    if (sc > bs) { bs = sc; best = el; }
+  });
+  const el = best || root; el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2200);
+}
+
 export function BookChapter() {
   const { id } = useParams(); const i = book.findIndex(c => c.id === id); const c = book[i];
   if (!c) return <div className="wrap"><h1 className="page">Chapter not found</h1><Link to="/book">All chapters</Link></div>;
@@ -118,7 +133,12 @@ export function BookChapter() {
               <p><b className="wd">Key decision:</b> {ARCH_LENS[c.id].decision}</p>
               <p><b className="wr">If it goes wrong:</b> {ARCH_LENS[c.id].risk}</p>
             </> : <p>{OVERVIEW[c.id].why}</p>}</div>
-            <div><h4>Interviewers check</h4><ul>{OVERVIEW[c.id].check.map(x => <li key={x}>{x}</li>)}</ul></div>
+            <div className="chk"><h4>Interviewers check <small>tap a question for the answer</small></h4>
+              {OVERVIEW[c.id].check.map((x, i) => <details key={x} className="chk-q"><summary>{x}</summary>
+                {CHECK_ANS[c.id]?.[i] && <p>{CHECK_ANS[c.id][i]}</p>}
+                <button type="button" className="ghost chk-go" onClick={() => jumpTo(x)}>Find it in this chapter ↓</button>
+              </details>)}
+            </div>
           </div>
           <p className="ol-hook"><span aria-hidden="true">💡</span> <b>Remember:</b> {OVERVIEW[c.id].hook}</p>
         </>}

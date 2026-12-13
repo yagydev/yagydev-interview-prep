@@ -636,3 +636,12 @@ section.oneline{max-width:none}
 .lens .l1{--c:var(--y)}.lens .l2{--c:var(--gr)}.lens .l3{--c:#ff7a7a}
 .ol-grid .why p+p{margin-top:8px}.ol-grid .why .wd{color:var(--gr)}.ol-grid .why .wr{color:#ff8a8a}
 @media(min-width:900px){.ol-grid:has(.why){grid-template-columns:3fr 2fr}}
+@media(min-width:900px){.ol-grid:has(.why){grid-template-columns:1fr}}
+.chk h4 small{text-transform:none;letter-spacing:0;color:#9a978c;font-weight:400;margin-left:6px}
+.chk-q{border-top:1px solid #3a3300;padding:6px 0}.chk-q:first-of-type{border-top:0}
+.chk-q summary{cursor:pointer;font-size:15px;color:#f1efe8;list-style:none;padding-left:20px;position:relative}
+.chk-q summary::before{content:'▸';position:absolute;left:2px;color:var(--gr)}.chk-q[open] summary::before{content:'▾'}
+.chk-q summary::-webkit-details-marker{display:none}
+.chk-q p{margin:6px 0 4px 20px;font-size:15px;line-height:1.6;color:#dcd9cf}
+.chk-go{margin-left:20px;font-size:13px;padding:3px 10px}
+.flash{animation:flash 2.2s ease}@keyframes flash{0%,60%{box-shadow:0 0 0 3px var(--y);background:#3a330055}100%{box-shadow:none}}
