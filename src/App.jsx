@@ -11,6 +11,7 @@ import MyProject from './pages/MyProject.jsx';
 import { KitIndex, KitPage } from './pages/Kit.jsx';
 import { SprintHome, SprintDay } from './pages/Sprint.jsx';
 import FrameworksPanel, { PanelButton, EdgeTab } from './FrameworksPanel.jsx';
+import { HotDialog } from './HotTopics.jsx';
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -68,6 +69,7 @@ export default function App() {
       </Routes>
       <FrameworksPanel />
       <EdgeTab />
+      <HotDialog />
       <footer>Interview Prep · AI Architect, Solution Architect, FDE · yagydev.com</footer>
     </>
   );

@@ -3,6 +3,8 @@ import { Link, NavLink, useNavigate, useParams } from 'react-router-dom';
 import ChapterBody, { heads } from '../ChapterBody.jsx';
 import { ChapterDeepButton } from '../FrameworksPanel.jsx';
 import { OVERVIEW } from '../data/overview.js';
+import { HotChips, useHot, useMastered } from '../HotTopics.jsx';
+import { HOT } from '../data/hotTopics.js';
 import { book, bookGroups, POSTER, posterFile, useCase, slug } from '../data.js';
 
 const KEY = 'learned-chapters';
@@ -16,36 +18,72 @@ function useLearned() {
 const byId = id => book.find(c => c.id === id);
 const label = c => (c.num ? c.num + ' · ' : '') + c.title;
 
-function BookSide() {
-  const [f, setF] = useState('');
-  const [learned] = useLearned();
-  const t = f.toLowerCase();
-  const total = book.filter(c => c.num).length, done = learned.filter(id => byId(id)?.num).length;
-  return (
-    <aside className="side">
-      <div className="progress" aria-label={done + ' of ' + total + ' chapters learned'}><span style={{ width: (100 * done / total) + '%' }} /></div>
-      <small className="progress-t">{done} of {total} chapters learned</small>
-      <input type="search" placeholder="Filter chapters" value={f} onChange={e => setF(e.target.value)} aria-label="Filter chapters" />
-      {bookGroups.map(g => {
-        const list = g.ids.map(byId).filter(c => !t || label(c).toLowerCase().includes(t));
-        return list.length ? <div key={g.name}><h4>{g.name}</h4>{list.map(c => <NavLink key={c.id} to={'/book/' + c.id}>{c.num && <span>{c.num}</span>}{c.title}{learned.includes(c.id) && <i className="tick" aria-label="learned">✓</i>}</NavLink>)}</div> : null;
-      })}
-    </aside>
-  );
-}
-function MobilePick({ value }) {
-  const nav = useNavigate();
-  return <label className="mobilepick"><select value={value || ''} onChange={e => nav('/book/' + e.target.value)} aria-label="Choose a chapter">
-    <option value="" disabled>Choose a chapter…</option>
-    {book.map(c => <option key={c.id} value={c.id}>{label(c)}</option>)}</select></label>;
-}
+const GI = { 'Start here': '🧭', 'Cloud, RAG and AI foundations': '☁️', 'Engineering and architecture': '🏗️', 'GenAI engineering and agents': '🤖' };
+const OKEY = 'book-side-open';
+const readOpen = () => { try { return JSON.parse(localStorage.getItem(OKEY) || 'null'); } catch { return null; } };
+function Hl({ s, t }) { if (!t) return s; const i = s.toLowerCase().indexOf(t); if (i < 0) return s; return <>{s.slice(0, i)}<mark>{s.slice(i, i + t.length)}</mark>{s.slice(i + t.length)}</>; }
 
+function BookSide() {
+  const { id } = useParams();
+  const [f, setF] = useState('');
+  const [learned] = useLearned(); const [mastered] = useMastered(); const [, openHot] = useHot();
+  const [mob, setMob] = useState(false);
+  const [hotOpen, setHotOpen] = useState(!id);
+  const cur = book.find(c => c.id === id); const curG = bookGroups.find(g => g.ids.includes(id))?.name;
+  const [open, setOpen] = useState(() => readOpen() || (curG ? [curG] : bookGroups.map(g => g.name)));
+  useEffect(() => { setMob(false); if (curG && !open.includes(curG)) setOpen(o => [...o, curG]); }, [id]);
+  useEffect(() => { try { localStorage.setItem(OKEY, JSON.stringify(open)); } catch {} }, [open]);
+  useEffect(() => { document.body.classList.toggle('panel-open', mob); return () => document.body.classList.remove('panel-open'); }, [mob]);
+  useEffect(() => { requestAnimationFrame(() => document.querySelector('.bside a.active')?.scrollIntoView({ block: 'nearest' })); }, [id]);
+  const t = f.trim().toLowerCase();
+  const total = book.filter(c => c.num).length, done = learned.filter(x => byId(x)?.num).length;
+  const groups = bookGroups.map(g => ({ ...g, list: g.ids.map(byId).filter(c => !t || (label(c) + ' ' + (c.summary || '')).toLowerCase().includes(t)) }));
+  const hits = groups.reduce((n, g) => n + g.list.length, 0);
+  const hotHits = HOT.filter(h => !t || (h.name + ' ' + h.why).toLowerCase().includes(t));
+  const all = open.length === bookGroups.length;
+  return (<>
+    <button type="button" className="ks-mobbtn" onClick={() => setMob(true)} aria-expanded={mob}>☰ <b>Chapters</b><span>{cur ? label(cur) : 'Browse all ' + book.length}</span><em>{done}/{total}</em></button>
+    {mob && <div className="ks-scrim" onClick={() => setMob(false)} aria-hidden="true" />}
+    <aside className={'side kside bside' + (mob ? ' open' : '')} aria-label="Book chapters">
+      {mob && <button type="button" className="ks-close" onClick={() => setMob(false)} aria-label="Close chapters">✕</button>}
+      <div className="ks-head">
+        <div className="ks-prog"><b>{done}<small>/{total}</small></b><div><div className="progress"><span style={{ width: (100 * done / total) + '%' }} /></div><small>chapters learned · {mastered.length}/{HOT.length} hot topics</small></div></div>
+        <div className="ks-search"><input type="search" placeholder="Find a chapter or topic…" value={f} onChange={e => setF(e.target.value)} aria-label="Find a chapter or topic" />{t && <small>{hits + hotHits.length} match{hits + hotHits.length === 1 ? '' : 'es'}</small>}</div>
+        {!t && <button type="button" className="ks-all" onClick={() => setOpen(all ? (curG ? [curG] : []) : bookGroups.map(g => g.name))}>{all ? 'Collapse all' : 'Expand all'}</button>}
+      </div>
+      <nav className="ks-body">
+        <NavLink to="/book" end className="ks-home">🏠 Book overview</NavLink>
+        {hotHits.length > 0 && <section className="ks-g ks-hot">
+          <button type="button" className="ks-gh" aria-expanded={!!t || hotOpen} onClick={() => !t && setHotOpen(v => !v)}>
+            <span className="ks-i" aria-hidden="true">🔥</span><span className="ks-gn">Most-asked AI Architect topics</span><span className="ks-gc">{mastered.length}/{HOT.length}</span><span className="ks-car" aria-hidden="true">▸</span></button>
+          {(t || hotOpen) && <div className="hot-chips compact">{hotHits.map(h => <button key={h.id} type="button" className={'hot-chip' + (mastered.includes(h.id) ? ' done' : '')} style={{ '--hc': h.color }} onClick={() => { setMob(false); openHot(h.id); }} title={h.why}><span aria-hidden="true">{h.icon}</span><Hl s={h.name} t={t} />{mastered.includes(h.id) && <i>✓</i>}</button>)}</div>}
+        </section>}
+        {groups.map(g => {
+          if (t && !g.list.length) return null;
+          const isOpen = !!t || open.includes(g.name); const gd = g.ids.filter(x => learned.includes(x)).length;
+          return (
+            <section key={g.name} className={'ks-g' + (curG === g.name ? ' here' : '')}>
+              <button type="button" className="ks-gh" aria-expanded={isOpen} onClick={() => !t && setOpen(o => o.includes(g.name) ? o.filter(x => x !== g.name) : [...o, g.name])}>
+                <span className="ks-i" aria-hidden="true">{GI[g.name] || '📘'}</span><span className="ks-gn">{g.name}</span><span className={'ks-gc' + (gd === g.ids.length ? ' full' : '')}>{gd}/{g.ids.length}</span><span className="ks-car" aria-hidden="true">▸</span></button>
+              {isOpen && <ul>{g.list.map(c => { const d = learned.includes(c.id); return (
+                <li key={c.id}><NavLink to={'/book/' + c.id} title={c.title}>
+                  <span className={'ks-dot' + (d ? ' d' : '')}>{d ? '✓' : ''}</span>
+                  <span className="ks-t">{c.num && <span className="ks-num">{c.num}</span>}<Hl s={c.title} t={t} /></span>
+                </NavLink></li>); })}</ul>}
+            </section>
+          );
+        })}
+        {t && !hits && !hotHits.length && <p className="ks-none">Nothing matches “{f}”. Try the <Link to={'/search?q=' + encodeURIComponent(f)}>full search</Link>.</p>}
+      </nav>
+    </aside>
+  </>);
+}
 export function BookIndex() {
   return (
     <div className="wrap two"><BookSide /><main>
       <h1 className="page">The Complete Poster Book</h1>
       <p className="lead">Every topic in depth, one chapter per poster. Each chapter: in one line, concepts in depth, real example, architect's view, watch out, and interview answers.</p>
-      <MobilePick />
+      <section className="hot-index"><h2 className="sec">🔥 Most-asked AI Architect topics</h2><p className="lead">Tap a topic for an architect-level deep dive: a 1-minute answer, a decision framework, a whiteboard diagram, trade-offs, red flags and follow-up questions.</p><HotChips /></section>
       {bookGroups.map(g => <section key={g.name}><h2 className="sec">{g.name}</h2>
         <div className="cards">{g.ids.map(byId).map(c => <Link key={c.id} to={'/book/' + c.id}><b>{label(c)}</b><span>{c.summary || 'How the book is organised and how to read it.'}</span></Link>)}</div></section>)}
     </main></div>
@@ -63,7 +101,6 @@ export function BookChapter() {
   return (
     <div className="wrap two"><BookSide /><main>
       <div className="crumb"><Link to="/book">Book</Link> › {c.num ? 'Chapter ' + c.num : c.title}</div>
-      <MobilePick value={c.id} />
       <div className="chead">
         {c.num && <span className="cnum">{c.num}</span>}
         <div><h1 className="page">{c.title}</h1>
