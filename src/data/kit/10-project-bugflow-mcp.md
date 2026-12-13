@@ -30,6 +30,22 @@ The LLM does the reasoning; MCP gives it controlled access to tools; the two ext
 8. **Human approval:** show the proposed story, wait for "yes", then create it.
 9. **Reliability and security:** input validation, error handling for every hop (server, client, tool, each API, the LLM), request and tool logs, secrets in the environment, scoped API tokens, tool permissions.
 
+### The remaining phases (the full 70-step plan)
+
+- **Duplicate detection:** never create a second Jira story for a bug that already has one.
+- **Testing:** unit tests for the MCP tools, the Azure DevOps client and the Jira client; MCP integration tests (client to server, tool execution); an end-to-end test (Azure bug to Jira story); and tests for failure scenarios.
+- **Final architecture and interview practice:** draw the final architecture, then be able to explain the MCP client, server, protocol, tools and lifecycle; MCP vs REST API; **MCP vs function calling;** LLM plus MCP; the Azure DevOps to MCP to Jira flow; and the security considerations.
+- **Final demo:** the user asks for bugs, MCP discovers tools, bugs are retrieved from Azure DevOps, the bug is analysed, a Jira story is proposed, a human approves, and the story is created.
+
+### The question you will be asked: "Why MCP when we already have APIs?"
+
+> "MCP and APIs solve different problems. If I have a small number of stable integrations, direct APIs are simpler and I would prefer them. If an AI agent needs to interact with many tools and I want a standardised, discoverable tool interface across those systems, MCP becomes valuable."
+
+- APIs can do the same work. That is the traditional way, and it is fine when you have only one or two tools.
+- When an agent must call, say, **20 tools**, direct integration means the AI application manages, for every system: authentication, the endpoint, request and response schemas, error handling, permissions, tool descriptions and API changes.
+- **MCP gives one common contract and interface.**
+- **Analogy:** without MCP, every appliance has its own remote (TV, AC, fan, lights) or you carry ten different chargers on a trip. With MCP, you carry **one USB-C cable** that works for the phone and the laptop.
+
 ### What this teaches that reading cannot
 
 - Capability negotiation and tool discovery are real protocol steps, not magic.

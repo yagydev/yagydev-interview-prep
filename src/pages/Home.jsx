@@ -24,7 +24,7 @@ export default function Home() {
         <h2 className="sec">Pick your path</h2>
         <div className="cards">
           <Link to="/book"><b>The Complete Poster Book</b><span>Every topic in depth: concepts, real examples, the architect's view, traps and interview answers.</span></Link>
-          <Link to="/kit"><b>Interview kit</b><span>The FDE interview loop, your project stories, four hands-on builds, and a question bank from real interview reports.</span></Link>
+          <Link to="/kit"><b>Interview kit</b><span>The FDE loop, banking and retail role plays, your project stories, hands-on builds, the LLM and Transformer question banks, and a question bank from real interview reports.</span></Link>
           <Link to="/posters"><b>The posters</b><span>All 42 one-page cheat sheet posters, from AWS vs Azure to agent frameworks in production.</span></Link>
           <Link to="/patterns"><b>System design patterns</b><span>47 patterns in 9 parts, each with what it is, simple words, an analogy, a story and a flowchart.</span></Link>
           <Link to="/trail"><b>Story trail</b><span>All 47 patterns as one connected journey: each fix causes the next problem.</span></Link>

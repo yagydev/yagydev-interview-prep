@@ -31,6 +31,12 @@ Roles: customer, admin, broker, customer-support agent, relationship manager.
 
 **Scale:** about 2 million members and roughly **70 to 80 thousand queries a day**. That is about one query a second on average, with peaks several times higher around enrolment season. The design implication: a gateway with rate limits, caching of repeated questions, a cheap model for routing and a stronger one only for hard answers.
 
+### A second agent problem: legacy code upgrade
+
+The same programme had a legacy-code problem: a new version of the application had to be built. The approach: an **agent orchestrator** that observes the legacy code, evaluates dependencies, gathers requirements from the user stories, and performs the core development with a **human in the loop.** The full design is on the [legacy migration orchestrator](/kit/07-story-legacy-migration-orchestrator) page.
+
+The stack in the notes: RAG, generative and agentic AI, LLMs, Azure AI Search, Azure AI Foundry, Azure OpenAI, Azure Entra ID, AI evaluation and observability, security and monitoring, Azure Functions, Azure Storage, Key Vault, a vector database and event-driven architecture. The work was a **PoC plus end-to-end development.**
+
 ### Design choices worth defending
 
 - **Tools are narrow and read-only** for benefits and dates. Anything that changes a record is a separate tool behind approval.

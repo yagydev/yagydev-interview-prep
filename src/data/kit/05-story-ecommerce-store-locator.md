@@ -12,6 +12,8 @@ Features: consumer and lead ingestion, order journey, payment journey (partial a
 
 **Goal:** onboard as many customers as possible and make the shopping journey smooth.
 
+The payment journey used several providers (Adyen, Iris and Worldpay among them). The stack in the notes was RAG, generative and agentic AI, LLMs, Azure AI Search, Azure AI Foundry, Azure OpenAI, Azure Entra ID, AI evaluation and observability, security and monitoring, Azure Functions, Azure Storage, Key Vault, a vector database and event-driven architecture. The work was a **PoC plus end-to-end development.**
+
 ### Where RAG fits: the store locator
 
 Stakeholders supplied long lists of stores per city and region as PDFs. That is awkward for a normal database load, so:
@@ -22,7 +24,7 @@ Stakeholders supplied long lists of stores per city and region as PDFs. That is 
 
 ### Where an agent fits: the late order
 
-The sentence the agent must handle: *"My order is late. Check it, and if delivery is not possible today, start a refund."*
+The sentence the agent must handle (originally said in Hinglish): *"My order is late. Check it, and if delivery is not possible today, initiate a refund."* The agent is **multi-modal** in this project.
 
 1. **Understand the goal:** check delivery status, then decide.
 2. **Tool 1, order lookup:** read the order and carrier status (read-only).

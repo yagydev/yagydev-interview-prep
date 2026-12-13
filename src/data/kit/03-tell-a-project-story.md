@@ -39,4 +39,5 @@ In public places, and often in interviews, describe the client by sector and reg
 - **E-commerce store locator and order agent:** hybrid RAG for stores, plus an agent that checks a late order and starts a refund.
 - **Insurance member benefits agent:** a tool-calling agent for 2 million members, about 70 to 80 thousand queries a day.
 - **Legacy migration orchestrator:** a multi-agent system that migrates JSP screens to React with human review. The application layer is worked through step by step.
-- Then the four hands-on builds you can demo: an HR policy RAG, a personal assistant agent, an MCP bug-to-story tool, and a banking credit assistant.
+- Then the four hands-on builds you can demo: an HR policy RAG (with a page of the concept notes behind it), a personal assistant agent, an MCP bug-to-story tool, and a banking credit assistant.
+- Also in the kit: the case-study and role-play pages for client conversations, the LLM and Transformer question banks, and an 11-day study plan.

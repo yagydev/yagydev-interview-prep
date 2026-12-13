@@ -1,0 +1,1079 @@
+---
+title: "LLM and Transformer: the 1000-question master bank"
+group: LLM and Transformer (topic-wise)
+summary: All 1000 questions in 24 sections, from LLM basics to attention, KV cache, inference, quantization, coding, troubleshooting and architecture. Use it after the 140 must-read answers.
+---
+
+Use this as a checklist. Master the [140 must-read questions with answers](/kit/17-llm-transformer-140-answers) first, then work through the rest of the bank section by section. Each question below keeps its original number.
+
+### Section 1: LLM Fundamentals: Beginner (Q1 to Q56)
+
+- **Q1.** What is a language model?
+- **Q2.** What exactly does a language model learn?
+- **Q3.** What does it mean for a model to assign probability to a sequence?
+- **Q4.** What is an LLM?
+- **Q5.** How is an LLM different from a traditional NLP model?
+- **Q6.** What makes a model "large" in LLM?
+- **Q7.** Is parameter count the only definition of an LLM?
+- **Q8.** What is next-token prediction?
+- **Q9.** What is autoregressive language modeling?
+- **Q10.** What is causal language modeling?
+- **Q11.** What is masked language modeling?
+- **Q12.** What is the difference between causal LM and masked LM?
+- **Q13.** Why is GPT considered decoder-only?
+- **Q14.** Why can a decoder-only LLM generate text naturally?
+- **Q15.** What is the role of pre-training?
+- **Q16.** What is the difference between pre-training and inference?
+- **Q17.** What is the difference between pre-training and fine-tuning?
+- **Q18.** What is the difference between base model and instruction-tuned model?
+- **Q19.** What is an instruction-tuned LLM?
+- **Q20.** What is a chat model?
+- **Q21.** Why can a base language model behave differently from a chat model?
+- **Q22.** What is an embedding?
+- **Q23.** What is a token?
+- **Q24.** Why don't LLMs operate directly on characters or words?
+- **Q25.** What is a vocabulary?
+- **Q26.** What is a tokenizer?
+- **Q27.** What is tokenization?
+- **Q28.** What is detokenization?
+- **Q29.** Why can one word become multiple tokens?
+- **Q30.** Why can the same text tokenize differently across models?
+- **Q31.** What is token ID?
+- **Q32.** What is a special token?
+- **Q33.** What are BOS, EOS, PAD, UNK and separator-style tokens?
+- **Q34.** What happens from raw text to model input?
+- **Q35.** What happens from model output logits to final text?
+- **Q36.** What is a context window?
+- **Q37.** What does context length mean?
+- **Q38.** Is context window the same as memory?
+- **Q39.** Can an LLM "remember" something outside its context window?
+- **Q40.** Where is learned knowledge stored in an LLM?
+- **Q41.** Can an LLM update its weights while answering a user?
+- **Q42.** What is an LLM hallucination?
+- **Q43.** Why can a language model produce factually incorrect answers with high confidence?
+- **Q44.** Why is next-token prediction surprisingly powerful?
+- **Q45.** How can next-token prediction lead to reasoning-like behavior?
+- **Q46.** What is in-context learning?
+- **Q47.** What is zero-shot learning in LLMs?
+- **Q48.** What is one-shot learning?
+- **Q49.** What is few-shot learning?
+- **Q50.** Does few-shot prompting perform gradient updates?
+- **Q51.** What is emergent behavior in large models?
+- **Q52.** What is the difference between model capability and model reliability?
+- **Q53.** Why does increasing model size often improve capability?
+- **Q54.** Why doesn't a bigger model automatically solve every problem?
+- **Q55.** What is perplexity?
+- **Q56.** How is perplexity related to language modeling loss?
+
+### Section 2: Transformer Fundamentals (Q57 to Q111)
+
+- **Q57.** Why were Transformers introduced?
+- **Q58.** What problems with RNNs/LSTMs motivated Transformers?
+- **Q59.** Why are Transformers easier to parallelize during training than RNNs?
+- **Q60.** What is the fundamental idea behind the Transformer?
+- **Q61.** Explain the original Transformer architecture end to end.
+- **Q62.** What are the main components of the original Transformer?
+- **Q63.** What is an encoder?
+- **Q64.** What is a decoder?
+- **Q65.** How does information flow through the encoder?
+- **Q66.** How does information flow through the decoder?
+- **Q67.** What is self-attention?
+- **Q68.** What is cross-attention?
+- **Q69.** What is the difference between self-attention and cross-attention?
+- **Q70.** What is masked self-attention?
+- **Q71.** Why does the original decoder use masked self-attention?
+- **Q72.** What is a feed-forward network in a Transformer?
+- **Q73.** Why does a Transformer need a feed-forward network after attention?
+- **Q74.** What is LayerNorm?
+- **Q75.** Why is normalization needed in a deep Transformer?
+- **Q76.** What is residual connection?
+- **Q77.** Why are residual connections used?
+- **Q78.** What does a Transformer block contain?
+- **Q79.** What is the difference between a Transformer layer and Transformer block?
+- **Q80.** What does "stacking Transformer blocks" mean?
+- **Q81.** Why do deeper Transformers help?
+- **Q82.** Why can simply increasing depth become difficult?
+- **Q83.** Why did Transformers replace many RNN-based NLP systems?
+- **Q84.** What does "attention is all you need" actually mean?
+- **Q85.** Is a Transformer completely free of matrix multiplications?
+- **Q86.** Does a Transformer process tokens sequentially?
+- **Q87.** During training, can all tokens be processed in parallel?
+- **Q88.** During generation, can all future output tokens be generated in parallel?
+- **Q89.** Why is training highly parallelizable but autoregressive decoding sequential?
+- **Q90.** What is the difference between training-time and inference-time parallelism?
+- **Q91.** Why are Transformers computationally expensive for long sequences?
+- **Q92.** What is the complexity of standard self-attention?
+- **Q93.** Why does attention have quadratic sequence-length complexity?
+- **Q94.** What is the memory complexity of standard attention?
+- **Q95.** Why does the attention matrix become expensive with long context?
+- **Q96.** Why is Transformer inference difficult at scale?
+- **Q97.** What architectural differences exist between original Transformer and GPT-style Transformer?
+- **Q98.** What architectural differences exist between BERT and GPT?
+- **Q99.** What architectural differences exist between T5 and GPT?
+- **Q100.** Why is GPT decoder-only instead of encoder-decoder?
+- **Q101.** Why is BERT encoder-only?
+- **Q102.** When would you choose encoder-only architecture?
+- **Q103.** When would you choose decoder-only architecture?
+- **Q104.** When would you choose encoder-decoder architecture?
+- **Q105.** Why are encoder-decoder models useful for translation and seq2seq tasks?
+- **Q106.** Can an encoder-only model generate text?
+- **Q107.** Can a decoder-only model perform classification?
+- **Q108.** Can a decoder-only model do summarization?
+- **Q109.** Can a decoder-only model do translation?
+- **Q110.** Is "decoder-only" always synonymous with "chat model"?
+- **Q111.** Is every Transformer an LLM?
+
+### Section 3: Attention: Core Concepts (Q112 to Q175)
+
+- **Q112.** What is attention in simple terms?
+- **Q113.** Explain Q, K and V using an analogy.
+- **Q114.** Why are Query, Key and Value needed?
+- **Q115.** How are Q, K and V generated?
+- **Q116.** Are Q, K and V learned independently?
+- **Q117.** What matrices create Q, K and V?
+- **Q118.** What is a query vector?
+- **Q119.** What is a key vector?
+- **Q120.** What is a value vector?
+- **Q121.** How does a query interact with keys?
+- **Q122.** What does the dot product between Q and K represent?
+- **Q123.** Why is Q multiplied by K-transpose?
+- **Q124.** Why is attention divided by the square root of key dimension?
+- **Q125.** What happens if we don't scale the attention scores?
+- **Q126.** Why can large dot products make softmax problematic?
+- **Q127.** What does softmax do inside attention?
+- **Q128.** What does an attention weight represent?
+- **Q129.** Why do attention weights sum to one?
+- **Q130.** What happens after attention weights are computed?
+- **Q131.** Why is V multiplied by the attention weights?
+- **Q132.** Explain the complete equation for scaled dot-product attention.
+- **Q133.** What are the dimensions of Q, K and V?
+- **Q134.** What are the dimensions of the attention score matrix?
+- **Q135.** Why is attention score matrix of shape sequence-length x sequence-length?
+- **Q136.** How does attention allow a token to use information from another token?
+- **Q137.** Why is attention useful for long-range dependencies?
+- **Q138.** What is self-attention mathematically?
+- **Q139.** What is cross-attention mathematically?
+- **Q140.** How is cross-attention different in terms of Q, K and V sources?
+- **Q141.** In encoder-decoder Transformers, where does cross-attention come from?
+- **Q142.** Can self-attention work without positional information?
+- **Q143.** Why is positional information needed?
+- **Q144.** What does attention actually "look at"?
+- **Q145.** Does an attention score prove that the model used a piece of information?
+- **Q146.** Is attention a complete explanation of model reasoning?
+- **Q147.** What are attention heads?
+- **Q148.** Why use multiple attention heads?
+- **Q149.** Why not use one giant attention head?
+- **Q150.** What does each head learn?
+- **Q151.** Can different heads specialize in different relationships?
+- **Q152.** What happens when attention heads are redundant?
+- **Q153.** What is multi-head attention?
+- **Q154.** Derive multi-head attention mathematically.
+- **Q155.** What is head dimension?
+- **Q156.** How is model dimension divided across heads?
+- **Q157.** What happens if model dimension is not divisible by number of heads?
+- **Q158.** What is concatenation in multi-head attention?
+- **Q159.** Why is there a final projection after concatenating heads?
+- **Q160.** How many learnable matrices exist in standard multi-head attention?
+- **Q161.** How does the parameter count of attention depend on hidden size?
+- **Q162.** How does the number of heads affect parameter count?
+- **Q163.** Does increasing the number of heads automatically improve performance?
+- **Q164.** What is single-head attention?
+- **Q165.** What is multi-query attention?
+- **Q166.** What is grouped-query attention?
+- **Q167.** Why was MQA introduced?
+- **Q168.** What problem does GQA solve?
+- **Q169.** Compare MHA vs MQA vs GQA.
+- **Q170.** What happens to KV-cache size under MHA, MQA and GQA?
+- **Q171.** Why can MQA improve inference efficiency?
+- **Q172.** Why might MQA hurt quality?
+- **Q173.** Why can GQA offer a compromise?
+- **Q174.** Which modern models use GQA?
+- **Q175.** How would you decide the number of KV heads for a production model?
+
+### Section 4: Attention Masks (Q176 to Q197)
+
+- **Q176.** What is an attention mask?
+- **Q177.** Why do we need a causal mask?
+- **Q178.** What is a triangular causal mask?
+- **Q179.** Show the causal mask for a 5-token sequence.
+- **Q180.** How does a causal mask prevent information leakage?
+- **Q181.** Why can't token 3 attend to token 4 in causal LM training?
+- **Q182.** How does masking interact with softmax?
+- **Q183.** Should masked positions receive 0 or negative infinity before softmax?
+- **Q184.** What happens if the mask is implemented incorrectly?
+- **Q185.** What is padding mask?
+- **Q186.** What is the difference between padding mask and causal mask?
+- **Q187.** Can a Transformer use both masks simultaneously?
+- **Q188.** What happens when variable-length sequences are batched?
+- **Q189.** Why does padding affect attention efficiency?
+- **Q190.** What is packed sequence training?
+- **Q191.** What is prefix masking?
+- **Q192.** What is bidirectional attention?
+- **Q193.** Why can BERT use bidirectional attention?
+- **Q194.** Why can't GPT use unrestricted bidirectional attention during generation?
+- **Q195.** What is attention leakage?
+- **Q196.** How would you debug an incorrect causal mask?
+- **Q197.** How would you test whether an implementation is truly causal?
+
+### Section 5: Transformer Block Internals (Q198 to Q238)
+
+- **Q198.** What happens inside one Transformer block?
+- **Q199.** What is the order of operations in a Transformer block?
+- **Q200.** What is Pre-LN?
+- **Q201.** What is Post-LN?
+- **Q202.** Compare Pre-LN and Post-LN.
+- **Q203.** Why do modern architectures often prefer Pre-LN-style designs?
+- **Q204.** What happens to gradients with residual connections?
+- **Q205.** What is LayerNorm mathematically?
+- **Q206.** What is RMSNorm?
+- **Q207.** Compare LayerNorm and RMSNorm.
+- **Q208.** Why might RMSNorm be preferred in modern LLMs?
+- **Q209.** What is the epsilon term in normalization?
+- **Q210.** What happens if epsilon is too large?
+- **Q211.** What happens if epsilon is too small?
+- **Q212.** What is the FFN/MLP sublayer?
+- **Q213.** What does the FFN learn that attention does not?
+- **Q214.** Why is FFN dimension usually larger than model dimension?
+- **Q215.** What activation functions are commonly used in modern LLMs?
+- **Q216.** What is ReLU?
+- **Q217.** What is GELU?
+- **Q218.** What is SwiGLU?
+- **Q219.** Why is SwiGLU popular in modern LLMs?
+- **Q220.** What is GLU?
+- **Q221.** What is the purpose of gating in an FFN?
+- **Q222.** How does the parameter count change when using SwiGLU?
+- **Q223.** What does a residual stream mean?
+- **Q224.** What information travels through the residual stream?
+- **Q225.** What is pre-normalization?
+- **Q226.** What is post-normalization?
+- **Q227.** What is the final normalization layer in a decoder-only LLM?
+- **Q228.** What is the LM head?
+- **Q229.** How does the model convert hidden states into logits?
+- **Q230.** What is the vocabulary projection?
+- **Q231.** Why can the vocabulary projection be computationally expensive?
+- **Q232.** What is weight tying?
+- **Q233.** Why tie input embeddings and output projection weights?
+- **Q234.** What is the benefit of tied embeddings?
+- **Q235.** What are the potential disadvantages of tied embeddings?
+- **Q236.** How does parameter count get distributed between embeddings, attention, FFN and output head?
+- **Q237.** Which part of a modern Transformer typically contains most parameters?
+- **Q238.** Why is the FFN often larger than the attention projections?
+
+### Section 6: Positional Information (Q239 to Q280)
+
+- **Q239.** Why do Transformers need positional information?
+- **Q240.** Why doesn't self-attention inherently know token order?
+- **Q241.** What happens if positional information is removed?
+- **Q242.** What is positional encoding?
+- **Q243.** What is positional embedding?
+- **Q244.** Are positional encoding and positional embedding the same thing?
+- **Q245.** What are sinusoidal positional encodings?
+- **Q246.** Why were sine and cosine used?
+- **Q247.** What is learned positional embedding?
+- **Q248.** Compare sinusoidal and learned positional embeddings.
+- **Q249.** What is absolute positional encoding?
+- **Q250.** What is relative positional encoding?
+- **Q251.** What is RoPE?
+- **Q252.** Why is RoPE important for modern LLMs?
+- **Q253.** How does RoPE work mathematically?
+- **Q254.** Does RoPE modify token embeddings directly?
+- **Q255.** Why is RoPE usually applied to Q and K?
+- **Q256.** What geometric interpretation does RoPE have?
+- **Q257.** How does RoPE encode relative position?
+- **Q258.** What is the advantage of relative positional information?
+- **Q259.** What happens when context length exceeds the position range used during training?
+- **Q260.** Why does long-context extension become difficult?
+- **Q261.** What is RoPE scaling?
+- **Q262.** What is positional interpolation?
+- **Q263.** What is ALiBi?
+- **Q264.** Compare RoPE and ALiBi.
+- **Q265.** What are limitations of sinusoidal encoding?
+- **Q266.** What are limitations of learned absolute positional embeddings?
+- **Q267.** What are limitations of RoPE?
+- **Q268.** What is long-context extrapolation?
+- **Q269.** What is long-context interpolation?
+- **Q270.** What is the difference between extending context and actually using long context well?
+- **Q271.** Why doesn't a model with a 1M-token context necessarily reason equally well over 1M tokens?
+- **Q272.** What are long-context attention efficiency techniques?
+- **Q273.** What is sliding-window attention?
+- **Q274.** What is sparse attention?
+- **Q275.** What is local attention?
+- **Q276.** What is global attention?
+- **Q277.** What is chunked attention?
+- **Q278.** How does sliding-window attention change inference cost?
+- **Q279.** What are the trade-offs of local attention?
+- **Q280.** How would you design a model for long documents?
+
+### Section 7: LLM Architecture Families (Q281 to Q325)
+
+- **Q281.** Explain encoder-only architecture.
+- **Q282.** Explain decoder-only architecture.
+- **Q283.** Explain encoder-decoder architecture.
+- **Q284.** Compare BERT, GPT and T5.
+- **Q285.** Which architecture is better for text generation?
+- **Q286.** Which architecture is better for text embeddings?
+- **Q287.** Which architecture is better for sequence classification?
+- **Q288.** Which architecture is better for translation?
+- **Q289.** Which architecture is better for open-ended chat?
+- **Q290.** Why did decoder-only architectures become dominant in generative AI?
+- **Q291.** What is an autoregressive Transformer?
+- **Q292.** What is a seq2seq Transformer?
+- **Q293.** What is a denoising objective?
+- **Q294.** What is masked language modeling?
+- **Q295.** What is prefix language modeling?
+- **Q296.** What is span corruption?
+- **Q297.** What is causal prefix training?
+- **Q298.** What is instruction tuning?
+- **Q299.** What differentiates a foundation model from an application model?
+- **Q300.** What is a dense LLM?
+- **Q301.** What is a sparse LLM?
+- **Q302.** What is Mixture of Experts?
+- **Q303.** Why use MoE?
+- **Q304.** What is an expert in an MoE model?
+- **Q305.** What is a router?
+- **Q306.** How does token routing work?
+- **Q307.** What is top-1 routing?
+- **Q308.** What is top-2 routing?
+- **Q309.** What is expert capacity?
+- **Q310.** What is expert load balancing?
+- **Q311.** Why can MoE reduce computation while increasing total parameter count?
+- **Q312.** What are the downsides of MoE?
+- **Q313.** What is expert collapse?
+- **Q314.** What is routing instability?
+- **Q315.** What is communication overhead in MoE?
+- **Q316.** What is all-to-all communication in MoE?
+- **Q317.** What is DeepSeekMoE?
+- **Q318.** What is Multi-head Latent Attention?
+- **Q319.** Why is MLA different from standard MHA/GQA?
+- **Q320.** What is the purpose of latent KV compression?
+- **Q321.** Why does KV-cache efficiency matter so much for large models?
+- **Q322.** What is a dense-vs-MoE trade-off in production?
+- **Q323.** When would you choose dense architecture over MoE?
+- **Q324.** When would you choose MoE?
+- **Q325.** What is a hybrid architecture?
+
+### Section 8: LLM Pre-training (Q326 to Q402)
+
+- **Q326.** What is pre-training?
+- **Q327.** What data is required to pre-train an LLM?
+- **Q328.** Where does LLM training data come from?
+- **Q329.** Why is data quality critical?
+- **Q330.** What is data deduplication?
+- **Q331.** Why remove duplicates from training data?
+- **Q332.** What is data contamination?
+- **Q333.** What is benchmark contamination?
+- **Q334.** How can contamination make benchmark scores misleading?
+- **Q335.** What is data filtering?
+- **Q336.** What is data mixture?
+- **Q337.** Why combine multiple sources of training data?
+- **Q338.** How do you choose a data mixture?
+- **Q339.** What is token count in pre-training?
+- **Q340.** Why is training measured in tokens rather than examples?
+- **Q341.** What is an epoch for web-scale LLM training?
+- **Q342.** Why may LLM training use less than one traditional "epoch" concept?
+- **Q343.** What is next-token cross-entropy loss?
+- **Q344.** Derive language-model cross-entropy loss.
+- **Q345.** What is the target label for a causal LM?
+- **Q346.** Why are labels shifted by one token?
+- **Q347.** Explain teacher forcing in language models.
+- **Q348.** Does teacher forcing cause exposure bias?
+- **Q349.** What is perplexity mathematically?
+- **Q350.** What does a lower perplexity mean?
+- **Q351.** Can lower perplexity always mean better application quality?
+- **Q352.** What is underfitting in LLM pre-training?
+- **Q353.** What is overfitting in LLM pre-training?
+- **Q354.** Why is overfitting different at internet scale?
+- **Q355.** What are scaling laws?
+- **Q356.** How do model size, data size and compute interact?
+- **Q357.** What is compute-optimal training?
+- **Q358.** What did Chinchilla-style scaling change?
+- **Q359.** Why can a smaller model trained on more data outperform a larger undertrained model?
+- **Q360.** What is training FLOPs?
+- **Q361.** How do you estimate training compute?
+- **Q362.** How does model size affect training cost?
+- **Q363.** How does sequence length affect training cost?
+- **Q364.** How does vocabulary size affect computation?
+- **Q365.** What is data parallelism?
+- **Q366.** What is tensor parallelism?
+- **Q367.** What is pipeline parallelism?
+- **Q368.** What is sequence/context parallelism?
+- **Q369.** What is 3D parallelism?
+- **Q370.** What is expert parallelism?
+- **Q371.** When would you use each parallelism strategy?
+- **Q372.** What is gradient accumulation?
+- **Q373.** Why use gradient accumulation?
+- **Q374.** What is mixed precision training?
+- **Q375.** FP32 vs FP16 vs BF16 - what are the practical differences?
+- **Q376.** Why is BF16 popular for training large models?
+- **Q377.** What causes training instability?
+- **Q378.** What is gradient explosion?
+- **Q379.** What is gradient vanishing?
+- **Q380.** What is gradient clipping?
+- **Q381.** What is loss scaling?
+- **Q382.** What is learning-rate warmup?
+- **Q383.** Why do large models often use warmup?
+- **Q384.** What is learning-rate decay?
+- **Q385.** What optimizer is commonly used for LLM training?
+- **Q386.** How does Adam work?
+- **Q387.** What is AdamW?
+- **Q388.** Difference between Adam and AdamW?
+- **Q389.** What is weight decay?
+- **Q390.** Why can optimizer states consume huge memory?
+- **Q391.** How much memory is required for model weights versus optimizer states?
+- **Q392.** What is distributed training?
+- **Q393.** What happens when one GPU fails during large-scale training?
+- **Q394.** What is checkpointing?
+- **Q395.** Why is checkpointing important in LLM training?
+- **Q396.** What is gradient checkpointing?
+- **Q397.** How does activation checkpointing trade memory for compute?
+- **Q398.** How would you debug a sudden loss spike during pre-training?
+- **Q399.** What causes NaNs during training?
+- **Q400.** How would you diagnose divergence?
+- **Q401.** How would you decide whether to scale model size or training tokens?
+- **Q402.** How would you reduce training cost by 30% without materially reducing quality?
+
+### Section 9: Pre-training vs Post-training (Q403 to Q433)
+
+- **Q403.** What happens after pre-training?
+- **Q404.** Why doesn't pre-training automatically produce a good assistant?
+- **Q405.** What is supervised fine-tuning?
+- **Q406.** What is instruction tuning?
+- **Q407.** What is preference tuning?
+- **Q408.** What is RLHF?
+- **Q409.** Explain the RLHF pipeline.
+- **Q410.** What is a reward model?
+- **Q411.** What data trains a reward model?
+- **Q412.** Why use human preferences?
+- **Q413.** What is PPO in RLHF?
+- **Q414.** What is DPO?
+- **Q415.** Why was DPO introduced?
+- **Q416.** Compare RLHF and DPO.
+- **Q417.** What is RLAIF?
+- **Q418.** What is constitutional AI?
+- **Q419.** What is alignment?
+- **Q420.** What is helpfulness versus harmlessness versus truthfulness?
+- **Q421.** Can post-training improve behavior without changing base knowledge significantly?
+- **Q422.** Can fine-tuning introduce catastrophic forgetting?
+- **Q423.** How do you detect regression after fine-tuning?
+- **Q424.** When would you use prompting instead of fine-tuning?
+- **Q425.** When would you use fine-tuning instead of prompting?
+- **Q426.** When would you use RAG instead of fine-tuning?
+- **Q427.** What does fine-tuning change inside the model?
+- **Q428.** What doesn't fine-tuning solve well?
+- **Q429.** What is LoRA?
+- **Q430.** Where is LoRA applied in a Transformer?
+- **Q431.** What is QLoRA?
+- **Q432.** Why does quantized fine-tuning save memory?
+- **Q433.** What are the risks of aggressive quantization during fine-tuning?
+
+### Section 10: Logits, Softmax and Next-Token Generation (Q434 to Q470)
+
+- **Q434.** What is a logit?
+- **Q435.** What is the difference between logits and probabilities?
+- **Q436.** Why does the model produce logits rather than probabilities directly?
+- **Q437.** Why is softmax applied to logits?
+- **Q438.** What is temperature?
+- **Q439.** What happens when temperature = 1?
+- **Q440.** What happens when temperature approaches 0?
+- **Q441.** What happens when temperature becomes very high?
+- **Q442.** Is temperature applied before or after softmax?
+- **Q443.** What is greedy decoding?
+- **Q444.** What is multinomial sampling?
+- **Q445.** What is top-k sampling?
+- **Q446.** What is top-p / nucleus sampling?
+- **Q447.** Compare top-k and top-p.
+- **Q448.** What is minimum-p sampling?
+- **Q449.** What is repetition penalty?
+- **Q450.** What is frequency penalty?
+- **Q451.** What is presence penalty?
+- **Q452.** What is beam search?
+- **Q453.** Why is beam search useful?
+- **Q454.** Why can beam search be less suitable for open-ended generation?
+- **Q455.** Greedy vs beam search vs sampling - when would you use each?
+- **Q456.** What is contrastive search?
+- **Q457.** What causes repetitive generation?
+- **Q458.** Why can lower temperature reduce diversity?
+- **Q459.** Why can deterministic decoding still produce undesirable results?
+- **Q460.** What is EOS-based stopping?
+- **Q461.** What is stop sequence?
+- **Q462.** What is max_new_tokens?
+- **Q463.** What is max_length?
+- **Q464.** How do these interact with context window limits?
+- **Q465.** How would you choose decoding parameters for factual QA?
+- **Q466.** How would you choose decoding parameters for coding?
+- **Q467.** How would you choose decoding parameters for creative writing?
+- **Q468.** How would you choose decoding parameters for summarization?
+- **Q469.** How would you choose decoding parameters for structured JSON?
+- **Q470.** How would you choose decoding parameters for agent tool calls?
+
+### Section 11: KV Cache (Q471 to Q521)
+
+- **Q471.** What is KV cache?
+- **Q472.** Why is KV caching necessary?
+- **Q473.** What happens if KV cache is disabled?
+- **Q474.** Which tensors are cached?
+- **Q475.** Why aren't Q values usually cached in the same way?
+- **Q476.** What happens to K and V as generation proceeds?
+- **Q477.** How does KV cache reduce redundant computation?
+- **Q478.** How does KV-cache memory grow with context length?
+- **Q479.** Derive approximate KV-cache memory usage.
+- **Q480.** How does batch size affect KV-cache memory?
+- **Q481.** How does number of layers affect KV-cache memory?
+- **Q482.** How does head dimension affect KV-cache memory?
+- **Q483.** How does number of KV heads affect KV-cache memory?
+- **Q484.** Why does GQA reduce KV-cache memory?
+- **Q485.** Why does MQA reduce it even further?
+- **Q486.** What is prefill?
+- **Q487.** What is decode?
+- **Q488.** Why is prefill compute-heavy?
+- **Q489.** Why is decode memory-bandwidth-heavy?
+- **Q490.** What is TTFT?
+- **Q491.** What is TPOT/TBT?
+- **Q492.** What is end-to-end latency?
+- **Q493.** What is throughput?
+- **Q494.** What is tokens-per-second?
+- **Q495.** How are TTFT and TPOT different?
+- **Q496.** Why can a system have good throughput but bad user latency?
+- **Q497.** Why can a system have good TTFT but poor token generation speed?
+- **Q498.** What happens to KV cache for multiple concurrent requests?
+- **Q499.** What is continuous batching?
+- **Q500.** How does continuous batching differ from static batching?
+- **Q501.** Why is batching difficult for autoregressive generation?
+- **Q502.** What happens when requests have different prompt lengths?
+- **Q503.** What happens when requests generate different numbers of tokens?
+- **Q504.** What is paged attention?
+- **Q505.** Why is memory fragmentation a problem?
+- **Q506.** How does paged KV-cache management address fragmentation?
+- **Q507.** What is prefix caching?
+- **Q508.** What is prompt caching?
+- **Q509.** What prefixes are safe to cache?
+- **Q510.** What causes cache invalidation?
+- **Q511.** What is cache sharing?
+- **Q512.** How would you prevent one large-context request from exhausting KV memory?
+- **Q513.** What happens when KV cache exceeds available GPU memory?
+- **Q514.** What is KV-cache offloading?
+- **Q515.** What is quantized KV cache?
+- **Q516.** What are the trade-offs of KV-cache quantization?
+- **Q517.** How would you design KV-cache eviction?
+- **Q518.** How would you estimate maximum concurrent users from GPU memory?
+- **Q519.** How would you troubleshoot sudden KV-cache OOM?
+- **Q520.** Why can long conversations become expensive even if the output is short?
+- **Q521.** How would you optimize a production chatbot with large prompts but short responses?
+
+### Section 12: FlashAttention and Attention Optimization (Q522 to Q544)
+
+- **Q522.** What is FlashAttention?
+- **Q523.** Why was FlashAttention introduced?
+- **Q524.** Is FlashAttention an approximation?
+- **Q525.** What problem does FlashAttention actually solve?
+- **Q526.** Why is standard attention memory inefficient?
+- **Q527.** What is IO awareness?
+- **Q528.** What are HBM and SRAM in this context?
+- **Q529.** Why does memory movement matter?
+- **Q530.** What is tiling?
+- **Q531.** How does FlashAttention avoid materializing the full attention matrix?
+- **Q532.** Why can FlashAttention be faster even if mathematical complexity remains quadratic?
+- **Q533.** What does "linear memory" mean in FlashAttention?
+- **Q534.** Does FlashAttention make attention mathematically O(n)?
+- **Q535.** What is FlashAttention-2?
+- **Q536.** What changed from FlashAttention to FlashAttention-2?
+- **Q537.** What kinds of workloads benefit most from FlashAttention?
+- **Q538.** When might FlashAttention provide limited gains?
+- **Q539.** How would you measure whether FlashAttention improved production performance?
+- **Q540.** Is optimizing FLOPs alone enough to optimize Transformer inference?
+- **Q541.** Compute-bound vs memory-bound - what does that mean?
+- **Q542.** How do you determine whether attention is compute-bound or memory-bound?
+- **Q543.** Why can modern LLM inference be memory-bandwidth constrained?
+- **Q544.** How do FlashAttention and KV cache solve different bottlenecks?
+
+### Section 13: Inference Architecture and Scaling (Q545 to Q597)
+
+- **Q545.** How do you serve an LLM in production?
+- **Q546.** What components exist in an LLM inference stack?
+- **Q547.** Explain request flow from API gateway to generated token.
+- **Q548.** What is an inference server?
+- **Q549.** What is model loading?
+- **Q550.** What is model warm-up?
+- **Q551.** Why is cold-start expensive for LLMs?
+- **Q552.** How would you deploy a 70B model?
+- **Q553.** How do you determine GPU requirements?
+- **Q554.** What is model parallelism?
+- **Q555.** What is tensor parallelism?
+- **Q556.** What is pipeline parallelism?
+- **Q557.** Compare tensor parallelism and pipeline parallelism.
+- **Q558.** What is data parallelism during inference?
+- **Q559.** What is sequence parallelism?
+- **Q560.** What is expert parallelism?
+- **Q561.** What is pipeline bubble?
+- **Q562.** Why does tensor parallelism introduce communication overhead?
+- **Q563.** What are NVLink and InfiniBand?
+- **Q564.** Why does GPU interconnect bandwidth matter?
+- **Q565.** What is NCCL?
+- **Q566.** Why does distributed LLM inference need collective communication?
+- **Q567.** What is all-reduce?
+- **Q568.** What is all-gather?
+- **Q569.** What is reduce-scatter?
+- **Q570.** Where would communication occur in tensor parallel Transformer inference?
+- **Q571.** What happens if network bandwidth becomes the bottleneck?
+- **Q572.** When would you scale horizontally versus vertically?
+- **Q573.** How do you load-balance LLM inference traffic?
+- **Q574.** What is request routing?
+- **Q575.** How would you route requests to GPUs with available KV cache?
+- **Q576.** What is autoscaling for LLM inference?
+- **Q577.** Why is GPU utilization alone an insufficient scaling metric?
+- **Q578.** Which metrics would you monitor?
+- **Q579.** How would you define an SLO for an LLM API?
+- **Q580.** What would you do when p99 latency suddenly increases?
+- **Q581.** What would you do when throughput falls while GPU utilization remains low?
+- **Q582.** What would you do when GPU utilization is 99% but throughput is poor?
+- **Q583.** How would you detect memory-bandwidth saturation?
+- **Q584.** How would you detect compute saturation?
+- **Q585.** What is queueing latency?
+- **Q586.** How does queue depth impact TTFT?
+- **Q587.** How would you protect an inference cluster from a single huge request?
+- **Q588.** How would you support different models with different memory footprints?
+- **Q589.** How would you support mixed model sizes on the same GPU fleet?
+- **Q590.** How would you route requests between a small and large LLM?
+- **Q591.** How would you architect an LLM gateway?
+- **Q592.** How would you implement rate limits for token-based workloads?
+- **Q593.** How would you implement token budgets per tenant?
+- **Q594.** How would you handle a sudden 10x traffic spike?
+- **Q595.** How would you make LLM inference highly available?
+- **Q596.** How would you perform zero-downtime model deployment?
+- **Q597.** How would you rollback a bad model version?
+
+### Section 14: Quantization and Compression (Q598 to Q629)
+
+- **Q598.** What is quantization?
+- **Q599.** Why quantize an LLM?
+- **Q600.** FP32 vs FP16 vs BF16 vs INT8 vs INT4?
+- **Q601.** What is weight-only quantization?
+- **Q602.** What is activation quantization?
+- **Q603.** What is weight-and-activation quantization?
+- **Q604.** What is post-training quantization?
+- **Q605.** What is quantization-aware training?
+- **Q606.** What is GPTQ?
+- **Q607.** What is AWQ?
+- **Q608.** What is bitsandbytes?
+- **Q609.** What is 8-bit inference?
+- **Q610.** What is 4-bit inference?
+- **Q611.** What is QLoRA?
+- **Q612.** Why can quantization reduce memory substantially?
+- **Q613.** Does quantization always reduce latency?
+- **Q614.** When can lower precision hurt throughput?
+- **Q615.** What is calibration data?
+- **Q616.** Why is calibration needed?
+- **Q617.** What are outlier activations?
+- **Q618.** Why are outliers challenging for quantization?
+- **Q619.** What happens to model quality after quantization?
+- **Q620.** How would you evaluate quantization quality?
+- **Q621.** How would you choose between FP16, INT8 and INT4?
+- **Q622.** Which parts of the model should remain higher precision?
+- **Q623.** What is mixed-precision inference?
+- **Q624.** What is weight-only quantization versus KV-cache quantization?
+- **Q625.** How would quantization affect memory bandwidth?
+- **Q626.** How would quantization affect GPU utilization?
+- **Q627.** How would you troubleshoot quality regression after quantization?
+- **Q628.** How would you quantify cost savings from quantization?
+- **Q629.** How would you decide whether a 4-bit model is production-ready?
+
+### Section 15: Speculative Decoding and Advanced Inference (Q630 to Q650)
+
+- **Q630.** What is speculative decoding?
+- **Q631.** Why does speculative decoding work?
+- **Q632.** What is the draft model?
+- **Q633.** What is the target model?
+- **Q634.** How does speculative decoding generate multiple tokens?
+- **Q635.** How are candidate tokens verified?
+- **Q636.** Why can speculative decoding preserve the target model's output distribution?
+- **Q637.** When does speculative decoding provide large speedups?
+- **Q638.** When can speculative decoding provide little or no benefit?
+- **Q639.** Does speculative decoding require retraining?
+- **Q640.** What is multi-token prediction?
+- **Q641.** How is multi-token prediction different from speculative decoding?
+- **Q642.** What is Medusa-style decoding?
+- **Q643.** What is speculative sampling?
+- **Q644.** How does speculative decoding affect GPU utilization?
+- **Q645.** What makes a good draft model?
+- **Q646.** What happens if the draft model frequently disagrees with the target?
+- **Q647.** How would you benchmark speculative decoding?
+- **Q648.** How would you combine speculative decoding with KV cache?
+- **Q649.** What are the memory trade-offs?
+- **Q650.** How would you use speculative decoding in a latency-sensitive API?
+
+### Section 16: LLM Coding and PyTorch Questions (Q651 to Q700)
+
+- **Q651.** Implement token embeddings in PyTorch.
+- **Q652.** Implement a simple tokenizer-to-ID pipeline.
+- **Q653.** Implement scaled dot-product attention from scratch.
+- **Q654.** Implement self-attention without using torch.nn.MultiheadAttention.
+- **Q655.** Implement causal masking from scratch.
+- **Q656.** Implement multi-head attention.
+- **Q657.** Implement cross-attention.
+- **Q658.** Implement a Transformer encoder block.
+- **Q659.** Implement a Transformer decoder block.
+- **Q660.** Implement a GPT-style Transformer block.
+- **Q661.** Implement LayerNorm manually.
+- **Q662.** Implement RMSNorm manually.
+- **Q663.** Implement positional encoding.
+- **Q664.** Implement sinusoidal positional encoding.
+- **Q665.** Implement RoPE.
+- **Q666.** Implement a causal language-model head.
+- **Q667.** Implement next-token loss.
+- **Q668.** Implement cross-entropy manually for a tiny example.
+- **Q669.** Implement greedy decoding.
+- **Q670.** Implement temperature sampling.
+- **Q671.** Implement top-k sampling.
+- **Q672.** Implement top-p sampling.
+- **Q673.** Implement beam search.
+- **Q674.** Implement repetition penalty.
+- **Q675.** Implement EOS stopping.
+- **Q676.** Implement KV cache.
+- **Q677.** Modify existing attention code to support KV cache.
+- **Q678.** Debug an incorrect KV-cache implementation.
+- **Q679.** Implement batching for variable-length prompts.
+- **Q680.** Implement attention with padding masks.
+- **Q681.** Compare cached versus uncached generation numerically.
+- **Q682.** Write a test proving causal masking works.
+- **Q683.** Measure attention memory consumption as sequence length increases.
+- **Q684.** Calculate KV-cache memory for a given model.
+- **Q685.** Profile prefill versus decode.
+- **Q686.** Write a simple benchmark for tokens/second.
+- **Q687.** Implement naive quantization.
+- **Q688.** Compare FP16 and INT8 memory usage.
+- **Q689.** Implement a toy MoE router.
+- **Q690.** Implement top-k expert routing.
+- **Q691.** Debug an MoE routing imbalance problem.
+- **Q692.** Implement a simple speculative-decoding loop.
+- **Q693.** Implement a toy Transformer using only PyTorch tensor operations.
+- **Q694.** Explain every tensor shape while implementing attention.
+- **Q695.** Optimize a slow attention implementation.
+- **Q696.** Find the bug in a Transformer where outputs leak future tokens.
+- **Q697.** Find the bug where KV cache grows incorrectly.
+- **Q698.** Find the bug where cached and uncached outputs differ.
+- **Q699.** Find the bug caused by wrong tensor transposition in attention.
+- **Q700.** Find the bug caused by incorrect RoPE position IDs.
+
+### Section 17: Transformer Shape and Numerical Reasoning (Q701 to Q730)
+
+- **Q701.** Given batch size B, sequence length T and hidden dimension D, what are the input tensor dimensions?
+- **Q702.** Given H attention heads, what is head dimension?
+- **Q703.** What are the dimensions of Q, K and V?
+- **Q704.** What is the shape of QK^T?
+- **Q705.** What is the shape after softmax?
+- **Q706.** What is the shape after multiplying by V?
+- **Q707.** What shape comes after concatenating heads?
+- **Q708.** Why are transposes required in attention implementations?
+- **Q709.** What does view versus reshape mean in PyTorch?
+- **Q710.** What happens if tensor memory is non-contiguous?
+- **Q711.** Why is transpose often followed by contiguous()?
+- **Q712.** What is broadcasting in attention?
+- **Q713.** How can a shape mismatch occur in GQA?
+- **Q714.** How would you debug a tensor shape error?
+- **Q715.** How would you manually calculate model parameter count?
+- **Q716.** Estimate parameters of an attention layer.
+- **Q717.** Estimate parameters of an FFN layer.
+- **Q718.** Estimate total parameters of a Transformer.
+- **Q719.** Calculate approximate model memory for FP32.
+- **Q720.** Calculate approximate model memory for FP16.
+- **Q721.** Calculate approximate model memory for INT8.
+- **Q722.** Calculate approximate model memory for INT4.
+- **Q723.** Calculate approximate KV-cache memory.
+- **Q724.** Estimate GPU count for a model based on model weight memory.
+- **Q725.** Why does actual GPU requirement exceed raw weight memory?
+- **Q726.** What additional memory is required for activations and runtime buffers?
+- **Q727.** How does batch size affect inference memory?
+- **Q728.** How does sequence length affect inference memory?
+- **Q729.** How does number of layers affect KV cache?
+- **Q730.** How does GQA affect cache size mathematically?
+
+### Section 18: LLM Production Troubleshooting (Q731 to Q770)
+
+- **Q731.** Your model suddenly starts repeating the same sentence. What do you investigate?
+- **Q732.** Output quality dropped after quantization. How do you debug it?
+- **Q733.** TTFT increased by 3x. What do you investigate?
+- **Q734.** TPOT dropped by 40%. What do you investigate?
+- **Q735.** GPU OOM occurs only for long prompts. Why?
+- **Q736.** GPU OOM occurs despite low model weight memory. What could be happening?
+- **Q737.** Latency increases as concurrency increases. Why?
+- **Q738.** Throughput stops increasing after a certain concurrency. Why?
+- **Q739.** GPU utilization is low but latency is high. Explain possible causes.
+- **Q740.** GPU utilization is high but token throughput is low. Explain possible causes.
+- **Q741.** Model quality differs between two serving frameworks. How would you investigate?
+- **Q742.** Cached and uncached generation produce different outputs. Why?
+- **Q743.** A model works on one GPU but not on another. What could differ?
+- **Q744.** The model outputs malformed JSON intermittently. How would you debug this at the model/inference level?
+- **Q745.** The model truncates responses unexpectedly. What would you inspect?
+- **Q746.** The model ignores long-context information. What hypotheses would you test?
+- **Q747.** The model behaves differently for short and long prompts. Why?
+- **Q748.** Increasing context size causes sharp latency growth. Explain.
+- **Q749.** Your serving cost doubles after increasing max_tokens. Why?
+- **Q750.** A 70B model is too slow. What optimization path would you evaluate?
+- **Q751.** A 7B model is fast but quality is insufficient. How would you improve the system?
+- **Q752.** A larger model improves accuracy but violates latency SLA. What options do you evaluate?
+- **Q753.** A smaller quantized model reduces cost but increases hallucinations. How do you decide?
+- **Q754.** Prompt caching improves cost but cache hit rate is poor. How do you diagnose?
+- **Q755.** Prefix caching works but memory keeps growing. What could be wrong?
+- **Q756.** Continuous batching improves throughput but hurts p99 latency. Why?
+- **Q757.** One tenant sends huge prompts and hurts everyone else. How do you isolate workloads?
+- **Q758.** One request consumes almost the entire KV-cache pool. How do you protect the service?
+- **Q759.** A deployment works at 10 QPS but fails at 100 QPS. How do you load-test and diagnose it?
+- **Q760.** Model output becomes nondeterministic after a runtime optimization. How do you investigate?
+- **Q761.** Quantization improves memory but worsens throughput. Why could that happen?
+- **Q762.** Tensor parallelism reduces single-request latency but lowers overall throughput. Explain.
+- **Q763.** Adding more GPUs makes inference slower. Why?
+- **Q764.** Cross-node inference is significantly slower than single-node inference. Why?
+- **Q765.** p50 latency is good but p99 is terrible. What does that suggest?
+- **Q766.** TTFT is good but TBT is poor. What does that suggest?
+- **Q767.** TTFT is poor but TBT is good. What does that suggest?
+- **Q768.** Error rate rises during traffic spikes. How would you design graceful degradation?
+- **Q769.** A new model version is slightly better offline but worse in production. How do you investigate?
+- **Q770.** The same prompt produces different output after changing hardware. What would you verify?
+
+### Section 19: LLM Evaluation (Q771 to Q800)
+
+- **Q771.** How do you evaluate an LLM?
+- **Q772.** What is perplexity?
+- **Q773.** What are benchmark evaluations?
+- **Q774.** What is human evaluation?
+- **Q775.** What is LLM-as-a-judge?
+- **Q776.** What are the limitations of LLM-as-a-judge?
+- **Q777.** What is pairwise evaluation?
+- **Q778.** What is pointwise evaluation?
+- **Q779.** How would you evaluate factuality?
+- **Q780.** How would you evaluate instruction following?
+- **Q781.** How would you evaluate reasoning?
+- **Q782.** How would you evaluate code generation?
+- **Q783.** How would you evaluate toxicity?
+- **Q784.** How would you evaluate refusal behavior?
+- **Q785.** How would you evaluate hallucination rate?
+- **Q786.** What is calibration?
+- **Q787.** Can an LLM be confidently wrong?
+- **Q788.** How would you build a benchmark for an enterprise LLM application?
+- **Q789.** How would you separate model quality from system quality?
+- **Q790.** How would you compare two LLMs fairly?
+- **Q791.** How do prompt changes affect evaluation validity?
+- **Q792.** How do decoding settings affect evaluation?
+- **Q793.** How does context length affect evaluation?
+- **Q794.** What is regression testing for LLMs?
+- **Q795.** How would you create an evaluation dataset?
+- **Q796.** How would you prevent benchmark leakage?
+- **Q797.** How would you evaluate a model after quantization?
+- **Q798.** How would you evaluate a model after fine-tuning?
+- **Q799.** How would you evaluate model latency and quality jointly?
+- **Q800.** How would you decide whether a 2% quality improvement is worth 3x cost?
+
+### Section 20: Architecture and System Design (Q801 to Q848)
+
+- **Q801.** Design an LLM inference service for 1 million users.
+- **Q802.** Design a low-latency LLM API with a 500 ms TTFT target.
+- **Q803.** Design a high-throughput batch inference platform.
+- **Q804.** Design a multi-model inference platform.
+- **Q805.** Design an inference gateway supporting 7B, 70B and MoE models.
+- **Q806.** Design an LLM service for strict p99 latency.
+- **Q807.** Design a cost-optimized LLM service.
+- **Q808.** Design an on-premise LLM serving platform.
+- **Q809.** Design an Azure-based LLM serving architecture.
+- **Q810.** Design LLM inference for a regulated enterprise.
+- **Q811.** Design an LLM serving layer for private customer data.
+- **Q812.** Design a GPU cluster for LLM inference.
+- **Q813.** How would you decide between managed APIs and self-hosted models?
+- **Q814.** How would you choose between dense and MoE models for production?
+- **Q815.** How would you choose model size?
+- **Q816.** How would you choose quantization level?
+- **Q817.** How would you choose tensor parallel degree?
+- **Q818.** How would you choose batch size?
+- **Q819.** How would you define latency and throughput SLAs?
+- **Q820.** How would you define token-based rate limiting?
+- **Q821.** How would you enforce per-tenant quotas?
+- **Q822.** How would you design overload protection?
+- **Q823.** How would you design admission control?
+- **Q824.** How would you handle extremely long contexts?
+- **Q825.** How would you implement request prioritization?
+- **Q826.** How would you guarantee fairness among tenants?
+- **Q827.** How would you handle model cold starts?
+- **Q828.** How would you deploy multiple model versions?
+- **Q829.** How would you perform canary rollout for a new LLM?
+- **Q830.** How would you rollback a model?
+- **Q831.** How would you observe inference health?
+- **Q832.** What metrics belong at API, scheduler, model and GPU layers?
+- **Q833.** How would you trace one request through the inference stack?
+- **Q834.** How would you detect GPU memory fragmentation?
+- **Q835.** How would you detect KV-cache pressure?
+- **Q836.** How would you detect batching inefficiency?
+- **Q837.** How would you detect communication bottlenecks?
+- **Q838.** How would you build capacity planning for an LLM platform?
+- **Q839.** How would you estimate cost per 1M generated tokens?
+- **Q840.** How would you forecast GPU capacity?
+- **Q841.** How would you design a disaster-recovery strategy?
+- **Q842.** How would you support region-level failure?
+- **Q843.** How would you protect against abusive users?
+- **Q844.** How would you isolate customer workloads?
+- **Q845.** How would you build a model fallback hierarchy?
+- **Q846.** When should the system route to a smaller fallback model?
+- **Q847.** How would you ensure fallback does not silently reduce safety or quality?
+- **Q848.** How would you make model selection dynamic?
+
+### Section 21: Senior AI Architect Scenario Questions (Q849 to Q880)
+
+- **Q849.** The business says, "Use the biggest model possible." What technical questions do you ask first?
+- **Q850.** Product requires excellent quality, sub-second response and very low cost. How do you reason about the trade-off?
+- **Q851.** The model is accurate but too slow. What is your optimization decision tree?
+- **Q852.** The model is fast but inaccurate. What layers of the system could be changed?
+- **Q853.** A model performs well offline but badly with real users. Why?
+- **Q854.** Your LLM application has unpredictable traffic. How would you architect it?
+- **Q855.** Your average latency is excellent but p99 is unacceptable. Design a solution.
+- **Q856.** Users complain that long conversations become slow. Diagnose the architecture.
+- **Q857.** Your prompt is 100k tokens but answer is 50 tokens. How would you optimize it?
+- **Q858.** Your users repeatedly send similar long system prompts. What would you change?
+- **Q859.** You have 1000 simultaneous long-context users but limited GPU memory. What would you do?
+- **Q860.** Business asks for a 70B model, but available infrastructure supports only smaller GPUs. What architecture options do you evaluate?
+- **Q861.** An open model is much cheaper than a managed API but requires operational ownership. How do you compare them?
+- **Q862.** You need to run a 400B+ model. What decisions matter?
+- **Q863.** You are constrained by GPU availability. How would you prioritize architecture changes?
+- **Q864.** Model quality and infrastructure cost are both increasing month over month. How do you control this?
+- **Q865.** How would you justify a model choice to a CTO?
+- **Q866.** How would you explain KV cache to a non-technical executive?
+- **Q867.** How would you explain why increasing context window increases cost?
+- **Q868.** How would you explain why a larger model isn't automatically the right production choice?
+- **Q869.** How would you explain the difference between model capability and application quality?
+- **Q870.** How would you handle a failed GenAI rollout caused by model latency?
+- **Q871.** What do you do when an AI solution fails in production?
+- **Q872.** How do you determine whether the problem is the model, prompt, data, infrastructure or architecture?
+- **Q873.** What is your rollback strategy after a severe model regression?
+- **Q874.** What evidence would you collect before changing the model?
+- **Q875.** How do you choose between model improvement and infrastructure optimization?
+- **Q876.** How do you determine whether an optimization actually improved the system?
+- **Q877.** What trade-offs would you document in an architecture decision record?
+- **Q878.** What failure modes do you identify before launching an LLM service?
+- **Q879.** How would you conduct a production-readiness review for an LLM?
+- **Q880.** What would make you reject an LLM architecture before production?
+
+### Section 22: Why? Deep-Dive Questions (Q881 to Q922)
+
+- **Q881.** Why self-attention?
+- **Q882.** Why Q/K/V?
+- **Q883.** Why QK^T?
+- **Q884.** Why scale by square root of d?
+- **Q885.** Why softmax?
+- **Q886.** Why multiple heads?
+- **Q887.** Why residual connections?
+- **Q888.** Why normalization?
+- **Q889.** Why Pre-LN?
+- **Q890.** Why is FFN after attention?
+- **Q891.** Why is FFN larger than hidden size?
+- **Q892.** Why RoPE?
+- **Q893.** Why apply RoPE to Q and K?
+- **Q894.** Why causal masking?
+- **Q895.** Why decoder-only?
+- **Q896.** Why next-token prediction?
+- **Q897.** Why not train directly on question-answer pairs?
+- **Q898.** Why pre-train first and align later?
+- **Q899.** Why does inference become sequential?
+- **Q900.** Why does KV cache help?
+- **Q901.** Why does KV cache consume so much memory?
+- **Q902.** Why does GQA help?
+- **Q903.** Why does FlashAttention help?
+- **Q904.** Why doesn't FlashAttention make attention O(n)?
+- **Q905.** Why does quantization save memory?
+- **Q906.** Why doesn't quantization always reduce latency?
+- **Q907.** Why does batching improve throughput?
+- **Q908.** Why can batching increase latency?
+- **Q909.** Why is decode often memory-bandwidth constrained?
+- **Q910.** Why is prefill often compute-bound?
+- **Q911.** Why is long-context inference expensive?
+- **Q912.** Why does MoE reduce active compute?
+- **Q913.** Why does MoE increase communication complexity?
+- **Q914.** Why does speculative decoding help?
+- **Q915.** Why can't we simply generate 100 future tokens in parallel?
+- **Q916.** Why does an LLM hallucinate even with high probability?
+- **Q917.** Why does scaling improve capability?
+- **Q918.** Why doesn't scaling eliminate hallucination?
+- **Q919.** Why does model quality differ across tokenizers?
+- **Q920.** Why can a smaller model outperform a larger one on a specific task?
+- **Q921.** Why can a quantized model remain surprisingly close to the original?
+- **Q922.** Why can a model score well on benchmarks and still fail users?
+
+### Section 23: Comparison Questions (Q923 to Q969)
+
+- **Q923.** Transformer vs RNN.
+- **Q924.** Transformer vs LSTM.
+- **Q925.** Self-attention vs cross-attention.
+- **Q926.** MHA vs MQA.
+- **Q927.** MHA vs GQA.
+- **Q928.** GQA vs MLA.
+- **Q929.** Encoder vs decoder.
+- **Q930.** Encoder-only vs decoder-only.
+- **Q931.** Decoder-only vs encoder-decoder.
+- **Q932.** BERT vs GPT.
+- **Q933.** GPT vs T5.
+- **Q934.** Causal LM vs masked LM.
+- **Q935.** Absolute position vs relative position.
+- **Q936.** Learned position vs sinusoidal position.
+- **Q937.** RoPE vs ALiBi.
+- **Q938.** Full attention vs sliding-window attention.
+- **Q939.** Dense vs MoE.
+- **Q940.** Top-1 vs top-2 expert routing.
+- **Q941.** LayerNorm vs RMSNorm.
+- **Q942.** Pre-LN vs Post-LN.
+- **Q943.** ReLU vs GELU.
+- **Q944.** GELU vs SwiGLU.
+- **Q945.** FP32 vs FP16.
+- **Q946.** FP16 vs BF16.
+- **Q947.** FP16 vs INT8.
+- **Q948.** INT8 vs INT4.
+- **Q949.** GPTQ vs AWQ.
+- **Q950.** Weight quantization vs activation quantization.
+- **Q951.** Prompt caching vs KV caching.
+- **Q952.** Dynamic KV cache vs static KV cache.
+- **Q953.** KV cache vs prefix cache.
+- **Q954.** Greedy vs sampling.
+- **Q955.** Sampling vs beam search.
+- **Q956.** Temperature vs top-p.
+- **Q957.** Top-k vs top-p.
+- **Q958.** Prefill vs decode.
+- **Q959.** TTFT vs TPOT/TBT.
+- **Q960.** Latency vs throughput.
+- **Q961.** Data parallelism vs tensor parallelism.
+- **Q962.** Tensor parallelism vs pipeline parallelism.
+- **Q963.** Tensor parallelism vs expert parallelism.
+- **Q964.** FlashAttention vs naive attention.
+- **Q965.** Standard decoding vs speculative decoding.
+- **Q966.** Prompting vs fine-tuning.
+- **Q967.** Fine-tuning vs RAG.
+- **Q968.** Base model vs instruction model.
+- **Q969.** Model capability vs system quality.
+
+### Section 24: Expert-Level Whiteboard Questions (Q970 to Q1000)
+
+- **Q970.** Derive scaled dot-product attention from first principles.
+- **Q971.** Derive multi-head attention dimensions.
+- **Q972.** Derive the parameter count of a Transformer block.
+- **Q973.** Derive the computational complexity of self-attention.
+- **Q974.** Derive the memory complexity of attention.
+- **Q975.** Derive KV-cache memory consumption.
+- **Q976.** Derive the benefit of GQA over MHA for cache memory.
+- **Q977.** Derive the output probability from logits.
+- **Q978.** Derive cross-entropy loss for next-token prediction.
+- **Q979.** Explain why cross-entropy minimizes negative log-likelihood.
+- **Q980.** Derive the causal language-model training objective.
+- **Q981.** Explain how gradients flow through attention.
+- **Q982.** Explain how gradients flow through the residual stream.
+- **Q983.** Explain why attention softmax can saturate.
+- **Q984.** Explain the numerical stability trick used in softmax.
+- **Q985.** Explain mixed-precision numerical issues.
+- **Q986.** Explain why BF16 has a different trade-off from FP16.
+- **Q987.** Derive approximate inference memory for a specified model.
+- **Q988.** Estimate maximum context length from available GPU memory.
+- **Q989.** Estimate concurrency from KV-cache capacity.
+- **Q990.** Estimate throughput from GPU utilization assumptions.
+- **Q991.** Explain how tensor parallelism changes matrix operations.
+- **Q992.** Explain all-gather/reduce-scatter in model parallel inference.
+- **Q993.** Explain why communication overhead can dominate scaling.
+- **Q994.** Explain why decode is memory-bandwidth constrained.
+- **Q995.** Explain why batching changes the arithmetic intensity of inference.
+- **Q996.** Explain FlashAttention from GPU-memory-hierarchy principles.
+- **Q997.** Explain why MoE reduces active compute but creates communication.
+- **Q998.** Explain speculative decoding mathematically.
+- **Q999.** Explain why long-context inference is expensive.
+- **Q1000.** Design an inference optimization strategy from first principles.

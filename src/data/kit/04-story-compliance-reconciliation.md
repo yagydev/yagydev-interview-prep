@@ -53,6 +53,22 @@ So the answer needed grounded text from the right document, with a source, which
 
 An observability agent reads logs, decides, acts and reports. Example: when about 20 errors appear in the monitoring tool, the agent posts to chat, uses a calendar tool to book a meeting with the right owners, and the whole thing runs through MCP tools. A second long-running example: a scheduler-driven agent that finds users with no contribution in the last 30 days and prepares a follow-up.
 
+### Stack, as listed in the project notes
+
+RAG, generative AI and agentic AI, LLMs, Azure AI Search, Azure AI Foundry, Azure OpenAI, Azure Entra ID, AI evaluation and AI observability, security and monitoring, Azure Functions, Azure Storage, Key Vault, a vector database, event-driven architecture and microservices.
+
+### More design detail from the notes
+
+- **Why a vector database and semantic chunking:** unstructured content with headers, sections, amounts and images does not split cleanly by size; chunk by meaning and structure.
+- **Load balancing options considered:** one or several load balancers, with metric-weighted, equal or IP-hash routing.
+- **Queue choices:** Kafka or a cloud service bus for event-driven ingestion.
+- **Resilience set:** retry, jitter, timeout, circuit breaker, fallback.
+- **Online vs offline:** offline ingestion prepares the data; online ingestion and search is the officer's query, returning whether the donation matched.
+- **Proof of concept:** the work was a PoC plus end-to-end development.
+- **Charts, images, videos and diagrams** next to text are treated as **unstructured or semi-structured** content, which is another reason for semantic chunking.
+- **How to justify RAG and agents in an answer:** cover **latency** and **reduction of manual effort**.
+- **Agent scenarios to mention:** (1) when a pull request fails its tests, an agent reads the failure and the code-quality scan and proposes fixes; (2) the 20-errors-in-monitoring example above; (3) a long-running scheduled agent that finds users with no activity in 30 days; you define the agent's goal and run it on a scheduler.
+
 ### Questions to rehearse from this story
 
 - Why RAG, and what did you reject? (Rules engine, search only, fine-tuning.)

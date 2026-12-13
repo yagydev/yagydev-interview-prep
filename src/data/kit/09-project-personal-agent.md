@@ -34,6 +34,16 @@ Separate three things people mix up: **agent state** (where the task is now), **
 - Reliability: routing, timeouts, retries and fallbacks, agent failure handling.
 - Safety: human approval, permissions, prompt-injection basics.
 
+### Concepts explained in the notes
+
+- **Tool list as a menu.** Give the agent a list of the tools available, like a restaurant menu. The agent says "I need the create-meeting tool", and your code runs it.
+- **Example request:** "Schedule a 3 PM meeting with Rahul tomorrow and email him the meeting details." It needs a contact lookup, a calendar tool and an email tool, in order.
+- **Memory is only what is worth keeping.** Not every chat line becomes memory: "I want a coffee today" does not need permanent storage. Memory is important information that will help in future interactions, like a personal diary or contact notebook.
+- **Receptionist analogy for state and memory:** the receptionist asks, "What do I already know about this customer?" (Rahul's email is already known) and "Did I learn anything new and useful?" (save it).
+- **State across turns:** if the user gave an email address earlier in the same conversation, the agent must keep it in state and reuse it, not ask again. Memory keeps conversation history **per user** so facts can be pulled back into state.
+- **Reliability topics from day 3:** tool chaining (sequential and parallel), task decomposition, plan then execute then observe, a meeting plus contact plus email workflow, handling tool failure, **retry mechanism and retry limits, and when not to retry,** tool input and output validation, missing information and ambiguous requests, **preventing hallucinated tool arguments and false success responses,** guardrails, dangerous or sensitive actions, confirmation before important actions, and human in the loop.
+- **Day-3 wrap-up topics:** interview questions, explaining the project as an interviewer would, and common agentic AI interview scenarios.
+
 ### The checklist of concepts to be able to explain
 
 Tool registry and schema, agent loop, state, memory, context management, planning, ReAct, sequential and parallel tool calls, error handling and retries, validation, guardrails, human in the loop, permissions, observability, evaluation, single vs multi-agent, supervisor and workers, handoff, shared state.
