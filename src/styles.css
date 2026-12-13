@@ -337,3 +337,5 @@ section.oneline{max-width:none}
 .ol-grid p,.ol-grid li{font-size:15px;color:#dcd9cf}
 .ol-grid ul{margin:0;padding-left:18px}
 .oneline .ol-hook{margin-top:10px;font-size:15px;color:#f1efe8}.ol-hook b{color:var(--y)}
+
+.chips a.active{border-color:var(--y);color:var(--y);background:var(--panel2)}

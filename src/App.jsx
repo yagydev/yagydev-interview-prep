@@ -7,6 +7,7 @@ import { PatternsHome, PatternsPart, PatternPage, Trail } from './pages/Patterns
 import Glossary from './pages/Glossary.jsx';
 import Search from './pages/Search.jsx';
 import Posters from './pages/Posters.jsx';
+import MyProject from './pages/MyProject.jsx';
 import { KitIndex, KitPage } from './pages/Kit.jsx';
 import FrameworksPanel, { PanelButton, EdgeTab } from './FrameworksPanel.jsx';
 
@@ -25,7 +26,7 @@ function TopBar() {
   const nav = useNavigate(); const loc = useLocation();
   const [q, setQ] = useState(new URLSearchParams(loc.search).get('q') || '');
   useEffect(() => { if (!loc.pathname.startsWith('/search')) setQ(''); }, [loc.pathname]);
-  const links = [['/book', 'Book'], ['/posters', 'Posters'], ['/kit', 'Interview kit'], ['/patterns', 'Patterns'], ['/trail', 'Story trail'], ['/story', 'KisaanMela story'], ['/glossary', 'Glossary']];
+  const links = [['/project', 'My project'], ['/book', 'Book'], ['/posters', 'Posters'], ['/kit', 'Interview kit'], ['/patterns', 'Patterns'], ['/trail', 'Story trail'], ['/story', 'KisaanMela story'], ['/glossary', 'Glossary']];
   return (
     <header className="top"><div className="in">
       <Link to="/" className="brand"><i />Interview Prep</Link>
@@ -45,6 +46,8 @@ export default function App() {
       <TopBar />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/project" element={<MyProject />} />
+        <Route path="/project/:tab" element={<MyProject />} />
         <Route path="/book" element={<BookIndex />} />
         <Route path="/book/:id" element={<BookChapter />} />
         <Route path="/posters" element={<Posters />} />
