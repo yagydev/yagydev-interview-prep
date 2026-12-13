@@ -1,20 +1,32 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink, useNavigate, useParams } from 'react-router-dom';
-import Markdown from '../Markdown.jsx';
-import { book, bookGroups, POSTER, posterFile, useCase } from '../data.js';
+import ChapterBody, { heads } from '../ChapterBody.jsx';
+import { book, bookGroups, POSTER, posterFile, useCase, slug } from '../data.js';
 
+const KEY = 'learned-chapters';
+const readLearned = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
+function useLearned() {
+  const [l, setL] = useState(readLearned);
+  useEffect(() => { const f = () => setL(readLearned()); window.addEventListener('learned', f); return () => window.removeEventListener('learned', f); }, []);
+  const toggle = id => { const n = l.includes(id) ? l.filter(x => x !== id) : [...l, id]; try { localStorage.setItem(KEY, JSON.stringify(n)); } catch {} setL(n); window.dispatchEvent(new Event('learned')); };
+  return [l, toggle];
+}
 const byId = id => book.find(c => c.id === id);
 const label = c => (c.num ? c.num + ' · ' : '') + c.title;
 
 function BookSide() {
   const [f, setF] = useState('');
+  const [learned] = useLearned();
   const t = f.toLowerCase();
+  const total = book.filter(c => c.num).length, done = learned.filter(id => byId(id)?.num).length;
   return (
     <aside className="side">
+      <div className="progress" aria-label={done + ' of ' + total + ' chapters learned'}><span style={{ width: (100 * done / total) + '%' }} /></div>
+      <small className="progress-t">{done} of {total} chapters learned</small>
       <input type="search" placeholder="Filter chapters" value={f} onChange={e => setF(e.target.value)} aria-label="Filter chapters" />
       {bookGroups.map(g => {
         const list = g.ids.map(byId).filter(c => !t || label(c).toLowerCase().includes(t));
-        return list.length ? <div key={g.name}><h4>{g.name}</h4>{list.map(c => <NavLink key={c.id} to={'/book/' + c.id}>{c.num && <span>{c.num}</span>}{c.title}</NavLink>)}</div> : null;
+        return list.length ? <div key={g.name}><h4>{g.name}</h4>{list.map(c => <NavLink key={c.id} to={'/book/' + c.id}>{c.num && <span>{c.num}</span>}{c.title}{learned.includes(c.id) && <i className="tick" aria-label="learned">✓</i>}</NavLink>)}</div> : null;
       })}
     </aside>
   );
@@ -44,12 +56,20 @@ export function BookChapter() {
   const prev = book[i - 1], next = book[i + 1];
   const uc = useCase(c.id);
   const md = c.md.replace(/^\*\*In one line:\*\*[^\n]*\n*/, '');
+  const hs = heads(md); const mins = Math.max(1, Math.round(md.split(/\s+/).length / 200));
+  const [learned, toggle] = useLearned(); const isL = learned.includes(c.id);
   return (
     <div className="wrap two"><BookSide /><main>
       <div className="crumb"><Link to="/book">Book</Link> › {c.num ? 'Chapter ' + c.num : c.title}</div>
       <MobilePick value={c.id} />
-      <h1 className="page">{c.title}</h1>
+      <div className="chead">
+        {c.num && <span className="cnum">{c.num}</span>}
+        <div><h1 className="page">{c.title}</h1>
+          <div className="meta">{mins} min read · {hs.length} sections
+            <button type="button" className={'learn' + (isL ? ' on' : '')} aria-pressed={isL} onClick={() => toggle(c.id)}>{isL ? '✓ Learned' : 'Mark as learned'}</button></div></div>
+      </div>
       {c.summary && <p className="oneline"><b style={{ color: 'var(--y)' }}>In one line: </b>{c.summary}</p>}
+      {hs.length > 1 && <nav className="onpage" aria-label="On this page">{hs.map(h => <a key={h} href={'#' + slug(h)}>{h}</a>)}</nav>}
       <div className={'chapter' + (c.num ? ' has-poster' : '')}>
         {c.num && <figure className="poster">
           <a href={POSTER + posterFile(c.num)} target="_blank" rel="noreferrer" title="Open the poster full size">
@@ -62,7 +82,7 @@ export function BookChapter() {
             <div className="story"><b>Story to understand it</b><p>{uc.story}</p></div>
             <div className="scenario"><b>Where you will see it</b><p>{uc.scenario}</p></div>
           </section>}
-          <Markdown md={md} />
+          <ChapterBody md={md} />
         </div>
       </div>
       <nav className="pager">
