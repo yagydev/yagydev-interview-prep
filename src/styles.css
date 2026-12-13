@@ -578,3 +578,4 @@ section.oneline{max-width:none}
 .sp-links{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:14px}.sp-links b{color:var(--mute)}
 .sp-links a{border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--cy);text-decoration:none}.sp-links a:hover{border-color:var(--cy)}
 .sp-finish{margin:26px 0 6px;text-align:center}.sp-finish p{font-size:17px}
+.sp-min{font-size:16.5px;line-height:1.7}.sp-wc{margin:8px 0 0;font-size:13px;color:var(--mute)}

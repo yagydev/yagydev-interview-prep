@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { SPRINT } from '../data/sprint.js';
+import { MINUTE } from '../data/sprintMinute.js';
 
 /* ---------- progress store (this browser only) ---------- */
 const KEY = 'sprint-v1';
@@ -70,16 +71,18 @@ function Timer() {
   return <button type="button" className={'sp-timer' + (run ? ' on' : '')} onClick={() => { if (run) { setRun(false); setT(0); } else { setT(60); setRun(true); } }}>{run ? `⏱ ${t}s · stop` : '🎙 Speak it: 60 s'}</button>;
 }
 
-function Answer({ q, i, seen, onSeen }) {
-  const [open, setOpen] = useState(seen); const [tab, setTab] = useState('say');
-  const tabs = [['say', '30-second answer'], ['how', 'How it works'], ['trade', 'Trade-offs'], ['ex', 'Real example']];
+function Answer({ q, i, seen, onSeen, day }) {
+  const [open, setOpen] = useState(seen); const [tab, setTab] = useState('min');
+  const min = MINUTE[day + '-' + i]; const words = min ? min.split(/\s+/).length : 0;
+  const tabs = [...(min ? [['min', '1-minute answer']] : []), ['say', 'Short version'], ['how', 'How it works'], ['trade', 'Trade-offs'], ['ex', 'Real example']];
   return (
     <article className={'sp-q' + (open ? ' open' : '')}>
       <header><span className="sp-qn">Q{i + 1}</span><h3>{q.q}</h3><Timer /></header>
-      {!open ? <button type="button" className="sp-reveal" onClick={() => { setOpen(true); onSeen(); }}>Try answering out loud first, then reveal the architect answer <b>+5 XP</b></button> : <>
+      {!open ? <button type="button" className="sp-reveal" onClick={() => { setOpen(true); onSeen(); }}>Try answering out loud first, then reveal the 1-minute architect answer <b>+5 XP</b></button> : <>
         <div className="sp-tabs" role="tablist">{tabs.map(([k, t]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{t}</button>)}</div>
         <div className="sp-tab">
-          {tab === 'say' && <blockquote>“{q.say}”</blockquote>}
+          {tab === 'min' && min && <><blockquote className="sp-min">“{min}”</blockquote><p className="sp-wc">{words} words · about {Math.round(words / 2.5)} seconds at a calm pace · structure: definition → how it works → architect decision → safeguards → example</p></>}
+          {(tab === 'say' || (tab === 'min' && !min)) && <blockquote>“{q.say}”</blockquote>}
           {tab === 'how' && <ol className="sp-how">{q.how.map(x => <li key={x}>{x}</li>)}</ol>}
           {tab === 'trade' && <ul className="sp-trade">{q.trade.map(x => <li key={x}>{x}</li>)}</ul>}
           {tab === 'ex' && <p className="sp-ex">💡 {q.ex}</p>}
@@ -144,7 +147,7 @@ export function SprintDay() {
 
       <section className="sp-sec"><h2 className="sec">② Answer like an architect</h2>
         <p className="rp-note">Press 🎙 to give yourself 60 seconds, answer out loud, then reveal and compare. Pattern: definition → how it works → trade-offs → example.</p>
-        {day.qs.map((q, i) => <Answer key={day.n + '-' + i} q={q} i={i} seen={st.seen.includes(i)} onSeen={() => set(d => { if (!d.seen.includes(i)) d.seen = [...d.seen, i]; })} />)}
+        {day.qs.map((q, i) => <Answer key={day.n + '-' + i} day={day.n} q={q} i={i} seen={st.seen.includes(i)} onSeen={() => set(d => { if (!d.seen.includes(i)) d.seen = [...d.seen, i]; })} />)}
       </section>
 
       <section className="sp-sec"><h2 className="sec">③ Quick check</h2><Quiz day={day} picks={st.quiz} onPick={(qi, oi) => set(d => { d.quiz = { ...d.quiz, [qi]: oi }; })} /></section>
