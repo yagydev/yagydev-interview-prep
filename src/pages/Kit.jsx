@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, NavLink, useNavigate, useParams } from 'react-router-dom';
 import Markdown from '../Markdown.jsx';
 import { kit, kitGroups } from '../data.js';
+import Llm140 from './Llm140.jsx';
 
 function KitSide() {
   const [f, setF] = useState('');
@@ -45,7 +46,7 @@ export function KitPage() {
       <MobilePick value={k.id} />
       <h1 className="page">{k.title}</h1>
       {k.summary && <p className="oneline">{k.summary}</p>}
-      <Markdown md={k.md} />
+      {k.id === '17-llm-transformer-140-answers' ? <Llm140 k={k} /> : <Markdown md={k.md} />}
       <nav className="pager">
         {prev ? <Link to={'/kit/' + prev.id}><small>Previous</small>{prev.title}</Link> : <span />}
         {next ? <Link to={'/kit/' + next.id}><small>Next</small>{next.title}</Link> : <span />}
