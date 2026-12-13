@@ -8,6 +8,7 @@ import Glossary from './pages/Glossary.jsx';
 import Search from './pages/Search.jsx';
 import Posters from './pages/Posters.jsx';
 import { KitIndex, KitPage } from './pages/Kit.jsx';
+import FrameworksPanel, { PanelButton } from './FrameworksPanel.jsx';
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -32,6 +33,7 @@ function TopBar() {
       <form role="search" onSubmit={e => { e.preventDefault(); if (q.trim()) nav('/search?q=' + encodeURIComponent(q.trim())); }}>
         <input className="search" type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search everything" aria-label="Search everything" />
       </form>
+      <PanelButton />
     </div></header>
   );
 }
@@ -58,6 +60,7 @@ export default function App() {
         <Route path="/search" element={<Search />} />
         <Route path="*" element={<div className="wrap"><h1 className="page">Page not found</h1><p><Link to="/">Go home</Link></p></div>} />
       </Routes>
+      <FrameworksPanel />
       <footer>Interview Prep · AI Architect, Solution Architect, FDE · yagydev.com</footer>
     </>
   );
