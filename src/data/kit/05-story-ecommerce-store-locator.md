@@ -22,6 +22,17 @@ Stakeholders supplied long lists of stores per city and region as PDFs. That is 
 - **Online search:** a customer types "stores near me open on Sunday" or a postcode. Hybrid retrieval combines exact fields (city, postcode) with meaning ("late-night shop").
 - **Why hybrid:** exact keywords for place names and postcodes, vectors for natural language.
 
+### More detail on the store locator (from a recorded interview)
+
+- **Scale:** about 17 to 18 European markets, with stores continuing to be added, and roughly 90 percent of the business coming through stores. About 5 lakh documents in total and around 4,000 to 5,000 requests a day.
+- **Why RAG:** the old application used a third-party locator with keyword search and known problems; the new one needed meaning-based search.
+- **Offline ingestion:** images and PDFs arrive in cloud blob storage; a load balancer and a Kafka queue manage the flow; basic filtering; **PII masking for GDPR;** text extraction with **OCR for images;** semantic chunking; embeddings with an Azure OpenAI small embedding model; an index with metadata.
+- **Online flow:** the user asks for a nearby open store; validation and a hardened system prompt; embed the query with the same model; **hybrid search with reciprocal rank fusion;** filter by **market access;** rerank; **top 5;** compress the context; the model writes a friendly reply (added later, the first version returned a list).
+- **Serving and cost:** a separate LLM microservice with a Kafka queue; a correlation ID and a JSON record per step; costs from model prices in configuration; an email alert when spend passes a limit in a time window.
+- **Evaluation:** recall and precision for retrieval; faithfulness and correctness for answers; real data from the legacy app plus synthetic scenarios.
+
+The full question-by-question review is on [a recorded GenAI round](/kit/29-recorded-round-review).
+
 ### Where an agent fits: the late order
 
 The sentence the agent must handle (originally said in Hinglish): *"My order is late. Check it, and if delivery is not possible today, initiate a refund."* The agent is **multi-modal** in this project.
