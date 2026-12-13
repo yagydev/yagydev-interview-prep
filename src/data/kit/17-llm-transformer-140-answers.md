@@ -1,12 +1,12 @@
 ---
 title: "LLM and Transformer: 140 must-read questions with answers"
 group: LLM and Transformer (topic-wise)
-summary: The senior-level core set. Each answer is short and interview-ready, covering LLM basics, attention, modern architecture, decoding, KV cache, inference, quantization, troubleshooting and system design.
+summary: The senior-level core set. Each question has a 1 to 1.5 minute AI Architect answer (mechanism, numbers, production trade-offs, a real decision) plus a short version, covering LLM basics, attention, modern architecture, decoding, KV cache, inference, quantization, troubleshooting and system design.
 ---
 
 ### How to use this page
 
-First learn the question, then say the answer aloud in your own words. Each answer is intentionally simple and built to survive follow-up questions. The question numbers match the [1000-question master bank](/kit/18-llm-transformer-1000-questions). Use the bank only after these 140 are comfortable.
+First learn the question, then say the answer aloud in your own words. Open the **Architect answer** first: it explains the mechanism, gives real numbers, and ends with the production decision an architect makes. Use the **Short answer** for quick revision. The question numbers match the [1000-question master bank](/kit/18-llm-transformer-1000-questions). Use the bank only after these 140 are comfortable.
 
 ### Study roadmap
 

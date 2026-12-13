@@ -770,3 +770,5 @@ section.oneline{max-width:none}
 .st-step{margin:18px 0 4px;display:flex;justify-content:flex-end}
 .st-pager em{display:block;font-style:normal;font-size:13px;color:#ff8a8a;margin-top:4px;line-height:1.4}
 @media(max-width:640px){.st-tabs{top:52px}.st-road{margin-left:14px}}
+.arch2 .md p{font-size:16px;line-height:1.7}
+.arch2 .refc{margin:16px 0 6px;color:var(--cy);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
