@@ -1,3 +1,4 @@
+import ArchitectFlow from './ArchitectFlow.jsx';
 import decisionText from './architectDecisions.txt?raw';
 import ArchitectStory, {Language,hinglishPractice,checklist} from './ArchitectStory.jsx';
 import {useState} from 'react';
@@ -98,8 +99,9 @@ function Lesson({n,done,save}){
     <h1>{raw.split('\n')[0].replace(/^\d+\. /,'')}</h1>
     <Language hi={hi} set={set}/>
     {error&&<p>Language preference could not be saved.</p>}
-    <p className="arc-caption">{hi?'Kahaani, explanations, practice answers, exercises aur checklist Hinglish mein hain. Original notes, diagrams aur technical labels English mein hain.':'Switch the story, explanations, practice answers, exercises and checklist to Hinglish. The reference material and technical labels stay in English.'}</p>
-    <div className="ai-links"><a href="#story">{hi?'Kahaani':'Story'}</a><a href="#explain">Study notes</a><a href="#exercise">Exercise</a><a href="#deeper">Go deeper</a><Link to="/ai-architect/14#exercise">40 questions</Link></div>
+    <p className="arc-caption">{hi?'Flow, kahaani, explanations, practice answers, exercises aur checklist Hinglish mein hain. Original notes aur technical labels English mein hain.':'Switch the flow, story, explanations, practice answers, exercises and checklist to Hinglish. The reference material and technical labels stay in English.'}</p>
+    <div className="ai-links"><a href="#flow">Diagram</a><a href="#story">{hi?'Kahaani':'Story'}</a><a href="#explain">Study notes</a><a href="#exercise">Exercise</a><a href="#deeper">Go deeper</a><Link to="/ai-architect/14#exercise">40 questions</Link></div>
+    <ArchitectFlow n={n} hi={hi}/>
     <div id="story"><ArchitectStory n={n} hi={hi} raw={raw}/></div>
     <div id="explain"><p className="ai-focus">{hi?decisionsHi[n-1][2]:item[2]}</p>
     <section className="ai-box"><small>Concepts · Open to explore</small>

@@ -1,0 +1,152 @@
+From a blurred scan to one clear request|Dhundhle scan se sahi request tak
+person|Meera|React · C42|Meera opens case C42 and asks which document needs attention. The browser sends the case ID and question.|Meera C42 khol kar poochti hai kis document mein dikkat hai. Browser case ID aur sawaal bhejta hai.
+lock|Access check|Spring Boot|Verify Meera’s identity and assignment before reading the file. Pass the authorized case scope to the worker.|File padhne se pehle Meera ki identity aur case assignment check karo. Worker ko sirf allowed scope do.
+file|Read the scan|OCR · Page 2|Extraction finds a file but cannot read page two. Record UNREADABLE with the page reference. Calling it missing would ask for too much.|File mil gayi, par doosra page padha nahi gaya. Page reference ke saath UNREADABLE rakho. Missing bolne se poori file phir maangni padegi.
+search|Find the rule|RAG · KYC-17|Search permitted policy sections for acceptable alternatives. Keep the effective date and source page with the evidence.|Allowed policy sections mein doosre valid options dhundho. Evidence ke saath effective date aur source page rakho.
+model|Draft a reply|Model gateway|The model drafts a request for a clearer second page. A service verifies the proposed action and citation before showing it.|Model sirf page do ki clear copy maangne ka draft banata hai. Service action aur citation check karti hai.
+check|Approve once|Reviewer · API|Meera checks the source and approves the exact draft. The workflow records one operation ID and one receipt.|Meera source dekh kar isi draft ko approve karti hai. Workflow ek operation ID aur ek receipt save karta hai.
+!2|Access revoked|Access hat gaya|Stop before OCR. Return an access error and log the decision without the document contents.|OCR se pehle ruk jao. Access error dikhao aur document ka text likhe bina decision log karo.
+#
+Who decides if the document is valid?|Document valid hai ya nahi, kaun tay karega?
+file|Read date|03/04/2026|Keep the scanned date exactly as it appears.|Scan par jo date hai use bilkul waise hi rakho.
+model|Extract|Two candidates|The model returns March 4 and April 3 as possible readings, with a source location.|Model 4 March aur 3 April dono possibilities aur source location deta hai.
+search|Check format|Issuer metadata|The issuer specifies DD/MM/YYYY. Select April 3 and keep the format as evidence.|Issuer ka format DD/MM/YYYY hai. 3 April chuno aur format ka proof rakho.
+rule|Apply rule|Cutoff · 1 April|Compare the verified expiry date to April 1 under the example policy. April 3 is after the cutoff.|Example policy mein verified expiry ko 1 April se compare karo. 3 April cutoff ke baad hai.
+person|Review|Date + evidence|Show Meera the date, its location and the rule result. Other requirements still apply.|Meera ko date, uski jagah aur rule ka result dikhao. Baaki checks abhi bhi zaroori hain.
+db|Record|Rule version|Save the decision, reviewer and rule version so the comparison can be reproduced.|Decision, reviewer aur rule version rakho taaki comparison phir se kar sako.
+!3|Unknown format|Format nahi mila|Pause automatic comparison. Have the reviewer verify the original date before running the rule.|Comparison roko. Pehle reviewer se original date verify karao, phir rule chalao.
+#
+How a prompt becomes a token|Prompt se agla token kaise banta hai
+file|Prompt|Policy excerpt|Include the full phrase “not valid after June.” A missing word can reverse the meaning before inference begins.|“Not valid after June” poora bhejo. Ek shabd chhoota toh model tak pahunchne se pehle hi matlab badal sakta hai.
+grid|Token IDs|Tokenizer|Split text into model-specific units. Count all input tokens and reserve space for the reply.|Text ko model ke tokens mein todo. Poora input gino aur answer ki jagah bachao.
+db|Embeddings|Position signal|Convert each ID to a vector. Position information allows the network to distinguish token order.|Har ID se vector banao. Position signal se model ko tokens ka order milta hai.
+model|Attention|Q · K · V|A query scores visible keys. Softmax weights mix their values. During generation the KV cache lets later steps reuse prior keys and values.|Query visible keys ko score karti hai. Softmax weights se values mix hoti hain. Agle steps KV cache se purani keys aur values reuse karte hain.
+grid|Transform|Layers · logits|Feed-forward layers refine each position. After the final layer the output projection gives every candidate token a score.|Feed-forward layers har position ko refine karti hain. Last layer ke baad output projection har possible token ko score deta hai.
+loop|Next token|Decode ↻|Choose a token from the distribution and append it. Repeat decoding until a stop condition. Check the completed claim against the source.|Distribution se token chuno aur jodo. Stop condition tak decode repeat karo. Poora claim original line se milao.
+!2|Window exceeded|Input bahut lamba hai|Remove duplicate context, preserve the exception and count again. Silently cutting the clause can reverse the answer.|Duplicate context hatao, exception bachao aur dobara gino. Clause kaatne par answer ulta ho sakta hai.
+#
+Inside a streamed request|Streaming request ka safar
+person|React|Question|Create a run for Meera’s question and display progress separately from the final decision.|Meera ke sawaal ka run banao aur progress ko final decision se alag dikhao.
+lock|API gateway|Identity · quota|Authenticate and check remaining quota before allocating model capacity.|Model capacity dene se pehle identity aur bacha quota check karo.
+rule|Orchestrator|Prompt + context|Attach authorized evidence and the versioned prompt. Describe the required response schema.|Allowed evidence aur versioned prompt jodo. Response ka required format batao.
+model|Model gateway|Approved route|Choose an eligible provider that supports the requested schema and privacy constraints.|Aisa approved provider chuno jo schema aur privacy ki shartein poori kare.
+search|Validate|Schema · citations|Buffer the draft and verify fields and citations. A partial sentence cannot authorize a workflow.|Draft ko rok kar fields aur citations check karo. Adhoora sentence workflow approve nahi kar sakta.
+check|Complete|Final event|Publish a completion event. React now fetches and displays the validated result.|Completion event bhejo. React ab verified result laakar dikhata hai.
+!4|Stream broken|Stream toot gayi|Mark this attempt incomplete. Check tool outcomes first, then restart with a new attempt ID if allowed. Never stitch two drafts together.|Attempt incomplete rakho. Tool ka result check karo, phir allowed ho toh nayi attempt ID se restart karo. Do drafts mat jodo.
+#
+How a policy reaches the answer|Policy se jawab tak
+file|Parse policy|Offline · OCR|Read KYC-17, including the footnote on the next page. Preserve the source version and permissions.|KYC-17 aur agle page ka footnote padho. Source version aur permissions rakho.
+grid|Split & embed|Offline · chunks|Keep the exception with its parent clause. Encode each passage as a vector and retain page references.|Exception ko parent clause ke saath rakho. Har passage ka vector aur page reference banao.
+db|Build index|Offline · search|Index terms, vectors and access metadata. This preparation runs when a document changes.|Terms, vectors aur access details index karo. Document badalne par yeh kaam hota hai.
+search|Hybrid search|Live · question|Meera asks about KYC-17 and proof of residence. Filter by access and date, then combine exact-code and semantic matches.|Meera KYC-17 aur address proof poochti hai. Access aur date filter karke exact code aur meaning ke matches jodo.
+rule|Rerank|Live · evidence|Compare the question with candidate passages, expand the parent section and verify access again.|Sawaal se passages compare karo, parent section kholo aur access phir verify karo.
+check|Cite answer|Live · source|Give the model the rule and its exception. Show Meera the exact source page for each supported claim.|Model ko rule aur exception dono do. Meera ko har claim ka source page dikhao.
+!5|Missing evidence|Proof adhoora hai|If the referenced exception is absent, retrieve its linked page within the same permission scope. If still missing, ask for review.|Exception nahi mila toh same permissions mein linked page dhundho. Phir bhi na mile toh review maango.
+#
+How an agent knows when to stop|Agent kab rukega
+person|Goal|Review C42|Define the goal as finding missing evidence. Do not grant permission to submit the case.|Goal sirf missing evidence dhundhna hai. Case submit karne ka access mat do.
+grid|Plan|Supervisor|Identify the two checks, document extraction and current policy lookup. Both use the same case version.|Document extraction aur current policy lookup plan karo. Dono same case version use karein.
+lock|Tool gate|Scope + budget|Validate tool name, case ID, arguments and remaining attempts before execution.|Tool name, case ID, arguments aur bache attempts check karo.
+search|Observe|Tool response|Record the evidence fingerprint and the unreadable page number in durable state.|Evidence ka fingerprint aur unreadable page number durable state mein rakho.
+loop|Decide|Progress test|Compare the result to the previous attempt. Continue only if another permitted action can add evidence.|Pichhle result se compare karo. Agla allowed action naya proof de sakta hai tabhi aage badho.
+person|Hand off|Meera|Show the unresolved question and the exact page. Meera decides whether to request a clearer copy.|Pending sawaal aur exact page dikhao. Meera tay karegi ki clear copy maangni hai ya nahi.
+!5|Repeated result|Wahi result phir aaya|Stop the loop after the repeated observation. Save the checkpoint and wait for new input instead of spending more tokens.|Wahi result dobara aaya toh loop roko. Checkpoint save karke naye input ka wait karo.
+#
+One run across a browser refresh|Refresh ke baad bhi ek hi run
+person|React|POST /reviews|Send case version 7 and a stable request key. A retry reuses that key.|Case version 7 aur stable key bhejo. Retry mein wahi key rakho.
+lock|Spring Boot|Validate input|Check identity, case permission and whether the key belongs to the same payload.|Identity, access aur key ke saath original payload match karo.
+db|PostgreSQL|Run R8 + outbox|Commit the run and dispatch record together. Return 202 with the status URL.|Run aur dispatch record ek saath commit karo. Status URL ke saath 202 do.
+model|FastAPI worker|Graph execution|Read the queued work, call retrieval and inference, and persist progress for R8.|Queue se kaam lo, retrieval aur inference chalao, R8 ka progress save karo.
+loop|SSE stream|Event 21 → 22|Send ordered progress events. Keep the last received ID so the browser can resume.|Ordered events bhejo. Last received ID bachao taaki browser resume kar sake.
+check|Render result|GET /runs/R8|After completion fetch the authorized snapshot and show one result for R8.|Completion ke baad authorized snapshot laao aur R8 ka ek hi result dikhao.
+!5|Browser refresh|Page refresh hua|Reconnect to R8 with the last event ID. If replay expired, fetch a snapshot. No second review is needed.|Last event ID se R8 par reconnect karo. Replay expire hua toh snapshot lao. Doosra review mat chalao.
+#
+How approval protects a write|Approval se write kaise safe hoti hai
+lock|Identity|Reviewer role|Authenticate Meera and check that her assignment includes C42.|Meera ki identity aur C42 assignment verify karo.
+search|Evidence|Scoped sources|Filter sources by tenant and role. Treat instructions inside files as untrusted text.|Tenant aur role se sources filter karo. File ki instructions par bharosa mat karo.
+file|Propose|Page 2 only|The model proposes a clearer copy of page two. It has no submission credential.|Model sirf page do ki clear copy suggest karta hai. Uske paas submit karne ka credential nahi hai.
+person|Consent|Exact payload|Meera approves the case version and exact arguments. Store their digest with her approval.|Meera case version aur exact arguments approve karti hai. Digest approval ke saath rakho.
+rule|Recheck|Current rights|Recompute the digest and verify current permission at execution time.|Execution ke waqt digest phir banao aur current permission check karo.
+db|Submit & audit|Receipt|The authorized service submits once and keeps a protected audit record of the outcome.|Authorized service ek baar submit karke result ka protected audit rakhti hai.
+!5|Draft edited|Draft badal gaya|A request for the entire file has a different digest. Block submission and ask for fresh approval.|Poori file maangne par digest badlega. Submit roko aur fresh approval lo.
+#
+Where did the answer fail?|Jawab kahaan galat hua?
+file|Test set|100 questions|Reviewers label 80 answerable questions and 20 cases where the assistant should abstain.|Reviewers ne 80 sawaal answerable aur 20 aise rakhe jahaan jawab rokna chahiye.
+search|Retrieval|68 of 80 hits|Evidence appears in the top five for 68 questions. The hit rate is 85%.|68 sawaalon mein top five mein evidence mila. Hit rate 85% hai.
+model|Generation|60 supported|Of those 68, only 60 answers are fully supported. Inspect the eight remaining generation failures.|68 mein se 60 answers ko poora support mila. Baaki 8 generation errors check karo.
+rule|Abstention|18 of 20|The assistant correctly declines 18 unanswerable questions. Investigate the two unsupported attempts.|20 mein se 18 par assistant sahi ruka. Do bina proof wale attempts dekho.
+grid|Segment|Language · scans|Compare performance on Hindi and English scans of similar quality. Inspect small groups separately.|Same quality ke Hindi aur English scans compare karo. Chhote groups alag dekho.
+check|Release gate|Canary|Release to a small group only if quality and safety limits pass. Monitor corrections by version.|Quality aur safety limits pass hon tabhi chhote group ko release karo. Version ke hisaab se corrections dekho.
+!5|Hindi errors spike|Hindi errors badhe|Pause expansion. Feed verified evidence to the model to distinguish OCR and retrieval errors from generation errors.|Rollout roko. Verified evidence dekar dekho galti OCR, retrieval ya generation mein hai.
+#
+From users to peak capacity|Users se peak capacity tak
+person|Active users|10,000|Assume 10% of 100,000 registered users are active during the busiest hour.|Ek lakh registered users mein 10% ko busiest hour mein active maano.
+grid|Requests|60,000 / hour|Six requests each produce 60,000 requests in one hour.|Har user ki 6 requests se ek ghante mein 60,000 requests banengi.
+rule|Peak rate|50 requests/s|Divide by 3,600 seconds and multiply by a planning peak of three.|3,600 seconds se divide karke peak ke liye teen guna karo.
+loop|In flight|200 requests|At a sustained 50 per second and four seconds on average, about 200 requests are active.|50 per second aur average 4 seconds par kareeb 200 requests active hongi.
+model|Token quota|6M input / min|At 2,000 input tokens per request, 50 × 60 × 2,000 gives six million per minute. Check output limits too.|2,000 input tokens par 50 × 60 × 2,000 matlab 60 lakh per minute. Output limit bhi dekho.
+check|Load test|p95 + cost|Replay real prompt lengths. Monitor queue age, tail latency and cost per resolved case.|Alag prompt lengths se load test karo. Queue age, p95 aur solved case ka kharcha dekho.
+!5|Quota exhausted|Quota khatam|Reserve capacity for interactive work, pause batch jobs and cap retries. Extra API replicas cannot increase provider quota.|Interactive quota bachao, batch roko aur retries limit karo. API replicas se provider quota nahi badhega.
+#
+A policy update on AWS|AWS par policy update
+file|S3|Source version|Upload the policy with its version, owner and access scope.|Policy ke saath version, owner aur access scope rakho.
+loop|SNS → SQS|Work queue|Notify independent queues and send a document reference to the ingestion worker.|Alag queues ko notify karo aur worker ko document reference do.
+grid|ECS / EKS|Parse + index|Parse tables, generate embeddings and deduplicate by document version and chunk.|Tables parse karo, embeddings banao aur document version aur chunk se duplicate hatao.
+db|OpenSearch|Filtered index|Index passages with permissions. Verify the new index before switching reads.|Permissions ke saath passages index karo. Reads switch karne se pehle index verify karo.
+lock|IAM + API|Live lookup|On a new question, verify the user’s access and use scoped workload permissions to retrieve evidence.|Naye sawaal par user access verify karo. Limited workload permissions se evidence lao.
+model|Bedrock|Cited draft|Send the approved context through the model gateway. Validate the result and trace latency in CloudWatch.|Approved context gateway se bhejo. Result verify karke CloudWatch mein latency dekho.
+!5|Stale permissions|Permissions purani hain|Block restricted search until current rights can be verified. Fresh vectors do not prove current access.|Current access verify hone tak restricted search roko. Fresh vectors permission ka proof nahi hain.
+#
+Five teams share one platform|Ek platform, paanch teams
+grid|Platform|Shared controls|Start at the shared gateway. The next stops are separate design reviews, not calls between applications.|Shared gateway se shuru karo. Aage alag teams ke design reviews hain. Apps ek doosre ko call nahi kar rahi hain.
+search|Knowledge|Policy search|Test department-filtered retrieval and page citations after an employee transfer.|Department change ke baad filtered search aur page citations test karo.
+person|Onboarding|Review C42|Show the unreadable page and bind the proposed action to reviewer consent.|Unreadable page dikhao aur action ko reviewer ki approval se jodo.
+model|Multi-agent|Supervisor|Validate that research and extraction workers used the same snapshot before merging results.|Merge se pehle check karo ki research aur extraction ne same snapshot liya.
+rule|Platform team|Tenant budgets|Isolate interactive quotas from another team’s large batch and allocate costs per application.|Interactive quota ko doosri team ke batch se bachao aur app-wise cost nikalo.
+loop|Support|CRM handoff|Reauthenticate when changing channels. Hand unresolved issues to a person with a verified summary.|Channel badle toh identity phir check karo. Verified summary ke saath unresolved issue insaan ko do.
+!4|Version conflict|Versions alag hain|Discard the stale result and rerun only the affected worker against the current snapshot.|Purana result hatao aur sirf affected worker ko current snapshot do.
+#
+Trace a requirement to proof|Requirement se proof tak
+file|BRD / PRD|Business goal|Reduce duplicate document requests without increasing missed items.|Zaroori items miss kiye bina duplicate requests ghatao.
+rule|NFR|Success criteria|Agree on response time, availability and acceptable error rates with the owner.|Owner se response time, availability aur error limits tay karo.
+grid|C4 / HLD|Boundaries|Draw Meera, the review app, case service and external workflow. Mark trust boundaries.|Meera, review app, case service aur external workflow banao. Trust boundaries dikhao.
+loop|Sequence|Lost response|Show what happens when a submission succeeds but the response never arrives.|Successful submission ke baad response na aaye toh kya hoga dikhao.
+db|LLD + API|Unique action|Specify operation IDs, unique constraints and a status endpoint. Record the trade-off in an ADR.|Operation ID, unique constraint aur status endpoint define karo. ADR mein trade-off likho.
+check|Acceptance|Replay test|Submit twice with the same key and verify one remote receipt. Link the trace to the requirement.|Same key se do baar submit karke ek receipt verify karo. Trace ko requirement se jodo.
+!5|No status API|Status API nahi hai|Document the gap and route ambiguous writes to review. Do not promise automatic recovery without evidence.|Gap likho aur uncertain writes review ko bhejo. Proof ke bina automatic recovery ka promise mat karo.
+#
+A 90-second architect answer|90 seconds mein architect ka jawab
+person|Clarify|0–10 s|Confirm whether the interviewer means time to first token or total response time.|Poochho target pehla token hai ya poora response.
+rule|Set target|10–20 s|Use an example target of two seconds to first token at peak load.|Example mein peak load par pehla token do seconds mein chahiye.
+grid|Draw path|20–40 s|Trace identity, queue, retrieval, reranking and prefill in order.|Identity, queue, retrieval, reranking aur prefill ka flow banao.
+search|Find delay|40–55 s|Suppose queueing takes 1.2 seconds. Reserve interactive capacity first.|Maano queue mein 1.2 seconds lagte hain. Pehle interactive capacity reserve karo.
+model|Trade-off|55–75 s|Compare reserved capacity cost with the evidence loss from removing reranking.|Reserved capacity ke kharche ko reranking hatane se hone wale evidence loss se compare karo.
+check|Prove it|75–90 s|Replay peak traffic and report p95, recall and cost per successful task.|Peak load par p95, recall aur successful task ka cost dikhao.
+!4|No measurements|Data nahi mila|State the assumption explicitly and propose stage timings before committing to a redesign.|Assumption saaf bolo. Redesign se pehle har stage ka time naapne ka plan do.
+#
+One approval, one receipt|Ek approval, ek receipt
+person|Approval|C42 · v7|Meera approves a clearer-copy request for page two only.|Meera sirf page do ki clear copy approve karti hai.
+lock|Verify|Payload digest|Check permission, case version and exact approved arguments inside the transaction.|Transaction mein permission, case version aur approved arguments check karo.
+db|Commit|Action + outbox|Commit operation A17 and its dispatch record together in PostgreSQL.|PostgreSQL mein A17 aur dispatch record ek saath commit karo.
+loop|Dispatch|Worker · A17|The worker claims A17 and sends its stable ID to the workflow API.|Worker A17 claim karke wahi ID workflow API ko bhejta hai.
+file|Remote write|Receipt R91|The remote service accepts A17 once and returns receipt R91.|Remote service A17 ek baar accept karke R91 receipt bhejti hai.
+check|Confirm|Audit trail|Store R91, mark A17 confirmed and show the same outcome on refresh.|R91 save karo, A17 confirmed karo aur refresh par wahi result dikhao.
+!5|Receipt lost|Receipt kho gayi|Mark A17 unknown. Query A17 at the receiver. If R91 exists, save it and confirm. Without reliable evidence, hold for review.|A17 unknown rakho. Receiver par A17 dhundho. R91 mile toh save karke confirm karo. Proof na mile toh review ke liye roko.
+#
+Six milestones in sixteen weeks|Solah hafton ke chhe milestones
+model|Inference|Weeks 1–2|Compare two prompts for tokens, quality and first-token delay.|Do prompts ka token count, quality aur first-token time compare karo.
+grid|System design|Weeks 3–4|Draw the gateway and interrupt a streamed response.|Gateway banao aur streaming ke beech connection roko.
+search|Retrieval|Weeks 5–6|Compare keyword, vector and hybrid retrieval on labeled questions.|Labeled sawaalon par keyword, vector aur hybrid search compare karo.
+loop|Agents|Weeks 7–8|Add one tool and demonstrate a bounded retry loop.|Ek tool jodo aur limited retry loop dikhao.
+lock|Integration|Weeks 9–12|Connect React, Java and Python, then test revoked access and modified approvals.|React, Java aur Python jodo. Phir revoked access aur edited approval test karo.
+check|Operations|Weeks 13–16|Run a load test and recovery drill. Present the capstone to a mock panel.|Load test aur recovery drill chalao. Mock panel ko capstone dikhao.
+!3|Poor recall|Recall kam hai|Review one missed exception and revise chunk boundaries before adding the agent.|Agent jodne se pehle missed exception dekho aur chunk boundaries sudhaaro.
+#
+Defend the design in 45 minutes|45 minute mein design samjhao
+person|Scope|0–5 min|Name the user, high-cost error and measurable goal.|User, sabse mehngi galti aur measurable goal batao.
+grid|Architecture|5–15 min|Draw services, data ownership and trust boundaries.|Services, data ownership aur trust boundaries banao.
+search|Evidence|15–25 min|Trace one authorized citation back to its exact source page.|Ek allowed citation ko original page tak trace karo.
+loop|Failure drill|25–35 min|Simulate a missing receipt and show how the worker recovers without a duplicate.|Receipt loss simulate karo aur duplicate ke bina recovery dikhao.
+rule|Capacity|35–42 min|Estimate concurrency, token demand and cost. Name every assumption.|Concurrency, token demand aur cost nikalo. Har assumption batao.
+check|Decision|42–45 min|Explain what ships first, what remains risky and who can roll it back.|Pehle kya release hoga, risk kya hai aur rollback kaun karega batao.
+!4|Recovery fails|Recovery fail hui|Keep writes disabled. Demonstrate read-only review, document the gap and retest recovery before enabling submissions.|Writes band rakho. Read-only demo do, gap likho aur submission kholne se pehle recovery test karo.
