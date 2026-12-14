@@ -1,10 +1,22 @@
 ---
 title: Q&A: System design for product-based companies
 group: Core .NET, cloud and architecture (Q&A)
-summary: About 148 questions with answers, kept in the order and wording of the original preparation notes.
+summary: Senior and principal system design Q&A with a reference architecture chart, interview framework, trade-offs, and production concerns.
 ---
 
 Top Interview Questions & Answers • Product-Based Companies • Senior / Principal Level
+
+### System Design at a Glance
+
+![Typical system architecture: user traffic, edge and API layers, services, data, asynchronous workers, and observability](/img/overview.webp)
+
+Read the diagram in three paths:
+
+- **Synchronous request:** users → load balancer / WAF → API gateway → service → cache or database. Use this path when the caller needs an immediate result; protect each network hop with timeouts and clear error behavior.
+- **Asynchronous work:** a service publishes an event → queue or event stream → worker → database. Use it for bursty or long-running work when the product can accept completion later. Design for duplicate delivery, retries, ordering needs, and eventual consistency.
+- **Operations across both paths:** logs, metrics, and traces should follow a request or message across components so teams can find latency, failures, and backlogs.
+
+This is a teaching diagram, not a required blueprint. In an interview, start with user journeys and quality targets, then include only the components that solve the stated problem. For example, a cache adds invalidation and staleness concerns, while a queue adds operational and consistency costs.
 
 ### 12+ Years Experience — Product Company Interview Preparation
 
