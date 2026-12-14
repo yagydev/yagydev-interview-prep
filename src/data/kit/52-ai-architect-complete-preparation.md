@@ -8,6 +8,7 @@ summary: A production-focused architect handbook spanning LLMs, RAG, agents, mul
 
 ### Explore the related chapters in this guide
 
+- [AI Architect study guide with 40 practice answers and follow-ups](/kit/54-ai-architect-study-guide)
 - [GenAI system design and production](/kit/14-qb-genai-system-design)
 - [RAG and retrieval](/kit/12-qb-rag)
 - [Agents, tools and MCP](/kit/13-qb-agents-and-mcp)
