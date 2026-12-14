@@ -1,0 +1,78 @@
+LLM ke andar kaunse blocks kaam karte hain?
+Prompt milne se pehla token banne tak kya hota hai?
+Token, embedding aur context window ka kya rishta hai?
+Prefill aur decode alag kyun naapte hain?
+KV cache kya bachata hai aur kya kharcha hota hai?
+Temperature badalne se jawab kaise badlega?
+Fine-tuning aur RAG mein kaise chunoge?
+Enterprise ke liye LLM ka selection kaise karoge?
+Inference slow hai toh pehle kya check karoge?
+Inference ka kharcha kaise kam karoge?
+#
+Enterprise GenAI application ka poora flow banao.
+LLM gateway ko scale kaise karoge?
+Model fail ho toh fallback kaise chalega?
+Kai providers ko ek contract ke peeche kaise rakhoge?
+Streaming response kaise implement karoge?
+Ek saath bahut requests aayen toh kaise sambhaloge?
+Multi-tenant platform mein isolation kaise doge?
+#
+Ingestion se citation tak RAG ka flow samjhao.
+Semantic search meaning kaise match karti hai?
+Embeddings kya represent karti hain?
+Chunk size decide karne ka test kya hoga?
+Vector aur hybrid search mein kya fark hai?
+Reranking ki zarurat kab padti hai?
+RAG mein hallucination kaise ghataoge?
+Har document par access kaise enforce karoge?
+Ek lakh documents ka RAG kaise design karoge?
+Retrieval quality kaise naapoge?
+#
+Agentic AI kya karti hai?
+LLM aur agent ka kya fark hai?
+ReAct mein agla action kaise chunte hain?
+Multi-agent workflow kaise design karoge?
+LangGraph ka role kya hai?
+Agent state kahaan aur kaise rakhoge?
+Infinite loop ko kaise rokoge?
+Tool call ko secure kaise karoge?
+MCP mein host, client aur server kya karte hain?
+Agent kab avoid karoge?
+#
+Existing Spring Boot app mein GenAI kaise jodoge?
+Orchestration Java mein karoge ya Python mein?
+React ko streamed answer kaise milega?
+Server-sent events kaise implement karoge?
+Lamba workflow browser band hone ke baad kaise chalega?
+AI API ka contract kaise define karoge?
+Legacy system ke saath AI kaise jodoge?
+#
+Enterprise RAG secure kaise karoge?
+Prompt injection kya hota hai?
+Sensitive data leak hone se kaise bachaoge?
+Tenant isolation kaise test karoge?
+Agent ke actions ko kaise secure karoge?
+Model aur tool decisions ka audit kaise karoge?
+Responsible AI governance ka matlab kya hai?
+#
+RAG application ka evaluation kaise karoge?
+RAGAS ka kya kaam hai?
+Hallucination rate kaise nikaaloge?
+AI evaluation pipeline kaise banaoge?
+Production LLM ko kaise monitor karoge?
+Naya model version safely kaise release karoge?
+Prompt badalne par regression kaise pakdoge?
+#
+Ek lakh users ki capacity kaise nikaaloge?
+LLM rate limit hit ho toh kya karoge?
+Retry aur circuit breaker kaise lagaaoge?
+Tokens ka kharcha kaise ghataoge?
+Provider band ho toh kya dikhaoge?
+High availability ke liye kya design karoge?
+#
+AWS par GenAI platform ka flow banao.
+Bedrock ko kahaan use karoge?
+AWS par RAG kaise deploy karoge?
+Model access secure kaise karoge?
+Inference workload kaise scale karoge?
+Disaster recovery kaise test karoge?

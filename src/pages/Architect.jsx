@@ -1,3 +1,5 @@
+import decisionText from './architectDecisions.txt?raw';
+import ArchitectStory, {Language,hinglishPractice,checklist} from './ArchitectStory.jsx';
 import {useState} from 'react';
 import {Link, Navigate, useParams, useNavigate} from 'react-router-dom';
 import Markdown from '../Markdown.jsx';
@@ -6,6 +8,7 @@ import notes from './architectNotes.js';
 import cases from './architectCases.js';
 import './architect.css';
 
+const decisionsHi=decisionText.trim().split('\n#\n').map(row=>[null,null,...row.split('\n')]);
 const chapters = id => kit.find(k=>k.id===id).md.split(/^#{2,3} (?=\d+\. )/m).slice(1);
 const guide=chapters('54-ai-architect-study-guide');
 const book=chapters('52-ai-architect-complete-preparation');
@@ -28,13 +31,13 @@ function useRecord(name){
   }
   return [state,save,error];
 }
-function Decision({n,item}){
+function Decision({n,item,hi}){
   const [choice,choose]=useState(null);
   const options=[0,1,2].map(i=>(i+n)%3);
   return <section className="ai-box">
-    <small>Decision exercise</small><h2>{item[2]}</h2>
+    <small>{hi?'Apna faisla chuno':'Decision exercise'}</small><h2>{item[2]}</h2>
     {options.map((i,j)=><button className="ai-choice" key={i} aria-pressed={choice===i} onClick={()=>choose(i)}><b>{'ABC'[j]}</b>{item[3+2*i]}</button>)}
-    <div aria-live="polite">{choice!==null&&<p className="ai-result"><strong>{choice===0?'Best fit. ':'Consider the trade-off. '}</strong>{item[4+2*choice]}</p>}</div>
+    <div aria-live="polite">{choice!==null&&<p className="ai-result"><strong>{choice===0?(hi?'Sahi faisla. ':'Best fit. '):(hi?'Iska risk dekho. ':'Consider the trade-off. ')}</strong>{item[4+2*choice]}</p>}</div>
   </section>
 }
 const labs={
@@ -47,49 +50,64 @@ const labs={
   10:['Estimate inference spend',['Tasks per day',10000,1000,100000,1000],['Average calls per task',1,1,5,0.25],
     (x,y)=>['$'+(x*y*30*0.0064).toLocaleString('en-US',{maximumFractionDigits:2})+' / month','Assume 30 days, 2,000 input and 300 output tokens per call at illustrative rates of $2 and $8 per million respectively. Each call costs $0.0064. Infrastructure and review time are extra.']]
 };
-function Lab({spec}){
+const labNotes={
+  3:['KV cache ki memory','Har token ke liye key aur value dono store hote hain. 32 layers, 8 KV heads, 128 values aur 2 bytes ke hisaab se ek token 128 KiB leta hai. Tokens ya active sequences double karo toh cache bhi double hoga. Model weights alag hain.'],
+  5:['Dono search rankings milao','Har list mein score 1/(60 + rank) hai. B dono mein rank 10 par hai. A ka rank number kam karoge toh uska score badhega. Jeetne wale passage ki policy aur date phir bhi verify karo.'],
+  9:['Retrieval aur generation ki galti alag karo','100 sawaalon mein pehla slider batata hai kitnon ko evidence mila. Doosra batata hai unmein se kitne percent ka answer supported tha. Dono ko multiply karke 100 se divide karo. Evidence ke bina yahan zero credit hai.'],
+  10:['Mahine ka model kharcha','30 din maano. Ek call mein 2,000 input aur 300 output tokens hain. Das lakh tokens ke example rates $2 aur $8 hain. Roz ke tasks × calls × 30 × $0.0064 se monthly cost milegi. Infrastructure aur review alag hain.']
+};
+function Lab({spec,hi,n}){
   const [title,a,b,compute]=spec;
   const [values,change]=useState([a[1],b[1]]);
   const [result,note]=compute(...values);
-  return <section className="ai-box"><small>Try the numbers</small><h2>{title}</h2>
+  return <section className="ai-box"><small>Try the numbers</small><h2>{hi?labNotes[n][0]:title}</h2>
     {[a,b].map(([label,,min,max,step],i)=><label key={label}>{label} <b>{values[i].toLocaleString('en-US')}</b>
     <input type="range" min={min} max={max} step={step} value={values[i]} onChange={e=>change(values.map((v,j)=>j===i?+e.target.value:v))}/></label>)}
-    <output>{result}</output><p>{note}</p><button onClick={()=>change([a[1],b[1]])}>Reset values</button></section>
+    <output>{result}</output><p>{hi?labNotes[n][1]:note}</p><button onClick={()=>change([a[1],b[1]])}>Reset values</button></section>
 }
-function Practice(){
+function Practice({hi,set}){
   const [topic,filter]=useState('All');
   const [known,save,error]=useRecord('practice');
   return <section className="ai-box"><small>Rehearse aloud · {prompts.filter((_,i)=>known[i]).length} of 40 confident</small>
     <h2>Explain your decision before revealing the answer</h2>
+    <Language hi={hi} set={set}/>
     <select aria-label="Practice topic" value={topic} onChange={e=>filter(e.target.value)}>{['All',...groups,'Needs practice'].map(t=><option key={t}>{t}</option>)}</select>
     {error&&<p>Browser storage unavailable. Changes last for this session only.</p>}
     {topic==='Needs practice'&&prompts.every((_,i)=>known[i])&&<p>You marked all 40 questions confident.</p>}
     {prompts.map(([q,a],i)=>(topic==='All'||topic===groupOf(i)||(topic==='Needs practice'&&!known[i]))&&<details key={i}>
-      <summary>{known[i]?'✓ ':''}{i+1}. {q}</summary><Markdown md={a}/><button aria-pressed={!!known[i]} onClick={()=>save(i,!known[i])}>{known[i]?'Review again':'Mark confident'}</button>
+      <summary>{known[i]?'✓ ':''}{i+1}. {hi?hinglishPractice[i][0]:q}</summary>
+      {hi?<><p>{q}</p><p>{hinglishPractice[i][1]}</p><p><strong>Agla sawaal aaye toh</strong> · {hinglishPractice[i][2]}</p></>:<Markdown md={a}/>}<button aria-pressed={!!known[i]} onClick={()=>save(i,!known[i])}>{known[i]?'Review again':'Mark confident'}</button>
     </details>)}</section>
 }
-function Checklist({md}){
+function Checklist({md,hi}){
   const [checks,save,error]=useRecord('checklist');
   const items=md.match(/^- \[ \] .+$/gm)||[];
   return <section className="ai-box"><small>Readiness · {items.filter(x=>checks[x]).length} of {items.length}</small>
     <h2>What can you demonstrate?</h2>
-    {items.map(x=><label key={x}><input type="checkbox" checked={!!checks[x]} onChange={e=>save(x,e.target.checked)}/> {x.slice(6)}</label>)}
+    {items.map((x,i)=><label key={x}><input type="checkbox" checked={!!checks[x]} onChange={e=>save(x,e.target.checked)}/> {hi?checklist[i]:x.slice(6)}</label>)}
     {error&&<p>Changes could not be saved on this device.</p>}</section>
 }
 function Lesson({n,done,save}){
+  const [language,remember,error]=useRecord('language');
+  const hi=!!language.hinglish;
+  const set=value=>remember('hinglish',value);
   const item=cases[n-1],raw=guide[n-1];
   const md=body(raw).split('\n### LLM\n')[0].replace(/^- \[ \] .+$/gm,'');
   return <article>
     <small>AI Architect &nbsp; / &nbsp; Lesson {n} of 17</small>
     <h1>{raw.split('\n')[0].replace(/^\d+\. /,'')}</h1>
-    <div className="ai-links"><a href="#explain">Study notes</a><a href="#exercise">Exercise</a><a href="#deeper">Go deeper</a><Link to="/ai-architect/14#exercise">40 questions</Link></div>
-    <div id="explain"><p className="ai-focus">{item[2]}</p>
+    <Language hi={hi} set={set}/>
+    {error&&<p>Language preference could not be saved.</p>}
+    <p className="arc-caption">{hi?'Kahaani, explanations, practice answers, exercises aur checklist Hinglish mein hain. Original notes, diagrams aur technical labels English mein hain.':'Switch the story, explanations, practice answers, exercises and checklist to Hinglish. The reference material and technical labels stay in English.'}</p>
+    <div className="ai-links"><a href="#story">{hi?'Kahaani':'Story'}</a><a href="#explain">Study notes</a><a href="#exercise">Exercise</a><a href="#deeper">Go deeper</a><Link to="/ai-architect/14#exercise">40 questions</Link></div>
+    <div id="story"><ArchitectStory n={n} hi={hi} raw={raw}/></div>
+    <div id="explain"><p className="ai-focus">{hi?decisionsHi[n-1][2]:item[2]}</p>
     <section className="ai-box"><small>Concepts · Open to explore</small>
       {notes[n-1].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}
     </section>
-    {n===17&&<Checklist md={raw}/>}
+    {n===17&&<Checklist md={raw} hi={hi}/>}
     <Markdown md={md}/></div>
-    <div id="exercise">{n===14&&<Practice/>}<Decision n={n} item={item}/>{labs[n]&&<Lab spec={labs[n]}/>}</div>
+    <div id="exercise">{n===14&&<Practice hi={hi} set={set}/>}<Decision n={n} item={hi?decisionsHi[n-1]:item} hi={hi}/>{labs[n]&&<Lab spec={labs[n]} hi={hi} n={n}/>}</div>
     <section id="deeper" className="ai-box"><small>Go deeper · Architect handbook</small>
       {[item[1],...({3:[4],5:[6],7:[9]}[n]||[])].map(i=><details key={i}><summary>{book[i-1].split('\n')[0].replace(/^\d+\. /,'')}</summary><Markdown md={body(book[i-1]).replace(/^- \[ \] /gm,'- ')} idPrefix={'extra'+i}/></details>)}
     </section>
