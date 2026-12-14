@@ -6,6 +6,7 @@ import { ChapterDeepButton } from '../FrameworksPanel.jsx';
 import { KIT_REFS } from '../data/kitRefs.js';
 import { kit, kitGroups } from '../data.js';
 import Llm140 from './Llm140.jsx';
+import { LearningPathsLink, PathwayHint } from './LearningPaths.jsx';
 
 const LKEY = 'learned-kit';
 const readL = () => { try { return JSON.parse(localStorage.getItem(LKEY) || '[]'); } catch { return []; } };
@@ -99,6 +100,7 @@ export function KitIndex() {
     <div className="wrap two"><KitSide /><main>
       <h1 className="page">Interview kit</h1>
       <p className="lead">Interview-day material beside the book: the FDE loop and answer frameworks, banking and retail case studies and role plays, your project stories, hands-on builds you can demo, question banks, 20 core .NET, cloud and architecture Q&A sets, and a study plan. Q&A pages have a Read and a Practice mode, a filter, and progress you can tick off.</p>
+      <LearningPathsLink>Choose a canonical topic page, then follow its practice links.</LearningPathsLink>
       <Link to={'/kit/' + PIC.id} className="pic-banner"><b>🖼 {PIC.title}</b><span>{PIC.summary}</span><em>Open the visual revision sheet ⟩</em></Link>
       {kitGroups.map(g => { const done = g.items.filter(k => learned.includes(k.id)).length; return <section key={g.name}>
         <h2 className="sec">{g.name} <small className="kq-c">{done}/{g.items.length} done</small></h2>
@@ -130,6 +132,7 @@ export function KitPage() {
       <div className="meta">{n >= 8 ? n + ' questions · ' : ''}{mins} min read
         <button type="button" className={'learn' + (isL ? ' on' : '')} aria-pressed={isL} onClick={() => toggle(k.id)}>{isL ? '✓ Done' : 'Mark as done'}</button></div>
       {k.summary && <p className="oneline" style={{ marginTop: 12 }}>{k.summary}</p>}
+      <PathwayHint href={'/kit/' + k.id} />
       <div className="kit-top">{deep && <ChapterDeepButton id={deep} />}<Refs id={k.id} /></div>
       {k.id === '17-llm-transformer-140-answers' ? <Llm140 k={k} /> : <KitBody k={k} />}
       <nav className="pager">

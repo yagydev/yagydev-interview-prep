@@ -3,6 +3,7 @@ import { Link, NavLink, useParams } from 'react-router-dom';
 import Markdown from '../Markdown.jsx';
 import { story } from '../data.js';
 import { ACTS, STORY_ARCH } from '../data/storyArch.js';
+import { LearningPathsLink, PathwayHint } from './LearningPaths.jsx';
 
 const KEY = 'story-read';
 const readSet = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
@@ -57,6 +58,8 @@ export function StoryIndex() {
         <div className="st-prog"><div className="pst-ring" style={{ '--p': done / chapters.length }}><b>{done}</b><small>/ {chapters.length}</small></div>
           <div><b>chapters read</b>{next && <Link className="ghost" to={'/story/' + next.id}>{done ? 'Continue' : 'Start'}: {next.num}. {next.title} →</Link>}</div></div>
       </header>
+
+      <LearningPathsLink>Use the story alongside a canonical topic page and interview practice.</LearningPathsLink>
 
       <div className="st-guides">{guides.map(c => <Link key={c.id} to={'/story/' + c.id}><span aria-hidden="true">{/interview/i.test(c.title) ? '🎤' : /recall/i.test(c.title) ? '🧠' : '🧭'}</span><b>{c.title}</b><small>{mins(c.md)} min</small></Link>)}</div>
 
@@ -147,6 +150,7 @@ export function StoryChapter() {
         </div>
         <button type="button" className={'learn' + (isR ? ' on' : '')} aria-pressed={isR} onClick={() => toggle(c.id)}>{isR ? '✓ Read' : 'Mark as read'}</button>
       </header>
+      <PathwayHint href={'/story/' + c.id} />
 
       {s ? <>
         <section className="st-brief">

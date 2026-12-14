@@ -58,6 +58,24 @@ h1.page{font-size:clamp(30px,4.6vw,46px);line-height:1.08;margin:0 0 8px;color:v
 .cards b{display:block;color:var(--y);font-size:18px;margin-bottom:4px}
 .cards span{color:var(--mute);font-size:14px}
 h2.sec{font-size:26px;margin:36px 0 12px}
+.learning-paths{max-width:1200px;margin:auto}
+.learning-route{margin:22px 0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.learning-route header h2{margin:0 0 4px;font-size:22px;color:var(--y)}
+.learning-route header p{margin:0 0 14px;color:var(--mute)}
+.learning-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px}
+.learning-steps article{background:#111;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.learning-steps article.canonical-step{border-color:var(--y)}
+.learning-steps small{display:block;color:var(--cy);font-size:12px;text-transform:uppercase;letter-spacing:.04em;font-weight:700;margin-bottom:8px}
+.learning-steps a{color:var(--ink);text-decoration:none;line-height:1.5}
+.learning-steps a:hover,.paths-link a:hover,.path-hint a:hover{color:var(--y);text-decoration:underline}
+.learning-steps .canonical-step>a{color:var(--y);font-weight:700}
+.learning-steps ul{padding-left:18px;margin:0;display:grid;gap:5px}
+.learning-note{margin:18px 0;color:var(--mute)}
+.paths-link{margin:12px 0 18px;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--y);border-radius:8px;background:var(--panel)}
+.paths-link a{color:var(--y);text-decoration:none;font-weight:650}
+.path-hint{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:14px 0;padding:11px 14px;background:#211c09;border:1px solid #665412;border-radius:10px}
+.path-hint div{display:grid;gap:3px}.path-hint b{color:var(--y)}.path-hint span{font-size:13px;color:var(--mute)}
+.path-hint a{color:var(--ink)}.path-hint .path-hint-go{font-weight:700;color:var(--y);text-decoration:none}
 
 /* markdown */
 .md{max-width:none}

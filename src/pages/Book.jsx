@@ -8,6 +8,7 @@ import { CHECK_ANS } from '../data/checkAnswers.js';
 import { HotChips, useHot, useMastered } from '../HotTopics.jsx';
 import { HOT } from '../data/hotTopics.js';
 import { book, bookGroups, POSTER, posterFile, useCase, slug } from '../data.js';
+import { LearningPathsLink, PathwayHint } from './LearningPaths.jsx';
 
 const KEY = 'learned-chapters';
 const readLearned = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
@@ -85,6 +86,7 @@ export function BookIndex() {
     <div className="wrap two"><BookSide /><main>
       <h1 className="page">The Complete Poster Book</h1>
       <p className="lead">Every topic in depth, one chapter per poster. Each chapter: in one line, concepts in depth, real example, architect's view, watch out, and interview answers.</p>
+      <LearningPathsLink />
       <section className="hot-index"><h2 className="sec">🔥 Most-asked AI Architect topics</h2><p className="lead">Tap a topic for an architect-level deep dive: a 1-minute answer, a decision framework, a whiteboard diagram, trade-offs, red flags and follow-up questions.</p><HotChips /></section>
       {bookGroups.map(g => <section key={g.name}><h2 className="sec">{g.name}</h2>
         <div className="cards">{g.ids.map(byId).map(c => <Link key={c.id} to={'/book/' + c.id}><b>{label(c)}</b><span>{c.summary || 'How the book is organised and how to read it.'}</span></Link>)}</div></section>)}
@@ -143,6 +145,7 @@ export function BookChapter() {
           <p className="ol-hook"><span aria-hidden="true">💡</span> <b>Remember:</b> {OVERVIEW[c.id].hook}</p>
         </>}
       </section>}
+      <PathwayHint href={'/book/' + c.id} />
       <ChapterDeepButton id={c.id} />
       {hs.length > 1 && <nav className="onpage" aria-label="On this page">{hs.map(h => <a key={h} href={'#' + slug(h)}>{h}</a>)}</nav>}
       <div className={'chapter' + (c.num ? ' has-poster' : '')}>

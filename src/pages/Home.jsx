@@ -10,7 +10,7 @@ export default function Home() {
         <div>
           <h1>Crack AI Architect and Solution Architect interviews</h1>
           <p>One place for everything: a 42-chapter book with its 42 cheat sheet posters, 47 system design patterns with diagrams and stories, one connected story to remember it all, and a plain-English glossary.</p>
-          <div className="cta"><Link to="/book">Read the book</Link><Link to="/trail" className="alt">Start the story trail</Link></div>
+          <div className="cta"><Link to="/paths">Choose a learning path</Link><Link to="/book" className="alt">Read the book</Link><Link to="/trail" className="alt">Start the story trail</Link></div>
         </div>
         <img src={IMG + 'overview.webp'} alt="Where the patterns sit in a typical system: users, CDN, load balancer, gateway, services, cache, database, queue and workers" />
       </div></section>

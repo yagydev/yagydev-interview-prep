@@ -10,6 +10,7 @@ import Posters from './pages/Posters.jsx';
 import MyProject from './pages/MyProject.jsx';
 import { KitIndex, KitPage } from './pages/Kit.jsx';
 import { SprintHome, SprintDay } from './pages/Sprint.jsx';
+import { LearningPathsPage } from './pages/LearningPaths.jsx';
 import FrameworksPanel, { PanelButton, EdgeTab } from './FrameworksPanel.jsx';
 import { HotDialog } from './HotTopics.jsx';
 
@@ -28,7 +29,7 @@ function TopBar() {
   const nav = useNavigate(); const loc = useLocation();
   const [q, setQ] = useState(new URLSearchParams(loc.search).get('q') || '');
   useEffect(() => { if (!loc.pathname.startsWith('/search')) setQ(''); }, [loc.pathname]);
-  const links = [['/sprint', '15-day plan'], ['/project', 'My project'], ['/book', 'Book'], ['/posters', 'Posters'], ['/kit', 'Interview kit'], ['/patterns', 'Patterns'], ['/trail', 'Story trail'], ['/story', 'KisaanMela story'], ['/glossary', 'Glossary']];
+  const links = [['/paths', 'Learning paths'], ['/sprint', '15-day plan'], ['/project', 'My project'], ['/book', 'Book'], ['/posters', 'Posters'], ['/kit', 'Interview kit'], ['/patterns', 'Patterns'], ['/trail', 'Story trail'], ['/story', 'KisaanMela story'], ['/glossary', 'Glossary']];
   return (
     <header className="top"><div className="in">
       <Link to="/" className="brand"><i />Interview Prep</Link>
@@ -50,6 +51,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/sprint" element={<SprintHome />} />
         <Route path="/sprint/:n" element={<SprintDay />} />
+        <Route path="/paths" element={<LearningPathsPage />} />
         <Route path="/project" element={<MyProject />} />
         <Route path="/project/:tab" element={<MyProject />} />
         <Route path="/book" element={<BookIndex />} />

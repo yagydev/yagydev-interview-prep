@@ -158,6 +158,10 @@ Sharding splits a dataset among nodes so storage and write throughput can grow b
 
 A good shard key spreads both data volume and request rate while keeping common transactions and queries local. I test candidate keys against real and worst-case distributions: high cardinality alone does not prevent a popular tenant or product from becoming hot. I also consider tenant isolation, growth, key changes and rebalancing cost, and establish a plan for exceptionally large tenants or keys.
 
+**Q. What is consistent hashing, and when would you use it?**
+
+Consistent hashing maps keys and shard nodes onto a logical ring, so adding or removing a node remaps only a portion of the keys instead of reshuffling nearly the entire dataset. Virtual nodes help balance uneven node capacity, but they do not remove hot keys or solve cross-shard queries. I would consider it for distributed caches or partitioned stores with changing node membership, then validate balance, rebalance behavior, replication and failure recovery against the actual platform; many managed databases hide this choice behind their own partitioning scheme.
+
 ### API & Service Design
 
 **Q. How do you design APIs in a system-design interview?**
