@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { DEEP } from './data/deep/index.js';
 import { book } from './data.js';
-import ChapterBody from './ChapterBody.jsx';
+import Markdown from './Markdown.jsx';
 
 const chapterOf = path => { const m = path.match(/^\/book\/([^/]+)/); return m && DEEP[m[1]] ? m[1] : null; };
 const TONES = ['t0', 't1', 't2', 't3', 't4', 't5'];
@@ -85,7 +85,7 @@ export default function DeepPanel() {
         <div className="rp-b">
           {tab === 'learn' && chap && <section className="rp-learn">
             <p className="rp-note">Chapter guide · concepts, examples, architecture decisions, pitfalls, and interview answers. Use the other tabs to compare implementation choices.</p>
-            <ChapterBody md={chapterMd} idPrefix={'deep-' + shown + '-'} />
+            <Markdown md={chapterMd} idPrefix={'deep-' + shown + '-'} />
           </section>}
           {tab === 'all' && <>
             {tags.length > 1 && <div className="rp-cats">
