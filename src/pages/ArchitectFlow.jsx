@@ -1,5 +1,6 @@
 import {useState} from 'react';
-import {Link} from 'react-router-dom';
+import {maps} from './architectMaps.js';
+import {Link,useLocation,useNavigate} from 'react-router-dom';
 import source from './architectFlows.txt?raw';
 import './architectFlow.css';
 
@@ -33,34 +34,77 @@ const parts=[
   ['model','LLM',3,'Generate a proposed answer. The model has no direct connection to the case database.','Model draft banata hai. Case database ka direct access model ko nahi milta.'],
   ['db','PostgreSQL',15,'After approval, Spring Boot commits the action and outbox row. A worker reconciles the receipt.','Approval ke baad Spring Boot action aur outbox saath save karta hai. Worker receipt verify karta hai.']
 ];
-function MapView({hi}){
-  const [pick,set]=useState(2);
-  const part=parts[pick];
+const overview={
+  title:['Banking assistant architecture','Banking assistant ka poora system'],
+  focus:4, edges:[[0,1],[1,2],[1,4],[4,6],[4,8],[6,9],[8,11]],
+  nodes:Object.fromEntries([0,1,4,6,8,9,11,2].map((slot,i)=>{
+    const [icon,label,lesson,en,hi]=parts[i];
+    return [slot,[icon,label,en,hi,lesson]];
+  }))
+};
+function Connector({from,to,active}){
+  const x=from%3, y=Math.floor(from/3), dx=to%3-x, dy=Math.floor(to/3)-y;
+  // Clip the line at both tile boundaries, in the same units as the grid.
+  const gap=Math.min(42/Math.abs(dx),34/Math.abs(dy));
+  const sx=100*x+50+dx*gap,sy=100*y+50+dy*gap;
+  const ex=100*x+50+dx*(100-gap),ey=100*y+50+dy*(100-gap);
+  const angle=Math.atan2(dy,dx)*180/Math.PI;
+  const color=active?'var(--y)':'#639faa';
+  return <g>
+    <line x1={sx} y1={sy} x2={ex} y2={ey} stroke={color} strokeWidth={active?2.5:1.6} vectorEffect="non-scaling-stroke"/>
+    <path transform={'translate('+ex+' '+ey+') rotate('+angle+')'} d="M0 0L-6 -4V4Z" fill={color}/>
+  </g>;
+}
+function MapView({n,hi,rows}){
+  const graph=n===1?overview:maps[n];
+  const [pick,set]=useState(graph.focus);
+  const ids=Object.keys(graph.nodes).map(Number);
+  const height=Math.floor(Math.max(...ids)/3)+1;
+  const node=id=>{
+    const item=graph.nodes[id];
+    if(typeof item!=='number')return item;
+    const [icon,name,tag,en,hindi]=rows[item-1];
+    return [icon,name,en,hindi,null,tag];
+  };
+  const active=node(pick);
+  const incoming=graph.edges.filter(([,b])=>b===pick).map(([a])=>a);
+  const outgoing=graph.edges.filter(([a])=>a===pick).map(([,b])=>b);
+  const related=(label,list)=>list.length>0&&<div className="af-related">
+    <b>{label}</b>{list.map(id=><button key={id} onClick={()=>set(id)}>{node(id)[1]}</button>)}
+  </div>;
   return <>
-    <h2>{hi?'Kaunsi service kisse judi hai?':'How the services connect'}</h2>
-    <p>{hi?'Har line ek connection hai. Kisi bhi service ko chuno.':'Each line is a connection. Select a service to see its role.'}</p>
-    <div className="af-map">
-      <svg viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M50 50H250M150 50V100H50V150M50 150V200H250V250M50 200V250M50 250V350M250 250V350" stroke="#5fabb7" fill="none" strokeWidth="2" vectorEffect="non-scaling-stroke"/>
-        <circle cx="50" cy="200" r="3" fill="#80ed99"/>
+    <h2>{graph.title[hi?1:0]}</h2>
+    <p>{hi?'Koi bhi box chuno. Peeli lines uske seedhe connections dikhati hain.':'Select a node to highlight its incoming and outgoing connections.'}</p>
+    <div className="af-map" style={{gridTemplateRows:'repeat('+height+', 100px)'}}>
+      <svg viewBox={'0 0 300 '+height*100} preserveAspectRatio="none" aria-hidden="true">
+        {graph.edges.map(([a,b])=><Connector key={a+'-'+b} from={a} to={b} active={a===pick||b===pick}/>)}
       </svg>
-      {parts.map(([icon,label],i)=><button key={label} aria-pressed={pick===i} onClick={()=>set(i)}><Icon name={icon}/>{label}</button>)}
-      <span>{hi?'Pehle RAG, phir model':'1 · Retrieve → 2 · Draft'}</span>
+      {ids.map(id=><button key={id} style={{gridArea:(Math.floor(id/3)+1)+' / '+(id%3+1)}} aria-pressed={pick===id} onClick={()=>set(id)}>
+        <Icon name={node(id)[0]}/>{node(id)[1]}
+      </button>)}
     </div>
-    <div className="af-info" aria-live="polite"><strong>{part[1]}</strong><p>{part[hi?4:3]}</p><Link to={'/ai-architect/'+part[2]+'#flow'}>{hi?'Lesson dekho':'Explore lesson'} {part[2]} →</Link></div>
+    <div className="af-info" aria-live="polite">
+      <strong>{active[1]}{active[5]?' · '+active[5]:''}</strong>
+      <p>{active[hi?3:2]}</p>
+      {related(hi?'Yahaan se':'From',incoming)}
+      {related(hi?'Aage':'To',outgoing)}
+      {active[4]&&<Link to={'/ai-architect/'+active[4]+'#map'}>{hi?'Lesson dekho':'Explore lesson'} {active[4]} →</Link>}
+    </div>
   </>
 }
 export default function ArchitectFlow({n,hi}){
-  const [step,move]=useState(0), [failure,fail]=useState(false),[map,show]=useState(false);
+  const [step,move]=useState(0), [failure,fail]=useState(false);
+  const map=useLocation().hash==='#map', navigate=useNavigate();
+  const show=on=>navigate({hash:on?'#map':'#flow'},{replace:true});
   const {title,rows,point,alternate}=flows[n-1];
   const i=hi?1:0, current=rows[step];
   function select(k){move(k);fail(false)}
   return <section id="flow" className="af" aria-label="Architecture diagram">
-    <div className="af-switch">
+    <div id="map" className="af-switch">
       <button aria-pressed={!map} onClick={()=>show(false)}>{hi?'Step by step':'Lesson flow'}</button>
       <button aria-pressed={map} onClick={()=>show(true)}>{hi?'Poora system':'System map'}</button>
     </div>
-    {map?<MapView hi={hi}/>:<>
+    {map?<MapView key={n} hi={hi} rows={rows} n={n}/>:<>
       <h2>{title[i]}</h2>
       <p>{hi?'Step chuno ya Neeche diye gaye buttons se aage badho.':'Select a step or follow the arrows with Next.'}</p>
       <div className="af-path">

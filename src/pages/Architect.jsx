@@ -2,7 +2,7 @@ import ArchitectFlow from './ArchitectFlow.jsx';
 import decisionText from './architectDecisions.txt?raw';
 import ArchitectStory, {Language,hinglishPractice,checklist} from './ArchitectStory.jsx';
 import {useState} from 'react';
-import {Link, Navigate, useParams, useNavigate} from 'react-router-dom';
+import {Link, Navigate, useParams, useNavigate, useLocation} from 'react-router-dom';
 import Markdown from '../Markdown.jsx';
 import {kit} from '../data.js';
 import notes from './architectNotes.js';
@@ -93,6 +93,7 @@ function Lesson({n,done,save}){
   const hi=!!language.hinglish;
   const set=value=>remember('hinglish',value);
   const item=cases[n-1],raw=guide[n-1];
+  const suffix=useLocation().hash==='#map'?'#map':'';
   const md=body(raw).split('\n### LLM\n')[0].replace(/^- \[ \] .+$/gm,'');
   return <article>
     <small>AI Architect &nbsp; / &nbsp; Lesson {n} of 17</small>
@@ -100,7 +101,7 @@ function Lesson({n,done,save}){
     <Language hi={hi} set={set}/>
     {error&&<p>Language preference could not be saved.</p>}
     <p className="arc-caption">{hi?'Flow, kahaani, explanations, practice answers, exercises aur checklist Hinglish mein hain. Original notes aur technical labels English mein hain.':'Switch the flow, story, explanations, practice answers, exercises and checklist to Hinglish. The reference material and technical labels stay in English.'}</p>
-    <div className="ai-links"><a href="#flow">Diagram</a><a href="#story">{hi?'Kahaani':'Story'}</a><a href="#explain">Study notes</a><a href="#exercise">Exercise</a><a href="#deeper">Go deeper</a><Link to="/ai-architect/14#exercise">40 questions</Link></div>
+    <div className="ai-links"><Link to="#flow">Diagram</Link><Link to="#map">{hi?'Poora system':'System map'}</Link><a href="#story">{hi?'Kahaani':'Story'}</a><a href="#explain">Study notes</a><a href="#exercise">Exercise</a><a href="#deeper">Go deeper</a><Link to="/ai-architect/14#exercise">40 questions</Link></div>
     <ArchitectFlow n={n} hi={hi}/>
     <div id="story"><ArchitectStory n={n} hi={hi} raw={raw}/></div>
     <div id="explain"><p className="ai-focus">{hi?decisionsHi[n-1][2]:item[2]}</p>
@@ -113,13 +114,14 @@ function Lesson({n,done,save}){
     <section id="deeper" className="ai-box"><small>Go deeper · Architect handbook</small>
       {[item[1],...({3:[4],5:[6],7:[9]}[n]||[])].map(i=><details key={i}><summary>{book[i-1].split('\n')[0].replace(/^\d+\. /,'')}</summary><Markdown md={body(book[i-1]).replace(/^- \[ \] /gm,'- ')} idPrefix={'extra'+i}/></details>)}
     </section>
-    <div className="ai-footer">{n>1&&<Link to={url(n-1)}>← Previous</Link>}
+    <div className="ai-footer">{n>1&&<Link to={url(n-1)+suffix}>← Previous</Link>}
     <button aria-pressed={!!done[n]} onClick={()=>save(n,!done[n])}>{done[n]?'✓ Completed · Undo':'Mark complete'}</button>
-    {n<17?<Link to={url(n+1)}>Next lesson →</Link>:<Link to={url(1)}>Back to start</Link>}</div>
+    {n<17?<Link to={url(n+1)+suffix}>Next lesson →</Link>:<Link to={url(1)}>Back to start</Link>}</div>
   </article>
 }
 export default function Architect(){
   const {lesson}=useParams(), navigate=useNavigate();
+  const suffix=useLocation().hash==='#map'?'#map':'';
   const [done,save,error]=useRecord('lessons');
   const count=cases.filter((_,i)=>done[i+1]).length;
   const n=lesson===undefined?(count===17?1:cases.findIndex((_,i)=>!done[i+1])+1):Number(lesson);
@@ -129,8 +131,8 @@ export default function Architect(){
     <strong>AI Architect</strong><span>{count} / 17 complete</span>
     <progress max="17" value={count} aria-label="Course completion"/>
     {error&&<p>Progress could not be saved to browser storage.</p>}
-    <nav aria-label="AI Architect lessons">{cases.map(([title],i)=><Link key={title} aria-current={n===i+1?'page':undefined} to={url(i+1)}><b>{done[i+1]?'✓':String(i+1).padStart(2,'0')}</b>{title}</Link>)}</nav>
-    <select value={n} aria-label="Choose a lesson" onChange={e=>navigate(url(e.target.value))}>{cases.map(([t],i)=><option key={t} value={i+1}>{i+1}. {t}{done[i+1]?' ✓':''}</option>)}</select>
+    <nav aria-label="AI Architect lessons">{cases.map(([title],i)=><Link key={title} aria-current={n===i+1?'page':undefined} to={url(i+1)+suffix}><b>{done[i+1]?'✓':String(i+1).padStart(2,'0')}</b>{title}</Link>)}</nav>
+    <select value={n} aria-label="Choose a lesson" onChange={e=>navigate(url(e.target.value)+suffix)}>{cases.map(([t],i)=><option key={t} value={i+1}>{i+1}. {t}{done[i+1]?' ✓':''}</option>)}</select>
     <Link to="/kit/54-ai-architect-study-guide">Full guide ↗</Link> · <Link to="/kit/52-ai-architect-complete-preparation">Handbook ↗</Link>
   </aside><Lesson key={n} n={n} done={done} save={save}/></main>
 }
