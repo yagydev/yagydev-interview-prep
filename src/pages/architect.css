@@ -1,0 +1,26 @@
+.ai-course{display:grid;grid-template-columns:260px minmax(0,800px);gap:clamp(28px,5vw,80px);max-width:1220px;padding:36px var(--gutter) 110px;margin:auto;align-items:start}
+.ai-course aside{position:sticky;top:84px;max-height:calc(100dvh - 100px);overflow:auto;font-size:14px;padding-right:10px}
+.ai-course aside strong{font-size:19px}.ai-course aside span{float:right;color:var(--mute);line-height:30px}
+.ai-course progress,.ai-course input[type=range]{width:100%;display:block;margin:10px 0 16px;accent-color:var(--y)}
+.ai-course progress{height:6px}.ai-course nav{margin-bottom:12px}
+.ai-course nav a{display:flex;gap:12px;padding:7px 10px;border-radius:7px;color:var(--ink);text-decoration:none}
+.ai-course nav b{color:var(--mute);font-variant-numeric:tabular-nums}
+.ai-course nav a:hover,.ai-course button:hover{background:var(--panel2)}
+.ai-course nav a[aria-current],.ai-course nav a[aria-current] b{background:#322d13;color:var(--y)}
+.ai-course h1{font-size:clamp(30px,4vw,50px);line-height:1.09;letter-spacing:-.035em;margin:10px 0 20px}
+.ai-course small{color:var(--y);text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:800}
+.ai-links,.ai-footer{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;font-weight:600}
+.ai-focus{border-left:3px solid var(--cy);padding:10px 18px;background:#101d20;font-size:19px;margin:24px 0}
+.ai-course .md h4,.ai-course .md h5{font-size:21px;line-height:1.3;margin:28px 0 10px;color:var(--ink)}
+.ai-course .md h5{font-size:18px;color:var(--cy)}
+.ai-course pre{overflow:auto;white-space:pre}.ai-course article{overflow-wrap:anywhere}
+.ai-box{margin:26px 0;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px);background:var(--panel)}
+.ai-box h2{font-size:22px;line-height:1.35;margin:8px 0 18px}
+.ai-course button,.ai-course select{color:var(--ink);background:var(--bg);border:1px solid #514e45;border-radius:9px;padding:10px 14px;cursor:pointer;font:inherit;max-width:100%}
+.ai-course aside select{display:none}.ai-course .ai-choice{display:flex;gap:14px;text-align:left;width:100%;margin:8px 0}
+.ai-choice b,.ai-box label b{color:var(--cy)}.ai-course button[aria-pressed=true]{border-color:var(--y);color:var(--y)}
+.ai-result{padding:15px;background:#24231c;border-radius:10px}.ai-box label{display:block;margin:10px 0;cursor:pointer}.ai-box input{accent-color:var(--y)}
+.ai-box output{font-weight:800;font-size:25px;color:var(--gr)}
+.ai-box details{border-top:1px solid var(--line);padding:14px 0;margin-top:10px}
+.ai-box summary{cursor:pointer;color:var(--cy);font-weight:700}.ai-footer{justify-content:space-between}
+@media(max-width:850px){.ai-course{display:block;padding-top:18px}.ai-course aside{position:static;max-height:none;margin-bottom:25px;padding:0}.ai-course nav{display:none}.ai-course aside select{display:block;width:100%;margin:10px 0}.ai-links{font-size:14px}.ai-course .md pre{max-width:100%}}

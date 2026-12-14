@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Routes, Route, NavLink, Link, useLocation, useNavigate } from 'react-router-dom';
+import Architect from './pages/Architect.jsx';
 import Home from './pages/Home.jsx';
 import { BookIndex, BookChapter } from './pages/Book.jsx';
 import { StoryIndex, StoryChapter } from './pages/Story.jsx';
@@ -29,7 +30,7 @@ function TopBar() {
   const nav = useNavigate(); const loc = useLocation();
   const [q, setQ] = useState(new URLSearchParams(loc.search).get('q') || '');
   useEffect(() => { if (!loc.pathname.startsWith('/search')) setQ(''); }, [loc.pathname]);
-  const links = [['/paths', 'Learning paths'], ['/sprint', '15-day plan'], ['/project', 'My project'], ['/book', 'Book'], ['/posters', 'Posters'], ['/kit', 'Interview kit'], ['/patterns', 'Patterns'], ['/trail', 'Story trail'], ['/story', 'KisaanMela story'], ['/glossary', 'Glossary']];
+  const links = [['/ai-architect', 'AI Architect'], ['/paths', 'Learning paths'], ['/sprint', '15-day plan'], ['/project', 'My project'], ['/book', 'Book'], ['/posters', 'Posters'], ['/kit', 'Interview kit'], ['/patterns', 'Patterns'], ['/trail', 'Story trail'], ['/story', 'KisaanMela story'], ['/glossary', 'Glossary']];
   return (
     <header className="top"><div className="in">
       <Link to="/" className="brand"><i />Interview Prep</Link>
@@ -48,6 +49,7 @@ export default function App() {
       <ScrollManager />
       <TopBar />
       <Routes>
+        <Route path="/ai-architect/:lesson?" element={<Architect />} />
         <Route path="/" element={<Home />} />
         <Route path="/sprint" element={<SprintHome />} />
         <Route path="/sprint/:n" element={<SprintDay />} />

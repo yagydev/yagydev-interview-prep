@@ -1,0 +1,116 @@
+import {useState} from 'react';
+import {Link, Navigate, useParams, useNavigate} from 'react-router-dom';
+import Markdown from '../Markdown.jsx';
+import {kit} from '../data.js';
+import notes from './architectNotes.js';
+import cases from './architectCases.js';
+import './architect.css';
+
+const chapters = id => kit.find(k=>k.id===id).md.split(/^#{2,3} (?=\d+\. )/m).slice(1);
+const guide=chapters('54-ai-architect-study-guide');
+const book=chapters('52-ai-architect-complete-preparation');
+const prompts=guide[13].split(/^\*\*Q\d+\. /m).slice(1).map(block=>{
+  const [question,answer]=block.split('**\n');
+  return [question,answer.split(/\n### |\n---/)[0].trim()];
+});
+const groups=['LLM','RAG','Agents','System design','Security','Operations','Leadership'];
+const groupOf=i=>groups[[6,12,18,24,29,34,40].findIndex(end=>i<end)];
+const body=s=>s.slice(s.indexOf('\n')+1).replace(/\n---\s*$/,'').trim();
+const url=n=>'/ai-architect/'+n;
+function useRecord(name){
+  const key='architect-v1-'+name;
+  const [state,set]=useState(()=>{try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}});
+  const [error,warn]=useState(false);
+  function save(k,v){
+    const next={...state,[k]:v};
+    set(next);
+    try{localStorage.setItem(key,JSON.stringify(next))}catch{warn(true)}
+  }
+  return [state,save,error];
+}
+function Decision({n,item}){
+  const [choice,choose]=useState(null);
+  const options=[0,1,2].map(i=>(i+n)%3);
+  return <section className="ai-box">
+    <small>Decision exercise</small><h2>{item[2]}</h2>
+    {options.map((i,j)=><button className="ai-choice" key={i} aria-pressed={choice===i} onClick={()=>choose(i)}><b>{'ABC'[j]}</b>{item[3+2*i]}</button>)}
+    <div aria-live="polite">{choice!==null&&<p className="ai-result"><strong>{choice===0?'Best fit. ':'Consider the trade-off. '}</strong>{item[4+2*choice]}</p>}</div>
+  </section>
+}
+const labs={
+  3:['Estimate KV cache memory',['Tokens per sequence',4096,1024,32768,1024],['Concurrent sequences',16,1,64,1],
+    (x,y)=>[(x*y/8192).toFixed(2)+' GiB','Two tensors × 32 layers × 8 KV heads × 128 values × 2 bytes × tokens × sequences. Double either slider to double cache memory. Add model weights and runtime overhead separately.']],
+  5:['Combine search rankings',['Keyword rank of A',1,1,50,1],['Vector rank of A',5,1,50,1],
+    (x,y)=>{const a=1/(60+x)+1/(60+y),b=2/70;return [Math.abs(a-b)<1e-9?'Tie':a>b?'Passage A leads':'Passage B leads','A scores '+a.toFixed(5)+' using 1/(60 + rank) per list. B ranks tenth in both lists and scores '+b.toFixed(5)+'. Smaller rank numbers are better. Check the winning passage for applicability before citing it.']}],
+  9:['Separate retrieval from generation',['Queries with evidence out of 100',80,1,100,1],['Supported answers given evidence (%)',90,0,100,1],
+    (x,y)=>[(x*y/100).toFixed(1)+'% supported overall','Assume all 100 queries are answerable and missing evidence yields no supported answers. Retrieval misses '+(100-x)+' queries. Generation loses another '+(x*(100-y)/100).toFixed(1)+' on average. Improve the larger source of loss first.']],
+  10:['Estimate inference spend',['Tasks per day',10000,1000,100000,1000],['Average calls per task',1,1,5,0.25],
+    (x,y)=>['$'+(x*y*30*0.0064).toLocaleString('en-US',{maximumFractionDigits:2})+' / month','Assume 30 days, 2,000 input and 300 output tokens per call at illustrative rates of $2 and $8 per million respectively. Each call costs $0.0064. Infrastructure and review time are extra.']]
+};
+function Lab({spec}){
+  const [title,a,b,compute]=spec;
+  const [values,change]=useState([a[1],b[1]]);
+  const [result,note]=compute(...values);
+  return <section className="ai-box"><small>Try the numbers</small><h2>{title}</h2>
+    {[a,b].map(([label,,min,max,step],i)=><label key={label}>{label} <b>{values[i].toLocaleString('en-US')}</b>
+    <input type="range" min={min} max={max} step={step} value={values[i]} onChange={e=>change(values.map((v,j)=>j===i?+e.target.value:v))}/></label>)}
+    <output>{result}</output><p>{note}</p><button onClick={()=>change([a[1],b[1]])}>Reset values</button></section>
+}
+function Practice(){
+  const [topic,filter]=useState('All');
+  const [known,save,error]=useRecord('practice');
+  return <section className="ai-box"><small>Rehearse aloud · {prompts.filter((_,i)=>known[i]).length} of 40 confident</small>
+    <h2>Explain your decision before revealing the answer</h2>
+    <select aria-label="Practice topic" value={topic} onChange={e=>filter(e.target.value)}>{['All',...groups,'Needs practice'].map(t=><option key={t}>{t}</option>)}</select>
+    {error&&<p>Browser storage unavailable. Changes last for this session only.</p>}
+    {topic==='Needs practice'&&prompts.every((_,i)=>known[i])&&<p>You marked all 40 questions confident.</p>}
+    {prompts.map(([q,a],i)=>(topic==='All'||topic===groupOf(i)||(topic==='Needs practice'&&!known[i]))&&<details key={i}>
+      <summary>{known[i]?'✓ ':''}{i+1}. {q}</summary><Markdown md={a}/><button aria-pressed={!!known[i]} onClick={()=>save(i,!known[i])}>{known[i]?'Review again':'Mark confident'}</button>
+    </details>)}</section>
+}
+function Checklist({md}){
+  const [checks,save,error]=useRecord('checklist');
+  const items=md.match(/^- \[ \] .+$/gm)||[];
+  return <section className="ai-box"><small>Readiness · {items.filter(x=>checks[x]).length} of {items.length}</small>
+    <h2>What can you demonstrate?</h2>
+    {items.map(x=><label key={x}><input type="checkbox" checked={!!checks[x]} onChange={e=>save(x,e.target.checked)}/> {x.slice(6)}</label>)}
+    {error&&<p>Changes could not be saved on this device.</p>}</section>
+}
+function Lesson({n,done,save}){
+  const item=cases[n-1],raw=guide[n-1];
+  const md=body(raw).split('\n### LLM\n')[0].replace(/^- \[ \] .+$/gm,'');
+  return <article>
+    <small>AI Architect &nbsp; / &nbsp; Lesson {n} of 17</small>
+    <h1>{raw.split('\n')[0].replace(/^\d+\. /,'')}</h1>
+    <div className="ai-links"><a href="#explain">Study notes</a><a href="#exercise">Exercise</a><a href="#deeper">Go deeper</a><Link to="/ai-architect/14#exercise">40 questions</Link></div>
+    <div id="explain"><p className="ai-focus">{item[2]}</p>
+    <section className="ai-box"><small>Concepts · Open to explore</small>
+      {notes[n-1].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+    </section>
+    {n===17&&<Checklist md={raw}/>}
+    <Markdown md={md}/></div>
+    <div id="exercise">{n===14&&<Practice/>}<Decision n={n} item={item}/>{labs[n]&&<Lab spec={labs[n]}/>}</div>
+    <section id="deeper" className="ai-box"><small>Go deeper · Architect handbook</small>
+      {[item[1],...({3:[4],5:[6],7:[9]}[n]||[])].map(i=><details key={i}><summary>{book[i-1].split('\n')[0].replace(/^\d+\. /,'')}</summary><Markdown md={body(book[i-1]).replace(/^- \[ \] /gm,'- ')} idPrefix={'extra'+i}/></details>)}
+    </section>
+    <div className="ai-footer">{n>1&&<Link to={url(n-1)}>← Previous</Link>}
+    <button aria-pressed={!!done[n]} onClick={()=>save(n,!done[n])}>{done[n]?'✓ Completed · Undo':'Mark complete'}</button>
+    {n<17?<Link to={url(n+1)}>Next lesson →</Link>:<Link to={url(1)}>Back to start</Link>}</div>
+  </article>
+}
+export default function Architect(){
+  const {lesson}=useParams(), navigate=useNavigate();
+  const [done,save,error]=useRecord('lessons');
+  const count=cases.filter((_,i)=>done[i+1]).length;
+  const n=lesson===undefined?(count===17?1:cases.findIndex((_,i)=>!done[i+1])+1):Number(lesson);
+  if(!cases[n-1])return <Navigate to={url(1)} replace/>;
+  if(!lesson)return <Navigate to={url(n)} replace/>;
+  return <main className="ai-course"><aside>
+    <strong>AI Architect</strong><span>{count} / 17 complete</span>
+    <progress max="17" value={count} aria-label="Course completion"/>
+    {error&&<p>Progress could not be saved to browser storage.</p>}
+    <nav aria-label="AI Architect lessons">{cases.map(([title],i)=><Link key={title} aria-current={n===i+1?'page':undefined} to={url(i+1)}><b>{done[i+1]?'✓':String(i+1).padStart(2,'0')}</b>{title}</Link>)}</nav>
+    <select value={n} aria-label="Choose a lesson" onChange={e=>navigate(url(e.target.value))}>{cases.map(([t],i)=><option key={t} value={i+1}>{i+1}. {t}{done[i+1]?' ✓':''}</option>)}</select>
+    <Link to="/kit/54-ai-architect-study-guide">Full guide ↗</Link> · <Link to="/kit/52-ai-architect-complete-preparation">Handbook ↗</Link>
+  </aside><Lesson key={n} n={n} done={done} save={save}/></main>
+}
