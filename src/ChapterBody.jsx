@@ -123,7 +123,7 @@ function layout(cards) {
   return out;
 }
 
-function Section({ s }) {
+function Section({ s, idPrefix = '' }) {
   const [all, setAll] = useState(false);
   const qas = s.items.filter(x => x.t === 'qa').length;
   // group consecutive cards into a grid
@@ -135,7 +135,7 @@ function Section({ s }) {
   }
   const k = kind(s.head);
   return (
-    <section className={'csec ' + k} id={s.head ? slug(s.head) : undefined}>
+    <section className={'csec ' + k} id={s.head ? `${idPrefix}${slug(s.head)}` : undefined}>
       {s.head && <div className="csec-h"><h3>{s.head}</h3>{qas > 0 && <button type="button" className="ghost" onClick={() => setAll(v => !v)}>{all ? 'Hide answers' : 'Show all answers'}</button>}</div>}
       {groups.map((g, i) =>
         g.t === 'grid' ? <div className="cgrid" key={i}>{layout(g.cards).map((c, j) => <Card key={j} {...c} />)}</div>
@@ -147,7 +147,7 @@ function Section({ s }) {
 
 export const heads = md => [...md.matchAll(/^### (.+)$/gm)].map(m => m[1].trim());
 
-export default function ChapterBody({ md }) {
+export default function ChapterBody({ md, idPrefix = '' }) {
   const sections = parse(md);
-  return <div className="cbody">{sections.map((s, i) => (s.head || s.items.length) ? <Section key={i} s={s} /> : null)}</div>;
+  return <div className="cbody">{sections.map((s, i) => (s.head || s.items.length) ? <Section key={i} s={s} idPrefix={idPrefix} /> : null)}</div>;
 }

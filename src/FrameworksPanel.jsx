@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { DEEP } from './data/deep/index.js';
 import { book } from './data.js';
+import ChapterBody from './ChapterBody.jsx';
 
 const chapterOf = path => { const m = path.match(/^\/book\/([^/]+)/); return m && DEEP[m[1]] ? m[1] : null; };
 const TONES = ['t0', 't1', 't2', 't3', 't4', 't5'];
@@ -48,10 +49,10 @@ export default function DeepPanel() {
   const [shown, setShown] = useState(key);           // keep content during the close animation
   useEffect(() => { if (key) setShown(key); }, [key]);
   const d = DEEP[shown]; const isOpen = !!key;
-  const [tab, setTab] = useState('all'); const [cat, setCat] = useState(''); const [openId, setOpenId] = useState(null);
+  const [tab, setTab] = useState('learn'); const [cat, setCat] = useState(''); const [openId, setOpenId] = useState(null);
   const closeRef = useRef(null);
 
-  useEffect(() => { setTab('all'); setCat(''); setOpenId(null); }, [shown]);
+  useEffect(() => { setTab(book.some(c => c.id === shown) ? 'learn' : 'all'); setCat(''); setOpenId(null); }, [shown]);
   useEffect(() => { if (item) { setTab('all'); setCat(''); setOpenId(item); } }, [item, shown]);
   useEffect(() => {
     if (!isOpen) return;
@@ -69,7 +70,8 @@ export default function DeepPanel() {
   const list = d.items.filter(f => !cat || String(f.tag).split(' · ').includes(cat));
   const vs = Array.isArray(d.vs) ? d.vs : [d.vs];
   const chap = book.find(c => c.id === shown);
-  const tabs = [['all', 'Options (' + d.items.length + ')'], ['pick', 'Pick by need'], ['vs', 'Compare'], ['prod', 'Production']];
+  const chapterMd = chap?.md.replace(/^\*\*In one line:\*\*[^\n]*\n*/, '');
+  const tabs = [...(chap ? [['learn', 'Learn']] : []), ['all', 'Options (' + d.items.length + ')'], ['pick', 'Pick by need'], ['vs', 'Compare'], ['prod', 'Production']];
 
   return (
     <>
@@ -81,6 +83,10 @@ export default function DeepPanel() {
         </header>
         <div className="rp-tabs" role="tablist">{tabs.map(([k, t]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{t}</button>)}</div>
         <div className="rp-b">
+          {tab === 'learn' && chap && <section className="rp-learn">
+            <p className="rp-note">Chapter guide · concepts, examples, architecture decisions, pitfalls, and interview answers. Use the other tabs to compare implementation choices.</p>
+            <ChapterBody md={chapterMd} idPrefix={'deep-' + shown + '-'} />
+          </section>}
           {tab === 'all' && <>
             {tags.length > 1 && <div className="rp-cats">
               <button className={!cat ? 'on' : ''} onClick={() => setCat('')}>All</button>
@@ -123,5 +129,5 @@ export function EdgeTab() {
 export function ChapterDeepButton({ id }) {
   const [, , set] = usePanel(); const d = DEEP[id];
   if (!d) return null;
-  return <button type="button" className="deep-btn" onClick={() => set(id)}><b>Deep dive ⟩</b><span>{d.title} · {d.items.length} options, picker, comparison, production</span></button>;
+  return <button type="button" className="deep-btn" onClick={() => set(id)}><b>Deep dive ⟩</b><span>Learn the chapter concepts, then explore {d.items.length} options, comparisons, and production guidance · {d.title}</span></button>;
 }
