@@ -30,10 +30,12 @@ export const mcBest = Object.assign({}, ...Object.values(bestRaw));
 const ibRaw = import.meta.glob('./data/interview-bank/*.json', { eager: true, import: 'default' });
 const ibExtraRaw = import.meta.glob('./data/interview-extra/*.json', { eager: true, import: 'default' });
 const ibExtra = Object.assign({}, ...Object.values(ibExtraRaw));
+const ibHiRaw = import.meta.glob('./data/interview-hi/*.json', { eager: true, import: 'default' });
+const ibHi = Object.assign({}, ...Object.values(ibHiRaw));
 export const ibModules = Object.entries(ibRaw).sort(([a], [b]) => a.localeCompare(b)).flatMap(([, v]) => v).map((m, i) => {
-  let k = 0;
-  const sections = m.sections.map(s => ({ ...s, rows: s.rows.map(r => { const x = (ibExtra[m.id] || [])[k++]; const row = [...r]; row.x = x && x.length === 3 ? x : null; return row; }) }));
-  return { ...m, sections, num: String(i + 1).padStart(2, '0') };
+  let k = 0; const h = ibHi[m.id];
+  const sections = m.sections.map((s, si) => ({ ...s, hh: h && h.s[si], rows: s.rows.map(r => { const j = k++; const x = (ibExtra[m.id] || [])[j]; const row = [...r]; row.x = x && x.length === 3 ? x : null; row.hi = h && h.r[j]; const hx = h && h.x[j]; row.hx = hx && hx.length === 3 ? hx : null; return row; }) }));
+  return { ...m, sections, hi: h ? { t: h.t, b: h.b } : null, num: String(i + 1).padStart(2, '0') };
 });
 const flowRaw = import.meta.glob('./data/masterclass-flows/*.json', { eager: true, import: 'default' });
 export const mcFlows = Object.assign({}, ...Object.values(flowRaw));
@@ -59,7 +61,7 @@ function sections(md) {
   return out;
 }
 export const index = [
-  ...ibModules.map(m => ({ kind: 'Masterclass', title: 'Interview bank ' + m.num + ' · ' + m.title, href: '/masterclass/interview/' + m.id, text: [m.blurb, ...m.sections.flatMap(x => x.rows.map(r => r[0] + ' ' + r[1] + ' ' + (r.x ? r.x.join(' ') : '')))].join(' ') })),
+  ...ibModules.map(m => ({ kind: 'Masterclass', title: 'Interview bank ' + m.num + ' · ' + m.title, href: '/masterclass/interview/' + m.id, text: [m.blurb, m.hi ? m.hi.t + ' ' + m.hi.b : '', ...m.sections.flatMap(x => x.rows.map(r => r[0] + ' ' + r[1] + ' ' + (r.x ? r.x.join(' ') : '') + ' ' + (r.hi ? r.hi.join(' ') : '') + ' ' + (r.hx ? r.hx.join(' ') : '')))].join(' ') })),
   ...book.flatMap(c => sections(c.md).map(s => ({ kind: 'Book', title: (c.num ? c.num + ' · ' : '') + c.title + (s.head ? ' › ' + s.head : ''), href: '/book/' + c.id + (s.head ? '#' + slug(s.head) : ''), text: s.text }))),
   ...story.flatMap(c => sections(c.md).map(s => ({ kind: 'Story', title: (c.num ? 'Chapter ' + c.num + ' · ' : '') + c.title + (s.head ? ' › ' + s.head : ''), href: '/story/' + c.id + (s.head ? '#' + slug(s.head) : ''), text: s.text }))),
   ...kit.flatMap(c => sections(c.md).map(s => ({ kind: 'Kit', title: c.title + (s.head ? ' › ' + s.head : ''), href: '/kit/' + c.id + (s.head ? '#' + slug(s.head) : ''), text: s.text }))),

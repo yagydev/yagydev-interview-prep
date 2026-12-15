@@ -44,41 +44,82 @@ function Sampling() {
 }
 const CALC = { m01: <Sampling />, m05: <Capacity />, m11: <KvCache /> };
 
-function Side({ id }) {
-  return <nav className="ib-side" aria-label="Interview modules"><Link to="/masterclass/interview" className="ib-all">All 11 modules</Link>
-    {ibModules.map(m => <Link key={m.id} to={'/masterclass/interview/' + m.id} className={m.id === id ? 'on' : ''} aria-current={m.id === id ? 'page' : undefined}><b>{m.num}</b>{m.title}</Link>)}</nav>;
+const LB = {
+  en: { all: 'All 11 modules', crumb: 'Interview bank', filter: 'Filter questions in this module', arch: 'Solution architect answer', story: 'Story', use: 'Use case', nf: 'Module not found', back: 'Back to the interview bank', idxT: 'GenAI and agentic AI architect interview bank', mc: 'Masterclass' },
+  hi: { all: 'Saare 11 modules', crumb: 'Interview bank', filter: 'Is module ke sawal filter kijiye', arch: 'Solution architect ka jawab', story: 'Kahani', use: 'Use case', nf: 'Module nahi mila', back: 'Interview bank par wapas', idxT: 'GenAI aur agentic AI architect interview bank', mc: 'Masterclass' }
+};
+function useLang() {
+  const [lang, set] = useState(() => { try { return localStorage.getItem('mc-lang') || 'en'; } catch { return 'en'; } });
+  const setLang = l => { set(l); try { localStorage.setItem('mc-lang', l); } catch {} };
+  return [lang, setLang];
+}
+function Toggle({ lang, setLang }) {
+  return <div className="langtog" role="group" aria-label="Language">
+    <button className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')} aria-pressed={lang === 'en'}>English</button>
+    <button className={lang === 'hi' ? 'on' : ''} onClick={() => setLang('hi')} aria-pressed={lang === 'hi'}>Hinglish</button>
+  </div>;
+}
+const mt = (m, lang) => (lang === 'hi' && m.hi ? m.hi.t : m.title);
+const mb = (m, lang) => (lang === 'hi' && m.hi ? m.hi.b : m.blurb);
+// tables and code fences stay from the English answer, so the Hinglish prose is followed by the same reference blocks
+function refBlocks(en) {
+  const lines = en.split('\n'), out = []; let i = 0;
+  while (i < lines.length) {
+    if (lines[i].startsWith('```')) { let j = i + 1; while (j < lines.length && !lines[j].startsWith('```')) j++; out.push(lines.slice(i, j + 1).join('\n')); i = j + 1; }
+    else if (lines[i].startsWith('|')) { let j = i; while (j < lines.length && lines[j].startsWith('|')) j++; out.push(lines.slice(i, j).join('\n')); i = j; }
+    else i++;
+  }
+  return out.join('\n\n');
+}
+function Side({ id, lang }) {
+  return <nav className="ib-side" aria-label="Interview modules"><Link to="/masterclass/interview" className="ib-all">{LB[lang].all}</Link>
+    {ibModules.map(m => <Link key={m.id} to={'/masterclass/interview/' + m.id} className={m.id === id ? 'on' : ''} aria-current={m.id === id ? 'page' : undefined}><b>{m.num}</b>{mt(m, lang)}</Link>)}</nav>;
 }
 export function InterviewIndex() {
+  const [lang, setLang] = useLang(); const L = LB[lang];
   const total = ibModules.reduce((a, m) => a + m.sections.reduce((b, s) => b + s.rows.filter(r => !/^Not available/.test(r[1])).length, 0), 0);
-  return <div className="ib-layout"><Side /><main>
-    <div className="crumb"><Link to="/masterclass">Masterclass</Link> › Interview bank</div>
-    <h1 className="page">GenAI and agentic AI architect interview bank</h1>
-    <p className="lead">{ibModules.length} modules and {total} questions with answers, taken from real interview rounds for Senior AI Engineer, GenAI Solution Architect and Principal AI Architect roles. Each answer has the short version, then a solution architect answer, a short story and a use case, so you can say the trade-off aloud and back it with an example.</p>
-    <p className="ib-note">Questions that ask about your own projects are answered as an approach to follow, not as experience you must claim. Two questions in the RAG bank were unreadable in the source and are marked unavailable instead of invented.</p>
-    {ibModules.map(m => <article key={m.id} className="track-card"><Link to={'/masterclass/interview/' + m.id}><strong>{m.num} · {m.title} →</strong><span>{m.blurb}</span></Link></article>)}
+  return <div className="ib-layout"><Side lang={lang} /><main>
+    <div className="crumb"><Link to="/masterclass">{L.mc}</Link> › {L.crumb}</div>
+    <h1 className="page">{L.idxT}</h1>
+    <Toggle lang={lang} setLang={setLang} />
+    <p className="lead">{lang === 'en'
+      ? ibModules.length + ' modules and ' + total + ' questions with answers, taken from real interview rounds for Senior AI Engineer, GenAI Solution Architect and Principal AI Architect roles. Each answer has the short version, then a solution architect answer, a short story and a use case, so you can say the trade-off aloud and back it with an example.'
+      : ibModules.length + ' modules aur ' + total + ' sawal jawab ke saath, Senior AI Engineer, GenAI Solution Architect aur Principal AI Architect roles ke real interview rounds se. Har jawab mein pehle chhota version, phir solution architect ka jawab, ek chhoti kahani aur ek use case hai, taaki aap trade-off bol sakein aur example se uska saath de sakein.'}</p>
+    <p className="ib-note">{lang === 'en'
+      ? 'Questions that ask about your own projects are answered as an approach to follow, not as experience you must claim. Two questions in the RAG bank were unreadable in the source and are marked unavailable instead of invented. The stories and use cases are illustrative scenarios, not real client cases.'
+      : 'Jo sawal aapke apne projects ke baare mein hain, unke jawab ek approach ki tarah diye gaye hain, aise anubhav ki tarah nahi jo aapko claim karna ho. RAG bank ke do sawal source mein padhne layak nahi the, isliye unhe gadhne ke bajay unavailable likha gaya hai. Kahaniyan aur use cases illustrative scenarios hain, asli client cases nahi.'}</p>
+    {ibModules.map(m => <article key={m.id} className="track-card"><Link to={'/masterclass/interview/' + m.id}><strong>{m.num} · {mt(m, lang)} →</strong><span>{mb(m, lang)}</span></Link></article>)}
   </main></div>;
 }
 export function InterviewPage() {
   const { id } = useParams(); const i = ibModules.findIndex(m => m.id === id); const m = ibModules[i];
+  const [lang, setLang] = useLang(); const L = LB[lang];
   const [q, setQ] = useState(''); const [open, setOpen] = useState(null);
   useEffect(() => { setQ(''); setOpen(null); window.scrollTo(0, 0); }, [id]);
-  if (!m) return <div className="ib-layout"><Side /><main><h1 className="page">Module not found</h1><Link to="/masterclass/interview">Back to the interview bank</Link></main></div>;
+  if (!m) return <div className="ib-layout"><Side lang={lang} /><main><h1 className="page">{L.nf}</h1><Link to="/masterclass/interview">{L.back}</Link></main></div>;
   const needle = q.trim().toLowerCase();
   const key = (s, j) => s + ':' + j;
-  return <div className="ib-layout"><Side id={id} /><main>
-    <div className="crumb"><Link to="/masterclass">Masterclass</Link> › <Link to="/masterclass/interview">Interview bank</Link> › {m.num}</div>
-    <h1 className="page">{m.num} · {m.title}</h1><p className="lead">{m.blurb}</p>
-    <input className="ib-filter" type="search" placeholder="Filter questions in this module" aria-label="Filter questions" value={q} onChange={e => setQ(e.target.value)} />
+  const hi = lang === 'hi';
+  const txt = r => (hi && r.hi ? r.hi : [r[0], r[1]]);
+  const xs = r => (hi && r.hx ? r.hx : r.x);
+  return <div className="ib-layout"><Side id={id} lang={lang} /><main>
+    <div className="crumb"><Link to="/masterclass">{L.mc}</Link> › <Link to="/masterclass/interview">{L.crumb}</Link> › {m.num}</div>
+    <h1 className="page">{m.num} · {mt(m, lang)}</h1>
+    <Toggle lang={lang} setLang={setLang} />
+    <p className="lead">{mb(m, lang)}</p>
+    <input className="ib-filter" type="search" placeholder={L.filter} aria-label={L.filter} value={q} onChange={e => setQ(e.target.value)} />
     {CALC[m.id]}
-    {m.sections.map((s, si) => { const rows = s.rows.map((r, j) => [r, j]).filter(([r]) => !needle || (r[0] + ' ' + r[1] + ' ' + (r.x ? r.x.join(' ') : '')).toLowerCase().includes(needle));
-      return rows.length ? <section key={si} className="ib-sec"><h2>{s.h}</h2>
-        {rows.map(([r, j]) => { const k = key(si, j); const on = open === k || !!needle; const short = r[1].length < 330 && !r[1].includes('\n');
+    {m.sections.map((s, si) => { const rows = s.rows.map((r, j) => [r, j]).filter(([r]) => !needle || (txt(r).join(' ') + ' ' + (xs(r) ? xs(r).join(' ') : '')).toLowerCase().includes(needle));
+      return rows.length ? <section key={si} className="ib-sec"><h2>{hi && s.hh ? s.hh : s.h}</h2>
+        {rows.map(([r, j]) => { const k = key(si, j); const on = open === k || !!needle; const t = txt(r); const x = xs(r);
+          const body = hi && r.hi ? t[1] + (refBlocks(r[1]) ? '\n\n' + refBlocks(r[1]) : '') : t[1];
+          const short = body.length < 330 && !body.includes('\n');
           return <article key={k} className={'ib-q' + (on ? ' on' : '')}>
-            <button aria-expanded={on} onClick={() => setOpen(open === k ? null : k)}><b>{r[3] || j + 1}</b><span>{r[0]}</span><i aria-hidden="true">{on ? '–' : '+'}</i></button>
-            {on && <div className="ib-a">{short ? <p>{r[1]}</p> : <Markdown md={r[1]} />}
-              {r.x && <div className="ib-x"><div className="ib-arch"><h4>Solution architect answer</h4><p>{r.x[0]}</p></div><div className="ib-story"><h4>Story</h4><p>{r.x[1]}</p></div><div className="ib-use"><h4>Use case</h4><p>{r.x[2]}</p></div></div>}</div>}
+            <button aria-expanded={on} onClick={() => setOpen(open === k ? null : k)}><b>{r[3] || j + 1}</b><span>{t[0]}</span><i aria-hidden="true">{on ? '–' : '+'}</i></button>
+            {on && <div className="ib-a">{short ? <p>{body}</p> : <Markdown md={body} />}
+              {x && <div className="ib-x"><div className="ib-arch"><h4>{L.arch}</h4><p>{x[0]}</p></div><div className="ib-story"><h4>{L.story}</h4><p>{x[1]}</p></div><div className="ib-use"><h4>{L.use}</h4><p>{x[2]}</p></div></div>}</div>}
           </article>; })}
       </section> : null; })}
-    <nav className="ib-pn">{i > 0 ? <Link to={'/masterclass/interview/' + ibModules[i - 1].id}>← {ibModules[i - 1].title}</Link> : <span />}{i < ibModules.length - 1 && <Link to={'/masterclass/interview/' + ibModules[i + 1].id}>{ibModules[i + 1].title} →</Link>}</nav>
+    <nav className="ib-pn">{i > 0 ? <Link to={'/masterclass/interview/' + ibModules[i - 1].id}>← {mt(ibModules[i - 1], lang)}</Link> : <span />}{i < ibModules.length - 1 && <Link to={'/masterclass/interview/' + ibModules[i + 1].id}>{mt(ibModules[i + 1], lang)} →</Link>}</nav>
   </main></div>;
 }
