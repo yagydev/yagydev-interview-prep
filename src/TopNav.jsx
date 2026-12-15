@@ -1,0 +1,81 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { PanelButton } from './FrameworksPanel.jsx';
+
+// One source of truth for the site structure. Every page of the app is reachable from here.
+export const MENU = [
+  { id: 'learn', label: 'Learn', items: [
+    ['/masterclass', 'MCP Masterclass', 'MCP foundations, lifecycle and capability negotiation, and distributed transactions'],
+    ['/masterclass/frontend', 'Frontend and AI masterclass', '24 topics from JavaScript internals to agentic AI frontends, in English and Hinglish'],
+    ['/ai-architect', 'AI Architect course', '17 interactive lessons with diagrams and interview answers'],
+    ['/book', 'The Poster Book', '42 chapters, one per cheat sheet poster'],
+    ['/posters', 'Posters', 'All 42 one-page cheat sheets'],
+    ['/paths', 'Learning paths', 'Recommended routes from a concept to practice'],
+  ] },
+  { id: 'practise', label: 'Practise', items: [
+    ['/masterclass/interview', 'Interview question bank', '247 real questions with architect answers, stories and use cases'],
+    ['/kit', 'Interview kit', 'FDE loop, role plays, question banks and hands-on builds'],
+    ['/sprint', '15-day plan', 'A day-by-day study plan'],
+    ['/project', 'My project', 'Your project stories and architecture'],
+  ] },
+  { id: 'design', label: 'System design', items: [
+    ['/patterns', 'Design patterns', '47 patterns in 9 parts, each with a flowchart'],
+    ['/trail', 'Story trail', 'All 47 patterns as one connected journey'],
+    ['/story', 'The KisaanMela story', 'Every topic told as one product growing up'],
+  ] },
+];
+export const DIRECT = [['/glossary', 'Glossary']];
+
+const isOn = (path, to) => {
+  if (to === '/masterclass') return (path === '/masterclass' || path.startsWith('/masterclass/')) && !path.startsWith('/masterclass/interview') && !path.startsWith('/masterclass/frontend');
+  return path === to || path.startsWith(to + '/');
+};
+const groupOn = (path, g) => g.items.some(([to]) => isOn(path, to));
+
+export function TopBar() {
+  const nav = useNavigate(); const loc = useLocation();
+  const [q, setQ] = useState(new URLSearchParams(loc.search).get('q') || '');
+  const [open, setOpen] = useState(null);
+  const ref = useRef(null);
+  useEffect(() => { if (!loc.pathname.startsWith('/search')) setQ(''); setOpen(null); }, [loc.pathname]);
+  useEffect(() => {
+    const down = e => { if (ref.current && !ref.current.contains(e.target)) setOpen(null); };
+    const key = e => { if (e.key === 'Escape') setOpen(null); };
+    document.addEventListener('mousedown', down); document.addEventListener('keydown', key);
+    return () => { document.removeEventListener('mousedown', down); document.removeEventListener('keydown', key); };
+  }, []);
+  const list = g => <ul>{g.items.map(([to, t, d]) => <li key={to}><Link to={to} className={isOn(loc.pathname, to) ? 'cur' : ''} aria-current={isOn(loc.pathname, to) ? 'page' : undefined}><b>{t}</b><span>{d}</span></Link></li>)}</ul>;
+  return (
+    <header className="top" ref={ref}><div className="in">
+      <Link to="/" className="brand"><i />Interview Prep</Link>
+      <button type="button" className="menu-btn" aria-expanded={open === 'all'} aria-controls="mnav" onClick={() => setOpen(open === 'all' ? null : 'all')}>{open === 'all' ? 'Close' : 'Menu'}</button>
+      <nav className="nav" aria-label="Main">
+        {MENU.map(g => <div className="grp-wrap" key={g.id}>
+          <button type="button" className={'grp' + (groupOn(loc.pathname, g) ? ' active' : '')} aria-expanded={open === g.id} aria-controls={'dd-' + g.id} onClick={() => setOpen(open === g.id ? null : g.id)}>{g.label} <span aria-hidden="true">▾</span></button>
+          {open === g.id && <div className="dd" id={'dd-' + g.id}>{list(g)}</div>}
+        </div>)}
+        {DIRECT.map(([to, t]) => <NavLink key={to} to={to} className={({ isActive }) => (isActive ? 'active' : '')}>{t}</NavLink>)}
+      </nav>
+      <form role="search" onSubmit={e => { e.preventDefault(); if (q.trim()) nav('/search?q=' + encodeURIComponent(q.trim())); }}>
+        <input className="search" type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search everything" aria-label="Search everything" />
+      </form>
+      <PanelButton />
+      {open === 'all' && <div className="mnav" id="mnav">
+        {MENU.map(g => <section key={g.id}><h3>{g.label}</h3>{list(g)}</section>)}
+        <section><h3>Reference</h3><ul>{DIRECT.map(([to, t]) => <li key={to}><Link to={to} className={isOn(loc.pathname, to) ? 'cur' : ''}><b>{t}</b><span>Every technical term in plain words</span></Link></li>)}</ul></section>
+      </div>}
+    </div></header>
+  );
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="sitemap">
+      <div className="sm-grid">
+        {MENU.map(g => <div key={g.id}><h4>{g.label}</h4>{g.items.map(([to, t]) => <Link key={to} to={to}>{t}</Link>)}</div>)}
+        <div><h4>Reference</h4>{DIRECT.map(([to, t]) => <Link key={to} to={to}>{t}</Link>)}<Link to="/">Home</Link></div>
+      </div>
+      <p>Interview Prep · AI Architect, Solution Architect, FDE · yagydev.com</p>
+    </footer>
+  );
+}

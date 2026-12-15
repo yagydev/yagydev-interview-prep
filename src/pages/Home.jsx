@@ -23,22 +23,26 @@ export default function Home() {
           <div><b>{story.filter(c => c.num).length}</b><span>story chapters</span></div>
           <div><b>{glossary.length}</b><span>terms explained</span></div>
         </div>
-        <h2 className="sec">Practise with real questions</h2>
-        <p className="sec-sub">Start here if an interview is coming up.</p>
+        <h2 className="sec">Practise</h2>
+        <p className="sec-sub">Questions, role plays and a study plan. Start here if an interview is coming up.</p>
         <div className="cards">
           <Link to="/masterclass/interview" className="feat"><b>Interview question bank</b><span>247 real questions in 11 modules, each with a short answer, a solution architect answer, a story and a use case, in English and Hinglish.</span></Link>
           <Link to="/kit"><b>Interview kit</b><span>The FDE loop, banking and retail role plays, your project stories, hands-on builds, the LLM and Transformer question banks, and a question bank from real interview reports.</span></Link>
+          <Link to="/sprint"><b>15-day plan</b><span>A day-by-day study plan that takes you from the basics to mock interviews.</span></Link>
+          <Link to="/project"><b>My project</b><span>Your project stories and architecture, ready to tell in an interview.</span></Link>
         </div>
-        <h2 className="sec">Learn the topics in depth</h2>
-        <p className="sec-sub">Lessons, the book and one-page posters.</p>
+        <h2 className="sec">Learn</h2>
+        <p className="sec-sub">Courses, the book, posters and learning paths.</p>
         <div className="cards">
-          <Link to="/masterclass"><b>Masterclass</b><span>Open MCP Foundations, Lifecycle and Capability Negotiation, or System Design — Distributed Transactions.</span></Link>
+          <Link to="/masterclass"><b>MCP Masterclass</b><span>Open MCP Foundations, Lifecycle and Capability Negotiation, or System Design — Distributed Transactions.</span></Link>
+          <Link to="/ai-architect"><b>AI Architect course</b><span>17 interactive lessons with diagrams, stories and interview-ready answers.</span></Link>
           <Link to="/masterclass/frontend"><b>Frontend and AI masterclass</b><span>24 topics from JavaScript internals to agentic AI frontends and system design cases, in English and Hinglish, with diagrams.</span></Link>
           <Link to="/book"><b>The Complete Poster Book</b><span>Every topic in depth: concepts, real examples, the architect's view, traps and interview answers.</span></Link>
           <Link to="/posters"><b>The posters</b><span>All 42 one-page cheat sheet posters, from AWS vs Azure to agent frameworks in production.</span></Link>
+          <Link to="/paths"><b>Learning paths</b><span>Recommended routes from a canonical concept page through to practice.</span></Link>
         </div>
-        <h2 className="sec">System design, told as a story</h2>
-        <p className="sec-sub">Patterns, one connected journey, and the words explained.</p>
+        <h2 className="sec">System design</h2>
+        <p className="sec-sub">Patterns, one connected story, and the words explained.</p>
         <div className="cards">
           <Link to="/patterns"><b>System design patterns</b><span>47 patterns in 9 parts, each with what it is, simple words, an analogy, a story and a flowchart.</span></Link>
           <Link to="/trail"><b>Story trail</b><span>All 47 patterns as one connected journey: each fix causes the next problem.</span></Link>
