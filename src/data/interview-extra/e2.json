@@ -100,52 +100,5 @@
 "A migration of a payments flow was failing under load. The candidate compared a rewrite with a staged strangler approach, chose the staged one, and cut failures from 4 percent to 0.2 percent with no downtime.",
 "Prepare three such stories and map each to the rubric: ownership, ambiguity, technical depth."
 ]
-],
-"m05": [
-[
-"Explain the pipeline and the cost behind it. Tokenise, embed, prefill the whole prompt in parallel, then decode one token at a time, reusing the KV cache. That explains why prompt length and output length affect latency differently.",
-"A team found that long prompts raised time to first token while long answers raised total time. Seeing prefill and decode as separate costs let them optimise each differently.",
-"Latency budget split into queue, retrieval, prefill and decode."
-],
-[
-"Answer with the security consequence. Embeddings are lossy but leak information, and inversion attacks exist. Treat them as sensitive data, with the same access controls as the source.",
-"A team stored embeddings of HR notes in a shared index, assuming they were anonymous. A review required the same ACLs and encryption as the source documents.",
-"Embedding stores protected as sensitive data."
-],
-[
-"Enforce authorisation at retrieval, from a trusted identity, and never in the prompt. Store ACLs or group ids as metadata, filter before ranking, and re-check on access to the source.",
-"An intern's query retrieved a board paper because it was semantically similar. With group filters applied at retrieval, the paper never reached the model.",
-"Security trimming with group ids as a mandatory filter."
-],
-[
-"Do the arithmetic, then design. 5,000 users every 30 seconds is about 167 requests per second, with 20 million input tokens per minute. That sets provider quotas, cache targets and autoscaling. Then test.",
-"A launch plan assumed 'a few hundred requests'. A back-of-envelope calculation showed 10,000 requests a minute and a quota gap, which was fixed before launch.",
-"Capacity model with inputs for users, think time and token sizes, validated by a load test."
-],
-[
-"Layer defences and say what degrades. Edge routing, API gateway limits, autoscaling, queues for non-interactive work, cache for repeats, model quota management and a smaller fallback model.",
-"A morning login surge hit a quota wall. Traffic shaping queued summaries, interactive chat kept priority, and a smaller model absorbed overflow.",
-"Priority lanes: interactive first, batch later."
-],
-[
-"Combine structure and semantics, and keep humans in the loop. Match skills from a taxonomy, add semantic search over project descriptions, weigh recency and evidence, and avoid protected attributes.",
-"A staffing search ranked people by keyword counts and missed relevant experience under different names. A taxonomy plus semantic matching improved fit, and managers reviewed the shortlist.",
-"Talent search with explainable scores and a human decision."
-],
-[
-"Keep the explanation simple: vectors plus an ANN index plus metadata. Mention that updates, deletes and filters affect index design, and that results are approximate.",
-"A frequently updated catalogue slowed searches until the index was tuned for incremental inserts and periodic compaction.",
-"Index maintenance windows and monitoring for recall drift."
-],
-[
-"Design for failure. Replicate, detect with health checks, trip a circuit breaker, fall back to authorised keyword search or cached evidence, and rebuild from durable source documents.",
-"During an index outage, the assistant switched to keyword search on the same permissions and said results might be less complete, instead of failing silently.",
-"Degraded mode with a clear banner."
-],
-[
-"Hide provider failure behind a gateway. Health checks, timeouts, bounded retries, circuit breakers and a fallback model with compatible behaviour. Be honest with users when quality is reduced.",
-"A provider outage hit during month-end. The gateway moved traffic to a second provider and queued non-urgent jobs.",
-"Multi-provider routing with tested failover."
-]
 ]
 }

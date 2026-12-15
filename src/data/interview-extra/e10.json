@@ -1,0 +1,49 @@
+{
+"m05": [
+[
+"Explain the pipeline as a budget, because that turns theory into capacity planning. Text is tokenised and embedded, the whole prompt is processed in parallel during prefill, then tokens are generated one at a time while reusing the KV cache. Prefill cost grows with prompt length and decode cost grows with output length, so they need different optimisations and different metrics.",
+"A team could not explain why long prompts felt slow yet long answers felt different. Splitting latency into time to first token and time per output token showed prompts drove the first and answers drove the second. They shortened prompts with retrieval trimming and capped output length, and each fix had its own measured effect.",
+"Latency budget split into queue wait, retrieval, prefill and decode, each with a target and an owner."
+],
+[
+"Answer with the security consequence. Embeddings are lossy, so there is no clean inverse, but inversion and membership-inference attacks can recover meaningful information. So embeddings inherit the sensitivity of their source: same access controls, same encryption, same retention rules, and deletion of a source must delete its vectors.",
+"A team stored embeddings of HR case notes in a shared index, believing vectors were anonymous. A security review showed a reconstruction technique could recover names and details from nearby vectors. The index was moved behind the same ACLs and encryption as the original notes, and deletes were wired to remove vectors too.",
+"Embedding stores treated as sensitive data, with source-matched access control, encryption and delete propagation."
+],
+[
+"Enforce authorisation at retrieval, from a trusted identity, never in the prompt. Store group ids or ACLs as metadata, apply them as a mandatory filter before ranking, and re-check on access to the source. Also plan for permission changes: revocation must take effect quickly, so sync permissions by event, not only nightly.",
+"An intern's query retrieved a board paper because it was semantically close. A prompt instruction to hide restricted content had not helped, since the text was already in context. Moving to a mandatory group filter at retrieval meant the paper never reached the model, and a test suite of forbidden queries now runs on every release.",
+"Security trimming with group ids as a non-optional filter, plus an automated test of queries each role must not be able to answer."
+],
+[
+"Do the arithmetic first, then design. 5,000 active users each sending a request every 30 seconds is about 167 requests per second, or 10,000 per minute. At 2,000 input and 500 output tokens that is 20 million input and 5 million output tokens per minute, which sets provider quotas, cache targets and autoscaling. Then validate with a load test, because retries, cache hits and tool calls change the real number.",
+"A launch plan assumed 'a few hundred requests'. A back-of-envelope calculation showed 10,000 requests per minute and a token quota that was ten times too small. The gap was found two weeks before launch, and the team negotiated quota, added a response cache for common questions and designed a smaller fallback model for overflow.",
+"Capacity model with inputs for users, think time and token sizes, validated by a load test and revisited each quarter."
+],
+[
+"Layer the defences and say what degrades. Edge routing and an API gateway absorb and shape traffic, applications autoscale, queues take non-interactive work, caches serve repeats, model quotas are managed across deployments, and a smaller fallback model handles overflow. Decide in advance who gets priority: interactive users first, batch jobs later.",
+"A morning login surge ran into a model quota wall. Because traffic was already split into lanes, summaries were queued for later while interactive chat kept priority, and a smaller model absorbed overflow. Users noticed slightly shorter answers, not outages.",
+"Priority lanes with explicit degradation rules and a rehearsed spike plan."
+],
+[
+"Combine structure and semantics, and keep a human in the loop. Match required skills against a taxonomy, add semantic search over project descriptions to catch synonyms, weigh recency and verified evidence, and exclude protected attributes and their proxies. Explain every score and make the weights reviewable, since an opaque ranking about people is a governance risk.",
+"A staffing search ranked people by keyword counts and missed relevant experience written under different names. A skills taxonomy plus semantic matching improved the fit of shortlists, while managers reviewed each one and saw why every person was suggested.",
+"Talent search with explainable scores, reviewable weights and a human making the final decision."
+],
+[
+"Keep the explanation simple: vectors plus an ANN index plus metadata. Then add what architects care about: how updates and deletes work, how filters interact with the index (pre-filter versus post-filter changes recall), memory footprint and rebuild time. Results are approximate, so measure recall against exact search on a sample.",
+"A frequently updated catalogue slowed down because the index was tuned for static data. Tuning for incremental inserts, scheduling compaction and monitoring recall against a small exact-search sample restored latency without losing quality.",
+"Index maintenance windows and recall drift monitoring against an exact-search baseline."
+],
+[
+"Design for failure explicitly. Replicate the index, detect with health checks, trip a circuit breaker, fall back to authorised keyword search or valid cached evidence, and rebuild from durable source documents. Tell users when results may be less complete, and keep the fallback within the same permissions.",
+"During an index outage the assistant switched to keyword search over the same permission model and showed a banner saying results might be less complete. Support tickets stayed low because the system degraded honestly instead of failing silently or answering from nothing.",
+"Degraded mode with a visible notice, tested by regular failure drills."
+],
+[
+"Hide provider failure behind a gateway. Use health checks, timeouts, bounded retries, circuit breakers and a fallback model with compatible behaviour, and test the failover regularly. If quality will be lower on the fallback, say so to the user, and queue non-urgent work instead of rushing it onto a weaker model.",
+"A provider outage hit during month-end close. The gateway moved interactive traffic to a second provider, queued non-urgent summaries, and flagged answers from the fallback model. Finance staff kept working and the incident review found no wrong figures.",
+"Multi-provider routing with a tested failover path and labelled fallback answers."
+]
+]
+}

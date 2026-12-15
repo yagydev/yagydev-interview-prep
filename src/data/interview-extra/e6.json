@@ -1,53 +1,186 @@
 {
-"m08":[
-["Continuous batching admits and retires sequences at every decoding step, so a GPU is never idle waiting for the slowest request. As architect, I would add token-aware admission, a cap on queue wait, and separate lanes so long jobs cannot block short interactive ones. Throughput and fairness are both design goals.","A shared GPU served a chat assistant and nightly bulk summaries. When the bulk jobs ran, chat latency rose from two to nine seconds. Splitting traffic into an interactive lane and a batch lane, with token budgets for each, brought chat back to two seconds while the batch still finished overnight.","Mixed-workload serving with priority lanes and a per-lane token budget."],
-["Every active sequence stores keys and values for each layer, so memory grows with context length times the number of concurrent sequences. I would plan GPU memory as weights plus cache plus headroom, then derive the maximum concurrency and context length from that budget.","A team doubled the context window to handle long documents and found concurrency halved, because the cache for each user doubled. They capped context per route, summarised long inputs and added a memory-based admission limit instead of buying more GPUs immediately.","KV-cache budget table used for capacity planning and for setting per-route context caps."],
-["CPU is the wrong signal for GPU inference. I would scale on queue depth, waiting requests, tokens per second and latency, remembering that model loading takes minutes. A warm pool and predictive scaling for known peaks avoid users waiting through cold starts.","Pods scaled on CPU never reacted when a queue built behind a saturated GPU, so users waited. Switching to a queue-depth metric and keeping two warm replicas fixed the problem and made cost predictable.","Autoscaler driven by queue depth with a minimum warm pool and scheduled scale-up before known peaks."],
-["Distillation trains a smaller student to imitate a larger teacher, so it gives a new, cheaper model. Quantisation reduces numeric precision, so the same model uses less memory and runs faster. Either can lose accuracy on specific tasks, so I decide with task-level evaluation, not general benchmarks.","An 8-bit version passed general tests but lost accuracy on numeric extraction from invoices. The team had a task-specific test that caught it and kept higher precision only for that route.","Per-route model and precision choices backed by task evaluations."],
-["I treat latency as a budget and trace every stage: queue wait, retrieval, reranking, prefill, time to first token, decoding and network. The largest line gets fixed first. Without spans, teams argue; with spans, the answer is visible.","A seven-second answer was blamed on the model. The trace showed four seconds in a reranker scoring 100 passages. Reducing to 30 and caching embeddings brought the total under three seconds.","Distributed tracing with a stage-by-stage latency dashboard and a P95 alert per stage."],
-["Use stable document ids, version metadata and an active-version flag, then filter retrieval on it. Switching versions should be a controlled step with validation and cache invalidation. Relying on a date field alone is fragile.","Two versions of a lending policy lived in the index and the older one ranked higher because it was longer. Adding an active flag and a version switch process ended the contradictions and made rollbacks safe.","Document registry with versions, effective dates and a promote-and-rollback workflow."],
-["Preserve the structure: headers, row and column relationships, units and page references. For arithmetic, do not ask the LLM to add numbers from text. Load the table into a structured store and use a query or code tool, then let the LLM explain.","An LLM summed a table of charges incorrectly. Loading the table into SQL and having the model generate a verified query gave exact totals, and the model's explanation cited the query result.","Hybrid answer: LLM for language, a query engine for exact calculations."],
-["Decide by what is missing: instruction (prompt), knowledge (RAG) or behaviour (fine-tuning). Start with the cheapest lever and move only when evaluation shows a gap. Present this to stakeholders as a decision tree with costs.","A team proposed fine-tuning to fix wrong answers. Analysis showed the model lacked recent facts, not skill. RAG fixed it in days, with no training, and the tuning budget was saved.","Decision tree and cost table used in solution reviews."],
-["For money and eligibility, I would use deterministic rules the business can audit. The LLM reads documents, extracts facts and drafts explanations. I would cap tokens per case, keep a full trace and require human approval for denials and high-value payments.","A claims assistant extracted data from submitted forms and photos, rules decided eligibility, and a person approved any denial. Average handling time fell while auditors could reproduce each decision from the trace.","Claims triage: LLM extraction, rule engine decision, human approval for adverse outcomes."],
-["Define tools such as order lookup, refund request and knowledge search, with permissions per tool. Keep a compact conversation state, retrieve policy from a knowledge base and escalate to a human with a summary when confidence is low or risk is high.","A support bot escalated with the full transcript, so agents started from scratch. After adding a structured summary of intent, steps tried and customer status, agents saved about a minute per handoff.","Support agent with typed tools, retrieval, confidence thresholds and a summarised handoff."],
-["Use a map-reduce graph: summarise chunks in parallel, aggregate, then verify that every major section is covered. State is persisted per node so failures resume instead of restarting.","A summary of a 300-page report omitted one chapter. A coverage node compared headings to summary sections, found the gap and re-ran only that chunk.","Summariser graph with chunk nodes, an aggregation node and a coverage-check node."],
-["A planner breaks the goal into tasks, specialist agents execute with their own tools, and shared durable state records progress. I would define typed task and result messages, propagate identity and trace ids, and set clear recovery rules.","A planner delegated data pulling to one agent and drafting to another. When the data agent failed, the planner reassigned from the saved state instead of restarting the whole job.","Orchestrator with typed delegation, shared state and per-agent permissions."],
-["Treat MCP as the integration boundary. Servers expose typed tools and resources, clients connect through a gateway that enforces allowlists, scopes and audit. Security reviews then cover one governed surface, not many custom connectors.","A company with six assistants had six hand-built CRM integrations. After building one MCP server behind a gateway, new assistants connected in days and security reviewed one policy set.","MCP gateway with central authentication, tool allowlists and audit."],
-["Voice is a latency problem. I would stream speech recognition, use a fast model, stream speech synthesis, handle interruptions and set a latency budget per stage. Always provide a human handoff for frustration or risk.","Callers hung up when responses took over two seconds. Streaming each stage and shortening the prompt brought response start under one second and abandonment fell.","Voice agent with a sub-second response budget and a live-agent handoff."],
-["Define job-related criteria in advance, use the system to assist screening, test for bias on protected groups, explain results and keep humans making decisions. Remove attributes that act as proxies for protected characteristics.","An audit found a feature that correlated with gender. It was removed and the team added regular fairness checks and a review step for every rejection recommendation.","Hiring assistant that ranks by documented skills with fairness monitoring and human decision."],
-["Describe the three layers with owners: input checks, runtime permissions and output validation. Log every block, because a block is evidence. Test guardrails with adversarial cases, not only happy paths.","A bank documented who owned each guardrail, how it was tested and how it was monitored, which made audit conversations short and factual.","Guardrail register with owner, test and metric per control."],
-["Responsible AI is delivered through process: fairness evaluation, documentation of intended use and limits, traceability, audit trails and human oversight. It is part of release criteria, not a slide.","A model card listed intended use, known limits, evaluation results and monitoring, and became a required artefact before any production launch.","Governance pack and release gate for every AI system."],
-["Define success measures before building, test on golden data, monitor online outcomes and gather feedback. Prefer outcome metrics like resolved without human help over proxy metrics like thumbs up.","A project defined success as 'resolved without human intervention and not reopened in a week'. That measure exposed premature closures that thumbs-up scores had hidden.","Outcome dashboards tied to the original business goal."],
-["Judges have biases such as preferring longer answers, the first option or their own style. I would use structured rubrics, randomise order and calibrate against human labels on a sample before trusting scores.","A judge consistently rated long answers higher. After adding a rubric and calibrating against 200 human-labelled cases, agreement improved and length bias dropped.","Judge calibration report kept with each evaluation suite."],
-["Treat hallucination and repetition as separate causes. For hallucination, require evidence and verify claims. For repetition, adjust decoding with repetition penalties and set output limits. Abstention is a valid outcome.","A model repeated a closing sentence until the token limit. A repetition penalty and a stop sequence fixed it without changing the prompt.","Decoding profile per route with tested limits."],
-["Micro F1 pools all predictions, so frequent classes dominate. Macro F1 averages class scores equally, exposing weak rare classes. I report both and choose according to the business cost.","A classifier's micro F1 looked excellent while macro F1 showed a rare but critical category performed poorly. The team prioritised that category.","Reporting both metrics with per-class breakdown."],
-["Version prompts, models and datasets, run evaluations in CI, release by canary and keep a fast rollback. A regression gate that blocks a deploy is more valuable than a dashboard people read later.","A small prompt edit reduced a segment's score by eight points. The CI gate failed the build, and the change was reworked before it reached users.","Evaluation gate in the release pipeline."],
-["Instrument with correlation ids, tool calls, state transitions, errors, latency and cost, and redact sensitive data. The first question after any incident is 'what did the agent do and why', so traces must answer it.","A trace revealed one tool being called 40 times in a run, which exposed a missing stop condition that metrics alone had not shown.","Agent trace viewer with replay and redaction."],
-["Use a distributed token bucket with atomic updates, tenant quotas and a global cap. Decide fail-open or fail-closed explicitly. Return clear rate-limit signals so clients can back off.","A script in the cache updated bucket tokens atomically, removing race conditions that let burst traffic exceed limits.","Per-user and per-tenant limiter with a global ceiling."],
-["Retry only retryable errors, with exponential backoff, jitter and a total deadline, and make the operation idempotent. Retrying without these can multiply load during an outage.","Without jitter, thousands of clients retried at the same instant after an outage and caused a second one. Adding jitter and a deadline smoothed recovery.","Shared retry policy library with jitter and deadlines."],
-["Load files, parse, split, embed, index and answer, with incremental updates, a failure queue and a status view. The architect detail is handling renames, deletes and permissions, not just adding files.","A watched folder indexed new files within a minute. A reconciliation job also removed deleted files, which solved stale answers.","Folder-to-RAG service with incremental sync and reconciliation."],
-["Partition by entity for ordering, use idempotent consumers, monitor lag, send poison messages to a dead-letter queue and support replay. Decide what happens when a model call fails: retry, skip or park.","A failed message landed in a dead-letter queue, was diagnosed, then replayed after a fix without losing events or duplicating results.","Event-driven AI pipeline with DLQ and replay."],
-["Use private networking, encryption, authorised retrieval, sharding, audit logs and data minimisation, mapped to health-data regulations. Consider de-identification and strict role-based access for each query.","Clinicians saw only records of their own patients, enforced through ACL filters, and every access was logged for compliance review.","Healthcare retrieval with patient-level authorisation and audit."],
-["Separate search from generation. Cache hot queries, tune indexes, parallelise lookups, shrink payloads and avoid putting an LLM call on the critical path. Stream a generated summary after results appear.","Search results returned in about 100 milliseconds while the summary streamed afterwards, so users felt the system was instant.","Two-phase response: fast results first, generated summary later."],
-["Transcribe with timestamps, extract structured facts, verify against the audio, and keep a human approval step before filing. Every statement in the report should link back to its source segment.","A call-centre tool produced an incident draft where each sentence linked to an audio timestamp, so reviewers verified facts quickly.","Evidence-linked incident reports with human approval."],
-["Inventory systems and data, standardise event contracts, define baseline metrics, integrate incrementally and validate with shadow runs. In 90 days, aim for one shared event layer and a unified view, not a rewrite.","Three fraud systems were joined through a common event schema before any models were merged, which delivered value in weeks and reduced risk.","Staged integration with shadow validation."],
-["Pick a real system. Describe context, your role, key decisions and trade-offs, what went wrong and the numbers that changed. Prepare it so you can go one level deeper on any part.","A candidate described a rollback decision during an incident and the improvement in reliability afterwards, which showed ownership and judgement.","A prepared set of project stories."],
-["Be accountable: state impact, root cause, recovery plan, revised dates and owners, and communicate on a regular cadence. Offer a reduced first release if that protects value.","A delayed launch was handled with weekly updates and a smaller first release, which kept stakeholder trust.","Delivery recovery plan with a cut-down scope."],
-["I would treat this as a control failure, not a model problem. Return typed errors so failure differs from empty success, cap calls, detect repeated identical calls, use backoff and a deadline, add a circuit breaker, and write a regression test from the incident. The orchestrator enforces all of it.","During an outage a search tool returned empty results, and the agent kept searching 300 times because it read emptiness as 'try again'. Containment was a kill switch; the permanent fix was typed UPSTREAM_UNAVAILABLE errors, a step cap and an incident-replay test.","Post-incident review that ends with a new automated test."]
+"m08": [
+[
+"Continuous batching admits and retires sequences at every decoding step, so a GPU is never idle waiting for the slowest request. As architect, I would add token-aware admission, a cap on queue wait, and separate lanes so long jobs cannot block short interactive ones. Throughput and fairness are both design goals.",
+"A shared GPU served a chat assistant and nightly bulk summaries. When the bulk jobs ran, chat latency rose from two to nine seconds. Splitting traffic into an interactive lane and a batch lane, with token budgets for each, brought chat back to two seconds while the batch still finished overnight.",
+"Mixed-workload serving with priority lanes and a per-lane token budget."
 ],
-"m09":[
-["I would decompose the question into sub-questions, retrieve evidence for each independently, extract claims into a structured evidence table with citations, verify each claim, and synthesise only from verified rows. Sending 30 documents into one prompt is expensive, unreliable and impossible to audit.","A merger review needed answers across 28 contracts, such as change-of-control terms. Extracting each clause into a table with document, section and quote let reviewers verify every claim quickly, and the final summary cited the table.","Multi-document analysis built on an evidence ledger that reviewers can audit."],
-["Errors compound when a model builds on its own summaries. I would store every claim with its source, version and quote, add verification after each stage, and never treat an earlier model-written summary as evidence. Unsupported claims are rejected and shown as such.","A summary stated that all transactions qualified for an exception. The ledger had no supporting clause, so the claim was rejected and the final answer said the evidence was incomplete.","Claim-level verification with rejected claims visible to reviewers."]
+[
+"Every active sequence stores keys and values for each layer, so memory grows with context length times the number of concurrent sequences. I would plan GPU memory as weights plus cache plus headroom, then derive the maximum concurrency and context length from that budget.",
+"A team doubled the context window to handle long documents and found concurrency halved, because the cache for each user doubled. They capped context per route, summarised long inputs and added a memory-based admission limit instead of buying more GPUs immediately.",
+"KV-cache budget table used for capacity planning and for setting per-route context caps."
 ],
-"m10":[
-["Evaluate memory as a system with five questions: was the right fact stored, was it retrieved when relevant, is it consistent over time, is outdated information handled, and is one user's memory isolated from another. I would build test conversations that span sessions and check each.","A planning assistant kept recommending a supplier the user had dropped two months earlier. Adding timestamps, expiry and a contradiction check removed the stale recommendations.","Memory evaluation suite with multi-session scripts and privacy tests."],
-["Report retrieval metrics (Recall@K, MRR) next to generation metrics (faithfulness, correctness) so you can see which stage moved. Add business outcomes to tie it to value.","A dashboard showed retrieval was flat while faithfulness dropped after a prompt change, which pointed straight to the prompt, not the index.","Split evaluation dashboard."],
-["Design layout-aware ingestion: OCR for scans, table extraction, image captions or multimodal embeddings, and metadata for page and region. Decide per document type what to index separately, then retrieve across modalities with a fusion step.","A catalogue of scanned manuals and diagrams became searchable after OCR text, table rows and diagram captions were indexed with page references, so answers cited the right figure.","Multimodal knowledge base with page-level citations."],
-["Prepare a story with problem, architecture, your decisions, trade-offs and results. Use a diagram, have numbers ready and be honest about what you did and what the team did.","A candidate walked through one project in five minutes with a diagram and metrics, then handled deep follow-ups on failure handling.","Project narrative with a one-page diagram."],
-["Prepare core Python: collections, generators, async, Pandas and testing, and practise explaining complexity. The source did not give the actual question, so prepare broad rather than guess.","A screening task turned out to be grouping and ranking records, which Pandas groupby handled in a few lines, after the candidate explained the approach first.","Timed practice on data-wrangling problems."],
-["Compare production data to a reference using PSI or KS tests, monitor quality metrics and connect alerts to owners and actions. Drift without action is noise.","A PSI alert fired when a product update changed a field format. The owning team fixed the upstream mapping before accuracy dropped.","Drift alerts routed to a named owner with a runbook."],
-["Intermittent demand needs methods like Croston, SBA or TSB, and drivers such as rainfall, season, location and promotions. Evaluate with metrics that suit sparse series, and keep human overrides for events.","A retailer forecast umbrella demand with rainfall features and improved stock availability during rainy weeks, with fewer overstocks in dry ones.","Intermittent-demand forecasting with weather features."],
-["Deduplicate first, then compress raw files losslessly, optimise vector storage, and validate retrieval quality before deleting any source. Never discard information without proving retrieval does not suffer.","Deduplicating near-identical documents reduced storage by about 30 percent with no recall loss on the golden set.","Storage optimisation validated by retrieval evaluation."],
-["Profile every stage, then cache, reduce rerank candidates, route simple queries to small models, stream and scale components independently. Tail latency often comes from a single slow dependency.","P95 fell after reducing rerank candidates from 100 to 30 and adding an embedding cache, with no quality loss.","Tail-latency review with per-stage percentiles."]
+[
+"CPU is the wrong signal for GPU inference. I would scale on queue depth, waiting requests, tokens per second and latency, remembering that model loading takes minutes. A warm pool and predictive scaling for known peaks avoid users waiting through cold starts.",
+"Pods scaled on CPU never reacted when a queue built behind a saturated GPU, so users waited. Switching to a queue-depth metric and keeping two warm replicas fixed the problem and made cost predictable.",
+"Autoscaler driven by queue depth with a minimum warm pool and scheduled scale-up before known peaks."
+],
+[
+"Distillation trains a smaller student to imitate a larger teacher, so it gives a new, cheaper model. Quantisation reduces numeric precision, so the same model uses less memory and runs faster. Either can lose accuracy on specific tasks, so I decide with task-level evaluation, not general benchmarks.",
+"An 8-bit version passed general tests but lost accuracy on numeric extraction from invoices. The team had a task-specific test that caught it and kept higher precision only for that route.",
+"Per-route model and precision choices backed by task evaluations."
+],
+[
+"I treat latency as a budget and trace every stage: queue wait, retrieval, reranking, prefill, time to first token, decoding and network. The largest line gets fixed first. Without spans, teams argue; with spans, the answer is visible.",
+"A seven-second answer was blamed on the model. The trace showed four seconds in a reranker scoring 100 passages. Reducing to 30 and caching embeddings brought the total under three seconds.",
+"Distributed tracing with a stage-by-stage latency dashboard and a P95 alert per stage."
+],
+[
+"Use stable document ids, version metadata and an active-version flag, then filter retrieval on it. Switching versions should be a controlled step with validation and cache invalidation. Relying on a date field alone is fragile.",
+"Two versions of a lending policy lived in the index and the older one ranked higher because it was longer. Adding an active flag and a version switch process ended the contradictions and made rollbacks safe.",
+"Document registry with versions, effective dates and a promote-and-rollback workflow."
+],
+[
+"Preserve the structure: headers, row and column relationships, units and page references. For arithmetic, do not ask the LLM to add numbers from text. Load the table into a structured store and use a query or code tool, then let the LLM explain.",
+"An LLM summed a table of charges incorrectly. Loading the table into SQL and having the model generate a verified query gave exact totals, and the model's explanation cited the query result.",
+"Hybrid answer: LLM for language, a query engine for exact calculations."
+],
+[
+"Decide by what is missing: instruction (prompt), knowledge (RAG) or behaviour (fine-tuning). Start with the cheapest lever and move only when evaluation shows a gap. Present this to stakeholders as a decision tree with costs.",
+"A team proposed fine-tuning to fix wrong answers. Analysis showed the model lacked recent facts, not skill. RAG fixed it in days, with no training, and the tuning budget was saved.",
+"Decision tree and cost table used in solution reviews."
+],
+[
+"For money and eligibility, I would use deterministic rules the business can audit. The LLM reads documents, extracts facts and drafts explanations. I would cap tokens per case, keep a full trace and require human approval for denials and high-value payments.",
+"A claims assistant extracted data from submitted forms and photos, rules decided eligibility, and a person approved any denial. Average handling time fell while auditors could reproduce each decision from the trace.",
+"Claims triage: LLM extraction, rule engine decision, human approval for adverse outcomes."
+],
+[
+"Define tools such as order lookup, refund request and knowledge search, with permissions per tool. Keep a compact conversation state, retrieve policy from a knowledge base and escalate to a human with a summary when confidence is low or risk is high.",
+"A support bot escalated with the full transcript, so agents started from scratch. After adding a structured summary of intent, steps tried and customer status, agents saved about a minute per handoff.",
+"Support agent with typed tools, retrieval, confidence thresholds and a summarised handoff."
+],
+[
+"Use a map-reduce graph: summarise chunks in parallel, aggregate, then verify that every major section is covered. State is persisted per node so failures resume instead of restarting.",
+"A summary of a 300-page report omitted one chapter. A coverage node compared headings to summary sections, found the gap and re-ran only that chunk.",
+"Summariser graph with chunk nodes, an aggregation node and a coverage-check node."
+],
+[
+"A planner breaks the goal into tasks, specialist agents execute with their own tools, and shared durable state records progress. I would define typed task and result messages, propagate identity and trace ids, and set clear recovery rules.",
+"A planner delegated data pulling to one agent and drafting to another. When the data agent failed, the planner reassigned from the saved state instead of restarting the whole job.",
+"Orchestrator with typed delegation, shared state and per-agent permissions."
+],
+[
+"Treat MCP as the integration boundary. Servers expose typed tools and resources, clients connect through a gateway that enforces allowlists, scopes and audit. Security reviews then cover one governed surface, not many custom connectors.",
+"A company with six assistants had six hand-built CRM integrations. After building one MCP server behind a gateway, new assistants connected in days and security reviewed one policy set.",
+"MCP gateway with central authentication, tool allowlists and audit."
+],
+[
+"Voice is a latency problem. I would stream speech recognition, use a fast model, stream speech synthesis, handle interruptions and set a latency budget per stage. Always provide a human handoff for frustration or risk.",
+"Callers hung up when responses took over two seconds. Streaming each stage and shortening the prompt brought response start under one second and abandonment fell.",
+"Voice agent with a sub-second response budget and a live-agent handoff."
+],
+[
+"Define job-related criteria in advance, use the system to assist screening, test for bias on protected groups, explain results and keep humans making decisions. Remove attributes that act as proxies for protected characteristics.",
+"An audit found a feature that correlated with gender. It was removed and the team added regular fairness checks and a review step for every rejection recommendation.",
+"Hiring assistant that ranks by documented skills with fairness monitoring and human decision."
+],
+[
+"Describe the three layers with owners: input checks, runtime permissions and output validation. Log every block, because a block is evidence. Test guardrails with adversarial cases, not only happy paths.",
+"A bank documented who owned each guardrail, how it was tested and how it was monitored, which made audit conversations short and factual.",
+"Guardrail register with owner, test and metric per control."
+],
+[
+"Responsible AI is delivered through process: fairness evaluation, documentation of intended use and limits, traceability, audit trails and human oversight. It is part of release criteria, not a slide.",
+"A model card listed intended use, known limits, evaluation results and monitoring, and became a required artefact before any production launch.",
+"Governance pack and release gate for every AI system."
+],
+[
+"Define success measures before building, test on golden data, monitor online outcomes and gather feedback. Prefer outcome metrics like resolved without human help over proxy metrics like thumbs up.",
+"A project defined success as 'resolved without human intervention and not reopened in a week'. That measure exposed premature closures that thumbs-up scores had hidden.",
+"Outcome dashboards tied to the original business goal."
+],
+[
+"Judges have biases such as preferring longer answers, the first option or their own style. I would use structured rubrics, randomise order and calibrate against human labels on a sample before trusting scores.",
+"A judge consistently rated long answers higher. After adding a rubric and calibrating against 200 human-labelled cases, agreement improved and length bias dropped.",
+"Judge calibration report kept with each evaluation suite."
+],
+[
+"Treat hallucination and repetition as separate causes. For hallucination, require evidence and verify claims. For repetition, adjust decoding with repetition penalties and set output limits. Abstention is a valid outcome.",
+"A model repeated a closing sentence until the token limit. A repetition penalty and a stop sequence fixed it without changing the prompt.",
+"Decoding profile per route with tested limits."
+],
+[
+"Micro F1 pools all predictions, so frequent classes dominate. Macro F1 averages class scores equally, exposing weak rare classes. I report both and choose according to the business cost.",
+"A classifier's micro F1 looked excellent while macro F1 showed a rare but critical category performed poorly. The team prioritised that category.",
+"Reporting both metrics with per-class breakdown."
+],
+[
+"Version prompts, models and datasets, run evaluations in CI, release by canary and keep a fast rollback. A regression gate that blocks a deploy is more valuable than a dashboard people read later.",
+"A small prompt edit reduced a segment's score by eight points. The CI gate failed the build, and the change was reworked before it reached users.",
+"Evaluation gate in the release pipeline."
+],
+[
+"Instrument with correlation ids, tool calls, state transitions, errors, latency and cost, and redact sensitive data. The first question after any incident is 'what did the agent do and why', so traces must answer it.",
+"A trace revealed one tool being called 40 times in a run, which exposed a missing stop condition that metrics alone had not shown.",
+"Agent trace viewer with replay and redaction."
+],
+[
+"Use a distributed token bucket with atomic updates, tenant quotas and a global cap. Decide fail-open or fail-closed explicitly. Return clear rate-limit signals so clients can back off.",
+"A script in the cache updated bucket tokens atomically, removing race conditions that let burst traffic exceed limits.",
+"Per-user and per-tenant limiter with a global ceiling."
+],
+[
+"Retry only retryable errors, with exponential backoff, jitter and a total deadline, and make the operation idempotent. Retrying without these can multiply load during an outage.",
+"Without jitter, thousands of clients retried at the same instant after an outage and caused a second one. Adding jitter and a deadline smoothed recovery.",
+"Shared retry policy library with jitter and deadlines."
+],
+[
+"Load files, parse, split, embed, index and answer, with incremental updates, a failure queue and a status view. The architect detail is handling renames, deletes and permissions, not just adding files.",
+"A watched folder indexed new files within a minute. A reconciliation job also removed deleted files, which solved stale answers.",
+"Folder-to-RAG service with incremental sync and reconciliation."
+],
+[
+"Partition by entity for ordering, use idempotent consumers, monitor lag, send poison messages to a dead-letter queue and support replay. Decide what happens when a model call fails: retry, skip or park.",
+"A failed message landed in a dead-letter queue, was diagnosed, then replayed after a fix without losing events or duplicating results.",
+"Event-driven AI pipeline with DLQ and replay."
+],
+[
+"Use private networking, encryption, authorised retrieval, sharding, audit logs and data minimisation, mapped to health-data regulations. Consider de-identification and strict role-based access for each query.",
+"Clinicians saw only records of their own patients, enforced through ACL filters, and every access was logged for compliance review.",
+"Healthcare retrieval with patient-level authorisation and audit."
+],
+[
+"Separate search from generation. Cache hot queries, tune indexes, parallelise lookups, shrink payloads and avoid putting an LLM call on the critical path. Stream a generated summary after results appear.",
+"Search results returned in about 100 milliseconds while the summary streamed afterwards, so users felt the system was instant.",
+"Two-phase response: fast results first, generated summary later."
+],
+[
+"Transcribe with timestamps, extract structured facts, verify against the audio, and keep a human approval step before filing. Every statement in the report should link back to its source segment.",
+"A call-centre tool produced an incident draft where each sentence linked to an audio timestamp, so reviewers verified facts quickly.",
+"Evidence-linked incident reports with human approval."
+],
+[
+"Inventory systems and data, standardise event contracts, define baseline metrics, integrate incrementally and validate with shadow runs. In 90 days, aim for one shared event layer and a unified view, not a rewrite.",
+"Three fraud systems were joined through a common event schema before any models were merged, which delivered value in weeks and reduced risk.",
+"Staged integration with shadow validation."
+],
+[
+"Pick a real system. Describe context, your role, key decisions and trade-offs, what went wrong and the numbers that changed. Prepare it so you can go one level deeper on any part.",
+"A candidate described a rollback decision during an incident and the improvement in reliability afterwards, which showed ownership and judgement.",
+"A prepared set of project stories."
+],
+[
+"Be accountable: state impact, root cause, recovery plan, revised dates and owners, and communicate on a regular cadence. Offer a reduced first release if that protects value.",
+"A delayed launch was handled with weekly updates and a smaller first release, which kept stakeholder trust.",
+"Delivery recovery plan with a cut-down scope."
+],
+[
+"I would treat this as a control failure, not a model problem. Return typed errors so failure differs from empty success, cap calls, detect repeated identical calls, use backoff and a deadline, add a circuit breaker, and write a regression test from the incident. The orchestrator enforces all of it.",
+"During an outage a search tool returned empty results, and the agent kept searching 300 times because it read emptiness as 'try again'. Containment was a kill switch; the permanent fix was typed UPSTREAM_UNAVAILABLE errors, a step cap and an incident-replay test.",
+"Post-incident review that ends with a new automated test."
+]
+],
+"m09": [
+[
+"I would decompose the question into sub-questions, retrieve evidence for each independently, extract claims into a structured evidence table with citations, verify each claim, and synthesise only from verified rows. Sending 30 documents into one prompt is expensive, unreliable and impossible to audit.",
+"A merger review needed answers across 28 contracts, such as change-of-control terms. Extracting each clause into a table with document, section and quote let reviewers verify every claim quickly, and the final summary cited the table.",
+"Multi-document analysis built on an evidence ledger that reviewers can audit."
+],
+[
+"Errors compound when a model builds on its own summaries. I would store every claim with its source, version and quote, add verification after each stage, and never treat an earlier model-written summary as evidence. Unsupported claims are rejected and shown as such.",
+"A summary stated that all transactions qualified for an exception. The ledger had no supporting clause, so the claim was rejected and the final answer said the evidence was incomplete.",
+"Claim-level verification with rejected claims visible to reviewers."
+]
 ]
 }

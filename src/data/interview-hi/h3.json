@@ -1,144 +1,637 @@
 {
-"m07":{"t":"RAG complete question bank (69 positions)","b":"Fundamentals se agentic RAG tak poori RAG seedhi. Source mein 69 positions hain; positions 27 aur 40 original mein padhne layak nahi the, isliye unhe unavailable likha gaya hai aur unke liye koi sawal gadha nahi gaya.","s":["1. Fundamentals","2. Architecture","3. Document ingestion","4. Chunking","5. Embeddings aur vector stores","6. Retrieval techniques","7. Vector store operations","8. Prompting","9. Evaluation","10. Performance aur scalability","11. Security","12. Advanced RAG"],"r":[
-["RAG kya hai?","External knowledge ka retrieval, uske baad grounded LLM generation."],
-["Pure LLMs ki limitations kya hain?","Purana knowledge, hallucinations, limited private knowledge aur kamzor source traceability."],
-["RAG vs fine-tuning?","Runtime context versus parameter adaptation."],
-["RAG ko kab tarjeeh dete hain?","Jo knowledge aksar badalta ho, private ho, ya citations maange."],
-["RAG kaunsi problems solve karta hai?","Enterprise search, policy assistants, support aur document Q&A."],
-["Kaunse data sources use ho sakte hain?","PDFs, websites, databases, APIs, images, tables aur enterprise repositories."],
-["Do main components kya hain?","Indexing pipeline aur retrieval-and-generation pipeline."],
-["Indexing kaise kaam karti hai?","Documents ko parse, split, embed aur searchable metadata ke saath store kijiye."],
-["Poora RAG workflow kya hai?","Ingest → index → retrieve → rerank → augment → generate."],
-["Retrieval ka role kya hai?","Relevant, authorised evidence dhoondhna."],
-["Retrieval aur generation ko kyun jodte hain?","Behtar knowledge coverage, grounding aur traceability ke liye."],
-["DocumentLoaders ka purpose kya hai?","External sources ko standard document objects mein badalna."],
-["WebBaseLoader kya hai?","Yeh web pages ko fetch karke documents mein parse karta hai."],
-["WebBaseLoader vs RecursiveCharacterTextSplitter?","Ek content load karta hai, doosra use chunks mein baantta hai."],
-["HTML parsing ko customise kaise karte hain?","Parsing options, selectors aur BeautifulSoup arguments configure kijiye."],
-["BeautifulSoup kya hai?","Ek library jo HTML parse karke relevant elements nikalti hai."],
-["SoupStrainer kya hai?","Jahan supported ho wahan parsing ko chune hue HTML elements tak seemit karta hai."],
-["Parsing ko customise kyun karte hain?","Navigation, adverts aur irrelevant page content hatane ke liye."],
-["Documents ko split kyun karte hain?","Precise retrieval aur manageable context ke liye."],
-["Embedding se pehle split kyun karte hain?","Model input limits ka paalan karne aur unrelated topics ko mila dene se bachne ke liye."],
-["Overlap kya hai?","Padosi chunks ke beech shared content jo boundary context bachata hai."],
-["Chunk size kya badalta hai?","Precision, completeness aur context consumption."],
-["Bade vs chhote chunks?","Bade chunks context rakhte hain, chhote chunks zyada specific hote hain."],
-["Kya kharab chunking se hallucination ho sakta hai?","Haan. Missing ya fragmented evidence unsupported generation tak le ja sakta hai."],
-["Recursive splitting kyun?","Woh pehle natural text boundaries try karta hai, phir chhote separators par aata hai."],
-["add_start_index=True kya karta hai?","Yeh har chunk ka source text mein starting character offset record karta hai."],
-["Position 27","Available nahi: yeh sawal source mein padhne layak nahi tha."],
-["Embeddings ka purpose kya hai?","Meaning ko numerically represent karna taaki similar items retrieve ho sakein."],
-["Embedding model kaise chunte hain?","Domain relevance, dimensions, language coverage, quality aur cost."],
-["Agar indexing aur query alag models use karein to?","Unke embedding spaces incompatible hote hain, jisse invalid ya inaccurate retrieval hoti hai. Compatible models use kijiye."],
-["Vector store mein kya hota hai?","Ek embedding model, vectors, ek index, metadata, ids aur ek query interface."],
-["Cosine similarity kya hai?","Do vectors ki unke beech ke angle se similarity: `cos θ = (A · B) / (‖A‖ ‖B‖)`."],
-["LangChain Retriever kya hai?","Relevant documents retrieve karne ka standard interface."],
-["VectorStoreRetriever kya hai?","Yeh vector-store search ko retriever interface ke peeche lapet deta hai."],
-["k kya hai?","Maange gaye results ki sankhya."],
-["Similarity search vs MMR?","Similarity relevance badhata hai. MMR relevance ko diversity se balance karta hai."],
-["Hybrid search kya hai?","Yeh lexical aur semantic retrieval ko jodta hai."],
-["Metadata filters kya hain?","Yeh results ko permission, document type, date ya anya attributes se seemit karte hain."],
-["Reranking kya hai?","Retrieved candidates ko behtar order ke liye dobara score karna."],
-["Position 40","Available nahi: yeh sawal source mein padhne layak nahi tha."],
-["Chroma ke saath challenges kya hain?","Persistence, duplicate ids, embedding mismatch, metadata constraints aur deployment scalability."],
-["Vector store ko inspect kaise karte hain?","Supported APIs se ids, documents, metadata, embeddings aur collection counts padhiye."],
-["Documents ko embed aur store kaise karte hain?","Load, split, stable ids dijiye, embed, upsert aur verify."],
-["Retrieved context ko kaise inject karte hain?","Model request mein source identifiers ke saath saaf delimited evidence rakhiye."],
-["Context stuffing kya hai?","Bahut zyada context cost badhata hai aur model ko relevant evidence se bhatka sakta hai."],
-["Prompts hallucination rokne mein kaise madad karte hain?","Evidence-based answers, citations aur evidence kam hone par abstention maangiye."],
-["Contradictory documents ka kya?","Authority, version aur effective-date rules lagaiye, aur unresolved conflict dikhaiye."],
-["Answers ko context tak seemit kaise karte hain?","Grounding instructions plus claim validation aur evidence-based abstention."],
-["RAG quality ko kaise evaluate karte hain?","Retrieval aur generation ke alag metrics use kijiye."],
-["Kaunse retrieval metrics hain?","Recall@K, Precision@K, MRR aur nDCG."],
-["Hallucinations kaise detect karte hain?","Generated claims ko retrieved evidence aur reference answers se compare kijiye."],
-["LangSmith kyun configure karte hain?","Yeh complex applications ke liye tracing, debugging aur evaluation deta hai."],
-["LangSmith kaise madad karta hai?","Aap har retrieval, prompt, model aur tool step inspect kar sakte hain."],
-["Common failure modes kya hain?","Bad parsing, stale indexes, weak retrieval, missing evidence aur unsupported answers."],
-["Latency kaise ghataate hain?","Caching, parallel retrieval, efficient models, dynamic top-k aur streaming."],
-["Embedding cost kaise optimise karte hain?","Deduplication, batching, incremental indexing aur content-hash caching."],
-["Caching strategies kya hain?","Query embedding, retrieval, semantic response aur provider prompt caching."],
-["Bade scale par document updates?","Change events, incremental re-indexing, versioned records aur cache invalidation."],
-["Production RAG design?","Independent scaling, security, evaluation, monitoring, failover aur cost controls."],
-["Private data ke saath RAG?","Yeh model ko retrain kiye bina runtime par authorised private knowledge retrieve karta hai."],
-["Security risks kya hain?","Prompt injection, unauthorised retrieval, poisoning, PII exposure aur cache leakage."],
-["Leakage kaise rokte hain?","ACL filtering, tenant isolation, encryption, redaction aur output validation."],
-["Enterprise access controls?","Identity-based authorisation aur document-level security trimming."],
-["Compliance kaise sunishchit karte hain?","Data residency, retention, access auditing, encryption aur lagu regulatory controls."],
-["Agentic RAG kya hai?","Agent retrieval, query reformulation aur evidence gathering ko control karta hai."],
-["Tools aur agents ke saath RAG?","Retrieval ko controlled tool ki tarah doosri business capabilities ke saath expose kijiye."],
-["Self-reflection kya hai?","Answer ya retrieved evidence ko evaluate karna, phir bounded corrections karna."],
-["Multi-step retrieval kya hai?","Complex sawal ko hisson mein todkar har ek ke liye evidence retrieve karna."],
-["Feedback loops kaise madad karte hain?","Validated feedback retrieval, prompts, datasets aur model selection sudharta hai."]
+"m07": {
+"t": "RAG complete question bank (69 positions)",
+"b": "Fundamentals se agentic RAG tak poori RAG seedhi. Source mein 69 positions hain; positions 27 aur 40 original mein padhne layak nahi the, isliye unhe unavailable likha gaya hai aur unke liye koi sawal gadha nahi gaya.",
+"s": [
+"1. Fundamentals",
+"2. Architecture",
+"3. Document ingestion",
+"4. Chunking",
+"5. Embeddings aur vector stores",
+"6. Retrieval techniques",
+"7. Vector store operations",
+"8. Prompting",
+"9. Evaluation",
+"10. Performance aur scalability",
+"11. Security",
+"12. Advanced RAG"
 ],
-"x":[
-["Ek line ki definition se shuru kijiye, phir architect ka karan dikhaiye: RAG knowledge ko model se nikalkar aise system mein rakhta hai jise aap update, secure aur audit kar sakte hain. Yahi alag karna poora fayda hai, kyunki aap kuch retrain kiye bina policy badal sakte hain aur dikha sakte hain ki har jawab kahan se aaya.","Ek pharmaceutical firm ki quality team ne ek haal hi mein badle storage rule ke baare mein LLM se poochha aur purane version ka confident jawab mila. Controlled-document library par RAG jodne ke baad wahi sawal document number aur effective date ke saath current rule lauta laya. Model wahi tha; sirf evidence badla.","Regulated-document assistant jahan har jawab ek controlled document, uska version aur effective date cite karta hai."],
-["Chaar seema batayein aur har ek par control lagaiye: training cut-off (retrieval), hallucination (grounding aur abstention), private data nahi (secure connectors), traceability nahi (citations aur logs). Architect seema aur mitigation saath naam leta hai, isliye jawab design jaisa lagta hai, shikayat jaisa nahi.","Ek retail bank ne general model par chat assistant ka trial kiya. Usne fee structure fluently samjhaya, par fees kisi aur desh ki thin. Koi nahi bata sakta tha ki jawab kahan se aaya, isliye compliance ne pilot reject kar diya. Dobara bana version bank ki apni fee schedule se retrieve karta tha aur clause dikhata tha.","Fee aur product assistant jo tab mana kar de jab koi approved source sawal se match na kare."],
-["Ise do alag problems ki tarah frame kijiye: missing knowledge versus missing behaviour. RAG update aur audit karna aasan hai par latency badhata hai aur retrieval stage jodta hai jo fail ho sakta hai. Fine-tuning consistent style aur format deta hai par facts ko weights mein jam kar deta hai. Zyadatar enterprises ko facts ke liye RAG aur shayad tone ke liye chhota tune chahiye.","Ek insurer ne pehle claims manuals par model fine-tune kiya. Do mahine mein teen manuals badal gaye aur jawab purane padne lage, har baar retraining chahiye. Unhone facts RAG par bheje aur chhota tuned adapter sirf letter style ke liye rakha. Updates ab minutes mein hote the.","Claims assistant: manuals RAG mein, house letter style LoRA adapter mein."],
-["Chaar sawalon wali decision test dijiye: kya knowledge badalta hai, kya private hai, kya cite hona chahiye, kya prompt ke liye bahut bada hai. Koi ek bhi haan ho to RAG default hai. Ek counter-case jodiye: agar task fixed labels wali classification hai to RAG kuch nahi jodta.","Ek manufacturer ke paas 40,000 maintenance procedures the jinhe engineers har hafte update karte the. Woh private, badalte hue aur safety-critical the, isliye har test RAG ki taraf ishara karta tha. Emails ko paanch fixed categories mein baantne ke alag anurodh ko retrieval nahi, sirf saaf prompt chahiye tha.","Maintenance copilot jo kisi machine model ke liye abhi approved procedure revision retrieve karta hai."],
-["Problems ko business shape se group kijiye: finding (enterprise search), answering (policy Q&A), assisting (support copilots) aur analysing (document review). Har shape ke liye ek success metric dijiye, jaise time to find, deflection rate, handling time ya review hours bachaye.","Ek support organisation ne ek aise copilot se pehle aur baad average handling time naapa jo har ticket ke liye sahi article retrieve karta tha. Handling time ghata aur, zyada zaroori, naye hires hafton mein expected speed par pahunche, mahino mein nahi, kyunki knowledge unke liye saamne aa jaata tha.","Support copilot jise handling time, first-contact resolution aur correct-citation rate par naapa jaaye."],
-["Kahiye ki sources kai hain, aur architecture decision yeh hai ki har ek ko kaise joda, parse, secure aur refresh kiya jaaye. Jis source ka owner, sync schedule aur permission model nahi hai woh bhavishya ka incident hai.","Ek bank ne ek wiki, ek ticketing system aur shared drives index kiye. Wiki mein page-level permissions the, tickets mein team-level, aur drives mein folder ACLs. Design ko ek common ACL field aur per-source sync jobs chahiye the, jiski shuru mein kisi ne yojna nahi banayi thi.","Connector catalogue jisme source, owner, sync frequency, parser aur permission model likhe hon."],
-["Alag karne ki wajah ke saath samjhaiye: indexing path batch ya streaming system hai jo freshness aur completeness par naapa jaata hai; query path interactive hai aur latency, security aur faithfulness par naapa jaata hai. Alag scaling, alag on-call, alag failure handling.","Purane archives ke bulk upload ke dauran, ek team ka combined system dheema pad gaya aur users ko timeouts dikhe. Alag pipelines wali team mein ingestion ghanton queue mein raha jabki queries normal latency par rahin.","Do deployable units jinki apni queues, autoscaling aur dashboards hain."],
-["Indexing ko lifecycle wali pipeline ki tarah describe kijiye: parse, clean, chunk, embed, stable ids aur metadata ke saath upsert, counts verify, aur updates aur deletes handle. Deletes wahi jagah hain jahan zyadatar designs fail hote hain.","Ek delete kiya gaya confidential document lautta raha kyunki sirf inserts handle hote the. Fix ek event-driven delete path tha aur ek daily reconciliation job jo source ids ko index ids se compare karke drift report karti thi.","Index reconciliation job jo source aur index counts alag hone par alert kare."],
-["Ise ek chain ki tarah kahiye jo aap tees second mein draw kar sakein: ingest, index, retrieve, rerank, augment, generate. Phir jodiye ki ise enterprise kya banata hai: har step par authorisation, evaluation aur observability.","Ek design interview mein candidate ne chhe box banaye, phir teen jagah gol kiye jahan controls jodne hain: ranking se pehle ACL filter, generation ke baad groundedness check, aur sab mein ek trace id. Interviewer ne kaha ki yahi demo aur system ka fark hai.","Reference diagram jo aap har design charcha mein reuse karte hain."],
-["Retrieval tay karta hai ki model ko is sawal ke liye kya jaanne ki ijazat hai. Agar evidence retrieve nahi hua to koi prompt use wapas nahi la sakta. Isliye retrieval quality ko poore system ki chhat maniye aur use alag se naapiye.","Ek team ne ek galat jawab ke liye hafton prompts rewrite kiye. Ek trace ne dikhaya ki sahi paragraph kabhi retrieve hi nahi hua kyunki sawal mein ek internal abbreviation thi. Synonyms aur query rewrite jodne se woh theek hua jo prompts nahi kar paaye.","Retrieval dashboard jo question type ke hisaab se Recall@K dikhaye, har hafte review ho."],
-["Integrate karne ka karan yeh hai ki har aadha doosre ki kamzori theek karta hai: retrieval grounded facts deta hai, aur generation bikhre facts ko citations ke saath padhne layak jawab banata hai. Akela search kaam user par chhodta hai, akela generation gadhta hai.","Policy portal search karne wale employees ko das links mile aur unhone chhod diya. Upar se generation ke saath, unhe ek cited paragraph aur source ka link mila. Usage teen guna hua, aur audit team ko pasand aaya ki har jawab ka trail tha.","Search plus answer experience jo hamesha sources dikhaye."],
-["Document loaders ko adapter layer ki tarah samjhaiye: har source text aur metadata ke saath common document object ban jaata hai. Isse baad ke steps source-independent rehte hain aur naya source jodna chhota badlaav banta hai.","Ek team ne ek naya file type ek loader likhkar jodha jo wahi document shape deta tha. Chunker, embedder aur index mein koi badlaav nahi chahiye tha, isliye do hafte ka andaaza kiya gaya kaam do din mein ho gaya.","Loader interface jisme har naye source ko ek contract test pass karna ho."],
-["Kahiye ki yeh web pages fetch karke documents banata hai, phir governance points jodiye: terms aur robots rules ka paalan, refresh schedule karna, aur citations ke liye URL aur retrieval date metadata ki tarah capture karna.","Ek team ne public documentation index ki par retrieval dates kabhi record nahi ki. Jab ek page badla to koi nahi bata sakta tha ki jawab stale hai ya nahi. Fetch date aur content hash store karne se targeted re-fetching hui.","Web ingestion jo URL, fetch time aur content hash store kare."],
-["Fark saaf rakhiye: loader content andar laata hai; splitter use units mein kaatta hai. Yeh alag stages hain, aur inhe milana aksar pipeline mein unsplit text ya aise split text ke roop mein dikhta hai jo theek se load hi nahi hua tha.","Ek junior engineer ne parsing se pehle loader ke output ko chunk kiya, jisne HTML tags ko chunk boundaries par kaat diya. Stages ko load, clean, split mein alag karne se har ek testable ho gaya aur kachra gayab ho gaya.","Stage-by-stage tests: loader output, cleaned text, chunk output."],
-["Parsing options ko filters ki tarah describe kijiye: woh tags ya CSS classes chuniye jo asal content rakhte hain, taaki document mein article ho, page ka dhaancha nahi. Architect ka point yeh hai ki ise per source configure kijiye, globally nahi.","Ek documentation site mein article text ek container mein tha aur lambi sidebar doosre mein. Parser ko article container par point karne se chunk count 35 percent ghata aur answer relevance badhi.","Connector ke saath stored per-site parsing profile."],
-["Ise ek tool ki tarah position kijiye: yeh HTML ko ek navigable tree mein badalta hai taaki aap elements chun sakein. Yeh security filter nahi hai aur kharab structured pages ka fix bhi nahi, isliye ise real samples par test kijiye.","Ek page ne layout ke liye nested tables use kiye. Table class se chunne par galat rows aati rahin jab tak team ne asli tree inspect karke zyada specific selector nahi chuna.","Har source ke liye sample-based tests ke saath HTML extraction."],
-["Ise chune hue elements ko parse karne ka tareeka batayein, jo time aur memory bachata hai aur noise ko index se bahar rakhta hai. Yeh ek optimisation hai jo quality bhi sudharti hai.","Sirf article aur heading tags parse karne se ek bade documentation crawl par ingestion time ek tihai ghata aur chunks se menu text hat gaya.","Bade crawls ke liye selective parsing."],
-["Wajah retrieval quality hai. Menus, cookie notices aur footers jaisa boilerplate pages par dohrata hai, isliye woh bina kisi sawal ka jawab diye kai queries se match karta hai. Use hatane se vectors asli content ko reflect karte hain.","Cookie-banner text hazaaron chunks mein tha aur broad queries ke liye baar-baar upar aata tha. Hatane ke baad un queries ke top results meaningful pages ban gaye.","Noise audit: sabse zyada repeat hone wale chunks dhoondhiye aur hataiye."],
-["Do karan dijiye: precision aur limits. Chhote units ko exactly match aur cite kiya ja sakta hai, aur models ki input limits hoti hain. Phir teesra jodiye: cost, kyunki aap sirf relevant hisse LLM ko bhejte hain.","200 page ki handbook ek unit ki tarah sab kuch kamzori se match karti thi. Section ke hisaab se split hone par, leave policy ka sawal sirf leave section retrieve karta tha, aur jawab ki cost tokens ka ek chhota hissa thi.","Headings ko metadata ki tarah rakhte hue section-aware splitting."],
-["Samjhaiye ki ek embedding ek chunk ke liye ek vector deta hai, isliye topics milane se meaning dhundhla ho jaata hai. Pehle split karne se har vector focused rehta hai. Yeh bhi kahiye ki embedding models ki maximum input lengths hoti hain aur woh chupchap truncate karte hain.","Ek team ne aise lambe chunks embed kiye jo model ki limit se zyada the. Har chunk ka ant chupchap kat gaya, isliye aakhri paragraphs ke facts tab tak searchable nahi the jab tak chunk size cap nahi hua.","Ingestion pipeline mein token-length guard."],
-["Overlap ek chunk ka ant agle chunk ki shuruaat mein dohrata hai taaki boundary ke aar-paar jaane wale facts bane rahein. Bahut zyada storage barbad karta hai aur near-duplicates lautata hai, bahut kam context kho deta hai.","Ek rule ki condition ek chunk ke ant mein thi aur uska apwad agle ki shuruaat mein. Overlap ke bina model ne rule bina apwad ke dekha. 15 percent overlap ne jodi wapas laayi.","Overlap ko failures dekhkar tune kijiye, fixed rule se nahi."],
-["Kahiye ki chunk size ek hyper-parameter hai jiske dono taraf keemat hai, phir experiment batayein: teen ya chaar sizes, wahi golden questions, recall, faithfulness aur cost naapiye aur chuniye.","Ek team ne 256, 512 aur 1,024 tokens compare kiye. 256 mein sabse achhi precision, 1,024 mein sabse achha context par sabse kharab cost, aur 512 dono ko balance karta tha. Experiment ke bina woh raay se bahas karte.","Ek dobara use hone wala chunking experiment notebook."],
-["Bade chunks context rakhte hain par vector dhundhla karte hain aur zyada tokens lagte hain; chhote chunks precisely match karte hain par meaning kho sakte hain. Architect jawab parent-child retrieval hai: chhote ko match kijiye, bada parent lautaiye.","Ek warranty document mein ek chhoti clause thi jiske apwad do paragraph pehle define the. Chhote chunks ne clause dhoondhi par apwad chhoot gaye. Parent section lautane se dono aaye.","Contracts aur policies ke liye small-to-big retrieval."],
-["Haan kahiye aur tantra batayein: jab evidence split, missing ya noisy ho, model gap ko general knowledge se bharta hai. Isliye chunking quality hallucination control hai, sirf performance setting nahi.","Ek jawab mein aisa apwad tha jo tha hi nahi. Asli apwad ek aise chunk mein tha jo aadha kat gaya tha aur neeche rank hua. Split theek karne ke baad invented apwad gayab ho gaya.","Galat jawabon ka cause ke hisaab se review, jisme chunking ek tracked category ho."],
-["Recursive splitting pehle bade separators (sections, paragraphs), phir chhote (sentences, words) try karta hai, taaki jahan sambhav ho natural boundaries bani rahein. Prose ke liye yeh achha default hai.","Fixed-size splits ne sentences aadhe kaat diye. Recursive splitting ne paragraphs poore rakhe aur retrieved passages padhne layak ho gaye, jisse citations bhi sundar hue.","Default splitter ke roop mein recursive, tabhi badlein jab evidence kahe."],
-["Samjhaiye ki start index record karne se aap chunk ko source mein uski jagah se map kar sakte hain, jisse highlighting, deep links aur debugging possible hoti hai.","Ek review UI ne stored offset se original PDF mein exact passage highlight kiya, aur reviewers ne jawab seconds mein verify kiye, manual search ke bajay.","Page aur character offsets ke saath citation."],
+"r": [
+[
+"RAG kya hai?",
+"External knowledge ka retrieval, uske baad grounded LLM generation."
+],
+[
+"Pure LLMs ki limitations kya hain?",
+"Purana knowledge, hallucinations, limited private knowledge aur kamzor source traceability."
+],
+[
+"RAG vs fine-tuning?",
+"Runtime context versus parameter adaptation."
+],
+[
+"RAG ko kab tarjeeh dete hain?",
+"Jo knowledge aksar badalta ho, private ho, ya citations maange."
+],
+[
+"RAG kaunsi problems solve karta hai?",
+"Enterprise search, policy assistants, support aur document Q&A."
+],
+[
+"Kaunse data sources use ho sakte hain?",
+"PDFs, websites, databases, APIs, images, tables aur enterprise repositories."
+],
+[
+"Do main components kya hain?",
+"Indexing pipeline aur retrieval-and-generation pipeline."
+],
+[
+"Indexing kaise kaam karti hai?",
+"Documents ko parse, split, embed aur searchable metadata ke saath store kijiye."
+],
+[
+"Poora RAG workflow kya hai?",
+"Ingest → index → retrieve → rerank → augment → generate."
+],
+[
+"Retrieval ka role kya hai?",
+"Relevant, authorised evidence dhoondhna."
+],
+[
+"Retrieval aur generation ko kyun jodte hain?",
+"Behtar knowledge coverage, grounding aur traceability ke liye."
+],
+[
+"DocumentLoaders ka purpose kya hai?",
+"External sources ko standard document objects mein badalna."
+],
+[
+"WebBaseLoader kya hai?",
+"Yeh web pages ko fetch karke documents mein parse karta hai."
+],
+[
+"WebBaseLoader vs RecursiveCharacterTextSplitter?",
+"Ek content load karta hai, doosra use chunks mein baantta hai."
+],
+[
+"HTML parsing ko customise kaise karte hain?",
+"Parsing options, selectors aur BeautifulSoup arguments configure kijiye."
+],
+[
+"BeautifulSoup kya hai?",
+"Ek library jo HTML parse karke relevant elements nikalti hai."
+],
+[
+"SoupStrainer kya hai?",
+"Jahan supported ho wahan parsing ko chune hue HTML elements tak seemit karta hai."
+],
+[
+"Parsing ko customise kyun karte hain?",
+"Navigation, adverts aur irrelevant page content hatane ke liye."
+],
+[
+"Documents ko split kyun karte hain?",
+"Precise retrieval aur manageable context ke liye."
+],
+[
+"Embedding se pehle split kyun karte hain?",
+"Model input limits ka paalan karne aur unrelated topics ko mila dene se bachne ke liye."
+],
+[
+"Overlap kya hai?",
+"Padosi chunks ke beech shared content jo boundary context bachata hai."
+],
+[
+"Chunk size kya badalta hai?",
+"Precision, completeness aur context consumption."
+],
+[
+"Bade vs chhote chunks?",
+"Bade chunks context rakhte hain, chhote chunks zyada specific hote hain."
+],
+[
+"Kya kharab chunking se hallucination ho sakta hai?",
+"Haan. Missing ya fragmented evidence unsupported generation tak le ja sakta hai."
+],
+[
+"Recursive splitting kyun?",
+"Woh pehle natural text boundaries try karta hai, phir chhote separators par aata hai."
+],
+[
+"add_start_index=True kya karta hai?",
+"Yeh har chunk ka source text mein starting character offset record karta hai."
+],
+[
+"Position 27",
+"Available nahi: yeh sawal source mein padhne layak nahi tha."
+],
+[
+"Embeddings ka purpose kya hai?",
+"Meaning ko numerically represent karna taaki similar items retrieve ho sakein."
+],
+[
+"Embedding model kaise chunte hain?",
+"Domain relevance, dimensions, language coverage, quality aur cost."
+],
+[
+"Agar indexing aur query alag models use karein to?",
+"Unke embedding spaces incompatible hote hain, jisse invalid ya inaccurate retrieval hoti hai. Compatible models use kijiye."
+],
+[
+"Vector store mein kya hota hai?",
+"Ek embedding model, vectors, ek index, metadata, ids aur ek query interface."
+],
+[
+"Cosine similarity kya hai?",
+"Do vectors ki unke beech ke angle se similarity: `cos θ = (A · B) / (‖A‖ ‖B‖)`."
+],
+[
+"LangChain Retriever kya hai?",
+"Relevant documents retrieve karne ka standard interface."
+],
+[
+"VectorStoreRetriever kya hai?",
+"Yeh vector-store search ko retriever interface ke peeche lapet deta hai."
+],
+[
+"k kya hai?",
+"Maange gaye results ki sankhya."
+],
+[
+"Similarity search vs MMR?",
+"Similarity relevance badhata hai. MMR relevance ko diversity se balance karta hai."
+],
+[
+"Hybrid search kya hai?",
+"Yeh lexical aur semantic retrieval ko jodta hai."
+],
+[
+"Metadata filters kya hain?",
+"Yeh results ko permission, document type, date ya anya attributes se seemit karte hain."
+],
+[
+"Reranking kya hai?",
+"Retrieved candidates ko behtar order ke liye dobara score karna."
+],
+[
+"Position 40",
+"Available nahi: yeh sawal source mein padhne layak nahi tha."
+],
+[
+"Chroma ke saath challenges kya hain?",
+"Persistence, duplicate ids, embedding mismatch, metadata constraints aur deployment scalability."
+],
+[
+"Vector store ko inspect kaise karte hain?",
+"Supported APIs se ids, documents, metadata, embeddings aur collection counts padhiye."
+],
+[
+"Documents ko embed aur store kaise karte hain?",
+"Load, split, stable ids dijiye, embed, upsert aur verify."
+],
+[
+"Retrieved context ko kaise inject karte hain?",
+"Model request mein source identifiers ke saath saaf delimited evidence rakhiye."
+],
+[
+"Context stuffing kya hai?",
+"Bahut zyada context cost badhata hai aur model ko relevant evidence se bhatka sakta hai."
+],
+[
+"Prompts hallucination rokne mein kaise madad karte hain?",
+"Evidence-based answers, citations aur evidence kam hone par abstention maangiye."
+],
+[
+"Contradictory documents ka kya?",
+"Authority, version aur effective-date rules lagaiye, aur unresolved conflict dikhaiye."
+],
+[
+"Answers ko context tak seemit kaise karte hain?",
+"Grounding instructions plus claim validation aur evidence-based abstention."
+],
+[
+"RAG quality ko kaise evaluate karte hain?",
+"Retrieval aur generation ke alag metrics use kijiye."
+],
+[
+"Kaunse retrieval metrics hain?",
+"Recall@K, Precision@K, MRR aur nDCG."
+],
+[
+"Hallucinations kaise detect karte hain?",
+"Generated claims ko retrieved evidence aur reference answers se compare kijiye."
+],
+[
+"LangSmith kyun configure karte hain?",
+"Yeh complex applications ke liye tracing, debugging aur evaluation deta hai."
+],
+[
+"LangSmith kaise madad karta hai?",
+"Aap har retrieval, prompt, model aur tool step inspect kar sakte hain."
+],
+[
+"Common failure modes kya hain?",
+"Bad parsing, stale indexes, weak retrieval, missing evidence aur unsupported answers."
+],
+[
+"Latency kaise ghataate hain?",
+"Caching, parallel retrieval, efficient models, dynamic top-k aur streaming."
+],
+[
+"Embedding cost kaise optimise karte hain?",
+"Deduplication, batching, incremental indexing aur content-hash caching."
+],
+[
+"Caching strategies kya hain?",
+"Query embedding, retrieval, semantic response aur provider prompt caching."
+],
+[
+"Bade scale par document updates?",
+"Change events, incremental re-indexing, versioned records aur cache invalidation."
+],
+[
+"Production RAG design?",
+"Independent scaling, security, evaluation, monitoring, failover aur cost controls."
+],
+[
+"Private data ke saath RAG?",
+"Yeh model ko retrain kiye bina runtime par authorised private knowledge retrieve karta hai."
+],
+[
+"Security risks kya hain?",
+"Prompt injection, unauthorised retrieval, poisoning, PII exposure aur cache leakage."
+],
+[
+"Leakage kaise rokte hain?",
+"ACL filtering, tenant isolation, encryption, redaction aur output validation."
+],
+[
+"Enterprise access controls?",
+"Identity-based authorisation aur document-level security trimming."
+],
+[
+"Compliance kaise sunishchit karte hain?",
+"Data residency, retention, access auditing, encryption aur lagu regulatory controls."
+],
+[
+"Agentic RAG kya hai?",
+"Agent retrieval, query reformulation aur evidence gathering ko control karta hai."
+],
+[
+"Tools aur agents ke saath RAG?",
+"Retrieval ko controlled tool ki tarah doosri business capabilities ke saath expose kijiye."
+],
+[
+"Self-reflection kya hai?",
+"Answer ya retrieved evidence ko evaluate karna, phir bounded corrections karna."
+],
+[
+"Multi-step retrieval kya hai?",
+"Complex sawal ko hisson mein todkar har ek ke liye evidence retrieve karna."
+],
+[
+"Feedback loops kaise madad karte hain?",
+"Validated feedback retrieval, prompts, datasets aur model selection sudharta hai."
+]
+],
+"x": [
+[
+"Ek line ki definition se shuru kijiye, phir architect ka karan dijiye: RAG knowledge ko model se nikalkar aise system mein rakhta hai jise aap update, secure aur audit kar sakte hain. Yahi alag karna value hai. Aap retrain kiye bina policy badal sakte hain, restrict kar sakte hain ki kaun kya dekhe, aur dikha sakte hain ki har jawab kahan se aaya. Batayein ki quality retrieval quality se bandhi hai, isliye pehle use evaluate karte hain.",
+"Ek pharmaceutical quality team ne haal hi mein badle storage rule ke baare mein LLM se poochha aur purane version ka confident jawab mila. Controlled-document library par RAG jodne ke baad wahi sawal document number aur effective date ke saath current rule lauta laya. Model wahi tha; sirf evidence badla, aur ab auditor har jawab trace kar sakta tha.",
+"Regulated-document assistant jahan har jawab ek controlled document, uska version aur effective date cite karta hai."
+],
+[
+"Chaar seema batayein aur har ek par control lagaiye, taaki jawab design jaisa lage, shikayat jaisa nahi: training cut-off (current documents ka retrieval), hallucination (grounding aur abstention), private data tak pahunch nahi (secure connectors), traceability nahi (citations aur logs). Yeh bhi jodiye ki pure LLM per-user permissions enforce nahi kar sakta, jo ek kathin enterprise requirement hai.",
+"Ek retail bank ne general model par chat assistant ka trial kiya. Usne fee structure fluently samjhaya, par fees kisi aur desh ki thin, koi nahi bata sakta tha ki jawab kahan se aaya, aur compliance ne pilot reject kar diya. Dobara bana version bank ki apni fee schedule se retrieve karta tha aur clause dikhata tha, jo antatah review mein pass hua.",
+"Fee aur product assistant jo tab mana kar de jab koi approved source sawal se match na kare."
+],
+[
+"Ise do alag problems ki tarah frame kijiye: missing knowledge versus missing behaviour. RAG update aur audit karna aasan hai par latency badhata hai aur ek retrieval stage jodta hai jo fail ho sakta hai. Fine-tuning consistent style aur format deta hai par facts ko weights mein jam kar deta hai aur unke badalne par retraining maangta hai. Zyadatar enterprises ko facts ke liye RAG aur, adhik se adhik, tone ya format ke liye chhota tune chahiye.",
+"Ek insurer ne pehle claims manuals par model fine-tune kiya. Do mahine mein teen manuals badal gaye aur jawab drift hone lage, har baar retraining chahiye thi. Unhone facts RAG par bheje aur chhota tuned adapter sirf letter style ke liye rakha. Updates ab minutes mein hote the, aur training set maintenance ka bojh nahi raha.",
+"Claims assistant: manuals RAG mein, house letter style LoRA adapter mein."
+],
+[
+"Chaar sawalon ki test dijiye: kya knowledge badalta hai, kya private hai, kya cite hona chahiye, kya prompt ke liye bahut bada hai. Koi ek bhi haan ho to RAG default hai. Ek counter-case jodiye taaki aap santulit lagein: agar task fixed labels wali classification hai jisme context chhota hai, to RAG bina fayde ke latency aur failure modes jodta hai.",
+"Ek manufacturer ke paas 40,000 maintenance procedures the jinhe engineers har hafte revise karte the. Content private, badalta hua aur safety-critical tha, isliye har test RAG ki taraf ishara karta tha. Aane wale emails ko paanch fixed categories mein baantne ke alag anurodh ko sirf saaf prompt aur examples chahiye the, aur team ne wahan retrieval banane se bacha jahan woh kuch nahi jodta.",
+"Maintenance copilot jo kisi machine model ke liye abhi approved revision retrieve karta hai."
+],
+[
+"Problems ko business shape se group kijiye: finding (enterprise search), answering (policy Q&A), assisting (support copilots) aur analysing (document review). Har shape ke liye ek success metric dijiye, jaise time to find, deflection rate, handling time ya review hours bachaye. Architects technology ko us number se jodte hain jo business pehle se track karta hai.",
+"Ek support organisation ne ek aise copilot se pehle aur baad average handling time naapa jo har ticket ke liye sahi article retrieve karta tha. Handling time ghata, aur naye hires hafton mein expected speed par pahunche, mahino mein nahi, kyunki knowledge unke paas aa jaata tha, jo ek aisa fayda tha jo business case mein kisi ne nahi rakha tha.",
+"Support copilot jise handling time, first-contact resolution aur correct-citation rate par naapa jaaye."
+],
+[
+"Kahiye ki sources kai hain, aur architecture decision yeh hai ki har ek ko kaise joda, parse, secure aur refresh kiya jaaye. Har source ke liye owner, sync schedule, permission model aur failures detect karne ka tareeka chahiye. In ke bina source bhavishya ka incident hai, kyunki stale ya over-exposed content user ke complain karne tak dikhta nahi.",
+"Ek bank ne ek wiki, ek ticketing system aur shared drives index kiye. Wiki mein page-level permissions the, tickets mein team-level aur drives mein folder ACLs. Design ko ek common ACL field aur per-source sync jobs chahiye the jinki kisi ne yojna nahi banayi thi, aur pehle demo ne restricted tickets galat group ko dikha diye.",
+"Connector catalogue jisme source, owner, sync frequency, parser aur permission model likhe hon."
+],
+[
+"Alag karne ki wajah ke saath samjhaiye. Indexing path batch ya streaming system hai jo freshness aur completeness par naapa jaata hai. Query path interactive hai aur latency, security aur faithfulness par naapa jaata hai. Inke scaling shape, owners aur failure modes alag hain, isliye inhe alag deploy aur alag observe karna chahiye.",
+"Purane archives ke bulk upload ke dauran, combined system wali team ne query latency girti dekhi aur users ko timeouts mile. Alag pipelines wali team mein ingestion ghanton queue mein raha jabki queries normal latency par rahin. Seekh pehle din ka design decision tha, tuning exercise nahi.",
+"Do deployable units jinki apni queues, autoscaling aur dashboards hain."
+],
+[
+"Indexing ko lifecycle wali pipeline ki tarah describe kijiye: parse, clean, chunk, embed, stable ids aur metadata ke saath upsert, counts verify, aur updates aur deletes handle. Deletes wahi jagah hain jahan zyadatar designs fail hote hain, isliye main ek reconciliation job jodunga jo source ids ko index ids se compare karke drift report kare.",
+"Ek delete kiya gaya confidential document lautta raha kyunki sirf inserts handle hote the. Fix ek event-driven delete path tha aur ek daily reconciliation job jo source ids ko index ids se compare karke kisi bhi antar par alert karti thi. Audit team ne baad mein theek yahi saboot maanga.",
+"Index reconciliation job jo source aur index counts alag hone par alert kare."
+],
+[
+"Ise ek chain ki tarah kahiye jo aap tees second mein draw kar sakein: ingest, index, retrieve, rerank, augment, generate. Phir jodiye ki ise enterprise kya banata hai: ranking se pehle authorisation, har change ke baad evaluation aur chain bhar mein observability. Kisi bhi box mein gehre jaane ki peshkash kijiye, jisse bina bhashan ke gehrai dikhti hai.",
+"Ek design interview mein candidate ne chhe box banaye, phir teen jagah gol kiye jahan controls chahiye: ranking se pehle ACL filter, generation ke baad groundedness check aur sab mein ek trace id. Interviewer ne kaha ki yahi annotation demo aur system ka fark hai, aur baaki ghanta un teen gol ghere par bitaya.",
+"Reference diagram jo aap har design charcha mein reuse karte hain."
+],
+[
+"Retrieval tay karta hai ki model ko is sawal ke liye kya jaanne ki ijazat hai. Agar evidence retrieve nahi hua to koi prompt use wapas nahi la sakta. Isliye retrieval quality ko poore system ki chhat maniye, labelled relevant passages se use alag naapiye, aur galat jawab hone par pehle use theek kijiye.",
+"Ek team ne ek galat jawab ke liye hafton prompts rewrite kiye. Ek trace ne dikhaya ki sahi paragraph kabhi retrieve hi nahi hua, kyunki user ke sawal mein ek internal abbreviation thi. Synonym list aur query rewrite step jodne se woh theek hua jo hafton ka prompt kaam nahi kar paaya.",
+"Question type ke hisaab se Recall@K wala retrieval dashboard, har hafte review hota hai."
+],
+[
+"Integrate karne ka karan yeh hai ki har aadha doosre ki kamzori theek karta hai. Retrieval grounded facts deta hai, aur generation bikhre facts ko citations ke saath padhne layak jawab banata hai. Akela search kaam user par chhodta hai, aur akela generation gadhta hai. Integration point, yani evidence prompt mein kaise rakha jaata hai, khud ek design decision hai jise naapna chahiye.",
+"Policy portal search karne wale employees ko das links mile aur aksar unhone chhod diya. Upar se generation ke saath, unhe ek cited paragraph aur source ka link mila. Usage teen guna hua, aur audit team ko pasand aaya ki har jawab ka aisa trail tha jise woh controlled document tak wapas follow kar sakte the.",
+"Search plus answer experience jo hamesha apne sources dikhaye."
+],
+[
+"Document loaders ko adapter layer ki tarah samjhaiye. Har source text aur metadata ke saath common document object ban jaata hai, isliye baad ke steps source-independent rehte hain aur naya source jodna chhota badlaav hai. Har loader ke liye ek contract test shape ko consistent rakhta hai, aur jo metadata woh set karta hai, jaise source, owner aur permissions, neeche sab kuch chalata hai.",
+"Ek team ne ek naya file type ek loader likhkar jodha jo wahi document shape deta tha. Chunker, embedder aur index mein koi badlaav nahi chahiye tha, isliye do hafte ka andaaza kiya gaya kaam do din mein ho gaya. Contract test ne ek aise loader ko bhi pakda jo production tak pahunchne se pehle permissions metadata set karna bhool gaya tha.",
+"Loader interface jisme har naye source ko ek contract test pass karna ho."
+],
+[
+"Kahiye ki yeh web pages fetch karke documents banata hai, phir governance points jodiye: terms of use aur robots rules ka paalan, refresh schedule karna, citations ke liye URL aur retrieval date metadata ki tarah capture karna, aur content hash store karna taaki pata chale ki page sach mein badla ya nahi. Web content untrusted hai, isliye indexing se pehle use scan kijiye.",
+"Ek team ne public documentation index ki par retrieval dates kabhi record nahi ki. Jab ek page badla to koi nahi bata sakta tha ki jawab stale hai ya nahi. Fetch date aur content hash store karne se targeted re-fetching hui aur jawab 'last refresh ke anusaar' kah sake.",
+"Web ingestion jo URL, fetch time aur content hash store kare."
+],
+[
+"Fark saaf rakhiye: loader content andar laata hai, splitter use units mein kaatta hai. Yeh alag stages hain jinke tests alag hain, aur inhe milana aksar unsplit text ya aise text ke roop mein dikhta hai jo saaf hone se pehle split ho gaya. Order batayein: load, clean, split, embed.",
+"Ek junior engineer ne loader ke raw HTML ko saaf karne se pehle chunk kiya, jisse tags chunk boundaries par kat gaye aur markup index mein chala gaya. Stages ko load, clean, split mein alag karne se har ek testable ho gaya, aur kachra chunks gayab ho gaye, saath mein bahut saare ajeeb retrieval results bhi.",
+"Stage-by-stage tests: loader output, cleaned text, chunk output."
+],
+[
+"Parsing options ko filters ki tarah describe kijiye: woh tags ya CSS classes chuniye jo asal content rakhte hain taaki document mein article ho, page ka dhaancha nahi. Architect ka point yeh hai ki ise per source configure kijiye aur configuration ko version control mein rakhiye, kyunki sites badalti hain aur chupchap extraction failures notice karna kathin hota hai.",
+"Ek documentation site ne apna article ek container mein aur lambi sidebar doosre mein rakhi thi. Parser ko article container par point karne se chunk count lagbhag ek tihai ghata aur answer relevance badhi, aur ek monthly check jo extracted length ko page length se compare karta tha, ne baad ke site redesign ko pakda.",
+"Connector ke saath stored per-site parsing profile."
+],
+[
+"Ise ek tool ki tarah position kijiye: yeh HTML ko ek navigable tree mein badalta hai taaki aap elements chun sakein. Yeh security filter nahi hai aur kharab structured pages ka fix bhi nahi, isliye apne selectors ko real sample pages par test kijiye, ajeeb pages samet, aur un samples ko regression tests ki tarah rakhiye.",
+"Ek page ne layout ke liye nested tables use kiye. Table class se chunne par galat rows aati rahin jab tak team ne asli tree inspect karke zyada specific selector nahi chuna. Unhone us page ko fixture ki tarah save kiya taaki extraction code ka future badlaav usi par test ho.",
+"Har source ke liye sample-based regression tests ke saath HTML extraction."
+],
+[
+"Ise chune hue elements ko parse karne ka tareeka batayein, jo time aur memory bachata hai aur noise ko index se bahar rakhta hai. Yeh ek optimisation hai jo quality bhi sudharti hai, par tabhi jab chune hue elements mein sach mein sab kuch ho jo aapko chahiye, isliye ek sample par coverage verify kijiye.",
+"Sirf article aur heading tags parse karne se ek bade documentation crawl par ingestion time lagbhag ek tihai ghata aur chunks se menu text hat gaya. Pages ke sample par coverage check ne confirm kiya ki koi body text nahi khoya.",
+"Coverage check ke saath bade crawls ke liye selective parsing."
+],
+[
+"Wajah retrieval quality hai. Menus, cookie notices aur footers jaisa boilerplate pages par dohrata hai, isliye woh bina kisi sawal ka jawab diye kai queries se match karta hai. Use hatane se vectors asli content ko reflect karte hain, index chhota hota hai aur embedding cost ghatti hai. Sabse zyada repeat hone wale chunks ginkar dohra hua text dhoondhiye.",
+"Cookie-banner text hazaaron chunks mein tha aur broad queries ke liye baar-baar upar aata tha. Hatane ke baad un queries ke top results meaningful pages ban gaye. Sabse zyada repeat hone wale chunks ki ek simple report har crawl par standing check ban gayi.",
+"Noise audit: sabse zyada repeat hone wale chunks ki suchi banaiye aur hataiye."
+],
+[
+"Pehle do karan dijiye, precision aur limits, phir teesra, cost. Chhote units ko exactly match aur cite kiya ja sakta hai, models ki input limits hoti hain, aur aap LLM ko sirf relevant tukde bhejte hain, isliye kam tokens ka bhugtan karte hain. Yeh bhi kahiye ki structure-aware splitting headings ko jodkar rakhti hai, jo retrieval aur citation dono mein madad karti hai.",
+"200 page ki handbook ek unit ki tarah sab kuch kamzori se match karti thi. Section ke hisaab se split hone par, leave policy ka sawal sirf leave section retrieve karta tha, aur jawab ki cost tokens ka ek chhota hissa thi. Section heading ko metadata mein rakhne se citations bhi padhne layak hue.",
+"Headings ko metadata ki tarah rakhte hue section-aware splitting."
+],
+[
+"Samjhaiye ki ek embedding ek chunk ke liye ek vector hai, isliye topics milane se meaning dhundhla ho jaata hai. Pehle split karne se har vector focused rehta hai. Yeh bhi kahiye ki embedding models ki maximum input lengths hoti hain aur woh chupchap truncate kar sakte hain, isliye pipeline mein token length par guard lambe chunks ka ant khone se bachata hai.",
+"Ek team ne aise lambe chunks embed kiye jo model ki input limit se zyada the. Har chunk ki poonchh chupchap kat gayi, isliye aakhri paragraphs ke facts kabhi searchable nahi hue. Token-length guard aur chunk size par cap jodne se problem ek din mein pakdi gayi aur theek hui.",
+"Ingestion pipeline mein token-length guard."
+],
+[
+"Overlap ek chunk ka ant agle chunk ki shuruaat mein dohrata hai, taaki boundary ke aar-paar jaane wala fact na khoye. Bahut zyada storage barbad karta hai aur near-duplicates lautata hai, bahut kam context kho deta hai. Ise tunable maniye aur boundaries ke paas retrieval failures dekhkar chuniye, fixed rule se nahi.",
+"Ek rule ki condition ek chunk ke ant mein thi aur uska apwad agle ki shuruaat mein. Overlap ke bina model ne rule bina apwad ke dekha aur galat jawab diya. 15 percent overlap ne jodi wapas laayi, aur ek boundary-failure test golden set mein jodha gaya.",
+"Dekhe gaye boundary failures se tune kiya gaya overlap."
+],
+[
+"Kahiye ki chunk size ek hyper-parameter hai jiske dono taraf keemat hai, phir experiment batayein: teen ya chaar sizes, wahi golden questions, recall, faithfulness aur cost naapiye, aur chuniye. Documented experiment raay ko aisa decision banata hai jise doosre engineers review aur repeat kar sakein.",
+"Ek team ne 256, 512 aur 1,024 tokens compare kiye. 256 mein sabse achhi precision, 1,024 mein sabse achha context par sabse kharab cost, aur 512 dono ko balance karta tha. Experiment ke bina woh raay se bahas karte, aur ab notebook naye document types ke liye template hai.",
+"Ek dobara use hone wala chunking experiment notebook."
+],
+[
+"Bade chunks context rakhte hain par vector dhundhla karte hain aur zyada tokens lagte hain. Chhote chunks precisely match karte hain par meaning kho sakte hain. Architect jawab parent-child retrieval hai: chhote chunks par match kijiye, phir bada parent section model ko lautaiye, taaki precise matching aur kaafi context dono mile.",
+"Ek warranty document mein ek chhoti clause thi jiske apwad do paragraph pehle define the. Chhote chunks ne clause dhoondhi par apwad chhoot gaye. Parent section lautane se dono aaye, aur us document family par adhoore jawabon ki sankhya dikhne laayak ghat gayi.",
+"Contracts aur policies ke liye small-to-big retrieval."
+],
+[
+"Haan kahiye aur tantra batayein. Jab evidence split, missing ya noisy ho, model gap ko general knowledge se bharta hai aur utna hi confident lagta hai. Isliye chunking quality hallucination control hai, sirf performance setting nahi, aur galat jawabon ko root cause se review karna chahiye, jisme chunking ek category ho.",
+"Ek jawab mein aisa apwad tha jo tha hi nahi. Asli apwad ek aise chunk mein tha jo aadha kat gaya tha aur neeche rank hua. Split theek karne ke baad invented apwad gayab ho gaya. Team ne har galat jawab ko cause se tag karna shuru kiya aur paaya ki chunking un mein se ek chauthai ke peeche tha.",
+"Galat jawabon ka cause ke hisaab se review, jisme chunking ek tracked category ho."
+],
+[
+"Recursive splitting pehle bade separators, jaise sections aur paragraphs, phir chhote, jaise sentences aur words, try karta hai, taaki jahan sambhav ho natural boundaries bani rahein. Prose ke liye yeh strong default hai. Code, tables ya bahut structured documents ke liye us structure ko samajhne wala splitter use kijiye.",
+"Fixed-size splits ne sentences aadhe kaat diye aur ajeeb passages bane. Recursive splitting ne paragraphs poore rakhe aur retrieved passages padhne layak ho gaye, jisse citations bhi sundar hue. Table-heavy report ke liye team ne table-aware splitter par switch kiya.",
+"Default splitter ke roop mein recursive, tabhi badlein jab evidence kahe."
+],
+[
+"Samjhaiye ki start index record karne se aap chunk ko source mein uski exact jagah se map kar sakte hain. Isse highlighting, page ka deep link, debugging aur bharosemand de-duplication possible hoti hai. Yeh chhoti setting hai jiska trust par bada asar hai, kyunki reviewers seconds mein citation verify kar sakte hain.",
+"Ek review interface ne stored offset se original PDF mein exact passage highlight kiya, aur reviewers ne jawab seconds mein verify kiye, manual search ke bajay. Us ek feature ke baad compliance team ka adoption badh gaya.",
+"Page aur character offsets ke saath citation."
+],
 [],
-["Kahiye ki embeddings meaning ko numbers mein badalte hain taaki similarity search ek space mein doori ban jaaye. Architect point: isi liye documents aur queries ke liye wahi embedding model use hona chahiye, aur use version kiya jaana chahiye.","'Reimbursement' use karne wale query ne ek aisa document dhoondha jisme 'expense claim' likha tha. Keyword search use miss kar deta. Kyunki team ne embedding model version store kiya tha, baad ka upgrade full re-index ki tarah plan hua.","Har vector ke saath embedding model ka naam aur version stored."],
-["Apne bake-off se chuniye: domain fit, languages, dimensions, latency, price aur licence. Public leaderboard shuruaati list hai, decision nahi.","Ek multilingual workforce angrezi aur Hindi mein sawal poochti thi. General leaderboard par top-ranked do models ne team ke apne test mein Hindi queries par kharab kiya, isliye choice badal gayi.","200 real queries par embedding bake-off."],
-["Failure samjhaiye: alag models alag vector spaces banate hain, isliye unke beech distances ka koi matlab nahi. Nateeja chupchap kharab retrieval hai bina kisi error ke, jo ise khatarnak banata hai.","Embedding upgrade ke baad sirf naye documents naye model se embed hue. Purane documents ki retrieval dhah gayi. Full re-embed aur query time par version check ne ise theek kiya.","Aise query ko reject karne wala guard jo alag model version se embed hua ho."],
-["Components ko list kijiye aur batayein ki har ek kya tay karta hai: embedding model, vectors, index, metadata, ids aur query interface. Jodiye ki metadata aur ids hi updates aur security ko sambhav banate hain.","Stable ids ke bina ek store mein updates duplicates bana dete the. Document aur chunk positions se banaye gaye ids ne ingestion ko idempotent bana diya.","Launch se pehle vector store ka schema review."],
-["Cosine similarity ko vectors ke beech ke angle ki tarah samjhaiye, length ko ignore karte hue, aur kahiye ki normalised vectors ke saath cosine aur dot product barabar hote hain. Metric wahi hona chahiye jiske liye embedding model train hua tha.","Ek team ne cosine similarity ke liye train hue model par Euclidean distance use ki, aur ranking quality kharab thi. Metric badalne se baaki kuch badle bina Recall@5 sudhar gaya.","Model documentation se chuna aur evaluation se verify kiya gaya metric."],
-["Kahiye ki retriever ek stable interface hai jo query ke liye relevant documents lautata hai, taaki baaki chain ko parwah na ho ki woh vector, keyword ya hybrid hai.","Vector retriever ko hybrid se badalne ke liye construction par ek hi badlaav chahiye tha. Chain, prompts aur tests wahi rahe.","Interface-driven design jo retrieval experiments ki ijazat deta hai."],
-["Yeh vector store ko retriever interface mein dhalta hai aur k aur search type jaisi search settings leke chalta hai. Yeh glue hai, par achha glue experiments sasta banata hai.","Ek team ne ek parameter badalkar similarity aur MMR modes aazmaye aur ek ghante mein golden set par results compare kiye.","Retrieval settings configuration ki tarah stored."],
-["k retrieved results ki sankhya hai; yeh recall ko noise aur cost se balance karta hai. Sahi k chunk size, reranking aur model ke context window par depend karta hai.","k=20 par model weak matches se distract hua. k=8 aur reranker ke saath, jawab sudhre aur cost ek tihai gir gayi.","Evaluation set ke saath per use case tune kiya gaya k."],
-["Similarity sabse nazdeeki results lautata hai, jo aksar near duplicates hote hain. MMR relevance ko diversity se balance karta hai, taaki context zyada jagah cover kare.","Ek query ne ek hi policy ke alag versions se paanch lagbhag ek jaise paragraphs lautaye. MMR ne har alag topic ka ek lautaya, jisse poora jawab bana.","Broad exploratory sawalon ke liye MMR, lookups ke liye plain similarity."],
-["Hybrid search keyword aur vector retrieval ko jodta hai, aam taur par ek fusion step ke saath. Yeh exact identifiers aur meaning ek saath pakadta hai, jo enterprise content ke liye theek baithta hai.","Staff ne part number QX-7718 search kiya aur saath mein poochha 'seal kaise badlein'. Keyword search ne pehle ko sambhala, vectors ne doosre ko, aur hybrid ne dono ko ek system mein serve kiya.","Catalogues, manuals aur policies ke liye hybrid retrieval."],
-["Metadata filters ranking se pehle rules lagate hain: tenant, permission, date, language, document type. Yeh relevance aur security dono ki buniyad hain.","Ek business unit ke user ko doosri unit ke confidential papers se jawab mile. Retrieval layer par mandatory group filter lagane se yeh ruka, chahe prompt kuch bhi kahe.","Mandatory ACL filter jise model bypass na kar sake."],
-["Reranking candidate list ko zyada accurate model se dobara order karta hai jo query aur passage saath padhta hai. Tab use kijiye jab sahi passage top 30 mein ho par top 3 mein nahi.","Ek cross-encoder ne sahi policy ko saatwein number se pehle number par pahunchaya. Team ne latency control mein rakhne ke liye reranking 30 candidates tak seemit ki.","30 retrieve kijiye, rerank kijiye, 5 rakhiye."],
+[
+"Kahiye ki embeddings meaning ko numbers mein badalte hain taaki similarity search ek space mein doori ban jaaye. Architect point: isi liye documents aur queries ke liye wahi embedding model use hona chahiye, model version hona chahiye, aur ise badalne ka matlab sab kuch dobara embed karna hai. Dimension size ko cost aur speed ke trade-off ke roop mein bhi batayein.",
+"'Reimbursement' use karne wale query ne ek aisa document dhoondha jisme 'expense claim' likha tha, jise keyword search miss kar deta. Kyunki team ne har vector ke saath embedding model version store kiya tha, baad ka model upgrade ek surprise nahi, saaf cut-over ke saath full re-index ki tarah plan hua.",
+"Har vector ke saath embedding model ka naam aur version stored."
+],
+[
+"Apne bake-off se chuniye: domain fit, languages, dimensions, latency, price aur licence. Public leaderboard shuruaati list hai, decision nahi. Kuch sau real queries use kijiye jinke relevant documents pata hon, aur mushkil wale bhi rakhiye jaise abbreviations aur mixed-language sawal.",
+"Ek multilingual workforce angrezi aur Hindi mein sawal poochti thi. General leaderboard par top-ranked do models ne team ke apne test mein Hindi queries par kharab kiya, isliye choice badal gayi. 200 real queries ka test set baad ke har model comparison mein reuse hua.",
+"200 real queries par embedding bake-off."
+],
+[
+"Failure samjhaiye: alag models alag vector spaces banate hain, isliye unke beech distances ka koi matlab nahi. Nateeja chupchap kharab retrieval hai bina kisi error ke, jo ise khatarnak banata hai. Isse bachne ke liye har vector ke saath model version store kijiye aur alag version se embed hue queries ko reject kijiye.",
+"Embedding upgrade ke baad sirf naye documents naye model se embed hue, aur purane documents ki retrieval bina kisi error ke dhah gayi. Full re-embed aur query time par version check ne ise theek kiya, aur check ab deployment pipeline ka hissa hai.",
+"Aise query ko reject karne wala guard jo alag model version se embed hua ho."
+],
+[
+"Components ko list kijiye aur batayein ki har ek kya tay karta hai: embedding model, vectors, index, metadata, ids aur query interface. Jodiye ki metadata aur stable ids hi updates, deletes aur security ko sambhav banate hain, isliye unhe vectors jitna hi design dhyaan chahiye.",
+"Stable ids ke bina ek store har update par duplicates banata tha, aur wahi paragraph jawabon mein kai baar dikhta tha. Document aur chunk positions se bane ids ne ingestion ko idempotent bana diya, aur launch se pehle metadata schema review hua.",
+"Launch se pehle vector store ka schema review."
+],
+[
+"Cosine similarity ko vectors ke beech ke angle ki tarah samjhaiye, length ko ignore karte hue, aur kahiye ki normalised vectors ke saath cosine aur dot product wahi ranking dete hain. Metric wahi hona chahiye jiske liye embedding model train hua tha, aur is choice ka index configuration par asar padta hai, isliye ise ek baar set karke document kijiye.",
+"Ek team ne cosine similarity ke liye train hue model par Euclidean distance use ki, aur ranking quality ummeed se kharab thi. Metric badalne se baaki kuch badle bina Recall@5 sudhar gaya, jo unhe model ki documentation jaanchne par hi mila.",
+"Model documentation se chuna aur evaluation se verify kiya gaya metric."
+],
+[
+"Kahiye ki retriever ek stable interface hai jo query ke liye relevant documents lautata hai, taaki baaki chain ko parwah na ho ki retrieval vector, keyword ya hybrid hai. Architect ki value replaceability hai: aap baaki system chhue bina retrieval experiments chala sakte hain.",
+"Vector retriever ko hybrid se badalne ke liye construction par ek hi badlaav chahiye tha. Chains, prompts aur tests wahi rahe, aur team ne dono ko golden set par ek sprint ke bajay ek dopahar mein compare kiya.",
+"Interface-driven design jo retrieval experiments ko sasta banata hai."
+],
+[
+"Yeh vector store ko retriever interface mein dhalta hai aur k aur search type jaisi search settings leke chalta hai. Yeh glue hai, par achha glue experiments sasta banata hai. Settings ko code mein nahi, configuration mein rakhiye taaki unhe badalne ke liye redeploy na chahiye aur har badlaav ek evaluation result se jura rahe.",
+"Ek team ne configuration mein ek parameter badalkar similarity aur MMR modes aazmaye aur ek ghante mein golden set par results compare kiye. Jeetne wali settings change description mein evaluation numbers ke saath commit hui.",
+"Versioned configuration ki tarah stored retrieval settings."
+],
+[
+"k retrieved results ki sankhya hai, aur yeh recall ko noise aur cost se balance karta hai. Sahi k chunk size, reranking hai ya nahi aur model ke context window par depend karta hai. Ise evaluation set se tune kijiye aur dynamic k par vichar kijiye, jisme score threshold weak matches ko kaat deta hai.",
+"k bees par model weak matches se distract hua aur har query ki cost zyada thi. k aath aur reranker ke saath, jawab sudhre aur cost lagbhag ek tihai gir gayi. Minimum score threshold ne phir system ko kam passages lautane diye jab kam relevant the.",
+"Evaluation set aur score threshold ke saath per use case tune kiya gaya k."
+],
+[
+"Similarity sabse nazdeeki results lautata hai, jo aksar near duplicates hote hain. MMR relevance ko diversity se balance karta hai, taaki context zyada jagah cover kare. Precise lookups ke liye plain similarity aur broad sawalon ke liye MMR use kijiye jahan kai alag evidence chahiye.",
+"Ek query ne ek hi policy ke alag versions se paanch lagbhag ek jaise paragraphs lautaye. MMR ne har alag topic ka ek lautaya, jisse poora jawab bana, aur team ne exact-lookup sawalon ke liye plain similarity rakhi.",
+"Broad exploratory sawalon ke liye MMR, lookups ke liye plain similarity."
+],
+[
+"Hybrid search lexical aur vector retrieval ko jodta hai, aam taur par reciprocal rank fusion jaise fusion step ke saath. Yeh exact identifiers aur meaning ek saath pakadta hai, jo enterprise content ke liye theek baithta hai. Ise har method akele se evaluate kijiye, kyunki kuch corpora mein ek side bahut kam jodti hai.",
+"Staff ne part number QX-7718 search kiya aur saath mein poochha 'seal kaise badlein'. Keyword search ne pehle ko sambhala, vectors ne doosre ko, aur hybrid ne dono ko ek system mein serve kiya. Evaluation ne dikhaya ki mixed question set par hybrid dono mein se kisi se bhi behtar tha.",
+"Catalogues, manuals aur policies ke liye hybrid retrieval."
+],
+[
+"Metadata filters ranking se pehle rules lagate hain: tenant, permission, date, language aur document type. Yeh relevance aur security dono ki buniyad hain. Security filters ko mandatory banaiye aur authenticated identity se trusted code se banwaiye, model ya user se kabhi nahi.",
+"Ek business unit ke user ko doosri unit ke confidential papers se jawab mile. Retrieval layer par mandatory group filter lagane se yeh ruka, chahe prompt kuch bhi kahe, aur ab ek negative test suite har release par filter verify karta hai.",
+"Mandatory ACL filter jise model bypass na kar sake."
+],
+[
+"Reranking candidate list ko zyada accurate model se dobara order karta hai jo query aur passage saath padhta hai. Tab use kijiye jab sahi passage aam taur par top 30 mein ho par top 3 mein nahi. Latency control karne ke liye candidates seemit kijiye aur fayda naapiye, kyunki reranker cost aur failure ka ek point jodta hai.",
+"Ek cross-encoder ne sahi policy ko saatwein number se pehle number par pahunchaya. Team ne latency budget mein rakhne ke liye reranking 30 candidates tak seemit ki aur top positions par Recall ka sudhaar track kiya, jisne extra service ko justify kiya.",
+"30 retrieve kijiye, rerank kijiye, 5 rakhiye."
+],
 [],
-["Practical issues ke naam lijiye: restarts ke beech persistence, duplicate ids, embedding mismatch, metadata limits aur ek machine se aage scaling. Kahiye ki yeh prototypes ke liye behtareen hai aur production ke liye plan maangta hai.","Ek demo ne in-memory store use kiya aur stakeholder session ke dauran restart par sara data kho diya. Production design managed, replicated store par gaya, backups aur monitoring ke saath.","Storage ke liye prototype-to-production checklist."],
-["Inspection ek quality gate hai. Items ginti kijiye, metadata ke saath documents sample kijiye, embeddings maujood hain ya nahi check kijiye aur dimensions dekhiye. Jis vector store ko aap inspect nahi kar sakte woh ek bojh hai.","Ek count check ne dikhaya ki sirf aadhe documents index hue the, ek chupchap parsing failure ki wajah se. Ab ek automatic post-ingestion verification job fail kar deta hai agar counts match na karein.","Post-ingestion verification report."],
-["Ek idempotent routine batayein: load, split, stable ids, embed, upsert, verify. Idempotent ka matlab hai ki failure ke baad ise safely dobara chala sakte hain.","Ek fail hui ingestion dobara chali aur duplicates bane, jisse repeated citations aaye. Content hashes se bane ids ne doosri run ko no-op bana diya.","Chunk records ke liye content-hash ids."],
-["Context assembly ko designed prompt section ki tarah samjhaiye: delimited evidence, source ids, relevance ke hisaab se ordering, aur instructions se saaf separation taaki retrieved text commands ki tarah kaam na kare.","[S1] aur [S2] jaise labelled sources se model ne precisely cite kiya aur UI ne citations ko links banaya. Instructions ko evidence block se bahar rakhne ne injection risk bhi ghataya.","Dedicated evidence section wala prompt template."],
-["Zyada context behtar nahi hai. Extra passages cost badhate hain, latency badhate hain aur model ko bhatka sakte hain. Ek budget chuniye aur use sabse achhe evidence se bhariye.","Passages ki sankhya baarah se paanch karne se faithfulness sudhri aur cost giri, kyunki weak passages model ko galat jawab ki taraf lalach de rahe the.","Priority order ke saath context budget."],
-["Model ko nirdesh dijiye ki sirf diye gaye evidence se jawab de, sources cite kare aur jaankari na ho to kahe. Ise post-check ke saath jodiye, kyunki akele instructions guarantee nahi hain.","'Mujhe yeh diye gaye documents mein nahi mila' ek swikarya jawab ban gaya, aur team ne abstention rate ko retrieval gaps pakadne ke liye naapa.","Abstention rate ek monitored metric ke roop mein."],
-["Conflict policy pehle se tay kijiye: naye versions, zyada authority aur sahi jurisdiction ko tarjeeh dijiye, aur unresolved conflicts ko chhupane ke bajay user ko dikhaiye.","Do policy versions ek limit par alag the. System ne active version use kiya aur bataya ki ek purana version bhi tha, jisse galat approval ruki.","Ranking mein version aur authority metadata ka use."],
-["Prompts akele control nahi hain. Verification jodiye: check kijiye ki har claim retrieved evidence mein hai, aur jo check fail kare un answers ko block ya flag kijiye.","Ek verifier ne aisi figure flag ki jo kisi retrieved passage mein nahi thi. Jawab block hua aur user ko source dekhne ko kaha gaya.","Display se pehle claim-to-evidence check."],
-["Layered jawab dijiye: retrieval aur generation metrics alag, ek golden set, production sampling, aur har change par chalaiye. Evaluation architecture ka hissa hai.","Model upgrade ke baad jawab behtar padhe par quality gir gayi. Split ne dikhaya ki retrieval stable tha aur naya model citations ko kam faithfully use karta tha. Unhone prompt adjust kiya aur scores wapas laye.","Har change ke liye CI mein golden-set gate."],
-["Metrics ke naam lijiye aur batayein ki har ek kaunsa sawal jawab karta hai: Recall@K (mila ya nahi), Precision@K (kitna noise), MRR (kitni jaldi), nDCG (kya ordering achhi hai).","MRR ne dikhaya ki sahi passage aksar pehle tha, jabki Recall@10 ne dikhaya ki 8 percent aur sawalon ke liye sahi passage tha hi nahi. Do metrics, do alag problems.","Question category ke hisaab se metric panel."],
-["Har claim ko evidence aur reference se compare kijiye, automated checks aur human sampling dono se. Unsupported-claim rate naapiye aur samay ke saath track kijiye.","Har hafte 100 jawabon ke sample ne 3 percent unsupported-claim rate paya, jo ek document type mein kendrit tha jo kharab parse hota tha. Parsing theek karne se zyadatar theek hua.","Weekly review ke saath hallucination monitoring."],
-["Kahiye ki tracing complex chains ko debuggable banati hai: aap har step, uske inputs, outputs, latency aur cost dekhte hain. Iske bina aap andaaze se debug karte hain.","Ek trace ne ek retrieval step dikhaya jisme missing index ki wajah se 2.8 second lage, jo bahar se dikhta hi nahi tha.","Pehle prototype se tracing chalu."],
-["Samjhaiye ki trace retrieval, prompt, model aur tool calls ko order mein dikhata hai, taaki aap pehla galat step dhoondhkar use replay kar sakein.","Ek trace mein ek khaas branch mein user ka sawal prompt se gayab tha. Bug kuch minuton mein mila, dinon mein nahi.","Naye prompt version ke saath run replay."],
-["Common failure modes har ek ke check ke saath list kijiye: bad parsing (sample review), stale index (freshness alerts), weak retrieval (recall metrics), missing evidence (abstention), unsupported answers (claim check).","Ek failure review ne paaya ki 40 percent galat jawab parsing se aaye, model se nahi. Funding parser ki taraf gayi.","Failure taxonomy jo har mahine update hoti hai."],
-["Naapkar optimise kijiye: har stage trace kijiye, phir sabse bade par kaam kijiye: cache, retrieval parallel, rerank candidates ghataiye, stream kijiye aur chhote models ko route kijiye.","Do stores se parallel retrieval ne 400 ms bachaye, aur streaming ne perceived speed ko kisi bhi backend badlaav se zyada sudhara.","Stage ke hisaab se latency budget."],
-["Embedding cost deduplication, batching, incremental updates aur content hash se caching ke saath girti hai. Badi bachat unchanged content ko dobara embed na karna hai.","Chunks ko hash karne se weekly refreshes mein unchanged documents dobara embed nahi hue aur embedding spend lagbhag 70 percent ghat gaya.","Content hashes ke saath incremental indexing."],
-["Caches ko parat mein rakhiye, har ek ka apna expiry aur key: query embeddings, retrieval results, final answers aur provider prompt prefixes. Permissions aur freshness ka dhyaan rakhiye.","Cached prompt prefix ne lambe system prompt ki cost aadhi kar di, jabki group se keyed answer cache ne cross-user leaks se bachaya.","Cache keys jisme tenant aur entitlement group shamil hon."],
-["Change events use kijiye, sirf jo badla use process kijiye, records version kijiye aur caches invalidate kijiye. Bulk re-index windows ki bhi yojna banaiye.","Ek policy repository ne change events bheje jo minuton mein re-indexing trigger karte the, jabki ek nightly reconciliation ne jo chhoot gaya use pakda.","Event-driven freshness aur reconciliation."],
-["Production checklist ko ek suchi ki tarah summarise kijiye: pipelines ka alag hona, security, evaluation, monitoring, failover aur cost controls. Architect ise launch se pehle ek checklist banata hai.","Ek-page production review ne go-live se do hafte pehle ek missing fallback aur ek missing delete path pakad liya.","Har line par ek owner ke saath launch checklist."],
-["Samjhaiye ki RAG query time par authorised private knowledge retrieve karta hai, data ko aapki boundary ke andar rakhta hai aur model ko us par train karne se bachata hai. Jodiye ki tenant isolation aur logging zaroori hain.","Ek company ne har tenant ke documents ko apne alag index mein, apni keys ke saath rakha. Ek support engineer galti se data mila nahi sakta tha.","Audit logs ke saath per-tenant isolation."],
-["Khatre list kijiye: documents mein prompt injection, unauthorised retrieval, poisoning, PII exposure aur cache leaks. Har ek ke liye control dijiye.","Ek poisoned document mein system prompts batane ke chhupe nirdesh the. Ek content scanner ne ingestion par use flag kiya aur nirdeshon ka koi asar nahi hua kyunki evidence delimited tha.","Ingestion scanning aur evidence delimiting."],
-["Layered controls use kijiye: ACL filtering, tenant isolation, encryption, redaction aur output validation. Authorisation decisions ke liye model ko untrusted maniye.","Indexing se pehle account identifiers redact karne se leaks ki ek poori class hat gayi jise koi prompt guarantee nahi kar sakta tha.","Ingestion par redaction, output par validation."],
-["Source system ki permissions ko retrieval par identity-based, group filters se mirror kijiye, aur permission changes ko tezi se sync kijiye. Dheema permission sync ek aam chhupa risk hai.","Nightly permission sync ka matlab tha ki access hatna agle din asar karta tha. Team revocations ke liye event-based sync par chali gayi.","SLA ke saath permission-change events."],
-["Residency, retention, audit, encryption aur regulation mapping list kijiye, aur kahiye ki aap saboot rakhenge: logs, access reviews, data flow diagrams.","Ek auditor ne poochha ki kisne ek document access kiya aur kaunse answers ne use use kiya. Access logs ne minuton mein jawab diya.","Automatically generate hua compliance evidence."],
-["Agentic RAG ko agent dwara control hone wali retrieval ki tarah define kijiye: woh tay karta hai ki search karna hai ya nahi, queries rewrite karta hai aur evidence charan mein jutata hai. Budgets jodiye taaki woh loop na kare.","Do products ke baare mein ek sawal ko do alag searches aur ek comparison chahiye tha. Agent ne dono ki yojna banayi, phir step cap ke andar synthesise kiya.","Budgets ke saath agentic retrieval."],
-["Retrieval ko ek typed tool ki tarah expose kijiye, baaki tools ke saath, permission checks aur audit ke saath. Agent tool chunta hai, par code rights enforce karta hai.","Ek agent ne search, calculator aur CRM lookup mein se chuna, aur har tool ne apni authorisation enforce ki.","Governed tool ki tarah retrieval."],
-["Self-reflection ka matlab hai ki system apne jawab ya evidence ko check karta hai aur bounded passes mein sudharta hai. Ise bound kijiye, warna yeh mehnga loop ban jaata hai.","Ek critique step ne dekha ki evidence sawal ke ek hisse ko cover nahi karta aur ek aur retrieval trigger kiya, jisne jawab poora kiya.","Ek bounded correction pass."],
-["Complex sawal ko todiye, har sub-sawal ke liye evidence retrieve kijiye, verified findings ko jodiye aur har ek cite kijiye. Multi-hop tab kaam karta hai jab ek step ka jawab agle ko batata hai.","Do policies ki tulna ke liye dono se evidence chahiye tha. Alag retrieve karke merge karna ek broad search ko hara gaya.","Sub-question evidence ke saath multi-hop retrieval."],
-["Validated feedback se retrieval, prompts aur datasets sudhariye, aur raw feedback aur golden set ke beech humans ko rakhiye taaki noise use na bigaade.","Thumbs-down samples har hafte review hue aur achhe wale naye evaluation cases bane, jisse coverage dheere-dheere sudharti gayi.","Evaluation set mein jaane wali feedback pipeline."]
-]}
+[
+"Practical issues ke naam lijiye: restarts ke beech persistence, duplicate ids, embedding mismatch, metadata limits aur ek machine se aage scaling. Kahiye ki yeh prototypes ke liye behtareen hai, aur production ko backup, access control, monitoring aur growth ki yojna chahiye, store jo bhi ho.",
+"Ek demo ne in-memory store use kiya aur stakeholder session ke dauran restart par sara data kho diya. Production design managed, replicated store par gaya, backups aur monitoring ke saath, aur prototype ki data loading script ingestion pipeline ki buniyad bani.",
+"Storage ke liye prototype-to-production checklist."
+],
+[
+"Inspection ek quality gate hai. Items ginti kijiye, metadata ke saath documents sample kijiye, embeddings maujood hain ya nahi check kijiye aur unke dimensions dekhiye. Jis vector store ko aap inspect nahi kar sakte woh ek bojh hai, isliye inspection ko pipeline mein banaiye aur counts ya dimensions expectation se na milein to job fail kijiye.",
+"Ek count check ne dikhaya ki sirf aadhe documents index hue the, ek chupchap parsing failure ki wajah se. Ab ek automatic post-ingestion verification job fail kar deta hai agar source aur index counts alag hon, aur ek report post karta hai ki kaunse documents kyun fail hue.",
+"Post-ingestion verification report."
+],
+[
+"Ek idempotent routine batayein: load, split, stable ids, embed, upsert, verify. Idempotent ka matlab hai ki failure ke baad ise safely dobara chala sakte hain, data duplicate ya kho diye bina. Content-hash ids unchanged chunks ko no-op bana dete hain, jisse embedding cost bhi bachti hai.",
+"Ek fail hui ingestion dobara chali aur duplicates bane, jisse repeated citations aaye. Content hashes se bane ids ne unchanged content ke liye doosri run ko no-op aur badle hue content ke liye saaf update bana diya.",
+"Chunk records ke liye content-hash ids."
+],
+[
+"Context assembly ko designed prompt section ki tarah samjhaiye: delimited evidence, source ids, relevance ke hisaab se ordering, aur instructions se saaf separation taaki retrieved text commands ki tarah kaam na kare. Ordering sochkar tay kijiye, kyunki models lambe contexts ki shuruaat aur ant par asamaan dhyaan dete hain.",
+"[S1] aur [S2] jaise labelled sources se model ne precisely cite kiya aur interface ne citations ko links banaya. Instructions ko evidence block se bahar rakhne ne prompt-injection risk bhi ghataya, aur sabse relevant passages ko pehle aur aakhir mein rakhne se answer quality thodi sudhri.",
+"Dedicated, delimited evidence section wala prompt template."
+],
+[
+"Zyada context behtar nahi hai. Extra passages cost badhate hain, latency badhate hain aur model ko bhatka sakte hain. Tokens mein ek budget chuniye aur use sabse achhe evidence se bhariye, reranking aur score thresholds se. Ise aise resource ki tarah treat kijiye jo aap baantte hain, aur budget badalte hue answer quality naapiye.",
+"Passages ki sankhya baarah se paanch karne se faithfulness sudhri aur cost giri, kyunki weak passages model ko galat jawab ki taraf lalach de rahe the. Team ne per route token budget tay kiya aur ise dashboard par monitor kiya.",
+"Priority order ke saath context budget."
+],
+[
+"Model ko nirdesh dijiye ki sirf diye gaye evidence se jawab de, sources cite kare aur jaankari na ho to kahe. Ise post-check ke saath jodiye, kyunki akele instructions guarantee nahi hain. Abstention ko swikarya outcome banaiye aur dekhiye ki woh kitni baar hota hai, kyunki badhti rate retrieval gap ka sanket hai.",
+"'Mujhe yeh diye gaye documents mein nahi mila' ek swikarya jawab ban gaya. Team ne weekly abstention rate naapi aur uske spikes se woh topics dhoondhe jinhe knowledge base abhi cover nahi karta tha, jisne ek failure ko content roadmap bana diya.",
+"Abstention rate ek monitored metric ke roop mein."
+],
+[
+"Conflict policy pehle se tay kijiye: naye versions, zyada authority aur sahi jurisdiction ko tarjeeh dijiye, aur unresolved conflicts ko chhupane ke bajay user ko dikhaiye. Policy ke kaam karne ke liye effective date aur document status jaisa supporting metadata ingestion par maujood hona chahiye.",
+"Do policy versions ek limit par alag the. System ne active version use kiya aur bataya ki ek purana version bhi tha, jisse galat approval ruki. Ingestion par capture hue effective-date aur status fields ne yeh behaviour sambhav banaya.",
+"Ranking aur jawabon mein use hone wala version aur authority metadata."
+],
+[
+"Prompts ek anurodh hain, control nahi. Verification jodiye: check kijiye ki har claim retrieved evidence mein hai, aur jo check fail kare un answers ko block ya flag kijiye. Har jawab par halka checker aur sampled ya high-risk jawabon par gehra checker lagaiye, taaki cost aur safety santulit rahein.",
+"Ek verifier ne aisi figure flag ki jo kisi retrieved passage mein nahi thi. Jawab block hua aur user ko source dekhne ko kaha gaya. Ek mahine mein verifier ne gadhe hue numbers ka ek chhota par zaroori set pakda jo spot checks se chhoot gaya tha.",
+"Display se pehle claim-to-evidence check."
+],
+[
+"Layered jawab dijiye: retrieval aur generation metrics alag, real sawalon se golden set, production sampling, aur har change par chalaiye. Evaluation architecture ka hissa hai, jiska owner hai aur release process mein jagah hai, ek baar ki kasrat nahi.",
+"Model upgrade ke baad jawab behtar padhe par quality gir gayi. Split ne dikhaya ki retrieval stable tha aur naya model citations ko kam faithfully use karta tha. Unhone prompt adjust kiya, scores wapas laye aur case ko golden set mein jodha taaki regression chupchap dobara na ho.",
+"Har change ke liye CI mein golden-set gate."
+],
+[
+"Metrics ke naam lijiye aur batayein ki har ek kaunsa sawal jawab karta hai: Recall@K (mila ya nahi), Precision@K (kitna noise), MRR (pehla sahi result kitni jaldi aata hai) aur nDCG (kya ordering overall achhi hai). Do metrics saath dekhne se aksar aisi alag problems dikhti hain jo akela koi nahi dikhata.",
+"MRR ne dikhaya ki sahi passage aam taur par upar ke paas tha, jabki Recall@10 ne dikhaya ki 8 percent aur sawalon ke liye sahi passage tha hi nahi. Do metrics, do alag problems: ordering theek thi, coverage nahi, isliye team ne ingestion par kaam kiya.",
+"Question category ke hisaab se metric panel."
+],
+[
+"Har claim ko evidence aur reference se compare kijiye, automated checks aur human sampling dono se. Unsupported-claim rate naapiye aur samay ke saath, topic ke hisaab se track kijiye. Ek akeli hallucination rate yeh chhupa deti hai ki problem kahan hai, isliye ise document type aur question type se todiye.",
+"Har hafte 100 jawabon ke sample ne 3 percent unsupported-claim rate paya, jo ek document type mein kendrit tha jo kharab parse hota tha. Parser theek karne se zyadatar theek hua, jo ek akela overall number nahi bata paata.",
+"Topic ke hisaab se weekly review ke saath hallucination monitoring."
+],
+[
+"Kahiye ki tracing complex chains ko debuggable banati hai: aap har step uske inputs, outputs, latency aur cost ke saath dekhte hain. Iske bina aap andaaze se debug karte hain. Aisa tracing approach chuniye jo sensitive data redact kare aur ek trace id rakhe jo har service mein behta ho, taaki ek id se sab kuch mile.",
+"Ek trace ne ek retrieval step dikhaya jisme missing index ki wajah se 2.8 second lage, jo bahar se dikhta hi nahi tha. Tracing pehle prototype se chalu thi, isliye karan user complaint ke baad nahi, minutes mein mil gaya.",
+"Redaction ke saath pehle prototype se chalu tracing."
+],
+[
+"Samjhaiye ki trace retrieval, prompt, model aur tool calls ko order mein dikhata hai, taaki aap pehla galat step dhoondhkar use badle prompt ya setting ke saath replay kar sakein. Replay debugging ko khudai se experiment bana deta hai, aur naye failure cases ko golden set mein bhejta hai.",
+"Ek trace mein ek khaas branch mein user ka sawal prompt se gayab tha, jisne ajeeb jawabon ki poori class samjha di. Bug minutes mein mila, aur trace ek regression test ban gaya.",
+"Naye prompt version ke saath run replay."
+],
+[
+"Common failure modes har ek ke check ke saath list kijiye: bad parsing (sample review), stale index (freshness alerts), weak retrieval (recall metrics), missing evidence (abstention rate) aur unsupported answers (claim check). Ek failure taxonomy rakhiye aur seekhte hue use update kijiye.",
+"Ek failure review ne paaya ki 40 percent galat jawab parsing se aaye, model se nahi. Funding aur dhyaan parser ki taraf gaya, aur taxonomy ek monthly report ban gayi jo sudhaar ka effort kahan lage yeh batati thi.",
+"Failure taxonomy jo har mahine update hoti hai."
+],
+[
+"Naapkar optimise kijiye: har stage trace kijiye, phir sabse bade par kaam kijiye. Cache, retrieval parallel, rerank candidates ghataiye, tokens stream kijiye aur aasan queries chhote models ko route kijiye. Time to first token ko total time se alag report kijiye, kyunki streaming system kitna tez lagta hai yeh badal deti hai.",
+"Do stores se parallel retrieval ne 400 millisecond bachaye, aur streaming ne perceived speed ko kisi bhi backend badlaav se zyada sudhara. Stage ke hisaab se latency budget ne team ko dikhaya ki kaunsi bachat users ke liye matter karti thi.",
+"Time-to-first-token target ke saath stage ke hisaab se latency budget."
+],
+[
+"Embedding cost deduplication, batching, incremental updates aur content hash se caching ke saath girti hai. Sabse badi bachat unchanged content ko dobara embed na karna hai. Models badalne par periodic full re-embeds ki yojna banaiye aur unka budget rakhiye, kyunki woh ek baar-baar aane wali cost hain.",
+"Chunks ko hash karne se weekly refreshes mein unchanged documents dobara embed nahi hue aur embedding spend lagbhag 70 percent ghat gaya. Team ne full re-embeds sirf tab schedule kiye jab embedding model badla.",
+"Content hashes ke saath incremental indexing."
+],
+[
+"Caches ko parat mein rakhiye, har ek ki apni key aur expiry: query embeddings, retrieval results, final answers aur provider prompt prefixes. Permissions aur freshness ka dhyaan rakhiye, aur answer-cache keys mein tenant aur entitlement group shamil kijiye taaki ek user ka jawab doosre tak na pahunche.",
+"Cached prompt prefix ne lambe system prompt ki cost aadhi kar di, jabki permission group se keyed answer cache ne cross-user leaks se bachaya. Cache hit rate aur staleness track hue taaki team bata sake ki har cache apni jagah kamaata hai ya nahi.",
+"Cache keys jisme tenant aur entitlement group shamil hon."
+],
+[
+"Change events use kijiye, sirf jo badla use process kijiye, records version kijiye aur caches invalidate kijiye. Bulk re-index windows ki bhi yojna banaiye, jaise parser change ke baad. Nightly reconciliation jo events ne chhoda use pakadti hai, isliye events se speed milti hai aur reconciliation se safety.",
+"Ek policy repository ne change events bheje jo minuton mein re-indexing trigger karte the, jabki ek nightly reconciliation ne jo chhoot gaya use pakda. Users ne naye policies usi din dekhi, aur audit team ne reconciliation report ko control ke saboot ki tarah maana.",
+"Event-driven freshness plus nightly reconciliation."
+],
+[
+"Production checklist ko ek suchi ki tarah summarise kijiye: pipelines ka alag hona, security, evaluation, monitoring, failover aur cost controls. Architect ise launch se pehle review hone wali aur incidents ke baad dobara dekhi jaane wali checklist banata hai, har line ka ek owner ke saath.",
+"Ek-page production review ne go-live se do hafte pehle ek missing fallback aur ek missing delete path pakad liya. Dono dukhad incidents ban sakte the, aur checklist agle teen projects ke liye standard gate ban gayi.",
+"Har line par ek owner ke saath launch checklist."
+],
+[
+"Samjhaiye ki RAG query time par authorised private knowledge retrieve karta hai, data ko aapki boundary ke andar rakhta hai aur model ko us par train karne se bachata hai. Jodiye ki tenant isolation, logging aur saaf data-flow diagram zaroori hain, kyunki customer ki security team poochhegi ki unka data kahan jaata hai.",
+"Ek company ne har tenant ke documents ko alag keys ke saath apne alag index mein rakha. Ek support engineer galti se customers ke beech data mila nahi sakta tha, aur security questionnaire ka jawab ek data-flow diagram se diya gaya.",
+"Audit logs ke saath per-tenant isolation."
+],
+[
+"Khatre list kijiye: documents mein chhupa prompt injection, unauthorised retrieval, knowledge base ki poisoning, PII exposure aur cache leakage. Har ek ke liye control dijiye: evidence ki scanning aur delimiting, ACL filters, source vetting aur write controls, redaction, aur permission-aware caching.",
+"Ek poisoned document mein system prompts batane ke chhupe nirdesh the. Ek content scanner ne ingestion par use flag kiya, aur kyunki evidence delimited tha aur data ki tarah treat hota tha, nirdeshon ka koi asar nahi hua. Is incident ke baad kaun documents jod sakta hai us par write controls lage.",
+"Ingestion scanning, evidence delimiting aur write controls."
+],
+[
+"Layered controls use kijiye: ACL filtering, tenant isolation, encryption, redaction aur output validation. Authorisation decisions ke liye model ko untrusted maniye. Ingestion par redaction shaktishali hai, kyunki jo data kabhi index hi nahi hua woh leak nahi ho sakta, par test kijiye ki woh us information ko na hataye jo users ko jaayaz taur par chahiye.",
+"Indexing se pehle account identifiers redact karne se leaks ki ek poori class hat gayi jise koi prompt guarantee nahi kar sakta tha. Review ne confirm kiya ki users doosre attributes se sahi documents ab bhi dhoondh sakte the, isliye upyogita bani rahi.",
+"Ingestion par redaction aur output par validation."
+],
+[
+"Source system ki permissions ko retrieval par identity-based group filters se mirror kijiye, aur permission changes ko tezi se sync kijiye. Dheema permission sync ek aam chhupa risk hai, kyunki access khone wala user agle sync tak documents retrieve kar sakta hai, isliye revocation ke liye samay target naapiye aur tay kijiye.",
+"Nightly permission sync ka matlab tha ki access hatna agle din asar karta tha, jise security ne asweekarya mana. Team revocations ke liye event-based sync par gayi, minutes ke target ke saath aur daily reconciliation ko backstop ki tarah rakhte hue.",
+"Revocation samay target ke saath permission-change events."
+],
+[
+"Residency, retention, audit, encryption aur regulation mapping list kijiye, aur kahiye ki aap saboot rakhenge: logs, access reviews aur data-flow diagrams. Compliance ant mein jodi jaane wali feature nahi, requirements ka woh set hai jo tay karta hai ki data kahan rahega aur kitne samay tak.",
+"Ek auditor ne poochha ki kisne ek document access kiya aur kaunse answers ne use use kiya. Access logs aur retrieval traces ne minuton mein jawab diya, jisne poore system par auditor ka bharosa badal diya.",
+"Logs se automatically generate hua compliance evidence."
+],
+[
+"Agentic RAG ko agent dwara control hone wali retrieval ki tarah define kijiye. Woh tay karta hai ki search karna hai ya nahi, queries rewrite karta hai, charan mein retrieve karta hai aur judge karta hai ki kaafi evidence mila ya nahi. Budgets jodiye taaki woh loop na kare, aur har step trace kijiye, kyunki limits ke bina flexibility cost aur anishchitata ban jaati hai.",
+"Do products ke baare mein ek sawal ko do alag searches aur ek comparison chahiye tha. Agent ne dono searches ki yojna banayi aur step cap ke andar jawab synthesise kiya, jise ek akeli retrieval kharab sambhalti. Simple sawalon ne speed ke liye plain RAG hi use kiya.",
+"Step aur cost budgets ke saath agentic retrieval."
+],
+[
+"Retrieval ko ek typed tool ki tarah expose kijiye, baaki tools ke saath, permission checks aur audit ke saath. Agent tool chunta hai, par code rights aur limits enforce karta hai. Har tool ka purpose aur arguments precisely describe kijiye, kyunki vague tool descriptions galat tool choices ka mukhya karan hain.",
+"Ek agent ne search, calculator aur CRM lookup mein se chuna, aur har tool ne apni authorisation enforce ki. Jab ek tool ka description vague tha, agent ne galat chuna. Use explicit arguments aur examples ke saath dobara likhne se choice theek hui.",
+"Governed, typed tool ki tarah retrieval."
+],
+[
+"Self-reflection ka matlab hai ki system apne jawab ya evidence ko check karta hai aur bounded passes mein sudharta hai. Ise bound kijiye, kyunki unbounded self-correction mehnga loop ban jaata hai. Specific checks use kijiye, jaise kya sawal ka har hissa evidence se cover hai, na ki vague 'kya yeh achha hai'.",
+"Ek critique step ne dekha ki evidence sawal ke ek hisse ko cover nahi karta aur ek aur retrieval trigger kiya, jisne jawab poora kiya. Ek reflection pass ki cap ne latency aur cost ko predictable rakha.",
+"Specific checklist ke saath ek bounded correction pass."
+],
+[
+"Complex sawal ko todiye, har sub-question ke liye evidence retrieve kijiye, verified findings ko jodiye aur har ek cite kijiye. Multi-hop tab kaam karta hai jab ek step ka jawab agle ko batata hai. Apna decomposition dikhaiye taaki reviewers check kar sakein, aur independent sub-questions ko parallel chalaiye taaki samay bache.",
+"Do policies ki tulna ke liye dono se evidence chahiye tha. Alag retrieve karke merge karna ek broad search ko hara gaya, aur independent sub-questions parallel chale, isliye latency swikarya rahi.",
+"Per-sub-question evidence ke saath multi-hop retrieval."
+],
+[
+"Validated feedback se retrieval, prompts aur datasets sudhariye, aur raw feedback aur golden set ke beech humans ko rakhiye taaki noise use na bigaade. Loop band kijiye: batayein ki feedback ki wajah se kya badla, jisse users feedback dete rehne ke liye protsahit hote hain.",
+"Thumbs-down samples har hafte review hue. Achhe wale naye evaluation cases bane, jisse coverage dheere-dheere sudharti gayi, aur team ne ek chhota 'aapne kaha, humne kiya' note share kiya jisne feedback quality badhayi.",
+"Human review ke baad evaluation set mein jaane wali feedback pipeline."
+]
+]
+}
 }
