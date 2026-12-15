@@ -104,9 +104,59 @@ function Cdn({ hi }) {
   </div>;
 }
 
+
+// ---- Generic engines, configured from the pattern data (x.lab) ----
+const tx = (v, hi) => (Array.isArray(v) ? (hi ? v[1] : v[0]) : v);
+
+function FlowLab({ lab, hi }) {
+  const [fail, setFail] = useState(true); const [on, setOn] = useState(false); const [pos, setPos] = useState(-1); const [done, setDone] = useState(false);
+  const timer = useRef(null);
+  useEffect(() => () => clearInterval(timer.current), []);
+  const run = () => {
+    clearInterval(timer.current); setDone(false); let i = 0; setPos(0);
+    timer.current = setInterval(() => {
+      i++; const stopHere = fail && !on && i > lab.fail;
+      if (i >= lab.nodes.length || stopHere) { clearInterval(timer.current); setPos(stopHere ? lab.fail : lab.nodes.length); setDone(true); } else setPos(i);
+    }, 420);
+  };
+  const res = !fail ? lab.ok : on ? lab.on : lab.off;
+  const state = i => (pos < 0 ? '' : fail && i === lab.fail && pos >= i ? (on ? 'warn' : done ? 'stop' : 'run') : i < pos ? 'pass' : i === pos && !done ? 'run' : done && !(fail && !on) ? 'pass' : '');
+  return <div>
+    <div className="pl-row"><label><input type="checkbox" checked={fail} onChange={e => { setFail(e.target.checked); setPos(-1); setDone(false); }} /> {tx(lab.failLabel, hi)}</label>
+      <label><input type="checkbox" checked={on} onChange={e => { setOn(e.target.checked); setPos(-1); setDone(false); }} /> {tx(lab.tog, hi)}</label></div>
+    <div className="pl-row"><button onClick={run}>{T(hi, 'Send a request', 'Ek request bhejiye')}</button></div>
+    <div className="pl-flow pl-nodes">{lab.nodes.map((n, i) => <span key={n + i} className={state(i)}>{n}</span>)}</div>
+    {done && <>
+      <div className={'pl-result ' + (fail && !on ? 'bad' : 'ok')}>{tx(res.msg, hi)}</div>
+      <div className="pl-boxes">{res.stats.map(([k, v], i) => <div key={i} className={fail && !on ? 'bad' : 'hl'}><b>{v}</b><span>{tx(k, hi)}</span></div>)}</div></>}
+    {!done && <p className="pl-out">{T(hi, 'Press the button, then flip the switches and try again to compare.', 'Button dabaiye, phir switches badalkar dobara try kijiye aur compare kijiye.')}</p>}
+  </div>;
+}
+
+function StepsLab({ lab, hi }) {
+  const [i, setI] = useState(0); const st = lab.steps; const s = st[i];
+  return <div>
+    <ol className="pl-steps">{st.map((x, k) => <li key={k} className={(k < i ? 'pass ' : k === i ? 'cur ' : '') + (x[4] ? 'badstep' : '')}><button onClick={() => setI(k)} aria-label={'Step ' + (k + 1)}>{k + 1}</button></li>)}</ol>
+    <div className={'pl-result ' + (s[4] ? 'bad' : 'ok')}><b>{T(hi, 'Step ', 'Step ')}{i + 1}/{st.length}: {hi ? s[2] : s[0]}</b><p>{hi ? s[3] : s[1]}</p></div>
+    <div className="pl-row"><button onClick={() => setI(Math.max(0, i - 1))} disabled={!i}>{T(hi, 'Back', 'Peeche')}</button><button onClick={() => setI(Math.min(st.length - 1, i + 1))} disabled={i === st.length - 1}>{T(hi, 'Next step', 'Agla step')}</button><button className="ghost" onClick={() => setI(0)}>{T(hi, 'Restart', 'Dobara shuru')}</button></div>
+  </div>;
+}
+
+function SliderLab({ lab, hi }) {
+  const [x, setX] = useState(lab.value);
+  const ev = e => { try { return new Function('x', 'return ' + e)(x); } catch { return NaN; } };
+  return <div>
+    <div className="pl-row"><label>{tx(lab.label, hi)}: <b>{x}{lab.unit || ''}</b> <input type="range" min={lab.min} max={lab.max} step={lab.step || 1} value={x} onChange={e => setX(+e.target.value)} /></label></div>
+    <div className="pl-boxes">{lab.outs.map((o, k) => { const v = ev(o.expr); const bad = o.bad ? ev(o.bad) : false; return <div key={k} className={bad ? 'bad' : 'hl'}><b>{Number.isFinite(v) ? v.toLocaleString(undefined, { maximumFractionDigits: o.fix ?? 0 }) : '-'}{o.unit || ''}</b><span>{tx(o.label, hi)}</span></div>; })}</div>
+    {lab.note && <p className="pl-out">{tx(lab.note, hi)}</p>}
+  </div>;
+}
+
+const GEN = { flow: FlowLab, steps: StepsLab, slider: SliderLab };
+
 const LABS = { 1: LoadBalancer, 2: Scaling, 3: Gateway, 4: Bff, 5: RateLimit, 6: Cdn };
-export const hasLab = n => !!LABS[n];
-export default function PatternLab({ n, hi }) {
-  const L = LABS[n]; if (!L) return null;
-  return <section className="plab" aria-label={T(hi, 'Interactive lab', 'Interactive lab')}><h3>{T(hi, 'Try it yourself', 'Khud aazmaiye')} <small>{T(hi, 'interactive, numbers are illustrative', 'interactive, numbers illustrative hain')}</small></h3><L hi={hi} /></section>;
+export const hasLab = (n, lab) => !!LABS[n] || !!(lab && GEN[lab.kind]);
+export default function PatternLab({ n, hi, lab }) {
+  const L = LABS[n] || (lab && GEN[lab.kind]); if (!L) return null;
+  return <section className="plab" aria-label={T(hi, 'Interactive lab', 'Interactive lab')}><h3>{T(hi, 'Try it yourself', 'Khud aazmaiye')} <small>{T(hi, 'interactive, numbers are illustrative', 'interactive, numbers illustrative hain')}</small></h3><L hi={hi} lab={lab} /></section>;
 }

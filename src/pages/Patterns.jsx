@@ -34,7 +34,7 @@ export function Card({ p, single }) {
       <p className="like"><b>{L.like}</b>{t('like')}</p>
       <div className="story"><em>KisaanMela story · {p.ch}</em><b>{L.story}</b>{t('story')}</div>
       <figure><img src={p.img} alt={'Flowchart: ' + p.name} loading="lazy" /></figure>
-      {x && <PatternLab n={p.n} hi={hi} />}
+      {x && <PatternLab key={p.n} n={p.n} hi={hi} lab={x.lab} />}
       {real && <section className="real"><h3>{L.real} <small>{L.note}</small></h3><h4>{real.title}</h4>
         <dl><div><dt>{L.scene}</dt><dd>{real.scene}</dd></div><div><dt>{L.wrong}</dt><dd>{real.wrong}</dd></div><div><dt>{L.fix}</dt><dd>{real.fix}</dd></div><div><dt>{L.result}</dt><dd>{real.result}</dd></div></dl></section>}
       <dl className="kv">
