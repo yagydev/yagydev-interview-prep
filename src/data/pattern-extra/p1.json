@@ -1,0 +1,158 @@
+{
+"1":{
+"hi":{
+"what":"Load balancer ek component hai jo identical servers ke group ke aage baithta hai aur aane wale requests unme baant deta hai. Woh regular health checks se dekhta hai ki kaun se servers theek hain aur jo fail ho jaate hain unhe traffic bhejna band kar deta hai. Layer 4 balancer TCP connections par kaam karta hai aur bahut tez hota hai; layer 7 balancer HTTP samajhta hai, isliye URL path, header ya cookie se route kar sakta hai aur TLS terminate karta hai. Aam algorithms hain round robin, least connections, weighted aur consistent hashing.",
+"simple":"Visitors ko kai identical servers mein baant dijiye taaki koi ek server na kuchle.",
+"like":"Ek bank jisme kai counters hain aur ek guard jo aapko sabse chhoti khuli line mein bhejta hai.",
+"story":"Ek TV story ne raat bhar mein 10,000 kisaan laa diye aur subah 9 baje mandi bhav aate hi akela server gir gaya. Arjun ne teen servers ke aage load balancer lagaya; jo server health check mein fail hota, use traffic milna band ho jaata.",
+"prob":"Ek server poora traffic nahi sambhal sakta, aur woh mar jaaye to sab kuch ruk jaata hai.",
+"when":"Koi bhi service jisme ek se zyada instance hon.",
+"how":"Load balancer requests ko kai identical servers mein round robin, least connections ya hashing se baantta hai, aur health checks se unhealthy servers hata deta hai. L4 TCP connections baantta hai; L7 HTTP padhkar path ya header se route kar sakta hai.",
+"trade":"Balancer khud redundant hona chahiye; sticky sessions barabar baantne ko bigaad dete hain."
+},
+"real":{
+"title":"The flash-sale checkout that returned 502 for half the users",
+"scene":"A shop ran a one-hour sale. Three app servers sat behind a load balancer. At 9:01 one server ran out of memory and stopped answering, yet about a third of customers still saw 502 errors for several minutes.",
+"wrong":"The balancer's health check only asked 'is the port open?'. The crashed process was still holding the port, so the balancer kept sending it traffic. Round robin also gave long uploads and short page loads the same weight, so one server was always busier than the others.",
+"fix":"Make the health check call a /health endpoint that really tests the app and its database. Switch to least connections for mixed traffic. Add connection draining so a server being removed finishes its current requests, and run at least two balancer nodes in different zones.",
+"result":"A failing server leaves rotation within seconds, deploys stop dropping requests, and the balancer is no longer a single point of failure. In this illustrative case, errors during the sale fell from about 30 percent to well under 1 percent."
+},
+"rhi":{
+"title":"Flash-sale checkout jo aadhe users ko 502 deta raha",
+"scene":"Ek shop ne ek ghante ki sale chalayi. Load balancer ke peeche teen app servers the. 9:01 par ek server ki memory khatam hui aur woh jawab dena band kar gaya, phir bhi lagbhag ek tihai customers ko kai minute tak 502 errors dikhe.",
+"wrong":"Balancer ka health check sirf poochta tha 'port khula hai kya?'. Crashed process abhi bhi port pakde tha, isliye balancer use traffic bhejta raha. Round robin ne lambe uploads aur chhote page loads ko barabar tola, isliye ek server hamesha zyada vyast rehta.",
+"fix":"Health check ko aise /health endpoint se jodiye jo sach mein app aur uske database ko test kare. Mixed traffic ke liye least connections par jaaiye. Connection draining jodiye taaki hatne wala server apne chal rahe requests poore kare, aur kam se kam do balancer nodes alag zones mein rakhiye.",
+"result":"Fail hota server seconds mein rotation se bahar ho jaata hai, deploys requests nahi girate, aur balancer single point of failure nahi rehta. Is illustrative udaharan mein sale ke dauran errors lagbhag 30 percent se 1 percent se kaafi neeche aa gaye."
+}
+},
+"2":{
+"hi":{
+"what":"Horizontal scaling ka matlab hai ek bade machine ke bajay usi jaise zyada machines jodkar load sambhalna (vertical scaling ke ulat). Yeh tabhi chalta hai jab service stateless ho: koi request kisi ek server ki memory mein rakhe data par depend na kare. User sessions, uploads aur caches Redis, database ya object storage jaise shared stores mein chale jaate hain. Phir autoscaler CPU, request rate ya queue depth ke hisaab se copies badhata ya ghatata hai.",
+"simple":"Ek bade machine ke bajay app ki zyada copies chalaiye; kisi copy ko users yaad nahi, isliye koi bhi copy kisi ko bhi serve kar sakti hai.",
+"like":"Chai ki dukaan jo zyada chai-wallahs rakh leti hai, jo sab ek hi recipe card follow karte hain.",
+"story":"Load balancer kisaanon ko alag-alag servers par bhejta raha aur unke carts gayab ho gaye, kyunki har server sessions apni memory mein rakhta tha. Arjun ne sessions Redis aur tokens mein daal diye; ab koi bhi server kisi ko bhi serve karta hai, aur peak par woh servers jod sakta hai.",
+"prob":"Bada machine (vertical scaling) ki ek seema hoti hai aur woh single point of failure hai.",
+"when":"Web aur API tiers, workers, LLM gateways.",
+"how":"App server mein koi user state mat rakhiye (sessions Redis ya tokens mein), taaki aap copies freely jod ya hata sakein, aam taur par CPU, requests ya queue depth par autoscaling ke saath.",
+"trade":"Shared state ab database ya cache mein chala jaata hai jo khud scale hona chahiye."
+},
+"real":{
+"title":"The cart that emptied on every refresh, and the images that vanished",
+"scene":"A team added a second and third server to survive a festival rush. Right after, customers complained that their cart emptied after a page refresh, and product photos uploaded by sellers showed as broken images for some visitors.",
+"wrong":"Sessions lived in each server's memory, and uploaded photos were saved on each server's local disk. A refresh sent the visitor to a different server that had never seen their cart, and a photo saved on server A could not be found on server B. Sticky sessions hid the cart problem until a server restarted.",
+"fix":"Move sessions to Redis or into signed tokens, move uploads to object storage with a CDN in front, and keep the app servers disposable. Then add autoscaling on request rate and queue depth with a minimum of two copies.",
+"result":"Any server can serve any user, a restart loses nothing, and capacity follows traffic. The team could also deploy with rolling restarts for the first time. The numbers here are illustrative."
+},
+"rhi":{
+"title":"Cart jo har refresh par khaali hua, aur images jo gayab ho gayi",
+"scene":"Ek team ne tyohaar ki bheed se bachne ke liye doosra aur teesra server joda. Turant baad customers ne shikayat ki ki page refresh karne par cart khaali ho jaata hai, aur sellers ki upload ki hui product photos kuch visitors ko toote hue images ki tarah dikhi.",
+"wrong":"Sessions har server ki memory mein the, aur uploaded photos har server ki local disk par save hui thi. Refresh ne visitor ko doosre server par bheja jisne unka cart dekha hi nahi tha, aur server A par save hui photo server B par mili nahi. Sticky sessions ne cart problem tab tak chhupayi jab tak koi server restart nahi hua.",
+"fix":"Sessions ko Redis ya signed tokens mein le jaaiye, uploads ko aage CDN ke saath object storage mein le jaaiye, aur app servers ko disposable rakhiye. Phir request rate aur queue depth par autoscaling lagaiye, kam se kam do copies ke saath.",
+"result":"Koi bhi server kisi bhi user ko serve kar sakta hai, restart kuch nahi khota, aur capacity traffic ke saath chalti hai. Team pehli baar rolling restarts se deploy bhi kar paayi. Yahan ke numbers illustrative hain."
+}
+},
+"3":{
+"hi":{
+"what":"API gateway ek single entry point hai jo clients aur backend services ke set ke beech baithta hai. Woh cross-cutting kaam ek baar karta hai taaki har service ko na karna pade: authentication aur token checks, sahi service tak routing, rate limiting aur quotas, request aur response transformation, API versioning, caching aur logging. Yeh aam taur par managed product hota hai (Amazon API Gateway, Azure API Management, Kong, Apigee) aur patla rehna chahiye, business logic ke bina.",
+"simple":"Aapki saari services ka ek hi darwaza jo ID check karta hai, visits ginta hai aur har request ko sahi kamre mein bhejta hai.",
+"like":"Hotel reception jo aapki booking check karta hai aur aapko sahi floor par bhejta hai.",
+"story":"Web app, kisaan app aur partners har ek paanch services ko seedha bulate the, aur har service tokens apne tareeke se check karti thi. Arjun ne aage ek API gateway lagaya: auth, routing, limits aur logs ke liye ek hi jagah.",
+"prob":"Warna clients darjanon services ko bulate aur har service auth aur limits dobara likhti.",
+"when":"Microservices ya public APIs.",
+"how":"Ek entry point jo services ko forward karne se pehle routing, authentication, rate limiting, request transformation, versioning aur logging sambhalta hai.",
+"trade":"Ek extra hop aur critical component; ismein business logic mat daliye."
+},
+"real":{
+"title":"The leaked partner key that had to be rotated in five places",
+"scene":"A company exposed five services directly to web, mobile and partner clients. Each service validated API keys and tokens in its own code. One partner accidentally published a key in a public repository.",
+"wrong":"Revoking the key meant changing five codebases and five deployments, and two services used older validation code that was slow to patch. One service had no rate limit at all, so a bot found it first and generated a large bill within an hour.",
+"fix":"Put an API gateway in front. Authenticate and validate keys once, apply per-key quotas and rate limits there, route by path, and log every call with a trace id. Keep the gateway thin so business rules stay in the services, and still verify identity inside sensitive services.",
+"result":"Revoking a key became one change that took effect in seconds, every service got the same limits, and one dashboard showed who called what. The scenario is illustrative."
+},
+"rhi":{
+"title":"Leak hui partner key jise paanch jagah rotate karna pada",
+"scene":"Ek company ne paanch services seedha web, mobile aur partner clients ke liye expose ki thi. Har service API keys aur tokens apne code mein validate karti thi. Ek partner ne galti se ek key public repository mein publish kar di.",
+"wrong":"Key revoke karne ka matlab tha paanch codebases aur paanch deployments badalna, aur do services purana validation code use karti thi jise patch karna dheema tha. Ek service par koi rate limit tha hi nahi, isliye ek bot ne use pehle dhoondha aur ek ghante mein bada bill bana diya.",
+"fix":"Aage API gateway lagaiye. Keys ko ek baar authenticate aur validate kijiye, per-key quotas aur rate limits wahin lagaiye, path se route kijiye, aur har call ko trace id ke saath log kijiye. Gateway ko patla rakhiye taaki business rules services mein rahein, aur sensitive services ke andar bhi identity verify kijiye.",
+"result":"Key revoke karna ek change ban gaya jo seconds mein lagu hua, har service ko wahi limits mile, aur ek dashboard ne dikhaya ki kisne kya bulaya. Yeh scenario illustrative hai."
+}
+},
+"4":{
+"hi":{
+"what":"Backend for Frontend (BFF) ek pattern hai jisme har client type (web, mobile, partner, smart TV) ko apni chhoti server-side layer milti hai. BFF general-purpose services ko bulata hai, unke responses ko jodta aur trim karta hai, aur us client ko jo shape chahiye woh ek hi round trip mein lauta deta hai. Ise usi team ka rakhna chahiye jo client banati hai, aur browsers ke liye yeh OAuth tokens ko surakshit rakh sakta hai taaki woh JavaScript tak na pahunchein.",
+"simple":"Har app type ke liye ek chhota alag backend, jo data ko theek us app ki zaroorat ke hisaab se dhalta hai.",
+"like":"Ek waiter jo jaanta hai ki har table ko order kaise pasand hai.",
+"story":"2G par chalne wale mobile app ko chhote responses chahiye the; buyer website ko bhare hue. Arjun ne dono ke liye chhota backend banaya: mobile BFF calls ko trim aur combine karta hai, web BFF pages ko shape deta hai.",
+"prob":"Web aur mobile ko alag data shape chahiye; ek generic API dono ko theek se serve nahi karti.",
+"when":"Kai bahut alag clients.",
+"how":"Har client type ke liye patla backend jo downstream services ke calls ko jodta aur shape karta hai, aur browsers ke liye tokens surakshit rakh sakta hai.",
+"trade":"Zyada services sambhalni padti hain; logic ke duplicate hone ka risk."
+},
+"real":{
+"title":"The mobile home screen that needed seven calls on a weak network",
+"scene":"A marketplace's mobile home screen needed the user profile, cart count, offers, recommendations, recent orders, notifications and a banner. The app made seven separate API calls and each returned the full objects the web site used.",
+"wrong":"On a slow 3G connection every call paid its own round trip and downloaded fields the phone never showed. The home screen took about 11 seconds, and engineers kept adding query parameters to the general API for the mobile team, which made it harder for everyone.",
+"fix":"Add a mobile BFF owned by the mobile team. The app makes one call, the BFF fans out to the services in parallel, keeps only the fields the screen needs, caches the slow parts briefly and returns one small response. Keep business rules in the downstream services and watch that the BFF does not become a second monolith.",
+"result":"One round trip, a response around a tenth of the size, and the mobile team can change the screen without waiting for the shared API. The figures are illustrative."
+},
+"rhi":{
+"title":"Mobile home screen jise kamzor network par saat calls chahiye the",
+"scene":"Ek marketplace ke mobile home screen ko user profile, cart count, offers, recommendations, recent orders, notifications aur ek banner chahiye the. App ne saat alag API calls kiye aur har ek ne poore objects lautaye jo web site use karti thi.",
+"wrong":"Dheemi 3G connection par har call ka apna round trip laga aur woh fields download hue jo phone kabhi dikhata nahi tha. Home screen lagbhag 11 second mein khula, aur engineers mobile team ke liye general API mein query parameters jodte rahe, jisse sabke liye kaam mushkil hota gaya.",
+"fix":"Mobile team ki ownership mein ek mobile BFF jodiye. App ek call karta hai, BFF parallel mein services ko bulata hai, sirf screen ke liye zaroori fields rakhta hai, dheeme hisson ko thodi der cache karta hai aur ek chhota response lautata hai. Business rules downstream services mein rakhiye aur dhyan rakhiye ki BFF doosra monolith na ban jaaye.",
+"result":"Ek round trip, lagbhag das guna chhota response, aur mobile team shared API ka intezaar kiye bina screen badal sakti hai. Figures illustrative hain."
+}
+},
+"5":{
+"hi":{
+"what":"Rate limiting ek client ke time window mein kitne requests (ya LLMs ke liye kitne tokens) kar sakta hai uski cap lagata hai, aur throttling bachi hui ko dheema ya reject karta hai. Aam algorithms hain token bucket (chhote bursts allow karta hai), leaky bucket (output ko smooth karta hai), fixed window aur sliding window. Limits aam taur par API key, user, tenant ya IP se keyed hoti hain aur gateway par Redis jaise shared counter store se enforce hoti hain. Reject hue calls ko HTTP 429 aur Retry-After header milta hai.",
+"simple":"Har user ko ek second mein sirf itne requests ki ijazat dijiye; baaki ko intezaar karne ko kahiye.",
+"like":"Ration ki dukaan jo har card ko din ka tay kota deti hai.",
+"story":"Ek pratidwandi company ka scraper API ko 500 baar prati second maar raha tha. Gateway ko har API key par token bucket mila: 10 requests prati second, burst 20, aur uske baad vinamr 429 Retry-After ke saath.",
+"prob":"Shor machane wala client ya hamla system ko overload kar sakta hai ya cost badha sakta hai.",
+"when":"Public APIs, multi-tenant platforms, LLM usage budgets.",
+"how":"Token bucket, leaky bucket ya sliding window se har key ke requests (ya LLM tokens) samay ke saath ginkar, aam taur par Redis mein; 429 aur Retry-After se jawab dijiye.",
+"trade":"Distributed counters mein savdhani chahiye; bahut sakht limits asli users ko pareshan karti hain."
+},
+"real":{
+"title":"The retry storm that came from a friendly client",
+"scene":"An API had no limits. A partner's mobile app shipped a bug: when a request failed it retried immediately and without a pause. One slow database query caused failures, the app retried, the retries caused more load, and the API went down for twenty minutes.",
+"wrong":"There was no per-client cap, so one misbehaving client could consume capacity meant for everyone. Plain IP blocking was useless because the traffic came from thousands of real phones behind a few carrier addresses.",
+"fix":"Put a token bucket per API key at the gateway, for example ten requests a second with a burst of twenty, and answer excess calls with 429 and a Retry-After header. Ask partners to use exponential backoff with jitter. For LLM endpoints, add a per-tenant token budget so a looping agent cannot burn the whole month's spend.",
+"result":"The buggy client was slowed down instead of taking the platform down, other customers stayed unaffected, and a dashboard showed which key hit its limit. The scenario and numbers are illustrative."
+},
+"rhi":{
+"title":"Retry storm jo ek dostana client se aaya",
+"scene":"Ek API par koi limit nahi thi. Ek partner ke mobile app mein bug aa gaya: request fail hone par woh turant, bina rukke retry karta tha. Ek dheemi database query ne failures paida kiye, app ne retry kiya, retries ne aur load banaya, aur API bees minute ke liye gir gayi.",
+"wrong":"Per-client cap nahi thi, isliye ek bigda hua client sabke liye bani capacity kha sakta tha. Sirf IP blocking bekaar thi kyunki traffic kuch carrier addresses ke peeche hazaaron asli phones se aa raha tha.",
+"fix":"Gateway par har API key ke liye token bucket lagaiye, jaise das requests prati second aur burst bees, aur zyada calls ko 429 aur Retry-After header se jawab dijiye. Partners se jitter ke saath exponential backoff use karne ko kahiye. LLM endpoints ke liye per-tenant token budget jodiye taaki loop mein phansa agent poore mahine ka kharch na jala de.",
+"result":"Bigde hue client ko platform giraane ke bajay dheema kiya gaya, doosre customers prabhavit nahi hue, aur dashboard ne dikhaya ki kis key ne limit chhui. Scenario aur numbers illustrative hain."
+}
+},
+"6":{
+"hi":{
+"what":"Content Delivery Network (CDN) duniya bhar mein phaile edge servers ka network hai jo aapke content ki copies users ke paas rakhta hai. Jab user file maangta hai, sabse paas ka edge use serve karta hai; miss hone par edge use aapke origin se laata hai aur cache headers aur TTLs ke hisaab se agli baar ke liye rakhta hai. CDN static files, images, video aur cacheable API responses serve karte hain, aur traffic spikes aur DDoS attacks ko bhi absorb karte hain.",
+"simple":"Files ki copies duniya bhar mein users ke paas rakhiye taaki woh tez load hon.",
+"like":"Local godown jaha se parcel har baar ek kendriya shehar se nahi aate.",
+"story":"Vidarbha ke kisaan Mumbai se aane wali fasal ki photos ke liye 8 second intezaar karte the. CDN ne unke paas ke edge locations par copies rakh di, isliye photos paas se load hoti hain.",
+"prob":"Aapke servers se door ke users ko dheele pages milte hain aur origin wahi files baar-baar serve karta hai.",
+"when":"Static assets, images, video, public API responses.",
+"how":"Static aur cacheable content ki copies users ke paas edge locations par rehti hain; CDN origin se sirf miss par laata hai.",
+"trade":"Cache invalidation aur stale content; personalised content ko cache karna kathin hai."
+},
+"real":{
+"title":"The wrong price banner that stayed live for a day",
+"scene":"An online store served product images and a banner image through a CDN with a 24-hour cache. A marketing mistake put a wrong price on the banner. Staff replaced the file at the origin within minutes, but customers around the country kept seeing the old banner all day.",
+"wrong":"The edges kept serving their cached copy until it expired, and the file name never changed, so nothing told the edges that the content was different. A manual purge was done by hand across providers and was easy to forget.",
+"fix":"Use versioned or hashed file names such as banner.3f9a1c.png so a new file is a new URL, keep a long cache time for those, and keep a short cache time for the HTML that points to them. Add an automated purge for exceptions, and set Cache-Control headers deliberately rather than leaving defaults.",
+"result":"Updates appear immediately because the page points at a new URL, the CDN still absorbs nearly all image traffic, and nobody has to remember a manual purge. The scenario is illustrative."
+},
+"rhi":{
+"title":"Galat price wala banner jo poore din live raha",
+"scene":"Ek online store product images aur ek banner image CDN se 24 ghante ki cache ke saath serve karta tha. Marketing ki galti se banner par galat price chhap gayi. Staff ne minutes mein origin par file badal di, par desh bhar ke customers ko poore din purana banner dikhta raha.",
+"wrong":"Edges apni cached copy expire hone tak serve karte rahe, aur file ka naam kabhi nahi badla, isliye kuch bhi edges ko nahi bata raha tha ki content alag hai. Manual purge providers mein haath se hota tha aur bhoolna aasan tha.",
+"fix":"banner.3f9a1c.png jaise versioned ya hashed file names use kijiye taaki nayi file nayi URL ho, unke liye lambi cache time rakhiye, aur unki taraf ishara karne wale HTML ke liye chhoti cache time. Apwadon ke liye automated purge jodiye, aur Cache-Control headers soch-samajhkar set kijiye, defaults par mat chhodiye.",
+"result":"Updates turant dikhte hain kyunki page nayi URL ki taraf ishara karta hai, CDN phir bhi lagbhag saara image traffic absorb karta hai, aur kisi ko manual purge yaad nahi rakhna padta. Scenario illustrative hai."
+}
+}
+}

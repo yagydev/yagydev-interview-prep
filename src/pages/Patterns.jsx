@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Link, NavLink, useParams } from 'react-router-dom';
 import { parts, patterns, byN, glossary, trail, termId, IMG } from '../data.js';
 import { LearningPathsLink, PathwayHint } from './LearningPaths.jsx';
+import PatternLab from './PatternLab.jsx';
+import { useLang } from '../useLang.js';
 
 function Side({ k }) {
   return (
@@ -15,22 +17,32 @@ function Side({ k }) {
 }
 const chip = n => <Link key={n} to={'/patterns/' + n}>{n}. {byN(n).name}</Link>;
 
+const PL = {
+  en: { what: 'What it is: ', simple: 'In simple words: ', like: 'Think of it like: ', story: 'Remember it: ', prob: 'Problem', when: 'Use when', how: 'How it works', trade: 'Trade-offs', ex: 'Example', real: 'Real problem', scene: 'What happened', wrong: 'Why it went wrong', fix: 'The fix with this pattern', result: 'Result', note: 'An illustrative scenario, not a specific company\'s incident.' },
+  hi: { what: 'Yeh kya hai: ', simple: 'Saadi bhasha mein: ', like: 'Aise samjhiye: ', story: 'Yaad rakhne ki kahani: ', prob: 'Problem', when: 'Kab use karein', how: 'Kaise kaam karta hai', trade: 'Trade-offs', ex: 'Example', real: 'Asli problem', scene: 'Kya hua', wrong: 'Galat kyun hua', fix: 'Is pattern se fix', result: 'Nateeja', note: 'Ek illustrative scenario, kisi khaas company ka incident nahi.' }
+};
 export function Card({ p, single }) {
   const H = single ? 'h1' : 'h2';
+  const [lang, setLang] = useLang(); const x = p.x; const hi = !!x && lang === 'hi'; const L = PL[hi ? 'hi' : 'en'];
+  const t = k => (hi && x.hi[k]) || p[k]; const real = x && (hi ? x.rhi : x.real);
   return (
     <article className="pat" id={'p' + p.n}>
       <H className={single ? 'page' : ''}><small>{p.n}</small>{p.name}</H>
-      <p className="what"><b>What it is: </b>{p.what}</p>
-      <p className="simple"><b>In simple words: </b>{p.simple}</p>
-      <p className="like"><b>Think of it like: </b>{p.like}</p>
-      <div className="story"><em>KisaanMela story · {p.ch}</em><b>Remember it: </b>{p.story}</div>
+      {x && <div className="langtog" role="group" aria-label="Language"><button type="button" className={lang === 'en' ? 'on' : ''} aria-pressed={lang === 'en'} onClick={() => setLang('en')}>English</button><button type="button" className={lang === 'hi' ? 'on' : ''} aria-pressed={lang === 'hi'} onClick={() => setLang('hi')}>Hinglish</button></div>}
+      <p className="what"><b>{L.what}</b>{t('what')}</p>
+      <p className="simple"><b>{L.simple}</b>{t('simple')}</p>
+      <p className="like"><b>{L.like}</b>{t('like')}</p>
+      <div className="story"><em>KisaanMela story · {p.ch}</em><b>{L.story}</b>{t('story')}</div>
       <figure><img src={p.img} alt={'Flowchart: ' + p.name} loading="lazy" /></figure>
+      {x && <PatternLab n={p.n} hi={hi} />}
+      {real && <section className="real"><h3>{L.real} <small>{L.note}</small></h3><h4>{real.title}</h4>
+        <dl><div><dt>{L.scene}</dt><dd>{real.scene}</dd></div><div><dt>{L.wrong}</dt><dd>{real.wrong}</dd></div><div><dt>{L.fix}</dt><dd>{real.fix}</dd></div><div><dt>{L.result}</dt><dd>{real.result}</dd></div></dl></section>}
       <dl className="kv">
-        <div className="k-prob"><dt>Problem</dt><dd>{p.prob}</dd></div>
-        <div className="k-when"><dt>Use when</dt><dd>{p.when}</dd></div>
-        <div className="k-how"><dt>How it works</dt><dd>{p.how}</dd></div>
-        <div className="k-trade"><dt>Trade-offs</dt><dd>{p.trade}</dd></div>
-        <div className="k-ex"><dt>Example</dt><dd>{p.ex}</dd></div>
+        <div className="k-prob"><dt>{L.prob}</dt><dd>{t('prob')}</dd></div>
+        <div className="k-when"><dt>{L.when}</dt><dd>{t('when')}</dd></div>
+        <div className="k-how"><dt>{L.how}</dt><dd>{t('how')}</dd></div>
+        <div className="k-trade"><dt>{L.trade}</dt><dd>{t('trade')}</dd></div>
+        <div className="k-ex"><dt>{L.ex}</dt><dd>{p.ex}</dd></div>
       </dl>
       <div className="links">
         {p.from.length ? <><span>Came from:</span>{p.from.map(chip)}</> : <span>Starting point of the story</span>}
