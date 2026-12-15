@@ -1,3 +1,4 @@
+import Guide,{guides} from './McpGuide.jsx';
 import {Lab,hasLab} from './McpTrack.jsx';
 import {ClassHome,ClassPanel,Foundations,lessons} from './Masterclass.jsx';
 import McpLifecycle from './McpLifecycle.jsx';
@@ -139,7 +140,10 @@ export function KitPage({masterclass=false}) {
   const inClass=pos>=0;
   const prev=inClass?lessons[pos-1]:kit[i-1],next=inClass?lessons[pos+1]:kit[i+1];
   const base=inClass?'/masterclass/':'/kit/';
-  const n = qCount(k); const mins = Math.max(1, Math.round(k.md.split(/\s+/).length / 200)); const isL = learned.includes(k.id);
+  const guide=id.startsWith('mcp-')?guides[id.slice(4,6)]:null;
+  const extraWords=guide?.notes.filter(n=>n.kind==='#').reduce((sum,n)=>sum+n.body[0].split(/\s+/).length,0)??0;
+  const mins=Math.max(1, Math.round((k.md.split(/\s+/).length+extraWords)/200));
+  const n=qCount(k), isL=learned.includes(id);
   const deep = KIT_REFS[k.id]?.deep;
   return (
     <div className={inClass?'mc-layout':'wrap two'}>{inClass?<ClassPanel id={id} learned={learned}/>:<KitSide />}<main key={id}>
@@ -148,12 +152,14 @@ export function KitPage({masterclass=false}) {
       <div className="meta">{n >= 8 ? n + ' questions · ' : ''}{mins} min read
         <button type="button" className={'learn' + (isL ? ' on' : '')} aria-pressed={isL} onClick={() => toggle(k.id)}>{isL ? '✓ Done' : 'Mark as done'}</button></div>
       {k.summary && <p className="oneline" style={{ marginTop: 12 }}>{k.summary}</p>}
-      {k.id==='mcp-01-foundations'&&<Foundations/>}
+      {guide&&<p className="guide-jump"><a href="#flows">Explore {guide.flows.length} sequence diagrams ↓</a><a href="#decisions">Decision flowchart ↓</a><a href="#deep-notes">Detailed notes ↓</a></p>}
+      {k.id==='mcp-01-foundations' &&<Foundations/>}
       {k.id==='mcp-02-lifecycle'&&<McpLifecycle/>}
       {['10-project-bugflow-mcp','13-qb-agents-and-mcp'].includes(k.id)&&<p><Link to="/masterclass">MCP Masterclass</Link> · <Link to="/masterclass/mcp-01-foundations">01 Foundations</Link> · <Link to="/masterclass/mcp-02-lifecycle">02 Lifecycle and Capability Negotiation</Link></p>}
       <PathwayHint href={'/kit/' + k.id} />
       {['52-ai-architect-complete-preparation','54-ai-architect-study-guide'].includes(k.id) && <p><Link to="/ai-architect">Open the interactive AI Architect course →</Link></p>}
       <div className="kit-top">{deep && <ChapterDeepButton id={deep} />}<Refs id={k.id} /></div>
+      {(/^(mcp-01-|mcp-02-)/.test(id))&&<Guide id={id}/>}
       {hasLab(id)?<Lab lesson={k}/>:k.id === '17-llm-transformer-140-answers' ? <Llm140 k={k} /> : <KitBody k={k} />}
       {k.group==='MCP Masterclass'&&<label className="mc-check"><input type="checkbox" checked={isL} onChange={()=>toggle(id)}/>{isL?'Completed · '+id.slice(0,6).toUpperCase().replace('-','.'):'Mark this module complete'}</label>}
       {error&&<p role="alert">Browser storage unavailable. Changes only last on this page.</p>}
