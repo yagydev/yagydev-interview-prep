@@ -9,27 +9,71 @@ export const series=kitGroups.filter(g=>g.name.endsWith('Masterclass')||g.name==
 export const lessons=series.flatMap(g=>g.items);
 const modules=series.find(g=>g.name==='MCP Masterclass').items;
 const href=k=>'/masterclass/'+k.id;
-export function ClassPanel({id,learned}){
-  const drawer=useRef(null);const {pathname}=useLocation();
+const splitTitle=t=>{const i=t.indexOf(' — ');return i>0?[t.slice(0,i),t.slice(i+3)]:['',t]};
+const feItem=t=>({id:t.id,to:'/masterclass/frontend/'+t.id,badge:t.n,text:t.title});
+function readOpen(){try{return JSON.parse(sessionStorage.getItem('mc-open')||'{}')}catch{return {}}}
+function Nav({id,learned,pathname,close,tick}){
+  const ref=useRef(null);
+  const [q,setQ]=useState('');
+  const [open,setOpen]=useState(readOpen);
   const fe=mcTopics.find(t=>pathname==='/masterclass/frontend/'+t.id);
-  const onFe=pathname.startsWith('/masterclass/frontend');
+  const onFe=pathname.replace(/\/$/,'').startsWith('/masterclass/frontend');
+  const groups=[
+    ...series.map(g=>({key:g.name,name:g.name,count:g.items.filter(k=>learned.includes(k.id)).length,total:g.items.length,
+      items:g.items.map(k=>{const [badge,text]=splitTitle(k.title);return {id:k.id,to:href(k),badge,text}})})),
+    {key:'fe',name:'Frontend and AI architecture',count:mcTopics.filter(t=>learned.includes(t.id)).length,total:mcTopics.length,
+      sub:mcGroups.map(g=>({name:g.name,items:g.items.map(feItem)}))}
+  ];
+  const activeKey=fe||onFe?'fe':(series.find(g=>g.items.some(k=>k.id===id))||{}).name;
+  const activeId=fe?fe.id:id;
+  useEffect(()=>{if(!activeKey)return;setOpen(o=>{if(o[activeKey])return o;const n={...o,[activeKey]:true};try{sessionStorage.setItem('mc-open',JSON.stringify(n))}catch{}return n})},[activeKey]);
+  useEffect(()=>{ // keep the current page visible inside the sidebar, without scrolling the page
+    const el=ref.current?.querySelector('[aria-current=page]');const box=el?.closest('.mc-side,.mc-drawer');
+    if(!el||!box||!box.clientHeight)return;
+    box.scrollTop+=el.getBoundingClientRect().top-box.getBoundingClientRect().top-box.clientHeight/2+el.clientHeight/2;
+  },[pathname,id,tick,open]);
+  const toggle=k=>setOpen(o=>{const n={...o,[k]:!o[k]};try{sessionStorage.setItem('mc-open',JSON.stringify(n))}catch{}return n});
+  const t=q.trim().toLowerCase();
+  const match=i=>!t||(i.badge+' '+i.text).toLowerCase().includes(t);
+  const link=i=><Link key={i.id} to={i.to} className={'mc-item'+(learned.includes(i.id)?' done':'')} aria-current={i.id===activeId?'page':undefined} onClick={close}>
+    {i.badge&&<b>{i.badge}</b>}<em>{i.text}</em>{learned.includes(i.id)&&<i aria-label="completed">✓</i>}</Link>;
+  let shown=0;
+  const body=groups.map(g=>{
+    const list=g.sub?g.sub.map(x=>({...x,items:x.items.filter(match)})).filter(x=>x.items.length):g.items.filter(match);
+    const n=g.sub?list.reduce((a,x)=>a+x.items.length,0):list.length; shown+=n;
+    if(t&&!n)return null;
+    const isOpen=t?true:!!open[g.key];
+    return <section key={g.key} className="mc-grp">
+      <button type="button" className="mc-gh" aria-expanded={isOpen} onClick={()=>toggle(g.key)} disabled={!!t}>
+        <span className="mc-chev" aria-hidden="true">{isOpen?'▾':'▸'}</span><strong>{g.name}</strong><small>{t?n:g.count+'/'+g.total}</small></button>
+      {isOpen&&<div className="mc-gb">
+        {g.sub?<><Link to="/masterclass/frontend" className="mc-item mc-all" aria-current={onFe&&!fe?'page':undefined} onClick={close}><em>Overview of all 24 topics</em></Link>
+          {list.map(x=><div key={x.name}><span className="mc-sub">{x.name}</span>{x.items.map(link)}</div>)}</>:list.map(link)}
+      </div>}
+    </section>;
+  });
+  const nextMcp=series[0]?.items.find(k=>!learned.includes(k.id));
+  return <nav aria-label="Masterclass lessons" ref={ref}>
+    <div className="mc-top">
+      <Link className="mc-home" to="/masterclass" aria-current={!activeKey&&!onFe?'page':undefined} onClick={close}>All classes</Link>
+      <input type="search" className="mc-filter" placeholder="Filter lessons" aria-label="Filter lessons" value={q} onChange={e=>setQ(e.target.value)} onKeyDown={e=>{if(e.key==='Escape')setQ('')}}/>
+    </div>
+    {!t&&nextMcp&&<Link className="mc-next" to={href(nextMcp)} onClick={close}>Continue · {splitTitle(nextMcp.title)[0]||nextMcp.title} →</Link>}
+    {body}
+    {t&&!shown&&<p className="mc-none">No lesson matches “{q}”.</p>}
+  </nav>;
+}
+export function ClassPanel({id,learned}){
+  const drawer=useRef(null);const {pathname}=useLocation();const [tick,setTick]=useState(0);
+  const fe=mcTopics.find(t=>pathname==='/masterclass/frontend/'+t.id);
+  const onFe=pathname.replace(/\/$/,'').startsWith('/masterclass/frontend');
   const active=lessons.find(k=>k.id===id)||(fe&&{title:fe.n+' '+fe.title})||(onFe&&{title:'Frontend and AI'});
   useEffect(()=>{drawer.current?.close()},[id,pathname]);
-  const nav=<nav aria-label="Masterclass lessons">
-    <Link className="mc-home" to="/masterclass" aria-current={!active?'page':undefined}>All classes</Link>
-    <Progress compact items={modules} learned={learned}/>
-    {series.map(group=><section key={group.name}><h3>{group.name}</h3>
-      {group.items.map(k=><Link key={k.id} to={href(k)} aria-current={k.id===id?'page':undefined} onClick={()=>drawer.current?.close()}>{learned.includes(k.id)?'✓ ':''}{k.title}</Link>)}
-    </section>)}
-    <section><h3>Frontend and AI architecture</h3>
-      <Link to="/masterclass/frontend" aria-current={pathname.replace(/\/$/,'')==='/masterclass/frontend'?'page':undefined}>All 24 topics · English and Hinglish</Link>
-      {mcGroups.map(g=><div key={g.name}><span>{g.name}</span>{g.items.map(t=><Link key={t.id} to={'/masterclass/frontend/'+t.id} aria-current={fe&&fe.id===t.id?'page':undefined}>{learned.includes(t.id)?'✓ ':''}{t.n} · {t.title}</Link>)}</div>)}
-    </section>
-  </nav>;
-  return <><aside className="mc-side">{nav}</aside>
-    <button className="mc-open" onClick={()=>drawer.current.showModal()}>☰ All classes <span>{active?.title||'Masterclass'}</span></button>
+  const close=()=>drawer.current?.close();
+  return <><aside className="mc-side"><Nav id={id} learned={learned} pathname={pathname} tick={0}/></aside>
+    <button className="mc-open" onClick={()=>{drawer.current.showModal();setTick(x=>x+1)}}>☰ All classes <span>{active?.title||'Masterclass'}</span></button>
     <dialog className="mc-drawer" aria-label="All classes" ref={drawer} onClick={e=>{if(e.target===drawer.current)drawer.current.close()}}>
-      <div><button onClick={()=>drawer.current.close()}>Close ×</button>{nav}</div>
+      <div><button onClick={()=>drawer.current.close()}>Close ×</button><Nav id={id} learned={learned} pathname={pathname} close={close} tick={tick}/></div>
     </dialog></>;
 }
 export function ClassHome({learned,toggle,save,error}){
