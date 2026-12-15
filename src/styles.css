@@ -857,3 +857,15 @@ section.oneline{max-width:none}
     .learning-paths .learning-steps {grid-template-columns:repeat(2,minmax(0,1fr))}
   }
 }
+
+/* masterclass deep dive */
+.clist{display:grid;gap:16px}
+.deepc{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.deepc h3{margin:0 0 4px;font-size:18px;display:flex;gap:10px;align-items:center;color:var(--ink)}
+.deepc h3 span{flex:none;width:26px;height:26px;border-radius:50%;background:var(--cy);color:#0b0b0a;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.deepc .gist{color:var(--y);font-size:15.5px;margin:0 0 10px}
+.deepc h4{margin:0 0 2px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.deepc .dx,.deepc .de,.deepc .da{margin:0 0 10px;padding-left:12px;border-left:3px solid var(--line)}
+.deepc .dx{border-left-color:var(--cy)}.deepc .de{border-left-color:var(--gr)}.deepc .da{border-left-color:var(--pu)}
+.deepc p{font-size:16.5px}
+.dcode{margin:6px 0 0;background:#0b0b0a;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.5}
