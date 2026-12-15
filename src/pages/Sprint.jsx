@@ -33,7 +33,7 @@ const level = xp => xp >= MAXXP * .8 ? 'Architect' : xp >= MAXXP * .5 ? 'Senior'
 /* ---------- pieces ---------- */
 function Ring({ v, max, label }) {
   const p = max ? v / max : 0, r = 34, c = 2 * Math.PI * r;
-  return <svg viewBox="0 0 84 84" className="ring" role="img" aria-label={label}><circle cx="42" cy="42" r={r} fill="none" stroke="#2e2d28" strokeWidth="9" /><circle cx="42" cy="42" r={r} fill="none" stroke="#80ed99" strokeWidth="9" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - p)} transform="rotate(-90 42 42)" /><text x="42" y="40" textAnchor="middle" fill="#f1efe8" fontSize="18" fontWeight="800">{v}</text><text x="42" y="56" textAnchor="middle" fill="#a7a59c" fontSize="10">of {max}</text></svg>;
+  return <svg viewBox="0 0 84 84" className="ring" role="img" aria-label={label}><circle cx="42" cy="42" r={r} fill="none" stroke="#34424f" strokeWidth="9" /><circle cx="42" cy="42" r={r} fill="none" stroke="#8fc29a" strokeWidth="9" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - p)} transform="rotate(-90 42 42)" /><text x="42" y="40" textAnchor="middle" fill="#c4cdd6" fontSize="18" fontWeight="800">{v}</text><text x="42" y="56" textAnchor="middle" fill="#93a3b3" fontSize="10">of {max}</text></svg>;
 }
 
 function Stats({ s }) {

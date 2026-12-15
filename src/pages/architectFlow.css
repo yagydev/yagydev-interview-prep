@@ -10,7 +10,7 @@
 .af-path b{font-size:12px;letter-spacing:.12em}
 .af-path strong,.af-path em{display:block}
 .af-path em{font-size:13px;color:#bac7c9;font-weight:500;margin-top:3px}
-.af .af-path button[aria-pressed=true],.af .af-map button[aria-pressed=true]{background:#302c13;border-color:var(--y);box-shadow:0 0 0 2px #ffd60a21}
+.af .af-path button[aria-pressed=true],.af .af-map button[aria-pressed=true]{background:#302c13;border-color:var(--y);box-shadow:0 0 0 2px #7db8aa21}
 .af-path button[aria-pressed=true] span{color:var(--y)}
 .af .af-path button.af-past{border-color:#488569}
 .af .af-path button:hover,.af .af-map button:hover{border-color:var(--cy)}
@@ -27,7 +27,7 @@
 .af-controls{margin-top:14px;justify-content:space-between}
 .af .af-try{color:#ffbc70;border-color:#7a502e}
 .af button:disabled{opacity:.42;cursor:default}
-.af .af-controls button:last-child{background:var(--y);color:#161614}
+.af .af-controls button:last-child{background:var(--y);color:#1e2731}
 
 .af-map{grid-template-columns:repeat(3,1fr);margin-bottom:12px}
 .af-map>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}

@@ -42,22 +42,22 @@
 
 @media screen {
   body:has(.ai-course) {
-    --bg:#171e26;
-    --panel:#202a35;
-    --panel2:#293745;
-    --line:#394958;
-    --ink:#d5dce3;
-    --mute:#aabaca;
-    --y:#98d6c7;
-    --cy:#a4c9ee;
-    --gr:#a6d7ad;
-    --pk:#f0aabb;
-    --or:#eac194;
-    --pu:#c5b9ec;
-    --ai-selected:#25413f;
-    --ai-heading:#e2e9ef;
+    --bg:#161c23;
+    --panel:#1e2731;
+    --panel2:#263240;
+    --line:#34424f;
+    --ink:#c4cdd6;
+    --mute:#93a3b3;
+    --y:#7db8aa;
+    --cy:#8fb4dd;
+    --gr:#8fc29a;
+    --pk:#d596a8;
+    --or:#d3ab80;
+    --pu:#b0a5d8;
+    --ai-selected:#223a39;
+    --ai-heading:#d3dbe3;
     accent-color:var(--y);
-    scrollbar-color:#526475 var(--bg);
+    scrollbar-color:#455667 var(--bg);
   }
   body:has(.ai-course) .top {background:var(--bg)}
   body:has(.ai-course) .nav {scrollbar-width:thin}
@@ -75,7 +75,7 @@
   .ai-course .af :is(.af-path,.af-map) button[aria-pressed=true] {
     background:var(--ai-selected);
     border-color:var(--y);
-    box-shadow:0 0 0 3px #98d6c71a;
+    box-shadow:0 0 0 3px #7db8aa1a;
   }
   .ai-course .af-info {background:var(--bg)}
   .ai-course .af .af-alert {background:#382f29}
