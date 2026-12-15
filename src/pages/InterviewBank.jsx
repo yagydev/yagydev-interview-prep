@@ -53,7 +53,7 @@ export function InterviewIndex() {
   return <div className="ib-layout"><Side /><main>
     <div className="crumb"><Link to="/masterclass">Masterclass</Link> › Interview bank</div>
     <h1 className="page">GenAI and agentic AI architect interview bank</h1>
-    <p className="lead">{ibModules.length} modules and {total} questions with answers, taken from real interview rounds for Senior AI Engineer, GenAI Solution Architect and Principal AI Architect roles. Answers are written to say aloud: short, with the trade-off stated.</p>
+    <p className="lead">{ibModules.length} modules and {total} questions with answers, taken from real interview rounds for Senior AI Engineer, GenAI Solution Architect and Principal AI Architect roles. Each answer has the short version, then a solution architect answer, a short story and a use case, so you can say the trade-off aloud and back it with an example.</p>
     <p className="ib-note">Questions that ask about your own projects are answered as an approach to follow, not as experience you must claim. Two questions in the RAG bank were unreadable in the source and are marked unavailable instead of invented.</p>
     {ibModules.map(m => <article key={m.id} className="track-card"><Link to={'/masterclass/interview/' + m.id}><strong>{m.num} · {m.title} →</strong><span>{m.blurb}</span></Link></article>)}
   </main></div>;
@@ -70,12 +70,13 @@ export function InterviewPage() {
     <h1 className="page">{m.num} · {m.title}</h1><p className="lead">{m.blurb}</p>
     <input className="ib-filter" type="search" placeholder="Filter questions in this module" aria-label="Filter questions" value={q} onChange={e => setQ(e.target.value)} />
     {CALC[m.id]}
-    {m.sections.map((s, si) => { const rows = s.rows.map((r, j) => [r, j]).filter(([r]) => !needle || (r[0] + ' ' + r[1]).toLowerCase().includes(needle));
+    {m.sections.map((s, si) => { const rows = s.rows.map((r, j) => [r, j]).filter(([r]) => !needle || (r[0] + ' ' + r[1] + ' ' + (r.x ? r.x.join(' ') : '')).toLowerCase().includes(needle));
       return rows.length ? <section key={si} className="ib-sec"><h2>{s.h}</h2>
         {rows.map(([r, j]) => { const k = key(si, j); const on = open === k || !!needle; const short = r[1].length < 330 && !r[1].includes('\n');
           return <article key={k} className={'ib-q' + (on ? ' on' : '')}>
             <button aria-expanded={on} onClick={() => setOpen(open === k ? null : k)}><b>{r[3] || j + 1}</b><span>{r[0]}</span><i aria-hidden="true">{on ? '–' : '+'}</i></button>
-            {on && <div className="ib-a">{short ? <p>{r[1]}</p> : <Markdown md={r[1]} />}</div>}
+            {on && <div className="ib-a">{short ? <p>{r[1]}</p> : <Markdown md={r[1]} />}
+              {r.x && <div className="ib-x"><div className="ib-arch"><h4>Solution architect answer</h4><p>{r.x[0]}</p></div><div className="ib-story"><h4>Story</h4><p>{r.x[1]}</p></div><div className="ib-use"><h4>Use case</h4><p>{r.x[2]}</p></div></div>}</div>}
           </article>; })}
       </section> : null; })}
     <nav className="ib-pn">{i > 0 ? <Link to={'/masterclass/interview/' + ibModules[i - 1].id}>← {ibModules[i - 1].title}</Link> : <span />}{i < ibModules.length - 1 && <Link to={'/masterclass/interview/' + ibModules[i + 1].id}>{ibModules[i + 1].title} →</Link>}</nav>
