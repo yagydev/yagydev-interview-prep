@@ -14,7 +14,7 @@ import { LearningPathsLink, PathwayHint } from './LearningPaths.jsx';
 
 const LKEY = 'learned-kit';
 const readL = () => { try { return JSON.parse(localStorage.getItem(LKEY) || '[]'); } catch { return []; } };
-function useLearnedKit() {
+export function useLearnedKit() {
   const [l, setL] = useState(readL);
   useEffect(() => { const f = () => setL(readL()); window.addEventListener('learned-kit', f); return () => window.removeEventListener('learned-kit', f); }, []);
   const [error,setError]=useState(false);

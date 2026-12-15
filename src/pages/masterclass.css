@@ -87,3 +87,7 @@
     .mc-layout .kq-bar {position:sticky;top:78px;border-bottom:1px solid var(--line)}
   }
 }
+
+.mc-layout.mc-wide{grid-template-columns:275px minmax(0,1fr);max-width:1560px}
+:is(.mc-side,.mc-drawer) nav section>div>span{margin:10px 12px 2px;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+@media(max-width:900px){.mc-layout.mc-wide{display:block}}

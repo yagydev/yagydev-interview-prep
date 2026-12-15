@@ -1,7 +1,7 @@
 import {Progress} from './McpTrack.jsx';
 import {useEffect,useRef,useState} from 'react';
-import {Link} from 'react-router-dom';
-import {kitGroups} from '../data.js';
+import {Link,useLocation} from 'react-router-dom';
+import {kitGroups,mcGroups,mcTopics} from '../data.js';
 import './masterclass.css';
 
 // New kit groups ending in Masterclass become series automatically.
@@ -10,16 +10,21 @@ export const lessons=series.flatMap(g=>g.items);
 const modules=series.find(g=>g.name==='MCP Masterclass').items;
 const href=k=>'/masterclass/'+k.id;
 export function ClassPanel({id,learned}){
-  const drawer=useRef(null);
-  const active=lessons.find(k=>k.id===id);
-  useEffect(()=>{drawer.current?.close()},[id]);
+  const drawer=useRef(null);const {pathname}=useLocation();
+  const fe=mcTopics.find(t=>pathname==='/masterclass/frontend/'+t.id);
+  const onFe=pathname.startsWith('/masterclass/frontend');
+  const active=lessons.find(k=>k.id===id)||(fe&&{title:fe.n+' '+fe.title})||(onFe&&{title:'Frontend and AI'});
+  useEffect(()=>{drawer.current?.close()},[id,pathname]);
   const nav=<nav aria-label="Masterclass lessons">
     <Link className="mc-home" to="/masterclass" aria-current={!active?'page':undefined}>All classes</Link>
     <Progress compact items={modules} learned={learned}/>
-    <Link className="mc-home" to="/masterclass/frontend">Frontend and AI (24 topics)</Link>
     {series.map(group=><section key={group.name}><h3>{group.name}</h3>
       {group.items.map(k=><Link key={k.id} to={href(k)} aria-current={k.id===id?'page':undefined} onClick={()=>drawer.current?.close()}>{learned.includes(k.id)?'✓ ':''}{k.title}</Link>)}
     </section>)}
+    <section><h3>Frontend and AI architecture</h3>
+      <Link to="/masterclass/frontend" aria-current={pathname.replace(/\/$/,'')==='/masterclass/frontend'?'page':undefined}>All 24 topics · English and Hinglish</Link>
+      {mcGroups.map(g=><div key={g.name}><span>{g.name}</span>{g.items.map(t=><Link key={t.id} to={'/masterclass/frontend/'+t.id} aria-current={fe&&fe.id===t.id?'page':undefined}>{learned.includes(t.id)?'✓ ':''}{t.n} · {t.title}</Link>)}</div>)}
+    </section>
   </nav>;
   return <><aside className="mc-side">{nav}</aside>
     <button className="mc-open" onClick={()=>drawer.current.showModal()}>☰ All classes <span>{active?.title||'Masterclass'}</span></button>
@@ -37,7 +42,11 @@ export function ClassHome({learned,toggle,save,error}){
       <Link to={href(k)}><strong>{k.title} →</strong><span>{k.summary}</span></Link>
       <label className="mc-check"><input type="checkbox" aria-label={'Completed '+k.title} checked={learned.includes(k.id)} onChange={()=>toggle(k.id)}/>{learned.includes(k.id)?'Completed':'Mark as complete'}</label>
     </article>)}</section>)}
-    <section><h2>Frontend and AI architecture</h2><article className="track-card"><Link to="/masterclass/frontend"><strong>24 topics, English and Hinglish →</strong><span>JavaScript internals to agentic AI frontends and system design cases, each with diagrams, an AI solution architect view, a real scenario and interview questions.</span></Link></article></section>
+    <section><h2>Frontend and AI architecture</h2>
+      <article className="track-card"><Link to="/masterclass/frontend"><strong>24 topics, English and Hinglish →</strong><span>JavaScript internals to agentic AI frontends and system design cases. Every concept has an explanation, a worked example, the AI architect angle and code.</span></Link></article>
+      {mcTopics.map(t=><article key={t.id} className="track-card"><Link to={'/masterclass/frontend/'+t.id}><strong>{t.n} · {t.title} →</strong><span>{t.sum}</span></Link>
+        <label className="mc-check"><input type="checkbox" aria-label={'Completed '+t.title} checked={learned.includes(t.id)} onChange={()=>toggle(t.id)}/>{learned.includes(t.id)?'Completed':'Mark as complete'}</label></article>)}
+    </section>
   </main></div>;
 }
 

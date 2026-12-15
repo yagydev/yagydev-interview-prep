@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { Link, NavLink, useNavigate, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
+import { ClassPanel } from './Masterclass.jsx';
+import { useLearnedKit } from './Kit.jsx';
 import { mcTopics, mcGroups } from '../data.js';
 import { Flow, Compare } from './Llm140.jsx';
 
@@ -18,26 +20,14 @@ function Toggle({ lang, setLang }) {
     <button className={lang === 'hi' ? 'on' : ''} onClick={() => setLang('hi')} aria-pressed={lang === 'hi'}>Hinglish</button>
   </div>;
 }
-function Side() {
-  const [f, setF] = useState(''); const t = f.toLowerCase();
-  return <aside className="side">
-    <input type="search" placeholder="Filter topics" value={f} onChange={e => setF(e.target.value)} aria-label="Filter topics" />
-    {mcGroups.map(g => { const list = g.items.filter(k => !t || (k.n + ' ' + k.title).toLowerCase().includes(t)); return list.length ? <div key={g.name}><h4>{g.name}</h4>{list.map(k => <NavLink key={k.id} to={'/masterclass/frontend/' + k.id}><span>{k.n}</span>{k.title}</NavLink>)}</div> : null; })}
-  </aside>;
-}
-function MobilePick({ value }) {
-  const nav = useNavigate();
-  return <label className="mobilepick"><select value={value || ''} onChange={e => nav('/masterclass/frontend/' + e.target.value)} aria-label="Choose a topic"><option value="" disabled>Choose a topic…</option>{mcTopics.map(k => <option key={k.id} value={k.id}>{k.n} · {k.title}</option>)}</select></label>;
-}
-
 export function FrontendIndex() {
-  const [lang, setLang] = useLang(); const L = LABELS[lang];
-  return <div className="wrap two"><Side /><main>
+  const [learned] = useLearnedKit(); const [lang, setLang] = useLang(); const L = LABELS[lang];
+  return <div className="mc-layout mc-wide"><ClassPanel learned={learned} /><main>
     <div className="crumb"><Link to="/masterclass">Masterclass</Link> › Frontend and AI</div>
     <h1 className="page">Frontend and AI architecture masterclass</h1>
     <p className="lead">{lang === 'en' ? '24 topics from JavaScript internals to agentic AI frontends and system design cases, each written for an AI solution architect, in English and Hinglish.' : '24 topics, JavaScript internals se agentic AI frontends aur system design cases tak, har ek AI solution architect ke nazariye se, English aur Hinglish me.'}</p>
     <p className="lead">{L.lead}</p>
-    <Toggle lang={lang} setLang={setLang} /><MobilePick />
+    <Toggle lang={lang} setLang={setLang} />
     {mcGroups.map(g => <section key={g.name}><h2 className="sec">{g.name}</h2><div className="cards">{g.items.map(k => <Link key={k.id} to={'/masterclass/frontend/' + k.id}><b>{k.n} · {k.title}</b><span>{lang === 'en' ? k.sum : k.hsum}</span></Link>)}</div></section>)}
   </main></div>;
 }
@@ -45,13 +35,12 @@ export function FrontendIndex() {
 function Block({ cls, title, children }) { return <section className={'mcs ' + cls}><h2>{title}</h2>{children}</section>; }
 
 export function FrontendPage() {
-  const { id } = useParams(); const [lang, setLang] = useLang(); const L = LABELS[lang];
+  const { id } = useParams(); const [learned, toggle] = useLearnedKit(); const [lang, setLang] = useLang(); const L = LABELS[lang];
   const i = mcTopics.findIndex(t => t.id === id); const t = mcTopics[i];
   if (!t) return <div className="wrap"><h1 className="page">Topic not found</h1><Link to="/masterclass">Masterclass</Link></div>;
   const c = t[lang]; const prev = mcTopics[i - 1], next = mcTopics[i + 1];
-  return <div className="wrap two"><Side /><main className="mc">
+  return <div className="mc-layout mc-wide"><ClassPanel learned={learned} /><main className="mc" key={id}>
     <div className="crumb"><Link to="/masterclass">Masterclass</Link> › <Link to="/masterclass/frontend">Frontend and AI</Link> › {t.group}</div>
-    <MobilePick value={t.id} />
     <h1 className="page"><small className="fn">{t.n}</small> {t.title}</h1>
     <p className="oneline">{lang === 'en' ? t.sum : t.hsum}</p>
     <div className="mctools"><Toggle lang={lang} setLang={setLang} /><a className="refbtn" href={t.ref} target="_blank" rel="noreferrer">{L.ref} ↗ <small>{new URL(t.ref).hostname}</small></a></div>
@@ -63,6 +52,7 @@ export function FrontendPage() {
     <Block cls="pit" title={L.pit}><ul>{c.pit.map((p, k) => <li key={k}>{p}</li>)}</ul></Block>
     <Block cls="qa2" title={L.qa}>{c.qa.map(([q, a], k) => <details key={k}><summary>{q}</summary><p>{a}</p></details>)}</Block>
     <Block cls="ck" title={L.ck}><ul>{c.ck.map((p, k) => <li key={k}>{p}</li>)}</ul></Block>
+    <label className="mc-check"><input type="checkbox" checked={learned.includes(t.id)} onChange={() => toggle(t.id)} />{learned.includes(t.id) ? 'Completed · ' + t.n : 'Mark this topic complete'}</label>
     <nav className="pager">
       {prev ? <Link to={'/masterclass/frontend/' + prev.id}><small>Previous</small>{prev.n} · {prev.title}</Link> : <span />}
       {next ? <Link to={'/masterclass/frontend/' + next.id}><small>Next</small>{next.n} · {next.title}</Link> : <span />}
