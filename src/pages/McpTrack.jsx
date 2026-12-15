@@ -1,3 +1,4 @@
+import Guide from './McpGuide.jsx';
 import {useState} from 'react';
 import {Link} from 'react-router-dom';
 import Markdown from '../Markdown.jsx';
@@ -21,9 +22,8 @@ export function Progress({items,learned,save,compact=false}){
 }
 
 export function Lab({lesson}){
-  const {quiz:q,flow,trace,url,hiOptions}=labs[lesson.id];
+  const {quiz:q,trace,url,hiOptions}=labs[lesson.id];
   const [lang,setLang]=useState(()=>{try{return localStorage.getItem('mcp-track-lang')==='hi'?1:0}catch{return 0}});
-  const [step,setStep]=useState(0);
   const [answer,setAnswer]=useState(null);
   const choose=(en,hi)=>lang?hi:en;
   const [story,...parts]=lesson.md.split(/^### (?:Case walkthrough|Hinglish)$/m)[lang+1].trim().split(/^#### /m);
@@ -35,15 +35,13 @@ export function Lab({lesson}){
         <button onClick={()=>{setLang(1-lang);try{localStorage.setItem('mcp-track-lang',lang?'en':'hi')}catch{}}}>{choose('Hinglish','English')}</button></div>
       <p>{story}</p>
       <h2>{choose('Trace the flow','Flow samjho')}</h2>
-      <div className="lab-flow">{flow.map((label,i)=><button key={label} aria-pressed={i===step} onClick={()=>setStep(i)}>
-        <small>0{i+1} · {parts[i].split('\n')[0]}</small>{label}</button>)}</div>
-      <div className="mc-result" aria-live="polite"><Markdown md={'#### '+parts[step]}/></div>
-      <div className="mc-head"><button disabled={!step} onClick={()=>setStep(step-1)}>← {choose('Back','Peechhe')}</button>
-      <button disabled={step===3} onClick={()=>setStep(step+1)}>{choose('Next step','Agla step')} →</button></div>
+      {parts.map(p=><Markdown key={p} md={'#### '+p}/>)}
+    </section>
+    <Guide id={lesson.id} lang={lang}/>
+    <section className="mc-demo lab">
       <h3>{choose('Worked example','Example dekho')}</h3>
       <pre tabIndex={0}><code>{trace}</code></pre>
       <small>{choose('Illustrative trace or excerpt','Samajhne ke liye example')} · {source==='MCP'?'MCP 2025-11-25 baseline':source}</small>
-      <details><summary>{choose('Read all four stages','Chaaron steps ek saath padho')}</summary>{parts.map(p=><Markdown key={p} md={'#### '+p}/>)}</details>
     </section>
     <section className="mc-demo lab">
       <small>{choose('Architect interview check','Architect interview sawaal')}</small>
@@ -56,3 +54,4 @@ export function Lab({lesson}){
   </>
 }
 export const hasLab=id=>Object.hasOwn(labs,id);
+
