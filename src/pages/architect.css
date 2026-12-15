@@ -1,4 +1,4 @@
-.ai-course{display:grid;grid-template-columns:260px minmax(0,800px);gap:clamp(28px,5vw,80px);max-width:1220px;padding:36px var(--gutter) 110px;margin:auto;align-items:start}
+.ai-course{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,3vw,56px);max-width:none;padding:36px var(--gutter) 110px;margin:auto;align-items:start}
 .ai-course aside{position:sticky;top:84px;max-height:calc(100dvh - 100px);overflow:auto;font-size:14px;padding-right:10px}
 .ai-course aside strong{font-size:19px}.ai-course aside span{float:right;color:var(--mute);line-height:30px}
 .ai-course progress,.ai-course input[type=range]{width:100%;display:block;margin:10px 0 16px;accent-color:var(--y)}
@@ -66,7 +66,7 @@
   .ai-course :focus-visible {outline:2px solid var(--cy);outline-offset:2px}
   .ai-course aside {scrollbar-width:thin}
   .ai-course :is(h1,h2,.md strong) {color:var(--ai-heading)}
-  .ai-course .md :is(p,li),.ai-course .arc-story p {max-width:76ch;line-height:1.75}
+  .ai-course .md :is(p,li),.ai-course .arc-story p {max-width:120ch;line-height:1.75}
   .ai-course .md :is(th,blockquote) {background:#233243}
   .ai-course .md pre {border:1px solid var(--line)}
   .ai-course .af {background:var(--panel);border-color:var(--line);scroll-margin-top:90px}

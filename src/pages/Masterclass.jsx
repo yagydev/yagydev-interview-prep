@@ -33,7 +33,7 @@ export function ClassPanel({id,learned}){
     </dialog></>;
 }
 export function ClassHome({learned,toggle,save,error}){
-  return <div className="mc-layout"><ClassPanel learned={learned}/><main>
+  return <div className="mc-layout mc-full"><ClassPanel learned={learned}/><main className="mc-fullhome">
     <h1 className="page">Masterclass</h1>
     <p className="lead">Trace a request, inspect the messages and decide how the system should recover.</p>
     <Progress items={modules} learned={learned} save={save}/>
