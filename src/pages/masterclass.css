@@ -1,4 +1,4 @@
-.mc-layout{display:grid;grid-template-columns:275px minmax(0,860px);gap:clamp(25px,4vw,65px);padding:32px var(--gutter) 90px;max-width:1320px;margin:auto;align-items:start}
+.mc-layout{display:grid;grid-template-columns:275px minmax(0,1fr);gap:clamp(24px,3vw,48px);padding:32px var(--gutter) 90px;max-width:none;margin:auto;align-items:start}
 .mc-side{position:sticky;top:84px;max-height:calc(100dvh - 105px);overflow:auto;padding-right:14px;border-right:1px solid var(--line)}
 :is(.mc-side,.mc-drawer) nav a{display:block;padding:10px 12px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.45}
 :is(.mc-side,.mc-drawer) nav a:hover{background:var(--panel2)}
@@ -126,3 +126,5 @@
 .mc-side{scroll-behavior:auto;scrollbar-width:thin}
 .mc-drawer>div>button{position:sticky;top:0;z-index:4;background:var(--panel)}
 .mc-drawer .mc-top{top:50px}
+
+.mc-layout.mc-wide{max-width:none}
