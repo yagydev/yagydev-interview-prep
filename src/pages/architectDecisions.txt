@@ -1,0 +1,135 @@
+Pilot mein review 30% tez hua, par zaroori documents zyada chhoot rahe hain. Rollout se pehle kya karoge?
+Case complexity ke hisaab se misses dekho aur limit tay karo
+Average ne difficult cases ka nuksaan chhupa diya. Har group ki error limit aur review time dono check karke pilot repeat karo.
+Sirf median review time dekho
+Jaldi kaam khatam hone ka matlab yeh bhi ho sakta hai ki required check skip hua.
+Pehle users badhao
+Sample bada hoga, par pata chal chuki galti aur logon tak pahunch jaayegi. Pehle failure samjho.
+#
+Document ki expiry ko fixed cutoff se compare karna hai. Faisla kaun kare?
+Verified date milne par versioned rule
+Model date aur source line nikaale. Format confirm hone par rule compare kare. Isse wahi decision baad mein reproduce kar sakte hain.
+Temperature zero wala prompt
+Kam randomness se 03/04 ka format clear nahi hota. Model upgrade se answer bhi badal sakta hai.
+Pichhla similar case
+Dikhne mein same cases par alag effective dates lag sakti hain. Current policy check karo.
+#
+Model weights fit hain phir bhi lambi chats par GPU memory khatam hoti hai. Pehle kya naapoge?
+Sab active sequences ke cached tokens
+Har layer purane tokens ke keys aur values rakhti hai. Lamba context aur zyada users saath badhe toh cache ka size dekho.
+Vector index ke dimensions
+Index search ki memory batata hai. Decode ke saath memory badhne ki wajah pehle KV cache mein dekho.
+Sampling temperature
+Temperature token ki probability badalta hai. Stored keys aur values ka size wahi rehta hai.
+#
+Aadha answer aaya aur provider disconnect ho gaya. Ab kya karoge?
+Incomplete dikhao aur alag attempt ID se restart karo
+Pehle check karo koi tool chala tha ya nahi. Purane attempt ka trace rakho aur bache budget mein fresh answer do.
+Fallback ka text wahin se jod do
+Naye model ki language aur citations alag ho sakti hain. Dono tukde jodne se galat conclusion ban sakta hai.
+Pehla token aa gaya toh success maano
+Connection khulna aur kaam poora hona alag events hain. Completion verify karo.
+#
+Question mein exact policy code bhi hai aur rule ka synonym bhi. Kya test karoge?
+Allowed documents par keyword aur vector ranking jodo
+Code keyword se pakdo, synonym vector se. Reranking ke baad labeled queries par dono single methods se compare karo.
+Sirf zyada vector results lao
+Rare code phir bhi miss ho sakta hai. Exact identifier wale cases alag test karo.
+Sab policies bhejo aur final answer filter karo
+Restricted passage model tak pahunch gaya toh access check late ho gaya. Pehle permission lagao.
+#
+Worker ne write bheja par checkpoint se pehle ruk gaya. Sabse pehle kya karoge?
+Receiver se operation ID ka status poochho
+Local state adhuri hai. Receiver ke paas receipt ho sakti hai. Usse verify karke wahi operation ID reuse karo.
+Last checkpoint se write phir bhejo
+Pehli request successful ho sakti hai. Deduplication ke bina do actions ho jaayenge.
+Naya agent aur nayi ID banao
+Nayi ID se purani request ka link tootega. Duplicate pakadna mushkil ho jaayega.
+#
+Long analysis ke beech browser refresh hua. UI kaise recover karegi?
+Run status lo aur last event ID se resume karo
+Run server par bacha hai. Event history expire ho gayi toh latest snapshot dikhao.
+Har reconnect par naya analysis chalao
+Refresh se naya kaam create karoge toh cost aur duplicate results dono badhenge.
+Result sirf React state mein rakho
+Full reload par state chali jaati hai. Durable run rakho aur result dene se pehle access check karo.
+#
+Approved draft submit hone se pehle badal gaya. Workflow kya kare?
+Digest verify karke nayi approval maange
+Approval case version aur exact payload se judi hai. Server current permissions aur digest dono dobara check kare.
+Session valid hai toh purani approval chalao
+Login se identity pata chalti hai. Badle hue action ki consent nahi milti.
+Model se poochho change important hai ya nahi
+Kaunsa change allowed hai woh policy decide karegi. Model ko approval authority mat do.
+#
+Teen required documents mein se top five mein ek mila. Recall kitna hai?
+Ek tihai
+Ek mila aur total teen chahiye the. Hit zaroor hua, par do sources abhi bhi missing hain.
+Ek bata paanch
+Paanch returned results mein ek relevant hai. Yeh precision hai.
+Sau percent
+Ek source milne se query hit hai. Poora evidence nahi mila.
+#
+Chhota model aadhi price par teen attempts leta hai. Current model ek attempt mein solve karta hai. Kaunsa sasta hai?
+Current model
+Current ka cost 1 maano. Chhote model ka 3 × 0.5 = 1.5 hoga. Extra wait abhi count bhi nahi kiya.
+Chhota model
+Har call sasti hai par calls teen hain. Total cost ko solved cases se divide karo.
+Dono barabar
+Do half-price attempts par barabar hote. Teesre se cost badh gayi.
+#
+Doosre region mein index recent hai par permissions purani hain. Kya resume karoge?
+Sirf woh requests jinka current access verify ho sake
+Authoritative service se current rights check karo. Verification band hai toh restricted search bhi band rakho.
+Saare reads kyunki replica recent hai
+Document fresh ho sakta hai jabki user ka access hat chuka ho. Dono ki freshness alag hai.
+Pichhle successful answer ke basis par reads
+Purane answer mein ab forbidden evidence ho sakta hai. Har source reauthorize karo.
+#
+Bot zyada chats sambhal raha hai lekin repeat contacts bhi badhe. Kya dekhoge?
+Repeat contact ko original issue se jodo
+Chat band hona resolution nahi hai. Same issue ko alag channels par fixed time window mein track karo.
+Handoff nahi hua toh solved gino
+Customer chat chhod kar ja sakta hai. Actual outcome check karo.
+Chat ka time aur kam kar do
+Timeout jaldi hua toh abandonment badh sakta hai. Dashboard achha lagega par problem bachegi.
+#
+Vector store ka decision kab dobara dekhna chahiye? ADR mein kya likhoge?
+Benchmark, assumptions aur review trigger
+Filtered search ko peak ingestion ke saath test karo. Latency ya transaction impact ki agreed limit tootne par decision kholo.
+Product ka naam aur screenshot
+Agli team ko options, constraints aur evidence bhi chahiye honge.
+Load dekhe bina migration ki date
+Review ki date rakh sakte ho. Migration ke liye measured benefit aur cost ka comparison chahiye.
+#
+Panel ne latency budget aadha kar diya. Kya badloge?
+Sabse zyada time lene wala step naap kar test karo
+Retrieval slow hai toh generator badalna bekaar ho sakta hai. Parallel work dekho aur quality dobara check karo.
+Reranking turant hata do
+Ho sakta hai reranking sasti ho aur evidence quality ke liye zaroori ho. Timing aur recall check karo.
+Replicas double karo
+Queueing kam ho sakti hai. Ek serial generation ka time zaroori nahi badle.
+#
+Approval pending hai aur policy badal gayi. Reviewer ko kya dikhaoge?
+Purani aur nayi requirements ka fark
+Pehle effective date check karo. Naya rule applicable hai toh findings refresh karke nayi approval lo.
+Purana result naye label ke saath
+Label badalne se conclusion verify nahi hota. Applicable rules phir chalao.
+Naya draft khud submit kar do
+Badli recommendation par reviewer ka decision chahiye.
+#
+Ek hafta hai. Kaunsa portfolio demo sabse zyada proof dega?
+Chhota permission-aware assistant, metrics aur failure tests
+Ek complete request dikhao. Kya measure hua, kya risk bacha aur kya simulated hai, saaf batao.
+Har service ka diagram
+Diagram intent batata hai. Sabse risky assumption ka working test bhi dikhao.
+Kai alag framework demos
+Alag demos se poore request ka access aur evidence prove nahi hota.
+#
+Design samjha sakte ho, par failed submission recover nahi kar pa rahe. Agli practice kya hogi?
+Remote acceptance ke baad timeout daal kar result recover karo
+Operation ID, audit aur reconciliation se receipt dikhao. Manual review kab chahiye woh bhi batao.
+Aur definitions yaad karo
+Yahaan gap state transition ko trace karne ka hai. Diagram ke names yaad hona kaafi nahi hai.
+Easy topics se average score badhao
+Average critical gap chhupa dega. Recovery ko alag task ki tarah close karo.

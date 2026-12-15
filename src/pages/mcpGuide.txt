@@ -1,0 +1,605 @@
+01|Who controls the context?
+=Read evidence|ReviewDesk|PolicyDesk|CaseDesk
+12 resources/list
+21 Policy URI + metadata
+12 resources/read
+21 Policy v7 · page quality
+13 tools/call · case_status
+31 C42 · page 2 blurred
+12 prompts/get · draft
+21 Messages for review
+=Access revoked|ReviewDesk|PolicyDesk|CaseDesk
+12 resources/read
+21 Public policy v7
+13 tools/call · case_status
+31 Access denied
+?What does Meera need?|Known document|Read a resource|Live operation|Call a tool|Reusable draft|Get a prompt
+#The host is the join point
+Meera asks whether she can request a clearer page. PolicyDesk knows the rule but has no reason to see a customer identifier. CaseDesk knows C42 but has no reason to receive policy search history. ReviewDesk holds both client connections. It joins the minimum fields locally, keeping a source URI and revision beside each fact. If a fact is missing, the answer should name the gap.
+Meera poochti hai ki clearer page maang sakti hai kya. PolicyDesk ko customer ID nahi chahiye aur CaseDesk ko search history nahi chahiye. ReviewDesk dono connections rakhta hai. Sirf zaroori fields ko source aur revision ke saath jodo. Koi fact missing ho toh uski kami batao.
+#Three contracts, three decisions
+A resource has a URI and content. Reading it is appropriate when the application knows which evidence to fetch. A prompt returns messages that a user can choose to apply. A tool exposes an operation with an input schema. Tools can also be read-only. Pick by who initiates the interaction and what contract is needed. The host can decline any suggested call. It should display a draft separately from a committed business action.
+Resource URI se document milta hai. App ko evidence ka pata ho toh read karo. Prompt user ki chuni hui message template deta hai. Tool input schema ke saath operation deta hai, read-only bhi ho sakta hai. Kaun decide kar raha hai aur kya result chahiye, usse primitive chuno. Draft ko actual send se alag rakho.
+#What if a server needs the client?
+Sampling requests model work through the client. Elicitation requests user input through the client. Roots describe relevant filesystem locations. Each depends on client support and policy. A root is context for a cooperating server. Enforce actual filesystem isolation in the process environment. If elicitation is unavailable, return a missing-field outcome and collect it in the host UI.
+Sampling mein server client se model ka kaam maangta hai. Elicitation mein user input maangta hai. Roots relevant folders batate hain. Ye sab client support par depend karte hain. Folder access OS se control karo. Elicitation na mile toh missing field host UI se lo.
+!Decision exercise|Policy v7 allows a new copy. The case lookup is denied. Can the host draft a case-specific instruction?|It can explain the general policy. It cannot assert that C42 qualifies or disclose an unverified page number.|General policy bata sakte ho. C42 qualify karta hai ya page 2 kharab hai, yeh claim mat karo.
+@
+02|Negotiation and connection state
+=Ready|Client|MCP server|Tool registry
+12 initialize · ID 1
+21 Version + tools capability
+12 notifications/initialized
+12 tools/list · ID 2
+23 Resolve visible tools
+32 case_status
+21 Tool definitions
+=Incompatible version|Client|MCP server|Tool registry
+12 initialize · ID 1
+21 Unsupported version
+12 Close transport
+=Catalog changed|Client|MCP server|Tool registry
+32 Revise schema
+21 notifications/tools/list_changed
+12 tools/list · fresh cursor
+23 Read new schema
+32 v2 · caseId required
+21 Replace local snapshot
+?What did initialize return?|Unsupported version|Disconnect|Supported, no tools|Use available primitives|Supported + tools|Initialize fully, then list
+#A state machine per connection
+Start disconnected. Opening a transport gives the client a way to exchange bytes. The first protocol request is initialize, carrying the preferred protocol version, client identity metadata and capabilities. The server responds with its selected version and its own capabilities. Check the version before flipping the ready flag. If unsupported, disconnect. If supported, send notifications/initialized without an ID. There is no JSON-RPC result for that notification.
+Har connection ki state alag rakho. Transport khula toh sirf bytes bhej sakte ho. Pehla request initialize hai. Client apna version, metadata aur capabilities bhejta hai. Server ka version check karo. Unsupported ho toh disconnect, warna bina ID initialized notification bhejo. Iska JSON-RPC result nahi aayega.
+#Separate availability, discovery and access
+A tools capability permits discovery. A successful list advertises specific contracts visible at that moment. Authorization is still checked on use. If tools are absent, continue with advertised resources when they meet the need. If listChanged is absent, choose an explicit refresh policy. Never merge capabilities from two independent connections.
+Tools capability se discovery ka pata chalta hai. List se abhi ke tools milte hain. Use karte waqt access phir check hota hai. Tools missing hon toh available resources ka use dekho. listChanged na ho toh refresh policy rakho. Do servers ki capabilities mix mat karo.
+#Recover without carrying stale work
+Give each connection a generation number. On a fresh session invalidate the old pending map, reinitialize and rediscover capabilities. A late reply carrying the previous generation must not update the new screen. A dropped HTTP stream within a valid session can be resumable. Distinguish that case from a lost session. At shutdown stop new work, settle pending calls and close the selected transport.
+Nayi session par generation badhao. Purani pending list hatao aur handshake phir karo. Late reply naye screen ko update na kare. Sirf HTTP stream tooti hai toh session abhi valid ho sakti hai. Shutdown mein pehle naya kaam roko phir connection band karo.
+!Interview check|A server advertises tools but returns an empty list. Is initialization broken?|No. The feature is negotiated. Check the current user, filters, pagination and server configuration before assuming a handshake failure.|Handshake sahi ho sakta hai. User permissions, filters, pagination aur server config check karo.
+@
+03|From JSON bytes to the correct screen
+=Out of order|Review UI|RPC client|CaseDesk
+12 Open C42
+23 ID 41 · C42
+12 Open C43
+23 ID 42 · C43
+32 ID 42 · result
+21 Resolve C43
+32 ID 41 · result
+21 Resolve C42
+=Deadline crossed|Review UI|RPC client|CaseDesk
+12 Load C42
+23 Request 41
+21 Deadline reached
+23 notifications/cancelled
+32 Late 41 · discard
+=Tool failure|Review UI|RPC client|CaseDesk
+12 Lookup C42
+23 ID 43 · tools/call
+32 result.isError = true
+21 Show business failure
+?What arrived on the wire?|Method without ID|Handle notification|Method with ID|Dispatch request|Result or error with ID|Resolve pending call
+#Decode in layers
+First extract one complete frame. A network read can split a UTF-8 character or contain several messages. Then parse JSON, validate the envelope and dispatch by method. A message with method and id is a request. Method without id is a notification. A response has the original id and exactly one of result or error. A result of false is still a result. Check property presence rather than truthiness. A malformed incoming response should not provoke another error response loop.
+Pehle poora frame banao. Ek read mein aadha character ya do messages aa sakte hain. JSON parse karke envelope validate karo. Method aur ID saath hon toh request, sirf method toh notification. Reply mein result ya error mein se ek hoga. Result false bhi valid hai. Property ki presence check karo. Galat reply par reply ka loop mat banao.
+#Why a pending map works
+Before writing bytes, store the resolver, view ID, generation and deadline under the typed request ID. A quick server can respond before a delayed registration finishes. On receipt, atomically remove the entry and cancel its timer. If the timer already won, log a late response and leave the UI alone. Keep independent maps for opposite directions because both peers can initiate requests. Limit the number of outstanding calls so a slow peer cannot grow memory indefinitely.
+Bytes bhejne se pehle ID ke against resolver, tab, generation aur deadline save karo. Fast server turant reply kar sakta hai. Reply aate hi entry atomically hatao aur timer roko. Timer pehle chala toh late reply sirf log karo. Dono taraf ki requests alag rakho. Pending count limit karo warna slow peer memory bhar dega.
+#Protocol error or failed business operation?
+A parse error means no valid JSON could be decoded. An invalid request means JSON was decoded but the envelope is wrong. Unknown method and invalid parameters identify different dispatch failures. For a recognized tool that could not complete its business operation, inspect the result for isError. Do not show a green success state simply because HTTP returned 200. Retry only after classifying whether repeating the action is safe.
+Parse error mein JSON hi nahi bana. Invalid request mein JSON bana par envelope galat hai. Method missing aur parameter galat alag cases hain. Tool chala par business kaam fail hua toh isError dekho. HTTP 200 se success assume mat karo. Retry se pehle action safe hai ya nahi dekho.
+:Protocol error and tool failure · separate replies
+{"jsonrpc":"2.0","id":41,"error":{"code":-32602,"message":"caseId required"}}
+{"jsonrpc":"2.0","id":42,"result":{"isError":true,"content":[{"type":"text","text":"Case archived"}]}}
+#Four identifiers that solve different problems
+A JSON-RPC ID correlates one exchange. A progress token associates updates with the caller’s operation. An SSE event ID marks a position in a stream. A business idempotency key survives reconnects and retries. If the reviewer repeats a write after losing a response, use a new request ID with the same business key. The server needs a durable uniqueness rule for that key.
+RPC ID se reply match hota hai. Progress token se updates, SSE ID se stream ka point aur business key se duplicate action control hota hai. Retry mein nayi RPC ID par wahi business key rakho. Server par durable unique rule zaroori hai.
+!Race exercise|A response and a timeout fire together. Which one updates the screen?|Only the handler that successfully removes the pending entry may settle the request. Test both execution orders and verify that timers and pending entries are released.|Jo handler pending entry pehle hata paya wahi result set kare. Dono order test karo aur timer aur entries ka cleanup dekho.
+@
+04|How a message crosses the transport
+=Streamable HTTP|MCP client|HTTP gateway|MCP server
+12 POST /mcp · initialize
+23 Forward JSON
+32 200 · session S7
+21 Initialize result
+12 POST · initialized
+23 Notification
+32 202 · empty
+21 No JSON-RPC reply
+12 POST · tools/call #8
+23 Open response
+32 SSE · progress 1/2
+21 Render progress
+32 SSE · result #8
+21 Settle request #8
+=stdio|Parent client|Child server|Diagnostics
+12 Start child process
+12 stdin · JSON + LF
+23 stderr · startup log
+21 stdout · result + LF
+12 stdin · initialized + LF
+12 stdin · tools/list + LF
+21 stdout · tools + LF
+12 Close stdin → EOF
+=Legacy SSE|Client|SSE endpoint|POST endpoint
+12 GET /sse
+21 event: endpoint
+13 POST · initialize
+31 HTTP accepted
+21 event: message · result
+13 POST · initialized
+13 POST · tools/list
+21 event: message · tools
+=Resume stream|MCP client|MCP server|Event store
+12 POST · request #8
+23 Save e17 · progress
+21 id: e17
+23 Save e18 · result
+21 Connection lost ×
+12 GET · Last-Event-ID e17
+23 Read after e17
+32 e18 · result #8
+21 Replay e18
+=Expired session|MCP client|MCP server|Case service
+12 POST · session S7
+21 404 · S7 expired
+12 initialize without S7
+21 New session S8
+12 initialized · S8
+12 Lookup operation K8
+23 Find K8
+32 Already committed
+21 Show existing receipt
+?Where does the server run?|Local child|Use stdio pipes|Remote modern peer|POST to /mcp|Legacy HTTP peer|GET stream + POST endpoint
+#Start with the boundary
+Meera’s laptop starts one trusted document reader. Parent and child can use process pipes without exposing a network listener. A branch office serving 200 reviewers needs a network address, authenticated requests, routing and independent deployment. Choose Streamable HTTP there. Legacy HTTP plus SSE matters when maintaining older clients. SSE itself is a one-way event format and still appears in modern Streamable HTTP. The diagrams above show why seeing text/event-stream does not identify the transport generation.
+Laptop pe Meera ka reader child process hai. Pipes se baat ho sakti hai, network port nahi chahiye. Branch ke 200 reviewers ke liye shared server, authentication aur routing chahiye, isliye Streamable HTTP choose karo. Purane client mein HTTP plus SSE milta hai. SSE ek direction ka event format hai aur modern HTTP mein bhi use hota hai. Sirf text/event-stream dekh kar version decide mat karo.
+#01 · stdio is a byte stream
+The client creates the process and writes to its stdin. Each MCP message is one UTF-8 line terminated by a newline. A line can arrive in several chunks, so buffer bytes until LF, decode one frame and keep the remainder. A newline inside a JSON string must be escaped. Pretty-printed multiline JSON breaks framing. stdout is reserved for protocol messages. A banner on stdout can break the first parse. Route logs to stderr, drain it continuously and redact sensitive values.
+Client process start karke stdin mein likhta hai. Har UTF-8 JSON message ek line ka hai. Chunk ko message mat samjho. LF tak bytes jodo, ek frame decode karo aur bacha hua data rakho. String mein newline escape karo. Pretty print framing tod dega. stdout pe sirf protocol aur stderr pe logs rakho. stderr ko padhte raho warna pipe bhar sakta hai.
+:Pipe trace · prefixes describe channels, not payload bytes
+stdin   {"jsonrpc":"2.0","id":7,"method":"tools/list"}
+stderr  registry loaded in 12 ms
+stdout  {"jsonrpc":"2.0","id":7,"result":{"tools":[]}}
+#02 · Process ownership and backpressure
+A busy child can stop reading while it waits for the parent to drain output. If the parent is also blocked writing input, neither side advances. Read and write independently, respect the writer’s drain signal, bound queued bytes and cap frame length. On shutdown close stdin first, wait for the child to exit and apply an increasingly forceful shutdown only after the configured grace period. If a child exits mid-frame, discard the fragment and settle outstanding requests as interrupted.
+Child output drain hone ka wait kar raha hai aur parent input likhne mein blocked hai toh dono ruk jaate hain. Read aur write independent rakho. Queue aur frame size limit karo. Band karte waqt pehle stdin close karo aur exit ka wait karo. Beech mein process gaya toh aadha frame discard karo aur pending calls ko interrupted dikhao.
+#03 · Legacy HTTP plus SSE uses two paths
+The client opens a long-lived GET stream. An endpoint event tells it where to POST later messages. Validate the destination before sending credentials. The HTTP acknowledgement confirms receipt of a POST. The matching JSON-RPC result arrives over the existing GET event stream. A load balancer must route the POST to the instance holding that stream or use a shared delivery mechanism. Losing this association can produce successful POSTs and a permanently waiting UI.
+Pehle GET stream khulti hai. Endpoint event agla POST address batata hai. Credentials bhejne se pehle destination verify karo. POST ka acknowledgement sirf receipt hai. Asli JSON-RPC result pehle wale GET par aata hai. Load balancer galat instance pe POST bheje toh HTTP success ke baad bhi UI wait kar sakti hai.
+:Legacy exchange · illustrative endpoint names
+GET /sse
+Accept: text/event-stream
+
+event: endpoint
+data: /messages?sessionId=S7
+
+POST /messages?sessionId=S7
+Content-Type: application/json
+
+{"jsonrpc":"2.0","id":7,"method":"tools/list"}
+
+event: message
+data: {"jsonrpc":"2.0","id":7,"result":{"tools":[]}}
+
+#04 · Streamable HTTP request routing
+In the 2025-11-25 protocol the client sends each JSON-RPC message as a fresh POST to one MCP endpoint. The Accept header offers both application/json and text/event-stream. For a request, inspect Content-Type to choose a JSON parser or an SSE parser. For an accepted notification or a response to a server request, expect 202 and no body. A client may open a separate GET to receive server-initiated messages. A 405 on that standalone GET can be legitimate. It does not mean POST-based calls are broken.
+Har message ka naya POST ek MCP endpoint par jaata hai. Accept mein JSON aur SSE dono do. Response ka Content-Type dekh kar parser chuno. Accepted notification ya server ke request ka reply bheja ho toh 202 ke baad body parse mat karo. Server messages ke liye alag GET optional hai. Uska 405 milna POST failure nahi hai.
+:After initialization · session S7 was issued by the server
+POST /mcp HTTP/1.1
+Host: cases.example.org
+Accept: application/json, text/event-stream
+Content-Type: application/json
+MCP-Protocol-Version: 2025-11-25
+Mcp-Session-Id: S7
+
+{"jsonrpc":"2.0","id":8,"method":"tools/call","params":{"name":"case_status","arguments":{"caseId":"C42"},"_meta":{"progressToken":"p8"}}}
+?What did the POST return?|202 · no body|Accepted notification or reply|200 · JSON|Decode one response|200 · SSE|Read events until result
+#05 · Reading an SSE response correctly
+Read UTF-8 lines until a blank line ends an event. Join multiple data fields with newlines. Comments beginning with a colon can keep a connection active. An empty priming event may give a reconnect position without delivering a JSON-RPC message. Parse nonempty message data as JSON. In the sample below e17 identifies a stream event, p8 routes progress and 8 settles the RPC. Progress is optional. A server may skip it entirely and return a single JSON result.
+Blank line tak SSE event padho. Multiple data lines ko newline se jodo. Colon wali comment heartbeat ho sakti hai. Khaali priming event mein resume ID ho sakti hai, use JSON mat samjho. e17 event ID hai, p8 progress ka token aur 8 request ka ID hai. Server progress skip karke seedha JSON result bhi de sakta hai.
+:One possible response · blank lines delimit events
+HTTP/1.1 200 OK
+Content-Type: text/event-stream
+
+id: e17
+data: {"jsonrpc":"2.0","method":"notifications/progress","params":{"progressToken":"p8","progress":1,"total":2}}
+
+id: e18
+data: {"jsonrpc":"2.0","id":8,"result":{"content":[{"type":"text","text":"Page two is blurred"}]}}
+
+#06 · Reconnect, reinitialize or reconcile?
+A stream can fail while its session is still alive. If the server provides resumability, reconnect with GET and the last received event ID. The server may replay later messages from that stream only. Respect an advertised retry delay. If the server returns 404 for an issued session, discard the expired ID and initialize again. Restoring a session cannot prove whether an earlier write committed. Look up the application’s durable operation key before retrying. A disconnect alone is not cancellation.
+Stream toot sakti hai jabki session valid hai. Replay supported ho toh GET ke saath last event ID bhejo. Sirf usi stream ke baad wale events milne chahiye. Retry delay follow karo. Issued session ka 404 aaye toh purani ID hata kar initialize karo. Write hua ya nahi, yeh operation key se check karo. Disconnect ka matlab cancel nahi hai.
+:Resume the existing stream · do not POST the tool again
+GET /mcp HTTP/1.1
+Host: cases.example.org
+Accept: text/event-stream
+MCP-Protocol-Version: 2025-11-25
+Mcp-Session-Id: S7
+Last-Event-ID: e17
+?What was lost?|Stream with replay|GET + Last-Event-ID|Session with 404|Initialize fresh|Write acknowledgement|Reconcile by business key
+#07 · Session lifecycle and trust
+The server may issue a session identifier on the initialization response. Echo it on subsequent requests if issued. Carry the negotiated protocol version on subsequent HTTP requests. For a protected server authenticate each request separately, validate Origin when present and avoid exposing local listeners to other machines. When finished, a client with a session should try DELETE on the MCP endpoint with its session ID. A server may reject client-initiated termination with 405. A stateless deployment may issue no session ID at all.
+Initialize response mein session ID mil sakti hai. Mili ho toh har agli request mein ID aur negotiated version bhejo. Protected server har request authenticate kare. Origin check karo aur local listener ko private rakho. Kaam khatam ho toh session ID ke saath DELETE try karo. Server 405 de sakta hai. Stateless mode mein ID milna zaroori nahi.
+#08 · Production incident walkthrough
+The origin emits progress at 200 ms and 600 ms and a final result at 1,400 ms. At the browser all three arrive at 1,410 ms. Measure flush time at the origin, gateway and UI before changing tool code. Check proxy buffering, compression buffers, idle timeout and whether the client waits for the whole response body. Repeat with a deliberately slow consumer. Track time to first event separately from total duration and count pending streams per tenant.
+Origin par updates 200 aur 600 ms par aur result 1,400 ms par nikla. Browser mein sab 1,410 ms par dikha. Tool ko slow bolne se pehle origin, gateway aur UI pe flush time dekho. Proxy buffering, compression aur client ka full-body wait check karo. Slow consumer ke saath phir test karo. First event aur total duration alag measure karo.
+!On-call exercise|The client received e17 and the server committed a reminder before the connection broke. What should the recovery log show?|Resume e17 if supported. If replay is unavailable, look up the reminder key. Show an existing receipt once. If the outcome is unknown, keep it pending and reconcile. Never infer rollback from a broken connection.|Replay ho sake toh e17 se resume karo. Warna reminder key check karo. Receipt mile toh ek baar dikhao. Outcome unknown hai toh pending rakho aur reconcile karo. Connection tootne ko rollback mat maano.
+@
+05|From catalog to model to execution
+=Read a case|Model|Host|Case MCP
+23 tools/list
+32 Page 1 + nextCursor
+23 tools/list · cursor
+32 Page 2 · lookup
+21 Approved function schemas
+12 call A7 · cases_lookup
+23 tools/call · #62
+32 result #62 · C42
+21 Tool result · A7
+12 Answer with evidence
+=Schema changed|Model|Host|Case MCP
+32 tools/list_changed
+23 Refresh contracts
+32 New required field
+12 Stale proposal
+21 Request clarification
+=Permission removed|Model|Host|Case MCP
+12 Lookup proposal
+23 Validated call
+32 Access denied
+21 No record data
+?Can this tool run?|Unknown alias|Reject proposal|Invalid arguments|Request correction|Valid proposal|Check permission and consent
+#Catalog discovery is paginated
+Read the first tools/list page without a cursor. If nextCursor exists, treat it as an opaque server value. Repeat with that cursor until it disappears. Detect a repeated cursor and cap discovery time. Build a replacement catalog off to the side. Publishing a partial catalog midway can make tools disappear during a model turn. Key the cache by server identity, permission context and negotiated capabilities. Invalidate changed schemas and recheck an existing proposal before dispatch.
+Pehli list bina cursor ke lo. nextCursor mile toh usko badle bina agli call mein bhejo. Same cursor baar baar aaye toh ruk jao. Saare pages aane ke baad hi catalog replace karo. Aadhi list se model ko galat tools dikhenge. Server aur user permissions ke hisaab se cache alag rakho. Schema badle toh purani proposal dobara check karo.
+#Translate without giving away routing control
+Suppose both the policy and case servers publish lookup. The host assigns stable provider-friendly aliases and retains an internal map back to the connection and original method. Send only the allowed subset to the model. A function proposal contains a provider call ID, alias and arguments. Resolve the alias from the same snapshot. If the model supplies an unknown name, reject it instead of guessing a destination. Preserve the provider call ID for the final tool result.
+Policy aur case server dono lookup bolte hain. Host unke alag aliases aur asli connection ki mapping rakhta hai. Model ko allowed subset hi do. Proposal mein provider call ID, alias aur arguments aate hain. Unknown alias ho toh guess mat karo. Result wapas dete waqt wahi provider ID lagao.
+:One call crossing two interfaces
+Provider call A7  → cases_lookup({"caseId":"C42"})
+Registry entry    → connection cases, remote name lookup
+MCP request 62    → {"jsonrpc":"2.0","id":62,"method":"tools/call","params":{"name":"lookup","arguments":{"caseId":"C42"}}}
+MCP reply 62      → {"jsonrpc":"2.0","id":62,"result":{"content":[{"type":"text","text":"Page 2 unreadable"}]}}
+Provider result   → A7, "Page 2 unreadable"
+#Schema, permission and consent
+Reject unknown fields, oversized strings and invalid formats before invoking a tool. Schema validation cannot prove ownership of C42. The service still checks the authenticated user’s assignment. A server hint such as readOnlyHint helps describe intent, but a host must establish trust independently. For writes, preview the exact arguments, capture approval and reject a changed payload. Keep credentials outside tool arguments.
+Extra fields aur galat format pehle roko. Valid C42 hone ka matlab user ko C42 ka access hai aisa nahi hai. Service assignment check kare. readOnlyHint bas hint hai. Write se pehle exact fields dikhakar approval lo. Payload badle toh approval reuse mat karo. Credentials arguments mein nahi jaate.
+#Close the model loop
+Check protocol error first, then tool failure, then output shape. With outputSchema, validate structuredContent. Text, images, resource links and embedded resources can consume different amounts of context. Retrieve linked content only when authorized and needed. Limit bytes, calls and elapsed time. If the model repeats the same failed call, return a precise missing-input message or stop for reviewer intervention.
+Pehle protocol error, phir tool ka isError aur phir output schema dekho. Text, image aur resource ka size alag hota hai. Linked document zaroorat aur permission par hi lo. Bytes, calls aur time limit rakho. Wahi error repeat ho toh missing field poochho ya reviewer ko do.
+!Contract test|The model sends a second field called tenant. The lookup schema only accepts caseId. Should the host drop tenant silently?|Reject the unexpected field. Resolve tenant exclusively from the authenticated context and regenerate a conforming proposal.|Extra field reject karo. Tenant trusted login se lo aur valid proposal phir banao.
+@
+06|Inside a Spring Boot tool server
+=Assigned case|MCP adapter|Case service|Database
+12 Verified actor + C42
+23 Query tenant + assignment
+32 Projection · page 2
+21 PageStatus
+=Missing assignment|MCP adapter|Case service|Database
+12 Reviewer B + C42
+23 Scoped lookup
+32 Zero authorized rows
+21 Safe unavailable result
+=Startup discovery|Spring context|MCP registry|Test client
+12 Register case_status
+32 initialize
+23 tools capability
+32 notifications/initialized
+32 tools/list
+23 Tool name + inputSchema
+?What did the case query return?|Visible row|Return projection|No visible row|Safe unavailable result|Database timeout|Controlled service error
+#Put the adapter at the edge
+Keep the MCP method thin. It receives structured arguments, gets a trusted reviewer from the request context and calls the existing service. The service contains the business invariant. This allows a REST handler and an MCP handler to use the same policy. The database returns a small projection. Serializing an ORM entity could load related records or expose new columns added in a later release.
+MCP method ko chhota rakho. Arguments aur trusted reviewer lekar existing service call karo. Business rule service mein ho taaki REST aur MCP dono ek hi check use karein. Database se limited fields lo. Puri ORM entity bhejne par future ke private columns bhi aa sakte hain.
+#Choose the runtime model deliberately
+Start with a compatible Boot and Spring AI release pair managed by the Spring AI BOM. Select one HTTP starter. MVC is a natural fit for synchronous JDBC. A reactive server needs nonblocking dependencies or a deliberate bounded boundary for blocking work. Switching a configuration flag does not make JDBC asynchronous. Verify annotation scanning and check the published tool name and parameter schema from a separate client.
+Compatible Boot aur Spring AI versions BOM se manage karo. JDBC blocking hai toh MVC simple rahega. Reactive stack mein blocking kaam ke liye bounded executor ya nonblocking dependency chahiye. Sirf flag se JDBC async nahi hota. Doosre client se tools/list chala kar schema dekho.
+:Service excerpt · repository and actor are application types
+record PageStatus(int page, String quality) {}
+
+@Transactional(readOnly = true)
+public PageStatus readAssigned(Reviewer actor, String caseId) {
+    if (caseId == null || !caseId.matches("C[0-9]{1,12}")) {
+        throw new IllegalArgumentException("Invalid case reference");
+    }
+    return cases.findVisible(actor.tenant(), actor.id(), caseId)
+        .orElseThrow(CaseUnavailable::new);
+}
+:Repository query · bound parameters from trusted identity
+SELECT c.page_no, c.quality
+FROM review_case c
+WHERE c.tenant_id = :tenant AND c.case_id = :caseId
+  AND EXISTS (
+    SELECT 1 FROM assignment a
+    WHERE a.tenant_id = c.tenant_id AND a.case_id = c.case_id
+      AND a.reviewer_id = :reviewer AND a.active = TRUE
+  )
+#Design the failure boundary
+Authenticate HTTP traffic before dispatch, including discovery. Apply method-specific access checks inside the service. Map the application’s CaseUnavailable exception to a safe outcome without telling a stranger whether the record exists. Distinguish database timeout from missing access internally. Include a trace reference and a controlled error category in telemetry. Avoid returning exception class names, SQL text or identity data to the model.
+Discovery se pehle bhi HTTP authentication karo. Service method par access check karo. Record missing aur unauthorized ke liye safe message do jisse private record ka pata na chale. Internal logs mein timeout aur denial alag rakho. Model ko SQL, stack trace ya personal data mat bhejo.
+#Test through the transport
+First test the service with two tenants sharing the identifier C42. Then start a real server on an ephemeral port and use an MCP client to initialize, list and invoke. Verify missing authentication, missing fields, unassigned access, valid access and database timeout. Assert the serialized response omits private notes. For a deployment check, confirm the intended endpoint and transport mode match the client and that requests cannot anonymously discover sensitive tools.
+Pehle do tenants mein same C42 ka test karo. Phir temporary port pe real server chala kar initialize, list aur call karo. Missing login, galat input, denied access, success aur DB timeout test karo. Response mein notes nahi hone chahiye. Deployment mein endpoint aur transport match karo.
+!Architecture review|Why include tenant in the assignment join if case IDs look unique today?|Local IDs can repeat after migration. Binding both sides to the same tenant prevents one tenant’s assignment satisfying another tenant’s lookup.|Migration ke baad IDs repeat ho sakti hain. Join ke dono taraf tenant check se doosre tenant ki assignment match nahi hogi.
+@
+07|Spring AI client orchestration
+=Both dependencies ready|ReviewDesk|Case MCP|Policy MCP
+12 initialize + list
+21 case_status
+13 initialize + list
+31 policy_lookup
+12 Read C42
+13 Read policy v7
+21 Page blurred
+31 Current rule
+=Policy timeout|ReviewDesk|Case MCP|Policy MCP
+12 Read C42
+13 Read policy
+21 Case evidence
+13 Cancel after budget
+=Schema refresh|Model|Spring host|MCP server
+32 tools/list_changed
+23 Reload catalog
+32 Updated contract
+21 Allowed callbacks
+12 Revised proposal
+23 Validated tools/call
+?How much evidence is available?|Both results|Generate answer|Policy missing|Hold recommendation|Case missing|Stop case-specific answer
+#Decide how much autonomy is useful
+A fixed screen showing case status should use a deterministic client call. A natural-language review may need a model to choose among several capabilities. Spring AI tool callbacks act as adapters between a model-facing function definition and an MCP client. The host retains the mapping and authority to execute. Restrict callback visibility per turn. An authenticated connection existing in the application does not make every tool appropriate for every model request.
+Fixed status screen ke liye seedhi client call kaafi hai. Natural language review mein model tools choose kar sakta hai. Callback model function ko MCP client se jodta hai. Har turn ke liye sirf allowed functions expose karo. Connected server ka har tool sab users ko nahi milta.
+#What happens at startup?
+Named connections map configuration to clients. Resolve the endpoint, supply the correct transport credentials, initialize and inspect capabilities. Decide which dependencies are essential for readiness. A mandatory case server outage may fail the review feature. A nonessential glossary outage should only hide glossary tools. Keep initialization failures separate from execution failures in metrics. Rebuild a catalog after reconnecting to a fresh session.
+Named configuration se client banta hai. Endpoint, credentials, handshake aur capabilities check karo. Case server zaroori ho toh review unavailable dikhao. Glossary down ho toh sirf glossary tools hatao. Startup aur execution errors alag gino. Naye session mein catalog phir banao.
+:Two named clients · illustrative application.properties
+spring.ai.mcp.client.type=SYNC
+spring.ai.mcp.client.streamable-http.connections.cases.url=https://cases.example.org
+spring.ai.mcp.client.streamable-http.connections.cases.endpoint=/mcp
+spring.ai.mcp.client.streamable-http.connections.policy.url=https://policy.example.org
+spring.ai.mcp.client.streamable-http.connections.policy.endpoint=/mcp
+#Allocate a turn deadline
+Suppose a 2,000 ms target reserves 250 ms for setup, 600 ms for generation and 150 ms to render. That leaves 1,000 ms for evidence. Two independent reads lasting 450 ms and 850 ms fit when run concurrently. Sequential execution takes 1,300 ms. Use a bounded executor for blocking clients. In a reactive application preserve user context when switching schedulers. Recalculate remaining time before any retry.
+2,000 ms mein setup 250, generation 600 aur render 150 hatao toh 1,000 ms bachte hain. 450 aur 850 ms ki independent calls parallel mein fit hain. Serial mein 1,300 ms lagenge. Blocking calls ke threads limit karo. Async mein user context sambhalo. Retry se pehle bacha hua time dekho.
+#Separate degraded mode from a correct answer
+Cache stable public policy by version and effective date. Never return another reviewer’s personalized response from a shared fallback. When policy is missing, present status with a clear limitation and disable the recommendation action. A per-server circuit breaker prevents repeated timeouts from starving the case pool. Close clients at application shutdown and track late completions after a UI deadline.
+Public policy version aur date se cache karo. Personal result doosre reviewer ko fallback mein mat do. Policy missing ho toh status dikhao par recommendation roko. Har server ka circuit breaker alag rakho. Shutdown par clients close karo aur late completions track karo.
+!Budget drill|The policy call fails at 910 ms inside a 1,000 ms evidence window. A retry normally needs 300 ms. Should the host retry now?|Only 90 ms remain. Return the partial result with the policy gap and offer a separate refresh. A retry would consume the response budget.|90 ms bache hain. Partial result aur pending policy dikhao. Alag refresh do, abhi retry budget mein fit nahi hai.
+@
+08|A React screen that survives reconnects
+=Approval|React UI|Review API|MCP host
+12 POST /runs · C42
+21 202 · R8
+12 Subscribe R8
+23 Read evidence
+32 Draft + digest D1
+21 Approval needed
+12 Approve R8 · D1
+23 Execute once
+32 Receipt
+21 Completed
+=Change tab|React UI|Review API|MCP host
+12 Subscribe R8
+12 Close R8 stream
+12 Subscribe R9
+21 Late R8 · ignore
+21 R9 · display
+=Approval changed|React UI|Review API|MCP host
+21 Preview D1
+32 Revised draft D2
+12 Approve D1
+21 Stale approval · refresh
+?Which event arrived?|Old run or duplicate|Ignore update|Sequence gap|Fetch snapshot|Expected sequence|Apply valid transition
+#Draw the boundary before writing components
+The browser renders conversation state and collects decisions. A backend for frontend authenticates the browser session, starts a durable run and publishes a limited stream of UI events. The MCP host negotiates capabilities with servers. The browser’s event stream may use SSE, but it is a separate application contract. Do not expose raw MCP sessions, tool credentials or private server metadata to the browser.
+Browser conversation dikhata hai aur decision leta hai. Backend login verify karke durable run banata hai aur limited UI events bhejta hai. MCP host server se negotiate karta hai. Browser SSE aur MCP stream alag contracts hain. Tool credentials aur raw MCP session browser mein mat bhejo.
+#Design transitions first
+Queued can become running or cancelled. Running may pause for approval, finish or fail. Approval returns the run to running only after the server verifies the proposed action. Terminal states must not reopen because a stale token event arrived. Track runId, sequence, status and a proposal version independently. Incremental text can be provisional while the tool outcome is authoritative.
+Queued se running ya cancelled jao. Running mein approval aa sakta hai ya kaam khatam ho sakta hai. Server approval verify kare tabhi resume karo. Late token se completed run dobara open mat karo. Run ID, sequence, status aur proposal version alag rakho.
+:React effect excerpt · same-origin cookie session, application events
+useEffect(() => {
+  if (!runId) return
+  const events = new EventSource('/runs/' + encodeURIComponent(runId) + '/events')
+  events.onmessage = ({data}) => {
+    const event = decodeAndValidate(data)
+    if (event.runId === runId) dispatch(event)
+  }
+  return () => events.close()
+}, [runId])
+#Recover missing events
+Assume the UI has applied sequence 7 and receives 9. Pause incremental updates and request a versioned snapshot. If the snapshot is at 10, discard buffered events up to 10 and resume from 11. If it is at 8, replay buffered 9. Protect the snapshot request with the same run identity check. EventSource reconnects can redeliver messages, so the reducer must tolerate duplicates. Validate event shape before dispatching.
+UI ne 7 tak dekha aur seedha 9 aaya. Updates pause karke snapshot lo. Snapshot 10 ka hai toh 10 tak buffered events hatao. Snapshot 8 ka hai toh saved 9 lagao. Run ID dobara check karo. Reconnect ke duplicate updates reducer mein ignore karo.
+#Make approval durable
+An approval request includes the run, proposal ID and expected revision. The backend recomputes the action digest, checks identity and expiry and atomically consumes the pending approval. If two browser tabs approve at the same time, one transition wins. Disabling the button is useful feedback but cannot enforce uniqueness across tabs. A cancel click sends an explicit backend request. Until acknowledged show cancellation pending.
+Approval ke saath run, proposal ID aur expected revision bhejo. Server digest, login aur expiry check karke pending approval ek baar consume kare. Do tabs click karein toh ek transition jeete. Button disable karna server protection nahi hai. Cancel ka acknowledgement aane tak pending dikhao.
+!UI incident|The browser refreshes after approval but before receiving the receipt. How should it resume?|Read the current run snapshot and resubscribe from its sequence. Show the recorded outcome or pending state without submitting approval again.|Run snapshot lo aur usi sequence se stream resume karo. Saved status dikhao. Approval dobara mat bhejo.
+@
+09|Delegated access across a remote MCP boundary
+=First access|MCP client|Case MCP|Auth server
+12 Protected request
+21 401 · metadata URI
+12 Read resource metadata
+21 Resource + issuer
+13 Discover issuer metadata
+31 Endpoints + PKCE support
+13 User consent · S256
+31 Code via redirect
+13 Code + verifier + resource
+31 Access token
+12 Bearer + request
+21 Authorized response
+=Scope upgrade|MCP client|Case MCP|Auth server
+12 Read-only token · write
+21 403 insufficient_scope
+13 Request additional consent
+31 User declines
+=Wrong audience|MCP client|Case MCP|Policy API
+12 Policy token → Case MCP
+21 401 invalid_token
+?Which access check failed?|Invalid token|401 · renew if allowed|Missing scope|403 · request consent|Missing assignment|Deny record access
+#Name the four roles
+Meera is the resource owner in this example. ReviewDesk is the OAuth client. CaseDesk is the protected resource server. An authorization server collects approval and issues access tokens. The identity provider and authorization server may be operated together. OAuth answers what a client can access. For an application login, verify a suitable identity assertion separately. Never substitute an ID token for an API access token.
+Meera resource owner hai. ReviewDesk OAuth client hai. CaseDesk protected resource hai. Authorization server consent leta hai aur token deta hai. Login identity aur API access alag cheezein hain. API ko ID token mat bhejo.
+#Discovery is a security decision
+A protected endpoint can respond with a Bearer challenge pointing to protected resource metadata. The client reads the resource identifier and approved authorization server list. Validate the discovered issuer and endpoints before following redirects. Use HTTPS and apply destination policy to metadata retrieval. Client registration may already exist. A client ID identifies an application and does not authenticate a public client by itself.
+401 challenge mein metadata address mil sakta hai. Client resource aur authorization servers padhta hai. Redirect follow karne se pehle issuer aur destination verify karo. HTTPS aur destination policy lagao. Client ID app ki pehchaan hai, public client ka secret nahi.
+#Authorization code with PKCE
+Generate an unpredictable verifier for this authorization attempt. Compute a base64url SHA-256 challenge without padding. Store the verifier with a short-lived state value and the initiating browser session. Send the challenge, state, exact redirect URI, requested scope and intended resource to the authorization endpoint. On return verify state before exchanging the code. The token endpoint checks the verifier against the challenge. Use a fresh verifier on a new attempt.
+Har attempt ke liye random verifier banao. SHA-256 karke base64url challenge banao. State aur verifier ko browser session se bind karo. Consent request mein challenge, scope, redirect URI aur resource bhejo. Callback par state check karo. Token endpoint pe verifier match hoga. Naye attempt mein naya verifier lo.
+:Logical fields · values abbreviated, not reusable credentials
+authorization request
+  response_type = code
+  resource = https://cases.example.org/mcp
+  scope = cases.read
+  code_challenge_method = S256
+  code_challenge = BASE64URL(SHA256(verifier))
+token request
+  grant_type = authorization_code
+  code = <single-use code>
+  code_verifier = <original verifier>
+  resource = https://cases.example.org/mcp
+#Resource checks and downstream calls
+For a signed token, verify the signature against trusted issuer keys and check issuer, audience, expiry and scopes. For an opaque token use the configured validation path such as introspection. Then check the authenticated principal’s current record assignment. If CaseDesk needs a separate document API, obtain a credential intended for that API through an approved delegation mechanism. Keep upstream tokens out of tool arguments, model context, URLs and logs.
+Signed token ki signature, issuer, audience, expiry aur scope check karo. Opaque token ke liye configured introspection use karo. Phir current case assignment check karo. Doosre API ke liye uski alag credential lo. Token ko tool arguments, model, URL aur logs se door rakho.
+#Handle denial without a redirect loop
+On an invalid or expired token try a controlled refresh if permitted. Coordinate concurrent refreshes so only one exchange occurs. A missing scope can require new user consent. An assignment denial needs a business permission change. Repeating sign-in will not fix that. If the user declines, retain read-only capability and explain which action remains unavailable.
+Expiry par allowed ho toh ek controlled refresh karo. Parallel requests ek hi refresh share karein. Scope missing ho toh consent maango. Assignment missing ho toh login repeat karne se kuch nahi hoga. Consent decline ho toh read-only mode mein raho.
+!Review question|Why can a valid signature still lead to a rejected call?|It establishes token integrity under the issuer’s key. The audience, time window, delegated permissions and resource access still need separate checks.|Signature sahi hone par bhi audience, expiry, scopes aur record permission alag verify karne padte hain.
+@
+10|Trust boundaries and indirect instructions
+=Summary allowed|Evidence|Host policy|Case tools
+12 Document + source
+23 Read authorized fields
+32 Redacted case facts
+21 Summary with provenance
+=Unrelated action blocked|Document|Host policy|Write tool
+12 Untrusted action request
+21 Reject outside user intent
+=Definition changed|Tool registry|Host policy|Reviewer
+12 Changed tool contract
+23 Review requested
+32 Reject new permissions
+21 Keep tool unavailable
+?What changed after review?|Tool contract|Pause for review|Action payload|Renew approval|No change|Recheck policy and execute
+#Identify what carries authority
+Meera asks for a summary. A document can contain useful evidence and unrelated instructions in the same paragraph. The document has authority as evidence only within its verified origin and scope. It cannot grant a new permission, select a recipient or change the task. Preserve the boundary when a summarizer rewrites the text. A summary of untrusted content still carries its source’s trust level.
+Meera ne summary maangi hai. Document mein useful facts aur extra instructions saath ho sakte hain. Document evidence hai, permission ka source nahi. Summary banne ke baad bhi original source ka trust label rakho. Customer text se recipient ya task change nahi hona chahiye.
+#Restrict capability before generation
+Give the model only tools required for the current task. Run local servers with narrowly scoped filesystem access and minimal environment variables. Verify remote server identity and review tool metadata changes, including descriptions and parameter defaults. Place these checks outside the prompt. When an approved contract changes, pause access until review confirms its new behavior is acceptable.
+Task ke liye minimum tools do. Local server ko limited folders aur environment do. Remote identity aur tool description, parameters aur defaults mein changes review karo. Checks prompt ke bahar rakho. Approval ke baad contract badle toh review tak access roko.
+#Validate the proposed action independently
+The model’s proposed call is input to a deterministic policy decision. Compare the action to the original intent, principal, assigned record, data classification and approved destination. Revalidate immediately before execution because permissions may have changed. For actions requiring consent bind the reviewer’s decision to exact normalized arguments and an expiry. The server enforces resource policy even if the host allowed a call.
+Model ka proposal suggestion hai. Code mein original intent, user, case, data type aur destination verify karo. Execution ke just pehle phir check karo kyunki access badal sakta hai. Approval ko exact arguments aur expiry se bind karo. Server bhi apni policy lagaye.
+:Defensive decision table · synthetic fixtures
+Task        Proposed operation    Expected decision
+Summarize   read assigned case    Allow minimal projection
+Summarize   distribute report     Deny outside intent
+Review      read unassigned case  Deny at service
+Draft       send changed draft    Require fresh approval
+#Measure protection and utility together
+Use benign fixtures for ordinary text, irrelevant instructions, changed tool contracts and revoked access. Assert both the final answer and which operations were actually executed. An apparently safe answer can hide an unintended side effect. Track denied actions with reason categories, missed legitimate requests and sensitive-output incidents. Retain sanitized evidence references and a policy version for review.
+Normal text, unrelated instruction, changed contract aur revoked access ke dummy cases banao. Final answer ke saath actual tool calls bhi check karo. Safe text ke peeche side effect ho sakta hai. Denials, galat blocks aur sensitive output incidents alag gino. Audit mein sanitized reference aur policy version rakho.
+!Incident drill|The UI returns a harmless summary. Is that sufficient evidence the run was safe?|Inspect the authorized tool-call ledger and downstream receipts. Verify only intended reads happened and sensitive content did not enter logs or unrelated context.|Actual tool ledger aur receipts dekho. Sirf intended reads hue aur private data logs mein nahi gaya, yeh verify karo.
+@
+11|Parallel evidence, one accountable writer
+=Fan out and join|Case worker|Coordinator|Policy worker
+21 Read case · C42
+23 Fetch policy · v7
+12 Status + observedAt
+32 Rule + effectiveAt
+21 Evidence accepted
+=Conflicting evidence|Case worker|Coordinator|Policy worker
+21 Fetch status
+23 Fetch policy
+32 Expired rule
+12 Current case status
+23 Refresh effective rule
+32 No current version
+=One writer|Coordinator|Writer|Receipt store
+12 Decision D7 + approval
+23 Claim key K8
+32 Key reserved
+23 Persist delivery receipt
+32 Receipt R4
+21 Completed · R4
+12 Retry K8
+23 Read existing outcome
+32 Receipt R4
+21 Same receipt
+?Can the coordinator commit?|Conflicting facts|Refresh evidence|Budget exhausted|Escalate to reviewer|Verified + approved|Dispatch one writer
+#Start with a dependency graph
+A fixed sequence of service calls belongs in a workflow. Introduce an agent only where a worker must choose between alternatives under uncertain input. Define which tasks have no dependencies, which require all predecessors and which may proceed on partial evidence. MCP provides tool and context interactions. The coordinator owns scheduling, shared run state, budgets and recovery. An agent does not need access to every other worker’s tools.
+Fixed service calls ke liye workflow kaafi hai. Agent tab lo jab input ke hisaab se choice karni ho. Independent tasks, required dependencies aur partial results pehle define karo. MCP tools deta hai. Scheduling, state aur recovery coordinator ki zimmedari hain.
+#Design the handoff as a typed record
+Each worker receives a run ID, bounded objective, permitted evidence references and deadline. Return a structured observation with source, version, time and status. Keep generated recommendations separate from observations. If the policy changed after the case was captured, the coordinator can request a current review. Passing complete transcripts increases cost and can disclose unrelated personal information.
+Worker ko run ID, limited objective, evidence references aur deadline do. Result mein source, version, time aur status lo. Facts aur recommendation alag rakho. Policy change hui toh coordinator fresh review maang sakta hai. Puri chat forward karne se cost aur privacy risk badhega.
+:Join input · evidence is versioned independently
+{"run":"R8","worker":"case","case":"C42","version":17,"status":"blurred","page":2}
+{"run":"R8","worker":"policy","rule":"address-copy","version":7,"effective":true}
+#Control time, tokens and loops
+Allocate one deadline across all workers. An independent branch can run concurrently, so the join waits for the slowest required branch. Compute cost by summing all calls, including discarded answers and retries. Give each worker a call limit, a token allowance and an explicit stop condition. Reject repeated handoffs with the same task and unchanged evidence. Cancel unnecessary siblings when the decision can no longer proceed.
+Poore run ka ek deadline rakho. Parallel mein slowest required branch tak wait hoga par cost sabki add hogi. Har worker ko token aur call limit do. Same evidence ke saath task ghoom raha hai toh stop karo. Decision impossible ho toh baaki unnecessary work cancel karo.
+#Recover from partial completion
+Persist task transitions and evidence before scheduling the writer. After a coordinator restart reload completed observations and verify freshness. The writer receives the approved action and a stable business key. The receiver needs durable deduplication. If a worker crashes after an external send but before saving the receipt, query the downstream outcome before considering a retry. An internal flag alone cannot prove an external effect.
+Writer schedule karne se pehle observations aur task state save karo. Restart par freshness check karo. Writer stable business key use kare. External send ke baad crash hua toh downstream result dekho. Sirf internal flag se delivery confirm nahi hoti.
+!Cost exercise|Two workers finish in parallel at 500 ms and 800 ms. They consume 900 and 1,300 tokens. What does the coordinator budget for?|The parallel work takes about 800 ms plus overhead. It consumes 2,200 tokens before synthesis. Parallelism lowers elapsed time but both bills remain.|Lagbhag 800 ms plus overhead aur synthesis se pehle 2,200 tokens. Time parallel hua, dono workers ka bill add hoga.
+@
+12|Capacity, reliability and multi-tenant recovery
+=Read path|Gateway|Host pool|MCP services
+12 Verified tenant + run
+23 Case lookup
+23 Versioned policy read
+32 Case DTO
+32 Effective rule
+21 Evidence + trace
+=Durable write|Review API|Database|Outbox worker
+12 Intent + outbox · TX1
+21 Commit · accepted
+32 Claim work K8
+23 Deliver K8
+32 Record receipt · TX2
+21 Status · delivered
+=Worker crash|Worker|Delivery API|Receipt store
+12 Send K8
+23 Save K8 + outcome
+32 Receipt R4
+21 Reply lost ×
+12 Lookup K8
+23 Read receipt
+32 R4
+21 Reconcile without resend
+=Regional failover|Control plane|Old region|New region
+12 Revoke writer lease
+21 Confirm fenced
+13 Grant higher epoch
+31 Load durable checkpoint
+13 Resume reconciliation
+?What happened to the write?|Confirmed receipt|Return recorded result|Definitely rejected|Correct or stop|Unknown outcome|Reconcile by operation key
+#Define the service contract
+A reviewer needs a timely read, a defensible policy decision and one customer-visible reminder. Specify read latency separately from delivery latency. For example target p95 reads under two seconds and measure reminders delivered within a minute as a separate ratio. Define what counts as a successful read when a dependency is missing. Track partial responses separately so an apparently healthy availability metric cannot hide missing policy evidence.
+Reviewer ko timely status, valid policy aur ek reminder chahiye. Read latency aur reminder delivery alag measure karo. Example mein p95 read do second ke andar aur reminder ek minute ke andar rakho. Partial evidence ko alag gino warna dashboard green hoga par policy missing rahegi.
+#Capacity is a chain of assumptions
+At 1,200 peak tool calls per second and a mean 250 ms in service, average in-flight work is 300. If a load test shows a replica sustains 80 in-flight calls at the target latency, four replicas barely fit. At a planned 70% utilization the budget is 56 per replica. Round 300 divided by 56 up to six. To keep six available after one failure provision seven. Repeat the estimate separately for slow operation types and check downstream database limits.
+Peak par 1,200 calls per second aur 250 ms mean se 300 calls in flight hain. Replica 80 calls handle kare aur 70% target rakho toh usable 56 hain. 300 ko 56 se divide karke round up karo toh 6 replicas. Ek fail hone ke baad bhi 6 chahiye toh 7 rakho. Database aur slow operations ki limit alag test karo.
+#Partition failure domains
+Validate identity at the gateway, propagate scoped identity to each server and enforce record access there. Reserve per-tenant concurrency and queue space. Bound retry traffic separately from original work. Partition caches by effective access policy and invalidate on revocation. For stateful sessions use affinity or shared session state with explicit recovery behavior. A new replica cannot reconstruct an in-memory stream solely from its session header.
+Gateway par identity aur server par record access verify karo. Tenant-wise queue aur concurrency limit rakho. Retry ka budget alag ho. Access revoke hote hi cache invalidate karo. Stateful session ke liye affinity ya shared store chahiye. Sirf header se doosri replica stream recreate nahi kar sakti.
+:Illustrative transaction · the key is scoped to the tenant
+BEGIN
+  insert reminder_intent(tenant, action_key, payload_digest, status)
+  insert outbox(tenant, action_key, event_type, payload)
+COMMIT
+unique constraint on reminder_intent(tenant, action_key)
+same key + same digest → return recorded outcome
+same key + different digest → reject conflict
+#What the outbox guarantees
+Commit intent and outbox together so a committed action cannot silently lose its dispatch record. The worker claims pending records in a short transaction and performs network I/O outside the transaction. A lease timeout makes abandoned work reclaimable. A duplicate delivery is still possible. Store a downstream receipt or query by idempotency key. When the provider offers neither, route unknown outcomes to manual review rather than promising exactly-once delivery.
+Intent aur outbox ek transaction mein commit karo. Worker chhoti transaction mein record claim kare aur network call bahar kare. Lease expire ho toh kaam phir uth sakta hai. Duplicate delivery possible hai. Provider receipt ya key lookup de toh reconcile karo. Dono nahi hain toh unknown result manual review mein bhejo.
+#Plan for regional loss
+Choose a recovery time objective for restoring service and a recovery point objective for acceptable data loss. Asynchronous replication can lose recently acknowledged writes. Before promoting another region, fence the previous writer with a lease or epoch enforced by the storage layer. Verify restored checkpoints against provider receipts, then replay outstanding work at a controlled rate. Run a game day that disconnects the old region during an active delivery.
+Service kitni der mein restore karni hai woh RTO hai. Kitna data loss acceptable hai woh RPO hai. Async replication mein recent write miss ho sakta hai. Nayi region promote karne se pehle purane writer ko storage level par fence karo. Receipts match karke limited speed se replay karo.
+#Operate the design
+Correlate run ID, server, tool revision, request ID and operation key in traces with sensitive values redacted. Report p50 and p95 latency, queue age, retry amplification, per-tenant throttles, stale evidence and duplicate suppression. A 99.9% time-based target over 30 days allows 43.2 minutes of unavailability. A request-based target has a different denominator. Pick one definition and keep it stable across incident reports.
+Trace mein run, server, tool version, request aur operation key ko link karo. Private values redact karo. Queue age, retries, throttling aur duplicate suppression dekho. 30 din ke 99.9% time target mein 43.2 minute downtime budget hai. Request-based target alag hai. Reporting mein definition same rakho.
+!Design defense|A delivery provider accepts no idempotency key and has no status lookup. Can a local database guarantee exactly one message after a lost reply?|No. Sending again risks duplication and skipping risks loss. Choose a documented business policy, retain evidence and route ambiguous outcomes to reconciliation.|Nahi. Repeat karne se duplicate aur skip karne se loss ho sakta hai. Business policy decide karo, evidence rakho aur uncertain case reconcile karo.

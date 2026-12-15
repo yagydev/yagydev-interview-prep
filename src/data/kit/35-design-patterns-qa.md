@@ -1,10 +1,106 @@
 ---
-title: Q&A: Design patterns: questions and answers
+title: Q&A: Design patterns for AI and Solution Architects
 group: Core .NET, cloud and architecture (Q&A)
-summary: About 80 questions with answers, kept in the order and wording of the original preparation notes.
+summary: Architect-level pattern answers: when to use them, trade-offs, failure modes, .NET examples, and applications in distributed and GenAI systems.
 ---
 
-A practical guide covering GoF patterns, pattern comparisons, C#/.NET applications, scenario-based questions, and senior/principal-level design discussions. Focused on the design-pattern questions most useful for experienced .NET developers, architects, and technical leads.
+A practical guide to explaining patterns as an AI Architect or Solution Architect. Start with the business or quality-attribute pressure, name the pattern only when it fits, then explain its operating cost and failure modes. The examples use familiar .NET and distributed-system designs; the same reasoning applies across platforms.
+
+### How an Architect Should Answer a Pattern Question
+
+**Q. What is a strong structure for answering a design-pattern question?**
+
+I use five steps: state the problem and the change or failure pressure; explain the pattern in one sentence; place it at the right boundary; describe one concrete flow; then name the trade-off and the condition that would make me choose a simpler design. For example: “Our payment providers vary by market, so I would put a Strategy behind a payment port and select it from trusted transaction context. That isolates provider rules and makes them testable. I would not create a plugin framework unless providers really need independent deployment.”
+
+**Q. What does an architect add beyond a textbook definition?**
+
+An architect connects the pattern to requirements and operations: who owns the boundary, what data crosses it, what happens on timeout or duplicate delivery, how it is secured and observed, and how the choice affects deployment and cost. A pattern is a design tool, not evidence that the system is well designed.
+
+**Q. How do you choose between a pattern and a simpler implementation?**
+
+I look for a real source of variation, repeated complexity, or a quality attribute that needs protection. I compare the cost of indirection and operations with the cost of the problem today, then keep the abstraction at the narrowest stable boundary. If the behavior has one implementation and no credible change pressure, a direct function or class is often clearer.
+
+### Patterns at Service and System Boundaries
+
+**Q. How do Ports and Adapters (Hexagonal Architecture) and Adapter differ?**
+
+The GoF Adapter translates one interface to another. Ports and Adapters is a broader architecture: the application defines ports for capabilities it needs, and adapters connect those ports to HTTP, a database, a queue, or a vendor SDK. I use it to keep domain decisions independent of infrastructure. It adds value when we need replaceable integrations or isolated tests; it can become ceremony if every trivial class gets an interface.
+
+**Q. When would you use CQRS, and what does it cost?**
+
+CQRS separates a model used to change state from one used to answer queries. I consider it when write rules and read needs differ materially, such as a transactional loan application with multiple purpose-built views. Separate models do not require separate databases. If the read model is updated asynchronously, the product must tolerate or explain staleness, and the team must own projection rebuilds and monitoring. For ordinary CRUD, one model is usually cheaper.
+
+**Q. What problem does the Outbox pattern solve?**
+
+It closes the dual-write gap between committing business data and publishing an event. In one local database transaction, the service stores both the state change and an outbox record; a publisher later delivers the event. Delivery is generally at least once, so consumers must be idempotent, and the outbox needs retry, alerting, retention, and cleanup. It avoids pretending a database commit and broker publish are one atomic action.
+
+**Q. When is Saga a good fit, and when is it not?**
+
+A Saga coordinates a business process spanning services through local transactions and compensating actions. I would use one for a long-running order flow involving reservation, payment, and fulfillment, where a single distributed transaction is impractical. Compensation is a new business action, not a time machine: a refund cannot erase that a customer saw a charge. Define timeouts, duplicate handling, terminal states, manual recovery, and an audit trail. A single database transaction is simpler when one service owns the whole operation.
+
+**Q. How do you explain event-driven architecture without treating every message as an event?**
+
+A command asks an owner to do something; an event states an immutable fact that has already happened. Events let consumers react without a direct synchronous dependency, but they introduce eventual consistency, schema evolution, duplicate delivery, ordering questions, and harder tracing. I publish domain-relevant facts with clear ownership and versioning, and use a command/API when the caller needs an immediate decision or rejection.
+
+**Q. Where do Retry, Circuit Breaker, and Bulkhead fit?**
+
+They address different failure modes. Retry handles transient failures, with bounded attempts, backoff, jitter, and only for operations safe to repeat. A Circuit Breaker stops calls to a dependency that is persistently failing, allowing recovery and protecting capacity. A Bulkhead limits how much one dependency or workload can consume. These controls need timeouts and telemetry; retries can amplify an outage, and a circuit breaker is not a substitute for a fallback or a recovery plan.
+
+**Q. How do you apply Idempotency to an API or message consumer?**
+
+Give each logical operation a stable idempotency key and persist its outcome with the operation under a uniqueness constraint or equivalent atomic mechanism. A repeat returns the original result or safely resumes processing rather than creating a second payment or shipment. Define the key scope and retention period, and distinguish a retry of the same intent from a genuinely new request. “Exactly once” across independent systems is not something I assume; I design for at-least-once delivery and idempotent effects.
+
+**Q. What is the Strangler pattern, and how would you use it in modernization?**
+
+The Strangler pattern moves capability from a legacy system to a new one in slices. A routing boundary sends selected requests to the new implementation while the old system remains available for other flows. I start with a low-risk, well-understood capability, define data ownership and reconciliation, and use traffic and correctness measures before shifting more load. The routing layer, dual behavior, and data migration add temporary complexity, so every slice needs a retirement condition for the old path.
+
+### Patterns for AI and GenAI Systems
+
+**Q. Which design patterns are useful in a Retrieval-Augmented Generation (RAG) system?**
+
+I treat RAG as a pipeline with explicit stages: ingest and version source documents, retrieve candidate evidence, optionally rerank, assemble a bounded prompt, generate, and validate the answer. Pipeline and Strategy ideas help isolate replaceable retrieval or ranking policies; Adapter isolates model and vector-store vendors. The core architecture concerns are freshness, access control at retrieval time, traceable citations, evaluation, latency, and cost. A pattern cannot compensate for poor source quality or an evaluation set that misses real user questions.
+
+**Q. When would you use a Router pattern for model or tool selection?**
+
+A router selects a model, retrieval path, or tool based on a defined request class, policy, or confidence signal. I would route simple extraction to a cheaper path and high-risk or ambiguous work to a stronger model or human review, provided evaluation shows the routing decision is reliable. Keep routing rules observable and versioned, set a safe fallback, and measure end-to-end quality and cost. An LLM deciding its own route is still a probabilistic component; authorization must remain in deterministic policy enforcement.
+
+**Q. How do you design tool use in an AI agent safely?**
+
+Expose narrow, typed tools with explicit authorization, input validation, timeouts, and bounded side effects. Separate proposing an action from committing it: read-only retrieval may be automatic, while payments, account changes, or external communication require policy checks and often user confirmation. Record the principal, tool, arguments, result, and correlation ID with sensitive values protected. The model is an untrusted planner, not an authorization boundary.
+
+**Q. Where do Guardrails belong in an AI architecture?**
+
+Guardrails are layered controls, not a single prompt instruction. Enforce identity and data access before retrieval, validate tool arguments and business invariants before execution, constrain and inspect model output where appropriate, and keep high-impact decisions behind deterministic rules or human approval. Monitor false blocks and missed violations as well as model quality. Input/output filters alone cannot reliably prevent prompt injection or make an unauthorized action safe.
+
+**Q. How would you apply Strategy and Adapter to a multi-model AI platform?**
+
+An Adapter maps each provider's API, errors, token usage, and streaming behavior into an internal model contract. A Strategy can choose among approved models based on task, latency, quality, residency, and cost constraints. I keep provider-specific features available where needed rather than flattening the contract until it fits nobody. Model selection should be grounded in evaluations and policy, with explicit fallbacks and per-model telemetry; changing providers does not guarantee equivalent behavior.
+
+**Q. What does a useful evaluation pattern look like for an AI feature?**
+
+I use a repeatable evaluation pipeline over representative, versioned examples, with measures matched to the task: factual support and citation correctness for RAG, task success and tool correctness for agents, plus latency and cost. Combine automated checks with expert review for consequential use cases, and compare releases against a baseline before rollout. Offline scores are a release signal, not proof of production safety, so monitor live quality indicators and provide rollback or a kill switch.
+
+**Q. How do you control an agent workflow that can take multiple steps?**
+
+Model the workflow as an explicit state machine or durable orchestration when steps need retries, timeouts, approvals, or recovery. Persist state and correlate tool calls so a process can resume without repeating side effects. Set limits on steps, elapsed time, tokens, and spend; make terminal and human-intervention states visible. A free-form agent loop may suit bounded exploration, but it is a poor substitute for deterministic workflow control in a regulated or high-impact process.
+
+### Architect Scenario Answers
+
+**Q. A team proposes microservices because each module should use a different pattern. What do you ask?**
+
+I ask which independently changing business capabilities, scaling needs, data ownership boundaries, or team release constraints justify separate services. Pattern choice inside a module is not enough: a modular monolith can use Strategy, Adapter, and clear ports while keeping local calls and transactions. I would first establish boundaries and ownership, then split where independent deployment has measurable value and the organization can support observability, on-call, and distributed data flows.
+
+**Q. How do you design a payment integration that must support several providers?**
+
+I define a payment capability around business operations, adapt each provider behind that boundary, and select a provider through explicit routing policy. The workflow uses idempotency keys, bounded timeouts, reconciliation for uncertain outcomes, and an auditable state machine. Retries depend on provider semantics; after a timeout, I must determine whether the provider acted before issuing another charge. I would not let provider DTOs or SDK exceptions leak into the domain.
+
+**Q. How do you modernize a legacy application while protecting business continuity?**
+
+I first map critical journeys, data ownership, dependencies, and current behavior. I add characterization tests and operational measurements, then extract one bounded capability behind a stable interface or routing seam. Migrate incrementally using the Strangler approach, compare results where safe, and make rollback and reconciliation explicit. I avoid a large rewrite until the business can tolerate the delivery risk and the target design has been validated in production-sized slices.
+
+**Q. How do you present trade-offs when the interviewer asks “Which pattern would you use?”**
+
+I make the assumptions explicit, select the smallest fitting design, and explain the cost it introduces. For example: “If this is a single deployment with one stable pricing rule, I would keep it simple. If pricing varies by market and changes independently, I would use Strategy behind a domain boundary. I would test each policy and measure selection outcomes; I would avoid a runtime plugin system unless independent installation is a requirement.” That answer shows the decision process, not just pattern recall.
 
 ### Design Patterns Fundamentals
 

@@ -2,6 +2,11 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Markdown from '../Markdown.jsx';
 import { slug } from '../data.js';
+import { ARCH_A } from '../data/llm140/archA.js';
+import { ARCH_B } from '../data/llm140/archB.js';
+import { ARCH_C } from '../data/llm140/archC.js';
+import { ARCH_D } from '../data/llm140/archD.js';
+const ARCH = { ...ARCH_A, ...ARCH_B, ...ARCH_C, ...ARCH_D };
 
 const extraFiles = import.meta.glob('../data/llm140/*.json', { eager: true, import: 'default' });
 const EXTRA = Object.assign({}, ...Object.values(extraFiles));
@@ -33,10 +38,10 @@ export function Compare({ d }) {
     <div className="b"><h5>{d.b}</h5><ul>{d.bi.map((x, i) => <li key={i}>{x}</li>)}</ul></div>
   </div>;
 }
-const TABS = [['ans', 'Answer'], ['why', 'What and why'], ['ex', 'Real example'], ['arch', "Architect's view"], ['dia', 'Diagram']];
+const TABS = [['arch2', 'Architect answer'], ['ans', 'Short answer'], ['why', 'What and why'], ['ex', 'Real example'], ['arch', "Architect's view"], ['dia', 'Diagram']];
 
 function Card({ q, open, toggle, known, setKnown }) {
-  const x = EXTRA[q.id] || {}; const [tab, setTab] = useState('ans');
+  const x = EXTRA[q.id] || {}; const L = ARCH[q.id]; const [tab, setTab] = useState(L ? 'arch2' : 'ans');
   return (
     <article className={'qa' + (open ? ' open' : '') + (known ? ' known' : '')} id={q.id}>
       <header>
@@ -44,7 +49,8 @@ function Card({ q, open, toggle, known, setKnown }) {
         <label className="kn" title="Mark as known"><input type="checkbox" checked={known} onChange={e => setKnown(e.target.checked)} /><span>Know it</span></label>
       </header>
       {open && <div className="qb">
-        <div className="tabs" role="tablist">{TABS.map(([k, n]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{n}</button>)}</div>
+        <div className="tabs" role="tablist">{TABS.filter(([k]) => k !== 'arch2' || L).map(([k, n]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{n}</button>)}</div>
+        {tab === 'arch2' && L && <div className="arch2"><Markdown md={L} /><p className="sp-wc">{L.split(/\s+/).length} words · about {Math.round(L.split(/\s+/).length / 2.6)} seconds spoken</p>{q.body.includes('```') && <><h5 className="refc">Reference code</h5><Markdown md={q.body.slice(q.body.indexOf('```'))} /></>}</div>}
         {tab === 'ans' && <Markdown md={q.body} />}
         {tab === 'why' && <div className="pane"><div className="blk w"><h5>What it is</h5><p>{x.w}</p></div><div className="blk y"><h5>Why it is used</h5><p>{x.y}</p></div></div>}
         {tab === 'ex' && <div className="pane"><div className="blk e"><h5>A real example</h5><p>{x.e}</p></div></div>}
@@ -67,7 +73,7 @@ export default function Llm140({ k }) {
   useEffect(() => { try { localStorage.setItem('llm140-known', JSON.stringify([...known])); } catch {} }, [known]);
   useEffect(() => { const go = () => { const h = location.hash.slice(1); if (/^Q\d+$/.test(h)) { setSec('all'); setTerm(''); setOnlyTodo(false); setOpen(new Set([h])); setTimeout(() => document.getElementById(h)?.scrollIntoView(), 80); } }; go(); window.addEventListener('hashchange', go); return () => window.removeEventListener('hashchange', go); }, []);
   const t = term.trim().toLowerCase();
-  const match = q => (!t || (q.text + ' ' + q.body + ' ' + Object.values(EXTRA[q.id] || {}).filter(v => typeof v === 'string').join(' ')).toLowerCase().includes(t)) && (!onlyTodo || !known.has(q.id));
+  const match = q => (!t || (q.text + ' ' + q.body + ' ' + (ARCH[q.id] || '') + ' ' + Object.values(EXTRA[q.id] || {}).filter(v => typeof v === 'string').join(' ')).toLowerCase().includes(t)) && (!onlyTodo || !known.has(q.id));
   const shown = sections.filter(s => sec === 'all' || s.id === sec).map(s => ({ ...s, qs: s.qs.filter(match) })).filter(s => s.qs.length);
   const ids = shown.flatMap(s => s.qs.map(q => q.id));
   const toggle = id => setOpen(o => { const n = new Set(o); n.has(id) ? n.delete(id) : n.add(id); return n; });
@@ -76,7 +82,7 @@ export default function Llm140({ k }) {
   return (
     <div className="llm">
       {lead.map(b => <section key={b.id}><h3 id={b.id}>{b.title}</h3><Markdown md={b.md} /></section>)}
-      <div className="how"><b>How each card works.</b> Open a question and use the tabs: <em>Answer</em> (the interview-ready reply), <em>What and why</em>, <em>Real example</em>, <em>Architect's view</em> (trade-offs, metrics, decisions) and <em>Diagram</em> (a flow or comparison). Tick <em>Know it</em> as you master a question; your progress stays in this browser.</div>
+      <div className="how"><b>How each card works.</b> Open a question and use the tabs: <em>Architect answer</em> (a 1–1.5 minute spoken answer: mechanism, numbers, production trade-offs and a real decision), <em>Short answer</em> (the quick definition), <em>What and why</em>, <em>Real example</em>, <em>Architect's view</em> (trade-offs, metrics, decisions) and <em>Diagram</em> (a flow or comparison). Tick <em>Know it</em> as you master a question; your progress stays in this browser.</div>
       <div className="bar">
         <input type="search" placeholder={`Search ${total} questions, answers and examples`} value={term} onChange={e => setTerm(e.target.value)} aria-label="Search questions" />
         <button onClick={() => setOpen(new Set(ids))}>Expand all ({ids.length})</button>

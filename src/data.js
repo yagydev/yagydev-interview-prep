@@ -48,7 +48,7 @@ export const index = [
   ...book.flatMap(c => sections(c.md).map(s => ({ kind: 'Book', title: (c.num ? c.num + ' · ' : '') + c.title + (s.head ? ' › ' + s.head : ''), href: '/book/' + c.id + (s.head ? '#' + slug(s.head) : ''), text: s.text }))),
   ...story.flatMap(c => sections(c.md).map(s => ({ kind: 'Story', title: (c.num ? 'Chapter ' + c.num + ' · ' : '') + c.title + (s.head ? ' › ' + s.head : ''), href: '/story/' + c.id + (s.head ? '#' + slug(s.head) : ''), text: s.text }))),
   ...kit.flatMap(c => sections(c.md).map(s => ({ kind: 'Kit', title: c.title + (s.head ? ' › ' + s.head : ''), href: '/kit/' + c.id + (s.head ? '#' + slug(s.head) : ''), text: s.text }))),
-  ...mcTopics.map(t => ({ kind: 'Masterclass', title: t.n + ' · ' + t.title, href: '/masterclass/' + t.id, text: [t.sum, t.hsum, ...['en', 'hi'].flatMap(l => [t[l].story, t[l].ai, t[l].ex, ...t[l].concepts.map(c => c.join(' ')), ...t[l].qa.map(q => q.join(' '))])].join(' ') })),
+  ...mcTopics.map(t => ({ kind: 'Masterclass', title: t.n + ' · ' + t.title, href: '/masterclass/frontend/' + t.id, text: [t.sum, t.hsum, ...['en', 'hi'].flatMap(l => [t[l].story, t[l].ai, t[l].ex, ...t[l].concepts.map(c => c.join(' ')), ...t[l].qa.map(q => q.join(' '))])].join(' ') })),
   ...patterns.map(p => ({ kind: 'Pattern', title: p.n + '. ' + p.name, href: '/patterns/' + p.n, text: [p.what, p.simple, p.story, p.prob, p.how, p.when, p.trade, p.ex].join(' ') })),
   ...glossary.map(([t, d]) => ({ kind: 'Term', title: t, href: '/glossary#' + termId(t), text: d })),
 ];

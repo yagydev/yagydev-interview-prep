@@ -1,10 +1,22 @@
 ---
 title: Q&A: System design for product-based companies
 group: Core .NET, cloud and architecture (Q&A)
-summary: About 148 questions with answers, kept in the order and wording of the original preparation notes.
+summary: Senior and principal system design Q&A with a reference architecture chart, interview framework, trade-offs, and production concerns.
 ---
 
 Top Interview Questions & Answers • Product-Based Companies • Senior / Principal Level
+
+### System Design at a Glance
+
+![Typical system architecture: user traffic, edge and API layers, services, data, asynchronous workers, and observability](/img/overview.webp)
+
+Read the diagram in three paths:
+
+- **Synchronous request:** users → load balancer / WAF → API gateway → service → cache or database. Use this path when the caller needs an immediate result; protect each network hop with timeouts and clear error behavior.
+- **Asynchronous work:** a service publishes an event → queue or event stream → worker → database. Use it for bursty or long-running work when the product can accept completion later. Design for duplicate delivery, retries, ordering needs, and eventual consistency.
+- **Operations across both paths:** logs, metrics, and traces should follow a request or message across components so teams can find latency, failures, and backlogs.
+
+This is a teaching diagram, not a required blueprint. In an interview, start with user journeys and quality targets, then include only the components that solve the stated problem. For example, a cache adds invalidation and staleness concerns, while a queue adds operational and consistency costs.
 
 ### 12+ Years Experience — Product Company Interview Preparation
 
@@ -12,181 +24,185 @@ Top Interview Questions & Answers • Product-Based Companies • Senior / Princ
 
 **Q. What is system design?**
 
-System design is the process of defining architecture, components, interfaces, data models, communication patterns and operational characteristics needed to satisfy functional and non-functional requirements.
+System design turns business capabilities and constraints into a system people can build, operate and evolve. I define boundaries, contracts, data ownership, deployment shape and quality targets, then validate the choices against workload, failure modes, security, skills and cost. The output is a set of explicit decisions and trade-offs, not just a component diagram.
 
 **Q. What is the difference between HLD and LLD?**
 
-HLD focuses on major components, boundaries, data flow, deployment and technology choices. LLD focuses on classes, interfaces, algorithms, schemas, APIs and detailed component behavior.
+HLD explains the business capabilities, service and trust boundaries, data flows, deployment, resilience model and major technology decisions. LLD turns those decisions into API contracts, schemas, algorithms and component behavior. As an architect, I keep them traceable: detailed design should satisfy the HLD’s quality goals, and implementation constraints can feed back into architecture.
 
 **Q. What do interviewers evaluate in a system design round?**
 
-Requirement clarification, scale estimation, architecture decomposition, data modeling, API design, bottleneck identification, trade-offs, reliability, security, observability, cost awareness and communication.
+Interviewers look for how I reason, not how many technologies I name: clarify business scope, quantify important NFRs, identify ownership boundaries, model data and flows, and prioritize the highest-risk decisions. I should explain failure handling, security, operations and cost, state assumptions, and adapt when new constraints appear. A clear recommendation with alternatives and consequences is stronger than a diagram full of components.
 
 **Q. How do you start a system design interview?**
 
-Clarify functional requirements, explicitly identify non-functional requirements, define scope, estimate scale, establish assumptions and then propose a high-level architecture.
+I first confirm the users, primary journeys, business outcome and what is out of scope. Then I agree measurable NFRs—such as peak throughput, p95 latency, availability, RPO/RTO, data residency and budget—and state assumptions where facts are missing. I estimate the workload, draw the simplest viable design, then deepen the riskiest flow and invite the interviewer to challenge an assumption.
 
 **Q. Functional vs non-functional requirements?**
 
-Functional requirements describe what the system does. Non-functional requirements describe qualities such as latency, throughput, availability, durability, consistency, security and cost.
+Functional requirements define capabilities and business rules, such as submitting an order or approving a claim. NFRs set measurable constraints on those capabilities: for example p95 latency, monthly availability, recovery objectives, privacy obligations and operating cost. They shape the architecture and often conflict, so I prioritize them with stakeholders rather than treating every “fast, secure, highly available” request as an equal hard requirement.
 
 **Q. What is scalability?**
 
-The ability of a system to handle increasing workload by adding resources or optimizing architecture while maintaining acceptable performance.
+Scalability is the ability to grow workload while keeping agreed service levels and unit economics acceptable. I model the expected growth and identify which resource or boundary saturates first; scaling stateless compute is different from scaling a write-heavy database or a third-party quota. I choose the simplest capacity strategy that meets forecast demand and define the signals that would trigger the next step.
 
 **Q. Vertical vs horizontal scaling?**
 
-Vertical scaling increases resources on one machine. Horizontal scaling adds more instances. Horizontal scaling generally provides better elasticity and fault isolation but requires distributed-system design.
+Vertical scaling increases the capacity of one node; it is operationally simple and can be a good early step, but has hardware limits and leaves a larger failure domain. Horizontal scaling adds nodes and supports elasticity and fault isolation, but requires stateless or partitionable workloads, load balancing, coordination and distributed data handling. I select based on workload shape, availability targets, platform limits and total cost, often using both.
 
 **Q. What is elasticity?**
 
-The ability to dynamically add or remove capacity based on workload.
+Elasticity is the ability to add and release capacity as demand changes. I check that scaling signals track useful work (not just CPU), that startup and warm-up fit the demand spike, and that downstream databases and provider quotas can absorb the added load. Autoscaling without limits, cooldowns and budget controls can amplify an incident or create unexpected cost.
 
 **Q. Availability vs reliability?**
 
-Availability is the proportion of time a service is usable. Reliability is the probability that the system performs correctly over time, including handling failures.
+Availability measures whether users can successfully use the service over a time window; reliability is the broader probability that it behaves correctly, including data integrity and failure recovery. A service can be “up” while returning wrong results, so I define user-centered SLIs for both. I derive redundancy, deployment and recovery choices from the target and error budget rather than assuming every dependency needs the same availability.
 
 **Q. What is an SLA/SLO/SLI?**
 
-An SLI is a measured indicator such as request latency or error rate. An SLO is the target for that indicator. An SLA is a contractual commitment with consequences.
+An SLI is the measurement (for example, successful eligible requests or p95 latency); an SLO is the internal target over a stated window; an SLA is an external commitment with remedies. I define the numerator, denominator, exclusions and measurement point so teams cannot meet a target while users still fail. SLOs guide release risk and capacity investment; the SLA should not be used as the day-to-day engineering target.
 
 **Q. What is a bottleneck?**
 
-A component whose capacity limits overall system throughput or latency. Identify bottlenecks through workload analysis, profiling, metrics and capacity modeling.
+A bottleneck is the constrained resource that limits end-to-end throughput or latency under a particular workload. I use traces and saturation metrics to find it, then validate with a representative load test; the slowest-looking component is not always the limiting one. I fix the constraint with the best capacity or cost impact and repeat the measurement because the bottleneck usually moves.
 
 **Q. What is a single point of failure?**
 
-A component whose failure can make the required service unavailable. Remove or mitigate it through redundancy, failover or graceful degradation.
+A single point of failure is a component or operational dependency whose loss violates the service objective. I map the critical user path—including identity, DNS, network, data, deployment and people/process dependencies—then assess failure domains and recovery behavior. Redundancy only helps when failover is independent, tested and within RTO/RPO; otherwise a controlled degraded mode may be safer.
 
 ### Requirements, Estimation & Capacity Planning
 
 **Q. What questions should you ask before designing?**
 
-Ask about users, core use cases, read/write patterns, peak traffic, latency targets, availability, data retention, consistency, geographic distribution, security/compliance and cost constraints.
+I ask who the users and tenants are, which journeys are in scope, what business outcome and rules matter, and what may fail safely. For each journey I clarify volumes, peakiness, read/write mix, latency and availability targets, freshness/consistency, retention, residency, privacy, recovery, integrations, ownership and budget. I confirm the top priorities with the product or business owner; these answers determine boundaries and trade-offs.
 
 **Q. How do you estimate QPS?**
 
-Estimate active users and requests per user, then derive average and peak requests per second. State assumptions and use a peak multiplier rather than pretending the number is exact.
+Start from a stated time window: active users × actions per user ÷ seconds, then split the result by endpoint and read/write path. For example, 1 million daily users × 20 requests ÷ 86,400 seconds is about 231 average RPS; a peak factor of 5 gives roughly 1,155 peak RPS. I validate the peak factor against campaigns and telemetry, and separately account for retries, fan-out and background work.
 
 **Q. How do you estimate storage?**
 
-Estimate records per time period × average record size × retention period, then account for indexes, replication, metadata, backups and growth.
+Estimate writes per second × record size × seconds retained, separating hot operational data from archives and derived data. Then include indexes, metadata, replication, backups, compression, growth and deletion requirements; the actual multiplier depends on the chosen store. I use the result to check cost and partition strategy, and validate it with representative records because payload size and index overhead are often underestimated.
 
 **Q. Why are peak traffic estimates important?**
 
-Capacity must handle realistic bursts, not just averages. Systems designed only for average load often fail during launches, promotions or sudden traffic spikes.
+Queues, databases and external providers can saturate during short bursts even when daily averages look small. I estimate both peak intensity and burst duration, then decide whether to provision for the peak, buffer work, shape demand or shed lower-priority requests. The answer depends on the user’s latency tolerance and the maximum backlog age the business will accept.
 
 **Q. What is back-of-the-envelope estimation?**
 
-A fast approximate calculation used to validate whether an architecture and infrastructure choice are plausible before detailed modeling.
+Back-of-the-envelope estimation is a transparent order-of-magnitude check: I state assumptions, calculate, and identify the uncertain inputs. I use it to reject implausible choices early—for example, a single database node for a write rate beyond its measured capacity—not to claim precise sizing. I then identify which assumptions need a benchmark, load test or production telemetry before commitment.
 
 **Q. How do you estimate bandwidth?**
 
-Requests per second × average payload size, separately for ingress and egress, then account for peak multipliers, replication and protocol overhead.
+Estimate request and response bytes per second separately: peak RPS × average payload size, then include protocol overhead, compression, retries, replication and fan-out. Large responses, media and cross-region replication can dominate even when request counts are modest. I compare the estimate with network and egress limits and consider pagination, CDN/object storage or asynchronous transfer when the payload path is the constraint.
 
 **Q. What is a capacity model?**
 
-A model relating workload to resource consumption, such as requests/sec to CPU, memory, database connections or storage throughput.
+A capacity model relates business workload to resource demand and service objectives—for example, peak orders per second to CPU, DB IOPS, connection pools, queue age and provider quotas. I calibrate it with load tests and real telemetry, include headroom and failure scenarios, and model cost at expected and peak utilization. It should drive scaling thresholds and investment decisions, then be updated as workload or architecture changes.
 
 **Q. How do you handle uncertain requirements?**
 
-State assumptions explicitly, design extensible boundaries, avoid premature optimization and identify decisions that should be validated with product or traffic data.
+I separate reversible choices from decisions that would be expensive to change, record assumptions and their confidence, and use a design that can be validated incrementally. I ask stakeholders to prioritize competing NFRs and create discovery work for uncertain items such as traffic, residency or legacy behavior. I avoid adding speculative extension points; where uncertainty is material, I use a thin proof of concept or staged rollout to learn before locking in.
 
 ### Core Distributed-System Concepts
 
 **Q. What is stateless architecture?**
 
-A service instance does not retain user/session state locally between requests. Shared state is externalized, making horizontal scaling and replacement easier.
+A stateless service instance does not depend on local memory or disk to serve the next request; durable business state lives in an owned store or shared service. This makes instances replaceable and scaling simpler, but externalizing session state adds network latency and another dependency. I keep only safe, reconstructable caches locally and design explicit session/token behavior where continuity is required.
 
 **Q. Why is statelessness useful?**
 
-Any healthy instance can serve a request, enabling load balancing, autoscaling and simpler failover.
+Any healthy instance can take the next request, which simplifies rolling deployments, autoscaling and recovery from node loss. The benefit depends on shared dependencies also being available and adequately provisioned; moving all state into one database can simply move the bottleneck. I verify session handling, idempotency and connection limits before calling a service horizontally scalable.
 
 **Q. What is load balancing?**
 
-Distributing requests across healthy service instances. Strategies include round robin, least connections and weighted routing, often combined with health checks.
+A load balancer distributes traffic among eligible endpoints and removes unhealthy instances from rotation. I select layer and policy based on protocol, locality, session needs and deployment strategy, and distinguish shallow liveness checks from readiness checks that reflect serving capacity. Health checks must not cause a dependency outage to eject every instance at once; timeouts, slow start and zone-aware balancing matter in production.
 
 **Q. What is caching?**
 
-Keeping frequently accessed data closer to consumers to reduce latency and load on slower systems.
+A cache stores reusable data nearer to its readers to reduce response time or load on an origin. I first establish that the access pattern is repeatable and that stale data is acceptable, then define key scope, TTL/invalidation, stampede protection, capacity and behavior on cache loss. Cache hit rate alone is not success if invalidation leaks tenant data or stale values violate business rules.
 
 **Q. Cache-aside vs write-through?**
 
-Cache-aside loads data into cache on a miss and usually updates the source of truth separately. Write-through updates cache and backing storage as part of the write path.
+With cache-aside, the application reads the source on a miss and populates the cache; it is simple and useful for read-heavy data, but invalidation and stampedes need handling. Write-through updates the cache as part of the write path, which can improve read freshness but couples write availability and latency to the cache path. I choose based on freshness, write rate, failure semantics and whether the cache is authoritative (usually it should not be).
 
 **Q. What is cache invalidation?**
 
-The process of ensuring cached values do not remain incorrectly stale. TTLs, explicit invalidation, versioned keys and event-driven invalidation are common approaches.
+Invalidation is the policy that bounds how long a cached value can disagree with the source of truth. I define an explicit freshness objective, then choose TTL, versioned keys, event-driven invalidation or a combination; event delivery can be delayed or lost, so it needs reconciliation. For permissions, balances or inventory, I may bypass cache or use a stronger validation path rather than accept unsafe staleness.
 
 **Q. What is eventual consistency?**
 
-Replicas or services may temporarily disagree but converge when updates propagate. It improves scalability/availability for suitable workloads but requires application-level handling of stale reads.
+Eventual consistency means updates propagate asynchronously and replicas or projections converge if processing continues. It can improve availability and decouple services, but users may read stale data and workflows must handle delayed or reordered observations. I make the freshness bound visible, define read-your-writes or reconciliation behavior where needed, and avoid it for decisions whose business invariant requires an immediate authoritative answer.
 
 **Q. Strong vs eventual consistency?**
 
-Strong consistency favors immediately visible writes but may increase coordination/latency. Eventual consistency reduces coordination and can scale better where temporary staleness is acceptable.
+Strong consistency gives a read-after-write guarantee within a defined scope, often requiring coordination that increases latency or reduces availability during failures. Eventual consistency allows replicas to lag and is often suitable for feeds, analytics or search indexes. I classify data by business invariant and user expectation, rather than choosing one model for the whole system; many architectures use both in different paths.
 
 **Q. What is CAP theorem?**
 
-Under a network partition, a distributed data system must trade between consistency and availability. CAP is specifically about partition tolerance and the choice made during partitions.
+CAP says that when a network partition occurs, a distributed data store cannot guarantee both a single consistent view and successful responses from every side of the partition. Since real distributed systems must tolerate partitions, the design must decide which operations reject or delay versus accept potentially conflicting/stale state. I explain this per operation and failure mode; CAP is not a general rule that every system simply chooses two of three at all times.
 
 **Q. What is quorum?**
 
-A minimum number of replicas that must participate in a read/write operation for the operation to be accepted or considered successful.
+A quorum is the replica count required for a read or write to be considered complete. With N replicas, read/write quorum choices can affect overlap, durability, latency and availability, but the exact guarantee depends on the database’s consistency model and failure handling. I verify the vendor semantics and failure-domain placement instead of assuming that a numeric majority alone guarantees correctness.
 
 **Q. What is replication?**
 
-Maintaining multiple copies of data or services for availability, read scaling and fault tolerance.
+Replication maintains copies across nodes or locations to improve availability, recovery or read capacity. I specify synchronous versus asynchronous behavior, lag, conflict resolution, failover authority and backup separately: replicas can copy corruption or deletion and are not backups. The choice follows RPO/RTO and consistency needs, and should be tested during a real failover exercise.
 
 **Q. What is sharding?**
 
-Horizontally partitioning data across multiple nodes using a shard key to distribute storage and load.
+Sharding splits a dataset among nodes so storage and write throughput can grow beyond one node. It also makes cross-shard queries, transactions, rebalancing and operational support harder. I shard only after a measured single-node or partition limit, choose a key aligned with dominant access patterns, and plan migration and hot-key mitigation before launch.
 
 **Q. What makes a good partition/shard key?**
 
-High cardinality, even distribution, stable access patterns and alignment with common queries. Avoid hot keys and frequent cross-partition operations.
+A good shard key spreads both data volume and request rate while keeping common transactions and queries local. I test candidate keys against real and worst-case distributions: high cardinality alone does not prevent a popular tenant or product from becoming hot. I also consider tenant isolation, growth, key changes and rebalancing cost, and establish a plan for exceptionally large tenants or keys.
+
+**Q. What is consistent hashing, and when would you use it?**
+
+Consistent hashing maps keys and shard nodes onto a logical ring, so adding or removing a node remaps only a portion of the keys instead of reshuffling nearly the entire dataset. Virtual nodes help balance uneven node capacity, but they do not remove hot keys or solve cross-shard queries. I would consider it for distributed caches or partitioned stores with changing node membership, then validate balance, rebalance behavior, replication and failure recovery against the actual platform; many managed databases hide this choice behind their own partitioning scheme.
 
 ### API & Service Design
 
 **Q. How do you design APIs in a system-design interview?**
 
-Define resources or operations, request/response contracts, authentication, authorization, idempotency, pagination, error semantics, versioning and expected latency/throughput.
+I start with the consumer journey and domain ownership, then define resource/operation semantics, schemas, authorization, idempotency, pagination, errors, versioning and SLOs. I specify limits and behavior under timeout, duplicate submission and partial dependency failure, not just the happy-path payload. I validate the contract with consumers and include compatibility and observability requirements in the API lifecycle.
 
 **Q. REST vs gRPC?**
 
-REST/HTTP is broadly interoperable and browser-friendly. gRPC offers efficient binary serialization and strong contracts and is often attractive for internal service-to-service communication.
+REST is broadly interoperable, easy to inspect and often the natural choice for external or browser-facing APIs. gRPC offers generated contracts, streaming and efficient binary transport for controlled service-to-service environments. I choose based on consumers, network constraints, tooling, evolution and operational support; protocol efficiency rarely compensates for a poor boundary or chatty calls.
 
 **Q. When would you use asynchronous APIs?**
 
-For long-running or bursty work where the caller should not wait for completion. Return an operation identifier and provide status/callback/event mechanisms.
+I use an asynchronous API when work may exceed the client’s response budget, demand is bursty, or downstream completion is independent of the request. Return an operation ID and define accepted/rejected states, status lookup or callback, cancellation, expiry and authorization for status access. The architecture must own queue limits, retries, duplicate safety and the user experience when completion is delayed.
 
 **Q. What is idempotency?**
 
-Repeating the same operation produces the same intended business result. It is critical for retries of operations such as payments, order creation and message processing.
+Idempotency means repeating the same logical intent does not repeat its business side effect. It enables safe retries across unreliable networks and at-least-once messaging, especially for money or inventory changes. I define the operation scope and key lifetime, persist the outcome atomically with the effect, and distinguish a retry from a new intent with different parameters.
 
 **Q. How do you design idempotency for POST?**
 
-Require a client-generated idempotency key, persist the key with the resulting outcome, and return the original result for safe retries within a defined retention period.
+Accept a high-entropy key scoped to the authenticated client and operation, and atomically record it with a request fingerprint and result. A replay with the same fingerprint returns the original outcome; reuse with different parameters is rejected. Retain records for at least the realistic retry window, protect them as business data, and ensure concurrent duplicates cannot both execute before the key is stored.
 
 **Q. How do you design pagination?**
 
-Cursor-based pagination is usually more stable for large or changing datasets than offset pagination. The cursor should encode a deterministic ordering position.
+For large or changing collections I prefer cursor pagination over deep offsets, with a stable unique ordering such as `(created_at, id)`. The cursor should be opaque, validated, bounded and tied to the query/tenant so clients cannot change its meaning. I set page-size limits and document snapshot/freshness behavior; pagination should match the index and not trigger a full table scan.
 
 **Q. What is API versioning?**
 
-Managing contract evolution without unexpectedly breaking consumers. Prefer backward-compatible changes and use explicit versioning when incompatible changes are unavoidable.
+Versioning manages change across independently deployed producers and consumers. I prefer additive, tolerant changes and use consumer contract tests and deprecation telemetry before removing fields or endpoints. For incompatible changes I choose an explicit versioning policy, migration window and owner; a version number alone does not solve old-client support or data migration.
 
 **Q. How do you handle partial failures in APIs?**
 
-Use timeouts, bounded retries for transient failures, circuit breakers where appropriate, fallback/degradation, bulkheads and clear error semantics.
+I define an end-to-end deadline and allocate smaller timeouts to each dependency so downstream calls cannot exceed it. Retry only transient, safe-to-repeat operations with a bounded budget; use circuit breakers, bulkheads and backpressure to contain persistent failure. Return actionable, stable errors and degrade only where the business semantics allow it—never turn a failed authorization or payment into apparent success.
 
 **Q. What is a rate limiter?**
 
-A mechanism that controls request frequency or concurrency per client, identity, endpoint or resource to protect capacity and fairness.
+A rate limiter enforces a policy on request rate or in-flight work to protect shared capacity and provide fair allocation. I decide where enforcement lives, what identity/tenant/resource the quota follows, and whether excess requests are queued or rejected with a retry signal. Limits should reflect dependency capacity and business tiers, be observable, and not be bypassable through multiple credentials or regions.
 
 **Q. What is an API gateway?**
 
-A boundary that can provide routing, authentication integration, throttling, transformations, observability and other cross-cutting API policies.
+An API gateway is a managed edge for routing and common north-south controls such as TLS, authentication integration, quotas and request telemetry. It should not become the owner of domain authorization or workflow logic; those remain with the service that owns the resource. I evaluate latency, availability, policy consistency, cost and blast radius, and keep internal service-to-service policies explicit rather than assuming the gateway protects every path.
 
 ### Data & Database Architecture
 

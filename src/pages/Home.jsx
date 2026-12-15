@@ -10,7 +10,7 @@ export default function Home() {
         <div>
           <h1>Crack AI Architect and Solution Architect interviews</h1>
           <p>One place for everything: a 42-chapter book with its 42 cheat sheet posters, 47 system design patterns with diagrams and stories, one connected story to remember it all, and a plain-English glossary.</p>
-          <div className="cta"><Link to="/book">Read the book</Link><Link to="/trail" className="alt">Start the story trail</Link></div>
+          <div className="cta"><Link to="/ai-architect">AI Architect · 17 interactive lessons</Link><Link to="/paths">Choose a learning path</Link><Link to="/book" className="alt">Read the book</Link><Link to="/trail" className="alt">Start the story trail</Link></div>
         </div>
         <img src={IMG + 'overview.webp'} alt="Where the patterns sit in a typical system: users, CDN, load balancer, gateway, services, cache, database, queue and workers" />
       </div></section>
@@ -23,8 +23,9 @@ export default function Home() {
         </div>
         <h2 className="sec">Pick your path</h2>
         <div className="cards">
+          <Link to="/masterclass"><b>Masterclass</b><span>Open MCP Foundations, Lifecycle and Capability Negotiation, or System Design — Distributed Transactions.</span></Link>
           <Link to="/book"><b>The Complete Poster Book</b><span>Every topic in depth: concepts, real examples, the architect's view, traps and interview answers.</span></Link>
-          <Link to="/masterclass"><b>Frontend and AI masterclass</b><span>24 topics from JavaScript internals to agentic AI frontends and system design cases, in English and Hinglish, with diagrams.</span></Link>
+          <Link to="/masterclass/frontend"><b>Frontend and AI masterclass</b><span>24 topics from JavaScript internals to agentic AI frontends and system design cases, in English and Hinglish, with diagrams.</span></Link>
           <Link to="/kit"><b>Interview kit</b><span>The FDE loop, banking and retail role plays, your project stories, hands-on builds, the LLM and Transformer question banks, and a question bank from real interview reports.</span></Link>
           <Link to="/posters"><b>The posters</b><span>All 42 one-page cheat sheet posters, from AWS vs Azure to agent frameworks in production.</span></Link>
           <Link to="/patterns"><b>System design patterns</b><span>47 patterns in 9 parts, each with what it is, simple words, an analogy, a story and a flowchart.</span></Link>
