@@ -1,95 +1,104 @@
 {
-"m06":[
-["Talk through the invariant and the edge cases before coding: case, punctuation, empty input. Two pointers keep it O(n) time and O(1) space. Say why you avoid building a reversed copy.","In a screening, the candidate first asked whether 'A man, a plan' counts as a palindrome. Clarifying input rules before coding showed the habit of confirming requirements.","The same skill applies to input validation in a data-cleaning pipeline."],
-["Define the state before the loop: dp[i] is the fewest coins for amount i. State the recurrence, the base case and the impossible marker. Then complexity: O(amount times coins).","A candidate wrote greedy code that failed for coins 1, 3, 4 and amount 6. Explaining why greedy fails and DP does not showed the real understanding.","Cost minimisation problems in pricing, such as picking the cheapest combination of bundles."],
-["Describe the interval table and why you fill it by increasing length. It is O(n squared). Mention you can reduce space with a rolling row.","The candidate drew the dp table for 'bbbab' and filled it by length, which made the recurrence obvious to the interviewer.","Sequence alignment ideas appear in text similarity and diff tools."],
-["Use postorder to compute heights and update the best diameter as a side effect. State O(n) time and O(h) stack, and mention an iterative version for very deep trees.","A recursive solution hit a stack limit on a skewed tree. Switching to an iterative postorder avoided the crash.","Organisation-chart or dependency-tree analysis, finding the longest chain."],
-["Move from algorithm to architecture. Partition the data, stream instead of loading, use a distributed engine, make jobs idempotent and measure skew. State the bottleneck before choosing tools.","A nightly job loaded 80 million rows into memory and failed. Partitioning by date and streaming with a checkpoint fixed it.","Batch feature computation for a model, partitioned and resumable."],
-["Explain a systematic search. Check class imbalance, compare train and production distributions, look for label leakage, calibration and a metric that hides the minority class.","A model with 95 percent accuracy missed most rare events because only 5 percent of cases were positives. Looking at recall and a confusion matrix revealed it.","Monitoring that tracks recall and precision in production, not accuracy alone."],
-["Combine data and decision techniques: class weights or resampling, PR-AUC, cost-sensitive thresholds and review capacity. Avoid leaking resampled data into validation.","A fraud team set the threshold to match the number of cases analysts could review daily, and that choice mattered more than model tweaks.","Threshold chosen from a cost curve and reviewer capacity."],
-["Contrast the two simply and tie to action: bias means systematically off, variance means unstable. Diagnose with learning curves and fix with the right lever.","Adding data did not help a high-bias model. A richer feature set did.","Using learning curves to guide investment."],
-["Move from offline to online. Offline evaluation on a fixed set, shadow testing on live traffic, then a randomised A/B test with a pre-agreed success metric and guardrail metrics.","A new ranker won offline but lowered conversions online. The A/B test with a guardrail on revenue stopped a bad launch.","Experimentation platform with guardrail metrics."],
-["Choose metrics from the cost of errors. Think about class balance, ranking versus classification, calibration needs and business thresholds. Explain what you would not use and why.","For a medical triage model, recall at a fixed precision mattered far more than overall accuracy.","Metric choice documented with the business owner."],
-["Describe scale in layers: sharded ingestion, hybrid retrieval over partitioned indexes, reranking and independent generation scaling. Add freshness, ACLs and cost per query.","A large archive needed search over tens of millions of documents. Sharding by tenant, hybrid retrieval and a small reranker met a 2-second target.","Enterprise search with per-tenant shards."],
-["Break quality into dimensions: correctness, relevance, faithfulness and citation accuracy. Use a labelled set, automated judges calibrated to humans and spot checks.","An LLM judge liked long answers. Calibrating it against 200 human-labelled cases removed the length bias.","Automated evaluation with a human-calibrated judge."],
-["Debug the evidence path. Look at what was retrieved, what fitted into context, any contradictions, truncation, and the prompt. Often the model had the right passage but it was cut off.","A passage with the answer was ranked sixth but the context window kept only five. Raising the cut-off and reordering fixed the hallucination.","Context-assembly logs that show what the model saw."],
-["Give a decision rule: prompting for instructions, RAG for knowledge, fine-tuning for behaviour. Show the cost, maintenance and governance of each.","A team started with fine-tuning for knowledge and found it stale within weeks. Switching to RAG made updates instant.","A decision tree used in architecture reviews."],
-["Rank levers by effect. Cache, stream, smaller model for simple queries, shorter prompts, faster retrieval and optimised serving. Measure first, then change.","Streaming made a 5-second answer feel instant, since users saw text in under a second.","UX and infrastructure working together on perceived latency."],
-["Present the two pipelines with the controls. Ingestion with versioning, query path with authorisation, hybrid retrieval, reranking, guardrails, observability and evaluation.","A system diagram in the interview, with ACL filter, cache and fallback boxes labelled, showed production thinking in two minutes.","Reference architecture reused across projects."],
-["Health-based routing with timeouts, retries and a compatible secondary. Test the failover regularly, and keep prompts portable across models.","A secondary model required a different prompt format. A gateway layer translated prompts so failover was seamless.","Provider-neutral prompt templates."],
-["Monitor inputs, outputs and outcomes. Drift on features, quality on sampled labelled data, and business KPIs. Alert on thresholds and review regularly.","A model's inputs drifted after a product change. A PSI alert caught it before the business metric dropped.","Drift dashboard tied to retraining triggers."],
-["Treat it as routing under SLOs. Benchmark tiers, send easy queries to small models, hard ones to large, and track cost per successful task.","60 percent of queries were simple lookups. Routing them to a small model cut cost by 40 percent with no quality loss.","Complexity classifier in front of the model gateway."],
-["Describe a pipeline that makes quality visible. Versioned datasets, automated metrics, human calibration, CI gates and dashboards over time.","A prompt change silently degraded a segment. The CI gate failed the build because that segment's score dropped.","Evaluation as a required check in the release pipeline."]
+"m06": [
+[
+"Talk through the invariant and the edge cases before coding: case, punctuation, empty input. Two pointers keep it O(n) time and O(1) space. Say why you avoid building a reversed copy.",
+"In a screening, the candidate first asked whether 'A man, a plan' counts as a palindrome. Clarifying input rules before coding showed the habit of confirming requirements.",
+"The same skill applies to input validation in a data-cleaning pipeline."
 ],
-"m07":[
-["Define it in one line, then give the point. It grounds an LLM in your documents at the time of the question, which is why it suits private and changing knowledge.","A bank's staff asked a generic LLM about a new internal rule and got a guess. With RAG, it quoted the current policy.","Policy Q&A grounded in current documents."],
-["List the four gaps: outdated knowledge, hallucination, no private data, no sources. Then show the mitigation for each.","An answer sounded confident and was wrong about a rule that changed last month. Without a retrieval step, nothing could correct it.","Why a plain LLM is not enough for regulated knowledge."],
-["Short and decisive: RAG changes what the model knows now, fine-tuning changes how it behaves. Often use both.","A team that fine-tuned for facts had to retrain monthly. They moved facts to RAG and kept tuning for tone.","Separate knowledge and behaviour."],
-["Say when the facts change, are private or need citations. Add that it is cheaper to update.","A legal team needed answers with clause citations and weekly updates, which pointed straight to RAG.","Citation-required domains."],
-["List four families: enterprise search, policy assistants, support copilots and document analysis. Pick one and quantify a benefit.","A support copilot cut average handling time by finding the right article in seconds.","Support knowledge base copilot."],
-["Mention variety and the operational consequence: each source needs a connector, a parser, permissions and a freshness plan.","A team added a wiki and a ticket system, and found they had different permission models, which shaped the metadata design.","Connector catalogue with owners and sync schedules."],
-["Name the two pipelines and why they are separate: different scaling, owners and failure modes.","Ingestion lagged during a bulk upload, yet query latency stayed stable because the paths were isolated.","Independent scaling of indexing and serving."],
-["Walk through parse, chunk, embed, store with metadata, and mention versioning and deletions.","A deleted policy kept appearing because the index never removed its chunks. Delete propagation became a requirement.","Index lifecycle management."],
-["Say it in one line and mention the checks you add: authorisation, evaluation and observability at each step.","A walkthrough on a whiteboard ended with the ACL filter and the evaluation set, which was what the interviewer wanted.","The diagram you can draw in two minutes."],
-["Retrieval finds relevant and permitted evidence. Its failures cap the whole system, since generation cannot fix missing evidence.","When the answer was wrong, the correct passage had not been retrieved at all, which pointed to chunking.","Retrieval-first debugging."],
-["Because they depend on each other. Retrieval supplies grounding, generation turns it into a readable answer with citations.","Search alone returned ten documents, generation turned them into one cited answer.","From links to answers."],
-["Explain the abstraction: loaders convert sources into a common document format with metadata, so later steps do not care about the source.","A project added a new file type by writing one loader, with no change to the rest.","A plug-in loader interface."],
-["Say it fetches pages and parses them into documents, and note you should respect robots rules and terms.","A scraper pulled navigation text into the index. Selecting only article content fixed it.","Web ingestion with content selection."],
-["Clarify the two roles: a loader brings content in, a splitter cuts it. Confusing them is a common mistake.","A candidate was asked to split text and reached for a loader. The interviewer used this to test fundamentals.","Know which component does what."],
-["Say you pass parsing options such as which tags to keep, so only useful content is extracted.","Only the main article body was kept, which removed menus and footers.","Cleaner chunks from cleaner parsing."],
-["It is a library that parses HTML into a tree you can query. Mention that it is a tool, not a security filter.","A page had nested tables. Selecting by CSS class extracted the right rows.","HTML extraction."],
-["It limits parsing to chosen elements, which saves time and avoids noise.","Parsing only article tags cut ingestion time by a third.","Selective parsing."],
-["To remove boilerplate that hurts retrieval: menus, cookie notices and ads. Clean text means better embeddings.","Cookie-banner text appeared in many chunks and polluted similarity search until it was removed.","Noise removal as a quality lever."],
-["Two reasons: precise retrieval and context limits. Smaller units can be matched and cited.","A 200-page manual could not be retrieved meaningfully as one block. Splitting made answers specific.","Chunking as the base of retrieval quality."],
-["Embedding models have input limits and mixing topics blurs the vector. Split first so each vector means one thing.","A long chunk about two unrelated topics matched neither query well.","One idea per chunk."],
-["Overlap repeats the end of one chunk at the start of the next so sentences that straddle a boundary are not lost.","A rule split across two chunks was retrieved only in part until overlap was added.","10 to 20 percent as a starting point."],
-["Size trades precision for context. State a starting range and the plan to evaluate.","A set of 256, 512 and 1024-token sizes was tested, and 512 won on recall and cost.","A small experiment, not an opinion."],
-["Large keeps context but dilutes meaning, small is precise but may lose context. Parent-child chunks give both.","Small chunks found the exact sentence, then the parent section supplied the surrounding rules.","Retrieve small, answer with large."],
-["Yes. If the needed evidence is split or missing, the model fills gaps with guesses.","A hallucinated exception appeared because the chunk containing the exception was never retrieved.","Link retrieval gaps to hallucinations."],
-["Recursive splitting tries paragraphs, then sentences, then words, preserving natural boundaries.","A recursive split kept paragraphs whole, while fixed-size splits cut mid-sentence.","Default splitter for prose."],
-["It stores where each chunk began in the original text, which helps with citations and highlighting.","A UI highlighted the exact passage in the source using the start index.","Traceability to the source."],
-[],
-["Embeddings capture meaning numerically so similar text lies close together, which enables semantic search.","A query using 'refund' found a document that used 'reimbursement'.","Semantic matching beyond keywords."],
-["Choose by testing on your own data: domain fit, languages, dimension, latency and price.","A multilingual workforce needed a model that handled Hindi and English queries, which narrowed the choice.","Bake-off on your queries."],
-["Different embedding models create different spaces, so mixing them breaks similarity. Always embed documents and queries with the same model and version.","After an embedding upgrade, only new documents were re-embedded and retrieval quality collapsed. A full re-index fixed it.","Embedding model versioning."],
-["Say it is more than vectors: an index, metadata, ids, an embedding model and a query interface.","A team tracked the embedding model name in metadata, so migrations were safe.","Metadata discipline."],
-["Cosine similarity measures the angle between vectors, ignoring length. Mention dot product and Euclidean as alternatives.","Normalising vectors made cosine and dot product equivalent and faster.","Choosing a metric that matches the embedding model."],
-["A retriever is a standard interface that returns relevant documents for a query.","Swapping a vector retriever for a hybrid one required no change in the chain.","Interface-driven design."],
-["It wraps a vector store so it can be used as a retriever with settings such as k and search type.","A single line turned the store into a retriever with k set to 6.","Thin wrappers help portability."],
-["k is how many results to retrieve. Trade recall against noise and cost.","Raising k from 4 to 20 added noise without improving answers.","Tune k with evaluation."],
-["Similarity returns the closest items, which may be near duplicates. MMR trades some relevance for diversity.","Results were five copies of the same paragraph. MMR returned varied, useful passages.","Diverse context."],
-["Combine keyword and vector search to catch both exact terms and meaning.","Product codes needed keyword matching while questions needed semantics.","Hybrid fusion."],
-["Filters apply rules like permission, date or type before ranking, which is essential for security.","A tenant filter ensured users only saw their own company's documents.","Mandatory filters."],
-["Reranking reorders a candidate list with a more accurate model, which raises precision.","A cross-encoder moved the correct policy from position seven to position one.","Retrieve wide, rerank narrow."],
-[],
-["Name the practical issues: persistence, duplicate ids, embedding mismatch and scaling beyond a single machine.","A demo used an in-memory store and lost data on restart, which led to a persistent deployment.","Prototype stores are not production stores."],
-["Use the API to count items, inspect samples, check metadata and verify embeddings exist.","A count check showed half the documents had not been indexed because of an error.","Basic verification after ingestion."],
-["Load, split, assign stable ids, embed, upsert and verify. Stable ids make updates idempotent.","Re-running ingestion created duplicates until ids were derived from content hashes.","Idempotent indexing."],
-["Put evidence in a clear block with ids so the model can cite it, and keep it separate from instructions.","Labelling sources as [S1], [S2] made citations easy to render.","Delimited, labelled context."],
-["More context is not better. It raises cost and distracts the model. Keep the best passages and trim the rest.","Trimming from 12 to 5 passages improved faithfulness.","Context budget."],
-["Instruct the model to answer only from evidence, cite sources and say when it does not know. Combine with validation.","'I could not find this in the provided documents' became an acceptable answer.","Abstention as a feature."],
-["Define a conflict policy: prefer newer versions, higher authority and effective dates, and show unresolved conflicts to the user.","Two policy versions disagreed. The system used the active version and mentioned the superseded one.","Version-aware answers."],
-["Prompts alone are not enough. Add post-checks that claims appear in the retrieved text, and abstain when they do not.","A verifier flagged a number that was not in the evidence and blocked the answer.","Claim verification."],
-["Split into retrieval and generation metrics, plus end-user outcomes.","Quality fell after a model upgrade, and the split showed retrieval had stayed constant.","Layered evaluation."],
-["Name Recall@K, Precision@K, MRR and nDCG, with a one-line meaning for each.","MRR showed that the right passage was usually first, while Recall@K showed coverage.","Know what each measures."],
-["Compare each claim with the evidence and a reference. Use automated checks plus human review for samples.","A sampling of 100 answers per week found a 3 percent unsupported-claim rate.","Continuous hallucination monitoring."],
-["Tracing gives visibility into each step of a chain so you can debug and evaluate.","A trace showed a slow retrieval step that was invisible from the outside.","Observability from day one."],
-["It lets you open one request and see each retrieval, prompt, model call and tool call with inputs and outputs.","A trace revealed that a prompt template dropped the user's question in one branch.","Trace-driven debugging."],
-["List failure modes: bad parsing, stale indexes, weak retrieval, missing evidence and unsupported answers. Offer a check for each.","A failure review found 40 percent of wrong answers came from parsing.","Failure taxonomy."],
-["Cache, parallelise, trim, stream and route. Measure each stage.","Parallel retrieval from two stores saved 400 ms.","Latency budget per stage."],
-["Deduplicate, batch, embed incrementally and cache by content hash.","Hashing chunks avoided re-embedding unchanged documents and cut cost by 70 percent.","Incremental indexing."],
-["Cache query embeddings, retrieval results, answers and provider prompt prefixes, each with a different expiry.","A cached prompt prefix halved cost for long system prompts.","Layered caches."],
-["Use change events, update only changed documents, version records and invalidate caches.","A policy repository sent change events that triggered re-indexing within minutes.","Event-driven freshness."],
-["Summarise the production checklist: separation, security, evaluation, monitoring, failover and cost.","A one-page production review checklist was used before every launch.","Readiness checklist."],
-["Say it uses authorised private data at query time without retraining, and keep it inside the tenant boundary.","A tenant's documents never left its own index.","Tenant isolation."],
-["List prompt injection, unauthorised retrieval, poisoning, PII leaks and cache leaks.","A poisoned document tried to override instructions, and was detected by a content scan.","Threat model for RAG."],
-["ACLs at retrieval, tenant isolation, encryption, redaction and output checks.","Redacting identifiers before indexing removed a class of leaks.","Defence in depth."],
-["Enterprise identity, group-based filters and server-side checks, reflecting the source system's permissions.","Permissions synced nightly, so access removals took effect next day. The team moved to event-based sync.","Permission freshness."],
-["Residency, retention, audit, encryption and regulatory mapping, with evidence for auditors.","An audit asked who accessed what. Access logs answered in minutes.","Compliance by design."],
-["The agent decides when and how to retrieve, rewrites queries and gathers evidence in steps. Add budgets and guardrails.","A question about two products needed two searches, which the agent planned itself.","Agentic retrieval with limits."],
-["Expose retrieval as one tool among others, with typed inputs and permission checks.","An agent chose between search, calculator and CRM lookup.","Retrieval as a tool."],
-["The system checks its own evidence or answer and corrects with a bounded number of passes.","A critique step noticed missing evidence and triggered one more retrieval.","Bounded self-correction."],
-["Split a complex question into sub-questions, retrieve for each and combine verified findings.","A comparison question needed evidence from two policies, retrieved separately.","Multi-hop retrieval."],
-["Use validated feedback to improve retrieval, prompts and datasets, and keep a human review of what enters the golden set.","Thumbs-down samples became new evaluation cases each week.","Feedback into evaluation."]
+[
+"Define the state before the loop: dp[i] is the fewest coins for amount i. State the recurrence, the base case and the impossible marker. Then complexity: O(amount times coins).",
+"A candidate wrote greedy code that failed for coins 1, 3, 4 and amount 6. Explaining why greedy fails and DP does not showed the real understanding.",
+"Cost minimisation problems in pricing, such as picking the cheapest combination of bundles."
+],
+[
+"Describe the interval table and why you fill it by increasing length. It is O(n squared). Mention you can reduce space with a rolling row.",
+"The candidate drew the dp table for 'bbbab' and filled it by length, which made the recurrence obvious to the interviewer.",
+"Sequence alignment ideas appear in text similarity and diff tools."
+],
+[
+"Use postorder to compute heights and update the best diameter as a side effect. State O(n) time and O(h) stack, and mention an iterative version for very deep trees.",
+"A recursive solution hit a stack limit on a skewed tree. Switching to an iterative postorder avoided the crash.",
+"Organisation-chart or dependency-tree analysis, finding the longest chain."
+],
+[
+"Move from algorithm to architecture. Partition the data, stream instead of loading, use a distributed engine, make jobs idempotent and measure skew. State the bottleneck before choosing tools.",
+"A nightly job loaded 80 million rows into memory and failed. Partitioning by date and streaming with a checkpoint fixed it.",
+"Batch feature computation for a model, partitioned and resumable."
+],
+[
+"Explain a systematic search. Check class imbalance, compare train and production distributions, look for label leakage, calibration and a metric that hides the minority class.",
+"A model with 95 percent accuracy missed most rare events because only 5 percent of cases were positives. Looking at recall and a confusion matrix revealed it.",
+"Monitoring that tracks recall and precision in production, not accuracy alone."
+],
+[
+"Combine data and decision techniques: class weights or resampling, PR-AUC, cost-sensitive thresholds and review capacity. Avoid leaking resampled data into validation.",
+"A fraud team set the threshold to match the number of cases analysts could review daily, and that choice mattered more than model tweaks.",
+"Threshold chosen from a cost curve and reviewer capacity."
+],
+[
+"Contrast the two simply and tie to action: bias means systematically off, variance means unstable. Diagnose with learning curves and fix with the right lever.",
+"Adding data did not help a high-bias model. A richer feature set did.",
+"Using learning curves to guide investment."
+],
+[
+"Move from offline to online. Offline evaluation on a fixed set, shadow testing on live traffic, then a randomised A/B test with a pre-agreed success metric and guardrail metrics.",
+"A new ranker won offline but lowered conversions online. The A/B test with a guardrail on revenue stopped a bad launch.",
+"Experimentation platform with guardrail metrics."
+],
+[
+"Choose metrics from the cost of errors. Think about class balance, ranking versus classification, calibration needs and business thresholds. Explain what you would not use and why.",
+"For a medical triage model, recall at a fixed precision mattered far more than overall accuracy.",
+"Metric choice documented with the business owner."
+],
+[
+"Describe scale in layers: sharded ingestion, hybrid retrieval over partitioned indexes, reranking and independent generation scaling. Add freshness, ACLs and cost per query.",
+"A large archive needed search over tens of millions of documents. Sharding by tenant, hybrid retrieval and a small reranker met a 2-second target.",
+"Enterprise search with per-tenant shards."
+],
+[
+"Break quality into dimensions: correctness, relevance, faithfulness and citation accuracy. Use a labelled set, automated judges calibrated to humans and spot checks.",
+"An LLM judge liked long answers. Calibrating it against 200 human-labelled cases removed the length bias.",
+"Automated evaluation with a human-calibrated judge."
+],
+[
+"Debug the evidence path. Look at what was retrieved, what fitted into context, any contradictions, truncation, and the prompt. Often the model had the right passage but it was cut off.",
+"A passage with the answer was ranked sixth but the context window kept only five. Raising the cut-off and reordering fixed the hallucination.",
+"Context-assembly logs that show what the model saw."
+],
+[
+"Give a decision rule: prompting for instructions, RAG for knowledge, fine-tuning for behaviour. Show the cost, maintenance and governance of each.",
+"A team started with fine-tuning for knowledge and found it stale within weeks. Switching to RAG made updates instant.",
+"A decision tree used in architecture reviews."
+],
+[
+"Rank levers by effect. Cache, stream, smaller model for simple queries, shorter prompts, faster retrieval and optimised serving. Measure first, then change.",
+"Streaming made a 5-second answer feel instant, since users saw text in under a second.",
+"UX and infrastructure working together on perceived latency."
+],
+[
+"Present the two pipelines with the controls. Ingestion with versioning, query path with authorisation, hybrid retrieval, reranking, guardrails, observability and evaluation.",
+"A system diagram in the interview, with ACL filter, cache and fallback boxes labelled, showed production thinking in two minutes.",
+"Reference architecture reused across projects."
+],
+[
+"Health-based routing with timeouts, retries and a compatible secondary. Test the failover regularly, and keep prompts portable across models.",
+"A secondary model required a different prompt format. A gateway layer translated prompts so failover was seamless.",
+"Provider-neutral prompt templates."
+],
+[
+"Monitor inputs, outputs and outcomes. Drift on features, quality on sampled labelled data, and business KPIs. Alert on thresholds and review regularly.",
+"A model's inputs drifted after a product change. A PSI alert caught it before the business metric dropped.",
+"Drift dashboard tied to retraining triggers."
+],
+[
+"Treat it as routing under SLOs. Benchmark tiers, send easy queries to small models, hard ones to large, and track cost per successful task.",
+"60 percent of queries were simple lookups. Routing them to a small model cut cost by 40 percent with no quality loss.",
+"Complexity classifier in front of the model gateway."
+],
+[
+"Describe a pipeline that makes quality visible. Versioned datasets, automated metrics, human calibration, CI gates and dashboards over time.",
+"A prompt change silently degraded a segment. The CI gate failed the build because that segment's score dropped.",
+"Evaluation as a required check in the release pipeline."
+]
 ]
 }
