@@ -1,48 +1,204 @@
 {
-"m11":{"t":"LLM inference, GPU optimisation aur production architecture","b":"Do technical rounds: serving microservices, batching, KV cache, autoscaling, evaluation, deployment frameworks aur generation parameters, saath mein calculator ke saath KV-cache deep dive.","s":["Round 1: technical","Round 2: technical aur project","Deep dive: KV cache"],"r":[
-["LLM inference microservice design kijiye.","Model serving ko business applications se alag rakhiye, ek secured, scalable inference API ke peeche."],
-["Inference ko optimise kaise karte hain?","Continuous batching, KV caching, quantisation, token limits aur GPU-aware scheduling."],
-["KV cache kaise kaam karta hai?","Yeh pehle ke tokens ke attention keys aur values store karta hai taaki har decoding step par unhe dobara compute na karna pade."],
-["Serving ke samay kaunse parameters matter karte hain?","Maximum concurrent sequences, batched tokens, context length, GPU memory utilisation aur output limits."],
-["HPA se autoscale kaise karte hain?","Queue depth, waiting requests, token throughput aur latency metrics par."],
-["LLM-as-a-judge kaise use karte hain?","Representative outputs ko structured rubrics se evaluate kijiye, human judgements ke against calibrated."],
-["Distillation aur quantisation?","Chhota student model versus kam numerical precision. Dono ko quality evaluation chahiye."],
-["LLM khud ko dohrata kyun hai?","Repetitive context, decoding behaviour ya model limits. Repetition controls aur generation limits lagaiye."],
-["Hallucinations ko kaise handle karte hain?","Grounded retrieval, citations, verification, abstention aur human review."],
-["Document versioning?","Stable ids, version metadata, active-version filtering aur cache invalidation."],
-["Pages mein faile bade tables?","Logical table dobara banaiye, headers rakhiye aur exact aggregations ke liye structured data use kijiye."],
-["Table parsing aur ingestion?","Rows, columns, merged cells, units aur source coordinates nikaliye."],
-["Imbalanced datasets?","Class weights, resampling, suitable metrics aur threshold optimisation."],
-["Micro vs macro F1?","Global count aggregation versus classes ke beech barabar averaging."],
-["Apne project ka architecture samjhaiye.","Requirements, components, data flow, security, scaling, reliability aur trade-offs."],
-["Kaunse latency metrics?","TTFT (time to first token), time per output token, end-to-end latency, aur P50, P95 aur P99."],
-["Kaunse LLM deployment frameworks?","Managed inference, vLLM, Triton aur anya ko workload ke saath compare kijiye."],
-["LangGraph summariser agent?","State, summarisation nodes, aggregation, conditional routing aur verification define kijiye."],
-["Role aur responsibilities?","Asli technical ownership, architecture governance, mentoring aur delivery samjhaiye."],
-["Kaunse generation parameters?","Temperature, top-k, top-p, maximum output tokens, stop sequences aur supported repetition controls."],
-["KV cache kya bachata hai, aur kitni memory chahiye?","Cache ke bina har naya token poore prompt ke attention keys aur values dobara compute karta. Cache ke saath sirf naya token compute hota hai aur pehle ke keys aur values memory se padhe jaate hain.\n\nConventional Transformer ke liye lagbhag memory:\n\n`M = 2 × L × H_kv × D_h × S × B`\n\njahan **L** layers hain, **H_kv** KV heads ki sankhya, **D_h** head dimension, **S** sequence length aur **B** bytes per element. Neeche ka calculator use kijiye. Yeh model weights, activations, allocator overhead aur cache-sharing optimisations ko shamil nahi karta."]
+"m11": {
+"t": "LLM inference, GPU optimisation aur production architecture",
+"b": "Do technical rounds: serving microservices, batching, KV cache, autoscaling, evaluation, deployment frameworks aur generation parameters, saath mein calculator ke saath KV-cache deep dive.",
+"s": [
+"Round 1: technical",
+"Round 2: technical aur project",
+"Deep dive: KV cache"
 ],
-"x":[
-["Main model serving ko uski apni inference service mein rakhunga jisme authentication, quotas, observability aur versioned endpoints hon, aur business applications ko clients rakhunga. Isse main models badal sakta hoon, GPUs scale kar sakta hoon aur har application ko chhue bina policy enforce kar sakta hoon.","Teen products ne apna-apna model container chalaya aur har ek ne idle GPUs ke paise diye. Per-team quotas wali shared inference service ne GPU cost tezi se ghataya aur security review ke liye ek jagah di.","Per-team quotas, model versions aur common gateway wala internal inference platform."],
-["Continuous batching, KV caching, quantisation, token limits aur GPU-aware scheduling ko milaiye, aur har badlaav ko apne real prompts par naapiye. Jo optimisation benchmark ko madad karta hai woh aapke workload ko madad na kare.","Quantisation aur continuous batching ne ek chat workload ka throughput team ke apne tests par chhote quality badlaav ke saath lagbhag dugna kar diya, par ek chhote-prompt classifier par koi fark nahi pada, isliye team ne ise chunkar lagaya.","Workload benchmarks se chalne wala optimisation plan, vendor numbers se nahi."],
-["KV cache pehle ke tokens ke attention keys aur values store karta hai taaki har naya token sirf apna compute kare aur baaki padhe. Yeh compute ke badle memory deta hai, isliye lambe contexts aur bahut concurrent users GPU memory se seemit hote hain.","Cache ke bina, har generated token poori sequence par attention dobara compute karta. Cache ke saath, token ke hisaab se generation time lagbhag sthir raha, par lambe prompts ka cache har user ke liye gigabytes kha gaya.","Har LLM serving capacity calculation ki buniyad."],
-["Knobs ko jaaniye aur batayein ki har ek kya bachata hai: maximum concurrent sequences (memory), batched tokens (throughput), context length (cost), GPU memory utilisation (headroom) aur output limits (tail latency). Inhe defaults se nahi, load tests se set kijiye.","Ek route par maximum context kam karne se zyada concurrent users ke liye memory khali hui, aur output tokens par cap ne un rare bahut dheemi requests ko hata diya jo P99 phula rahi thin.","Version control mein rakhi per-route serving configuration."],
-["Queue depth, waiting requests aur token throughput par scale kijiye, CPU par nahi, aur slow model loading ke liye warm pool ya scheduled scaling ki yojna banaiye. Target latency aur cost ceiling dono saath batayein.","Ek scale-out mein model loading ki wajah se paanch minute lage. Do warm replicas rakhne aur daily peaks se pehle scale karne se latency bina lagatar overprovisioning ke sthir rahi.","Custom metrics aur warm capacity ke saath HPA."],
-["Structured rubrics use kijiye aur categories mein outputs sample kijiye, human judgement ke against calibrate kijiye aur lambe jawabon ko pasand karne jaise bias par nazar rakhiye. Judge ko ek aisa measurement tool maniye jise khud validation chahiye.","Rubric-based judge calibration ke baad human reviewers se 88 percent sahmat tha, jabki vague 'rate quality' prompt ke saath 71 percent tha.","Human spot checks ke saath calibrated automated evaluation."],
-["Distillation ek chhote student ko bade model ke outputs par train karta hai, isliye naya model milta hai. Quantisation ek maujooda model ki numeric precision ghatata hai. Dono cost ghataate hain, aur dono ko aapke tasks par evaluation chahiye, kyunki quality loss khaas skills mein kendrit ho sakta hai.","Ek distilled model ne routine sawal chhote accuracy drop ke saath sambhale, jo swikarya tha, aur bada model complex cases ke liye routing se rakha gaya.","Task difficulty ke hisaab se routing ke saath tiered models."],
-["Repetition decoding settings, repetitive context ya model limits se aa sakti hai. Repetition penalties lagaiye, maximum output tokens aur stop sequences set kijiye, aur dekhiye ki prompts loops ko to nahi bulate.","Ek model token limits tak ek closing phrase dohrata raha. Repetition penalty aur stop sequence jodne se prompt badle bina yeh theek hua.","Lambe outputs par tested decoding profile."],
-["Grounded retrieval, required citations, claim verification aur abstention se ghataiye, aur high-risk answers logon ko route kijiye. Architect point yeh hai ki aap unsupported-claim rate naapte hain aur use track karte hain.","Ek health-information bot ne sources na hone par abstain kiya aur sensitive topics human ko bheje, jisse sampled review mein unsupported claims tezi se ghate.","Abstention aur risk routing ke saath grounded answers."],
-["Stable ids, version metadata, active-version filters aur cache invalidation use kijiye, aur version switches ko controlled, reversible step banaiye.","Active flags ne sunishchit kiya ki sirf current policies retrieve hon, aur rollback minuton mein pichhla set wapas la sakta tha.","Knowledge base ke liye version control."],
-["Page breaks ke aar-paar logical table dobara banaiye, header rows jode rakhiye aur exact aggregation ke liye table ko structured data ki tarah store kijiye. Model ko andaaza lagane na dijiye ki table kahan jaari rehta hai.","Ek financial table do pages mein toota aur doosre aadhe ne apne headers kho diye. Ek reconstruction step ne indexing se pehle unhe jod diya aur totals sahi ho gaye.","Chunking se pehle cross-page table reconstruction."],
-["Rows, columns, merged cells, units aur coordinates nikaliye, taaki har value cite ki ja sake aur calculations sahi hon. Units chupchap galtiyon ka aam srot hain.","Units har column ke saath store hui, isliye ek jawab ne sirf '4.2' ke bajay '4.2 million USD' kaha, aur reviewers ne us par zyada bharosa kiya.","Units aur source coordinates rakhne wala table ingestion."],
-["Class weights ya resampling, PR-AUC aur recall jaise metrics, aur business cost se chune gaye thresholds use kijiye. Validation data ko resampling se chhua hua na rakhiye.","Weighted loss ne ek rare defect class ka recall usi review workload par 52 se 74 percent kar diya.","Cost curve aur reviewer capacity se chuna gaya threshold."],
-["Micro classes ke aar-paar counts pool karta hai, isliye aam classes haavi hoti hain. Macro classes ke scores ka barabar average leta hai, jisse weak rare classes dikhti hain. Main dono aur per-class results report karta hoon.","Ek dashboard ne dono dikhaye aur yeh saaf kar diya ki ek ucch micro score ek critical rare class par kharab result chhupa raha tha.","Per-class breakdown ke saath dual reporting."],
-["Requirements, architecture, data flow, security, scaling, reliability aur trade-offs par chalein, phir ek cheez batayein jo aap badlenge. Diagram use kijiye aur structure par tike rahiye taaki interviewer follow kar sake.","Ek candidate ne pehle diagram banaya, data path samjhaya aur phir bataya ki load mein kya fail hua aur kaise theek hua, jisse follow-up sawal aasan ho gaye.","Failure story ke saath taiyar architecture walkthrough."],
-["TTFT, time per output token, end-to-end latency aur P50, P95 aur P99 jaise percentiles track kijiye, route ke hisaab se alag. User experience ke liye averages se zyada percentiles matter karte hain.","P99 spikes rare lambe prompts se aaye. Prompt length limit aur lambe jobs ke liye alag lane lagane se P99 P95 ke kareeb aa gaya.","Per-route percentile-based SLOs."],
-["Managed inference, vLLM, Triton aur anya ko throughput, features, operational effort, observability aur lock-in par compare kijiye, apne prompts aur traffic shape par benchmark ke saath.","Ek benchmark ne dikhaya ki ek engine ka throughput behtar tha par observability kamzor. Team ne doosra chuna kyunki incident handling zyada matter karta tha.","Architecture decision record mein darz framework bake-off."],
-["State, chunk summaries ke liye nodes, ek aggregation node, conditional routing aur verification define kijiye. State persist kijiye taaki fail hua node akela dobara chal sake.","Ek graph ne chunks ko parallel process kiya aur ek verification node ne coverage check kiya, sirf chhooti hui sections ko dobara chalate hue.","Checkpoints aur coverage check ke saath summariser graph."],
-["Asli ownership batayein: aapne kaunse decisions liye, kaunsi governance sthapit ki, kinhe mentor kiya aur kya deliver kiya. Specific rahiye ki kya aapka tha aur kya team ka.","Ek candidate ne bataya ki unhone design reviews aur incident process kaise shuru kiye, aur do quarters mein incident count kaise ghata.","Examples aur numbers se samarthit role description."],
-["Temperature, top-k, top-p, max tokens, stop sequences aur repetition controls list kijiye, aur batayein ki kaunsa route kaunsa use karta hai aur kyun. Inhe gateway mein set kijiye taaki behaviour consistent aur auditable ho.","Ek strict JSON route ne kam temperature aur stop sequence use ki, jabki drafting route ne variety ke liye zyada temperature aur top-p.","Version control mein per-route decoding settings."],
-["Numbers ke saath samjhaiye. Caching ke bina, har step pehle ke sabhi tokens par attention dobara compute karta hai. Uske saath, model stored keys aur values padhta hai. Per sequence memory 2 × layers × KV heads × head dimension × length × bytes hai, jo tay karti hai ki ek GPU par kitne users fit hote hain.","8,192 tokens par 8 KV heads wale 32-layer model ko FP16 mein ek sequence ke liye lagbhag 1 GiB chahiye, isliye 32 users ko sirf cache ke liye lagbhag 32 GiB chahiye, weights se pehle. Is hisab ne samjhaya ki 100-user launch ke liye alag GPU ya chhote contexts kyun chahiye the.","Target concurrency ke liye cache size karne ke liye is page ka calculator use kijiye."]
-]}
+"r": [
+[
+"LLM inference microservice design kijiye.",
+"Model serving ko business applications se alag rakhiye, ek secured, scalable inference API ke peeche."
+],
+[
+"Inference ko optimise kaise karte hain?",
+"Continuous batching, KV caching, quantisation, token limits aur GPU-aware scheduling."
+],
+[
+"KV cache kaise kaam karta hai?",
+"Yeh pehle ke tokens ke attention keys aur values store karta hai taaki har decoding step par unhe dobara compute na karna pade."
+],
+[
+"Serving ke samay kaunse parameters matter karte hain?",
+"Maximum concurrent sequences, batched tokens, context length, GPU memory utilisation aur output limits."
+],
+[
+"HPA se autoscale kaise karte hain?",
+"Queue depth, waiting requests, token throughput aur latency metrics par."
+],
+[
+"LLM-as-a-judge kaise use karte hain?",
+"Representative outputs ko structured rubrics se evaluate kijiye, human judgements ke against calibrated."
+],
+[
+"Distillation aur quantisation?",
+"Chhota student model versus kam numerical precision. Dono ko quality evaluation chahiye."
+],
+[
+"LLM khud ko dohrata kyun hai?",
+"Repetitive context, decoding behaviour ya model limits. Repetition controls aur generation limits lagaiye."
+],
+[
+"Hallucinations ko kaise handle karte hain?",
+"Grounded retrieval, citations, verification, abstention aur human review."
+],
+[
+"Document versioning?",
+"Stable ids, version metadata, active-version filtering aur cache invalidation."
+],
+[
+"Pages mein faile bade tables?",
+"Logical table dobara banaiye, headers rakhiye aur exact aggregations ke liye structured data use kijiye."
+],
+[
+"Table parsing aur ingestion?",
+"Rows, columns, merged cells, units aur source coordinates nikaliye."
+],
+[
+"Imbalanced datasets?",
+"Class weights, resampling, suitable metrics aur threshold optimisation."
+],
+[
+"Micro vs macro F1?",
+"Global count aggregation versus classes ke beech barabar averaging."
+],
+[
+"Apne project ka architecture samjhaiye.",
+"Requirements, components, data flow, security, scaling, reliability aur trade-offs."
+],
+[
+"Kaunse latency metrics?",
+"TTFT (time to first token), time per output token, end-to-end latency, aur P50, P95 aur P99."
+],
+[
+"Kaunse LLM deployment frameworks?",
+"Managed inference, vLLM, Triton aur anya ko workload ke saath compare kijiye."
+],
+[
+"LangGraph summariser agent?",
+"State, summarisation nodes, aggregation, conditional routing aur verification define kijiye."
+],
+[
+"Role aur responsibilities?",
+"Asli technical ownership, architecture governance, mentoring aur delivery samjhaiye."
+],
+[
+"Kaunse generation parameters?",
+"Temperature, top-k, top-p, maximum output tokens, stop sequences aur supported repetition controls."
+],
+[
+"KV cache kya bachata hai, aur kitni memory chahiye?",
+"Cache ke bina har naya token poore prompt ke attention keys aur values dobara compute karta. Cache ke saath sirf naya token compute hota hai aur pehle ke keys aur values memory se padhe jaate hain.\n\nConventional Transformer ke liye lagbhag memory:\n\n`M = 2 × L × H_kv × D_h × S × B`\n\njahan **L** layers hain, **H_kv** KV heads ki sankhya, **D_h** head dimension, **S** sequence length aur **B** bytes per element. Neeche ka calculator use kijiye. Yeh model weights, activations, allocator overhead aur cache-sharing optimisations ko shamil nahi karta."
+]
+],
+"x": [
+[
+"Model serving ko business applications se alag karke secured inference API ke peeche rakhiye. Aage authentication, quotas aur routing ke liye gateway lagaiye, GPU nodes par continuous batching wale model servers chalaiye, non-interactive kaam ke liye queues, repeats ke liye caches aur overload ke liye fallback model jodiye. TTFT aur throughput ke liye SLOs tay kijiye, aur GPU, queue aur cost monitor kijiye. Prompts aur outputs ko sensitive maniye.",
+"Ek company ki teen applications har ek apna model server chalati thi, jisse GPUs barbad hote the. Gateway, per-team quotas aur ek monitoring view wali shared inference service ne utilisation badhaya aur security review aur upgrades ke liye ek jagah di.",
+"Gateway, quotas aur SLOs wala shared inference platform."
+],
+[
+"Levers ko bottleneck se chuniye. Continuous batching throughput badhata hai, KV caching recomputation bachata hai, quantisation memory ghatata hai aur speed badha sakta hai, token limits cost bound karte hain, speculative decoding latency kaat sakta hai, aur GPU-aware scheduling barbadi rokta hai. Apne workload par pehle aur baad naapiye, quality checks ke saath, kyunki kuch optimisations outputs badal dete hain.",
+"Profiling ne dikhaya ki requests ke beech GPU khaali tha. Continuous batching aur shared system prompt ke liye prefix caching on karne se throughput aadhe se zyada badha. Quantisation ko apnane se pehle evaluation set par test kiya gaya.",
+"Optimisation log: change, throughput, latency, quality delta."
+],
+[
+"Saadi bhasha mein samjhaiye: attention ko har step par pichhle tokens ke keys aur values chahiye, isliye unhe recompute karne ke bajay store aur reuse kiya jaata hai. Isse decoding tez hoti hai par memory length aur concurrency ke saath badhti hai, isi liye lambe contexts seemit karte hain ki kitne users fit honge. Memory ko kaam mein lene ke tareeke ke roop mein paging aur prefixes share karna bataiye.",
+"Cache ke bina ek lamba jawab har token par poora prompt recompute karta. Iske saath har step stored keys aur values padhta hai aur ek jodta hai. Busy server par weights nahi, cache concurrency ki seema ban gaya, jisne sizing decision chalaya.",
+"Capacity ke nateeje ke saath cache ki explanation."
+],
+[
+"Inhe list kijiye aur jodiye: maximum concurrent sequences, maximum batched tokens, context length, GPU memory utilisation aur output limits. Yeh latency, throughput aur memory ke beech trade karte hain. Inhe defaults se nahi, naape hue load test aur KV cache arithmetic se set kijiye, aur model ya traffic badalne par dobara tune kijiye.",
+"Ek default setting ne bahut saare sequences allow kiye aur peak par out-of-memory errors aaye. Load test ke aadhar par maximum sequences ghatane aur memory headroom badhane se service peak throughput ki chhoti keemat par sthir hui.",
+"Load test se set aur karan ke saath record kiye gaye serving parameters."
+],
+[
+"Queue depth, waiting requests, tokens per second aur latency par scale kijiye, CPU par nahi. Flapping se bachne ke liye stabilisation windows jodiye, GPU node start aur model load time ki yojna banaiye aur warm buffer rakhiye. Gyaat peaks ke liye schedule par scale kijiye. Cost control karne ke liye maximum replicas cap kijiye.",
+"Custom queue-depth metric wale HPA ne TTFT apne target ko todne se pehle replicas jodi. Kam se kam do replicas aur subah ke peak se pehle scheduled increase ne cold-start delays se bachaya.",
+"Warm minimum replicas ke saath queue depth par HPA."
+],
+[
+"Representative outputs par structured rubric ke saath judge use kijiye, human judgements se calibrate kijiye, positions randomise kijiye, jahan ho reference answers use kijiye aur agreement ko samay ke saath track kijiye. Verbosity aur self-preference biases se sachet rahiye, aur exact facts ke liye code checks par bharosa kijiye.",
+"Ek rubric ne accuracy, completeness aur tone ko 1 se 5 par score kiya. 100 samples par human labels se compare karne se dikha ki judge lambe jawabon ko zyada rate karta tha, isliye rubric adjust hua. Calibrated judge phir har release par chala.",
+"Human agreement tracking ke saath calibrated rubric judge."
+],
+[
+"Distillation ek chhote student ko target behaviour ke liye mazboot model ki nakal karna sikhata hai. Quantisation memory bachane aur aksar speed ke liye numerical precision ghatata hai. Dono quality badalte hain, isliye per task evaluate kijiye, cost aur latency ke fayde compare kijiye aur route ke hisaab se tay kijiye. Simple tasks ke liye distilled aur quantised model ka milan bahut kifayati ho sakta hai.",
+"Ek classification route ne distilled, quantised model ek hisse ki cost par use kiya, evaluation set par wahi accuracy ke saath, jabki complex reasoning bade model par rahi. Ek router ne dono mein se chuna.",
+"Evaluation se nyayasangat task ke hisaab se model routing."
+],
+[
+"Repetition repetitive context, decoding settings ya model limit se aa sakti hai. Input ko saaf aur deduplicate kijiye, temperature aur repetition penalties adjust kijiye, output length limit kijiye, stop sequences use kijiye aur samples review kijiye. Agar yeh aksar ho to dekhiye ki kya prompt ya model change ne ise paida kiya.",
+"Ek summariser phrases dohraata tha kyunki retrieved context mein near-duplicate paragraphs the. Context deduplicate karne se zyadatar hat gaya, aur chhoti repetition penalty ne baaki sambhala.",
+"Repetition ka pehla fix: context deduplication."
+],
+[
+"Retrieved evidence mein grounding, citations, claims ke liye verification step, evidence na hone par abstention aur high-risk jawabon ke liye human review ko milaiye. Unsupported-claim rate naapiye aur failures ko cause se review kijiye. Akela prompting kaafi nahi hai.",
+"Ek legal-research assistant ko har statement ke liye clause cite karna tha. Ek verifier ne evidence mein na mile claims wale jawab roke, aur ek insaan ne high-risk chinhit jawab review kiye. Unsupported-claim rate weekly track hui.",
+"Grounding, verification aur abstention saath mein kaam karte hue."
+],
+[
+"Har document ko stable id aur effective date aur status ke saath version metadata dijiye. Retrieval ko active versions tak filter kijiye, versions validated step se switch kijiye aur caches invalidate kijiye. Purane versions audit ke liye rakhiye par default retrieval se bahar, aur jawabon mein version dikhaiye.",
+"Ek policy update ne dono versions searchable chhod diye aur jawab unhe milane lage. Active-version filter aur switch procedure ne milawat hata di, aur interface ne use hua version dikhaya.",
+"Audit retention ke saath active-version filter."
+],
+[
+"Table ko uske pages se logical roop mein dobara banaiye, har row chunk par headers dohraiye, units aur merged cells bachaiye, aur exact aggregations ke liye model se numbers jodne ko kehne ke bajay structured data ya code use kijiye. Citations ke liye page coordinates store kijiye aur extraction ko sample se check kijiye.",
+"Ek table chaar pages mein phaili thi aur headers sirf pehle par the. Use dobara banane aur headers ko har chunk mein le jaane se retrieval sahi hua, aur totals ek query tool ne nikale.",
+"Structured queries ke saath cross-page table reconstruction."
+],
+[
+"Rows, columns, merged cells, units aur source coordinates nikaliye, aur table ko text ke alawa structured roop mein rakhiye. Extraction ko totals match jaise checks se validate kijiye, aur low-confidence cells review ke liye flag kijiye. Alag table types ko alag parsers chahiye ho sakte hain.",
+"Ek parser ne rows to diye par merged header cells chhod diye, isliye columns misalign hue. Har row mein expected cells ka check jodne se galti pakdi gayi aur alag method se re-parse hua.",
+"Har table type ke liye extraction validation rules."
+],
+[
+"Class weights ya resampling ko suitable metrics jaise precision-recall, per-class F1 aur business cost se match karne wale threshold tuning ke saath milaiye. Leakage se bachne ke liye resampling se pehle data split kijiye, aur sambhav ho to rare class ke zyada examples ikattha kijiye. Production mein class mix monitor kijiye.",
+"Ek rare-event model ne rare class ko ignore karke high accuracy paayi. Class weights, precision-recall curve aur zaroori recall tak threshold tuning ne use upyogi banaya, resampling sirf training split par.",
+"Imbalance recipe: weights, sahi metrics, threshold tuning."
+],
+[
+"Micro F1 classes ke counts pool karta hai aur frequent classes ko tarjeeh deta hai, macro F1 har class ka score barabar average karta hai aur kamzor rare classes ko ujagar karta hai. Is se chuniye ki aapko kya matter karta hai, aur hamesha per-class results dekhiye. Classes imbalanced hon to dono report kijiye.",
+"Ek model ka micro F1 0.93 aur macro F1 0.71 tha. Gap ne rare classes par kharab performance ki taraf ishara kiya, jo data collection ka focus bana.",
+"Micro, macro aur per-class scores saath report kijiye."
+],
+[
+"Diagram ke saath requirements, components, data flow, security, scaling, reliability aur trade-offs ka vivaran dijiye. Numbers use kijiye, batayein aapne kya own kiya, ek decision jo aapne badla aur ek failure jo sambhala. Do-minute aur das-minute versions ka abhyas kijiye.",
+"Ek candidate ne client se gateway, retrieval, model aur wapas tak ka flow draw kiya, authorisation, caching aur evaluation ki jagah mark ki, phir latency aur quality ke beech ke trade-off par charcha ki. Yeh ek illustrative structure hai; apna project use kijiye.",
+"Controls aur ek trade-off ke saath diagram-led walkthrough."
+],
+[
+"TTFT (time to first token), time per output token, end-to-end latency aur P50, P95 aur P99 use kijiye, route aur input length se baante hue. Queue time aur throughput jodiye, aur SLOs ke against report kijiye. Averages tail problems chhupate hain, isliye hamesha percentiles dekhiye.",
+"Average latency theek thi par lambe prompts ke liye P99 kharab tha. Input length se baantne par pata chala, aur lambe requests ki alag lane ne tail theek kiya.",
+"Percentile, route aur input length ke hisaab se latency dashboard."
+],
+[
+"Managed inference, vLLM, Triton, TGI aur doosron ko apne workload se compare kijiye: model support, batching, quantisation, multi-GPU, observability, security, operational effort aur cost. Apne prompts se benchmark chalaiye aur tay kijiye, API layer ko abstract rakhiye taaki badalna sambhav rahe.",
+"Ek team ne apne asli prompts par do serving stacks benchmark kiye. Ek ka throughput behtar tha, doosre ke operations ke liye tools. Unhone ise chalane ke effort samet total cost se chuna aur ek abstraction layer rakhi.",
+"Asli prompts par benchmark, total cost of ownership ke saath."
+],
+[
+"State, summarisation nodes, aggregation, conditional routing aur ek verification node define kijiye jo coverage aur faithfulness check kare. Failures ko per chunk retries se sambhaliye, aur refinement par loop limit lagaiye. Sensitive content ke liye human review jodiye.",
+"Ek graph ne lambe document ko baanta, sections parallel summarise kiye, summaries merge ki aur ek verification node chalaya jisne headings ko summary se compare kiya. Gayab sections ne do ki retry limit ke saath ek aur pass trigger kiya.",
+"Coverage check aur bounded refinement ke saath summariser graph."
+],
+[
+"Asli technical ownership samjhaiye: aapne kya decide kiya, kya banaya, architecture governance kaise chalayi, doosron ko mentor kaise kiya aur delivery kaise ki. Bina adhikar ke prabhav ka ek udaharan aur ek sulajhe vivad ka udaharan dijiye. Dhundhli team-bhasha se bachiye, aur nateejon ke baare mein specific rahiye.",
+"Ek illustrative jawab: retrieval service ke design ki agwai ki, architecture reviews chalaye, do engineers ko evaluation par mentor kiya, aur stakeholders ke saath scope kaatkar launch do hafte pehle deliver kiya. Apne asli udaharan use kijiye.",
+"Decisions, outcomes aur mentoring ke saath role narrative."
+],
+[
+"Parameters list kijiye aur har ek kya control karta hai: randomness ke liye temperature aur top-p ya top-k, maximum output tokens, stop sequences aur repetition penalties. Extraction aur tool calls ke liye randomness kam, creative tasks ke liye zyada rakhiye. Route ke hisaab se set kijiye, evaluation set se test kijiye aur ek saath kai badalne se bachiye.",
+"Ek extraction route ne stable JSON ke liye zero ke paas temperature use kiya, jabki brainstorming route ne zyada values. Per-route settings configuration mein stored thi aur har change se pehle test hui.",
+"Versioned configuration mein per-route generation settings."
+],
+[
+"Cache ke bina har naya token poore prompt ke liye attention keys aur values recompute karta. Iske saath sirf naya token compute hota hai aur pichhle keys aur values memory se padhe jaate hain. Per sequence memory 2 × layers × KV heads × head dimension × length × bytes hai, isliye cache size tay karta hai ki weights load hone ke baad GPU par kitne users fit honge. Ise chhote contexts, kam KV heads, quantised cache aur shared prefixes se ghataiye.",
+"128-dimension heads aur 8 KV heads wala 32-layer model 8,192 tokens par FP16 mein per sequence lagbhag 1 GiB leta hai, isliye 32 users ko weights se pehle sirf cache ke liye lagbhag 32 GiB chahiye. Isi hisaab ne samjhaya ki yojit 100-user launch ko alag GPU ya chhote contexts kyun chahiye the.",
+"Target concurrency ke liye cache size karne ko is page ka calculator use kijiye."
+]
+]
+}
 }

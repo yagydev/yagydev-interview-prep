@@ -146,174 +146,174 @@
 ],
 "x": [
 [
-"Continuous batching har decoding step par sequences ko admit aur retire karta hai, taaki GPU sabse dheeme request ka intezaar karke khaali na baithe. Architect ke taur par main token-aware admission, queue wait par cap aur alag lanes jodunga taaki lambe jobs chhote interactive jobs ko rok na sakein. Throughput aur fairness dono design goals hain.",
-"Ek shared GPU chat assistant aur nightly bulk summaries dono serve karta tha. Bulk jobs chalne par chat latency do se nau second ho jaati thi. Traffic ko interactive lane aur batch lane mein baantne se, har ek ke token budgets ke saath, chat wapas do second par aa gaya jabki batch raat bhar mein khatam hota raha.",
-"Priority lanes aur per-lane token budget ke saath mixed-workload serving."
+"Continuous batching use kijiye: poore batch ke khatam hone ka intezaar karne ke bajay server har decoding step par naye requests jodta hai aur poore hue hataata hai, taaki GPU vyast rahe. Scheduling ko token-aware banaiye, kyunki request ki cost prompt aur output length par depend karti hai, aur admission control jodiye taaki overload collapse ke bajay tez, saaf rejection ya queue ban jaaye. Latency target ke hisaab se tune kijiye, kyunki bade batches throughput badhate hain par har user ko dheema karte hain.",
+"Ek static batcher GPU ka samay barbad karta tha kyunki ek lamba jawab poore batch ko rok deta tha. Continuous batching wale server par jaane se wahi latency target par throughput kaafi badha. Maximum waiting requests par cap ne queues ko minuton tak badhne dene ke bajay vinamr 'busy, retry' lautaya.",
+"Har step ke liye token budget aur queue limit ke saath continuous batching."
 ],
 [
-"Har active sequence har layer ke liye keys aur values store karti hai, isliye memory context length ko concurrent sequences se guna karke badhti hai. Main GPU memory ko weights plus cache plus headroom ki tarah plan karunga, phir us budget se maximum concurrency aur context length nikaalunga.",
-"Ek team ne lambe documents ke liye context window dugni ki aur concurrency aadhi ho gayi, kyunki har user ka cache dugna ho gaya. Unhone turant aur GPUs kharidne ke bajay per route context cap kiya, lambe inputs summarise kiye aur memory-based admission limit lagayi.",
-"KV-cache budget table jo capacity planning aur per-route context caps tay karne ke kaam aati hai."
+"Cache har active sequence ke keys aur values rakhta hai, isliye har user ki memory context length ke saath badhti hai aur concurrent users weights load hone ke baad bachi GPU memory se seemit hote hain. Lambe contexts ka matlab kam concurrent sequences. Levers hain chhote contexts, kam KV heads, quantised cache, paged allocation aur prefixes share karna. Concurrency number ka vaada karne se pehle capacity hamesha compute kijiye.",
+"Ek team ne lambe contexts par 100 concurrent users ka vaada kiya. Ek jaldi ki calculation ne dikhaya ki itne sequences ka cache free memory se zyada tha. Unhone maximum context ghataya, quantised cache on kiya aur GPUs sahi size kiye, jisse launch par out-of-memory incident bacha.",
+"Design doc mein capacity formula: weights plus per-sequence cache guna concurrency."
 ],
 [
-"GPU inference ke liye CPU galat signal hai. Main queue depth, waiting requests, tokens per second aur latency par scale karunga, yaad rakhte hue ki model loading mein minutes lagte hain. Warm pool aur jaane-pehchane peaks ke liye predictive scaling users ko cold starts mein intezaar karne se bachate hain.",
-"CPU par scale hone wale pods ne tab koi reaction nahi di jab ek saturated GPU ke peeche queue badh rahi thi, isliye users ko intezaar karna pada. Queue-depth metric par jaane aur do warm replicas rakhne se problem theek hui aur cost predictable ho gayi.",
-"Cold-start ko dhyaan mein rakhne wale HPA mein custom metrics, minimum warm pool aur jaane-pehchane peaks se pehle scheduled scale-up."
+"LLM serving mein CPU-based autoscaling fit nahi baithta, kyunki asli dabaav queues, waiting requests, GPU memory aur token latency mein dikhta hai. Queue depth, waiting requests, tokens per second aur TTFT par scale kijiye, samajhdaar stabilisation window ke saath. Yaad rakhiye ki GPU nodes ko start hone mein aur models ko load hone mein minute lagte hain, isliye warm buffer rakhiye aur gyaat peaks ke liye predictive ya scheduled scaling use kijiye.",
+"CPU par based autoscaler kabhi nahi chala jabki users intezaar karte rahe. Queue depth aur TTFT par jaane se woh samay par react karne laga. Ek extra replica ke warm pool ne subah ke surge ke dauran kai minute ke cold start se thodi cost mein bachaya.",
+"Warm replica ke saath queue depth aur TTFT par autoscale."
 ],
 [
-"Distillation ek chhote student ko bade teacher ki nakal karna sikhata hai, isliye woh ek naya, sasta model deta hai. Quantisation numeric precision ghatata hai, isliye wahi model kam memory leta hai aur tez chalta hai. Dono khaas tasks par accuracy kho sakte hain, isliye main general benchmarks se nahi, task-level evaluation se decide karta hoon.",
-"8-bit version general tests pass kar gaya par invoices se numeric extraction mein accuracy kho di. Team ke paas task-specific test tha jisne ise pakda, aur unhone sirf us route par zyada precision rakhi.",
-"Task evaluations se samarthit per-route model aur precision choices."
+"Distillation ek chhote student ko bade teacher ki nakal karna sikhata hai, jo target task par behaviour ko kam cost par rakh sakta hai, par data aur training effort chahiye. Quantisation weights ya cache ki numerical precision ghata deta hai, jaise 16-bit se 8 ya 4-bit, jo memory kam karta hai aur kam mehnat mein speed badha sakta hai, par kuch tasks par accuracy ghata sakta hai. Dono achhe se milte hain. Apne task par evaluate kijiye, generic benchmarks par nahi.",
+"Ek team ne model 8-bit quantise kiya aur summaries par lagbhag koi loss nahi dekha par exact numeric extraction par saaf girawat. Unhone extraction route ke liye bada precision rakha aur baaki jagah quantised model use kiya, per-task evaluation ke aadhar par.",
+"Precision ya chhota model chunne se pehle per-task evaluation."
 ],
 [
-"Main latency ko budget ki tarah treat karta hoon aur har stage trace karta hoon: queue wait, retrieval, reranking, prefill, time to first token, decoding aur network. Sabse badi line pehle theek hoti hai. Spans ke bina teams bahas karti hain; spans ke saath jawab dikhta hai.",
-"Saat second ke jawab ka doshi model ko maana gaya. Trace ne dikhaya ki chaar second ek reranker mein gaye jo 100 passages score kar raha tha. 30 par laane aur embeddings cache karne se total teen second se neeche aa gaya.",
-"Stage-by-stage latency dashboard aur har stage ke liye P95 alert ke saath distributed tracing."
+"Latency ko stages mein todkar har ek naapiye: queue wait, retrieval, prompt construction, prefill, time to first token, decode speed aur network. Traces aur percentiles use kijiye, averages nahi, aur route aur input length ke hisaab se P95 aur P99 dekhiye. Sabse bade stage ko pehle theek kijiye, aur dekhiye ki dheemapan hamesha hai ya sirf load mein.",
+"Users ne kaha 'dheema hai'. Ek trace ne dikhaya ki ek tenant ke liye retrieval mein sabse zyada samay missing index ki wajah se lag raha tha. Use theek karne se P95 aadha ho gaya. Lambe jawabon ki alag shikayat decode speed thi, jise streaming ne perceived roop se sudhara.",
+"Har stage aur route ke liye latency breakdown dashboard."
 ],
 [
-"Stable document ids, version metadata aur active-version flag use kijiye, phir retrieval ko usi par filter kijiye. Versions badalna validation aur cache invalidation ke saath ek controlled step hona chahiye. Akele date field par bharosa karna kamzor hai.",
-"Ek lending policy ke do versions index mein the aur purana wala upar rank hota tha kyunki woh lamba tha. Active flag aur version switch process jodne se contradictions khatam hue aur rollback safe ho gaya.",
-"Versions, effective dates aur promote-and-rollback workflow wali document registry."
+"Documents ko stable ids aur effective date aur status jaise metadata ke saath version kijiye. Retrieval ko sirf active versions tak filter kijiye, versions ko validated step se switch kijiye aur version badalne par caches invalidate kijiye. Source aur index ko compare karne wali reconciliation job chalaiye, aur jawabon mein dikhaiye ki kaunsa version use hua taaki users freshness aanke sakein.",
+"Ek jawab ne radd hua rule cite kiya kyunki dono versions indexed the. 'active' flag, naya version activate karne se pehle validate karne wali switch procedure aur cache invalidation ne problem hata di. Jawab ab 'version 3, effective 1 July' dikhate hain.",
+"Active-version filter aur cache invalidation ke saath versioned corpus."
 ],
 [
-"Structure bachaiye: headers, row aur column relationships, units aur page references. Arithmetic ke liye LLM se text mein se numbers jodne ko mat kahiye. Table ko structured store mein load kijiye aur query ya code tool use kijiye, phir LLM ko samjhane dijiye.",
-"Ek LLM ne charges ka table galat jod diya. Table ko SQL mein load karke model se verified query likhwane se exact totals mile, aur model ka explanation query result ko cite karta tha.",
-"Hybrid jawab: bhasha ke liye LLM, exact calculations ke liye query engine."
+"Structure bachaiye. Har row chunk ke saath headers rakhiye, units, merged cells aur relationships bachaiye, aur table ko text ke alawa structured roop mein bhi store kijiye. Sums jaise exact sawalon ke liye structured queries ya code use kijiye, LLM ke arithmetic par nahi. Bade tables ko summaries plus row groups ki tarah index kiya ja sakta hai, poora data maang par retrievable rakhte hue.",
+"Kai pages mein phaili ek financial table ke headers kho gaye, isliye baad ke chunks mein numbers ka koi matlab nahi tha. Logical table dobara banane, har chunk mein headers dohraane aur sums ko query tool se nikalne se retrieval aur arithmetic dono galtiyan theek hui.",
+"Table pipeline: rebuild, headers bachao, exact jawab ke liye query."
 ],
 [
-"Is par decide kijiye ki kya missing hai: instruction (prompt), knowledge (RAG) ya behaviour (fine-tuning). Sabse sasta lever pehle, aur tabhi aage badhiye jab evaluation gap dikhaye. Stakeholders ko ise costs ke saath decision tree ki tarah dikhaiye.",
-"Ek team ne galat jawabon ko theek karne ke liye fine-tuning ka prastav rakha. Vishleshan ne dikhaya ki model ko haal ke facts nahi pata the, skill ki kami nahi thi. RAG ne ise dinon mein theek kiya, training ke bina, aur tuning ka budget bach gaya.",
-"Solution reviews mein use hone wala decision tree aur cost table."
+"Poochhiye kya missing hai. Agar model ko instructions ya format chahiye to prompt sudhariye. Agar use woh knowledge chahiye jo private hai, badalta hai ya cite honi chahiye, to RAG. Agar use ek consistent behaviour ya style chahiye jo prompts bharosemand tareeke se nahi de paate, to fine-tuning par vichar kijiye. Sasta se shuru kijiye aur tabhi neeche jaaiye jab saboot kahe ki sasta option fail hua. Inhe milana aam baat hai.",
+"Ek team ne response format ke liye pehle prompts aazmaye aur 85 percent compliance paayi. Few-shot examples jodne se 93 percent hui. Chhote fine-tune ne 99 percent paayi par use sirf us format ke liye rakha gaya, jabki facts RAG mein rahe.",
+"Decision ladder: prompt, phir RAG, phir fine-tuning, naape hue gaps se chalti hui."
 ],
 [
-"Paise aur eligibility ke liye deterministic rules use kijiye jinhe business audit kar sake. LLM documents padhta hai, facts nikalta hai aur explanations ka draft banata hai. Main per case tokens cap karunga, poora trace rakhunga aur denials aur high-value payments ke liye human approval maangunga.",
-"Ek claims assistant ne submitted forms aur photos se data nikala, rules ne eligibility tay ki, aur ek insaan ne har denial approve kiya. Average handling time ghata jabki auditors trace se har decision dobara produce kar sakte the.",
-"Claims triage: LLM extraction, rule engine decision, adverse outcomes ke liye human approval."
+"Rules ko deterministic banaiye aur model sirf wahan lagaiye jahan vivek chahiye. Eligibility checks code mein chalaiye, bounded matra mein evidence retrieve kijiye, token aur step caps lagaiye, aur payouts ya denials ke liye ek threshold se upar human approval maangiye. Har recommendation ke peeche ka evidence log kijiye. Budget ko design input ki tarah rakhiye.",
+"Ek claims agent ko har claim par 20,000 tokens ki limit thi. Policy rules code mein chale, model ne relevant evidence summarise karke decision propose kiya, aur har denial ya bada amount evidence ke saath adjuster ko gaya. Average cost per claim budget ke andar rahi, aur audit trail poora tha.",
+"Claims design: rules code mein, bounded evidence, risky decisions par human approval."
 ],
 [
-"Order lookup, refund request aur knowledge search jaise tools define kijiye, har tool ki alag permissions ke saath. Conversation state compact rakhiye, policy knowledge base se retrieve kijiye aur confidence kam ya risk zyada hone par summary ke saath human ko escalate kijiye.",
-"Ek support bot poora transcript leke escalate karta tha, isliye agents shuru se shuru karte the. Intent, try kiye gaye steps aur customer status ka structured summary jodne ke baad, agents ko har handoff par lagbhag ek minute bacha.",
-"Typed tools, retrieval, confidence thresholds aur summarised handoff wala support agent."
+"Tools define kijiye jo woh use kar sakta hai, jaise order lookup, refund aur ticket creation, har ek permissions ke saath. Conversation state rakhiye, policy knowledge citations ke saath retrieve kijiye, identity sambhaliye, aur confidence kam hone par ya customer ke kehne par poore context ke saath insaan ko hand off kijiye. Resolution, escalation quality aur customer satisfaction naapiye.",
+"Ek support agent orders dekh sakta tha aur chhote refunds de sakta tha, par bada refund case ke summary ke saath handoff trigger karta tha. Sambhalne wale agents ko customer se kuch dohrane nahi kehna padta tha, jisse satisfaction scores sudhre.",
+"Tiered tool permissions aur context-rich handoff wala support agent."
 ],
 [
-"Map-reduce graph use kijiye: chunks ko parallel summarise kijiye, aggregate kijiye, phir verify kijiye ki har bade section ka coverage hai. State har node par persist hoti hai taaki failures restart ke bajay resume hon.",
-"300 page ki report ke summary mein ek chapter chhoot gaya. Ek coverage node ne headings ko summary sections se compare kiya, gap dhoondha aur sirf us chunk ko dobara chalaya.",
-"Chunk nodes, aggregation node aur coverage-check node wala summariser graph."
+"Map-reduce use kijiye: har chunk ko alag summarise kijiye, partial summaries ko milaiye, aur verify kijiye ki saare sections cover hue. State ko graph mein rakhiye, chunk failures retries se sambhaliye, aur section headings ko summary se compare karne wala coverage check jodiye. Bahut lambe inputs ke liye hierarchical reduction use kijiye.",
+"300 page ki report section ke hisaab se todi gayi, parallel summarise hui, phir do rounds mein merge hui. Ek coverage node ne final summary se gayab sections list kiye aur fix trigger kiya. Parallel processing ne samay minutes se ek minute ke neeche kar diya.",
+"Coverage verification node ke saath map-reduce summariser."
 ],
 [
-"Planner goal ko tasks mein todta hai, specialist agents apne tools ke saath execute karte hain, aur shared durable state progress record karti hai. Main typed task aur result messages define karunga, identity aur trace ids propagate karunga, aur recovery rules saaf rakhunga.",
-"Ek planner ne data pulling ek agent ko aur drafting doosre ko saunpi. Jab data agent fail hua, planner ne poori job dobara chalane ke bajay saved state se reassign kiya.",
-"Typed delegation, shared state aur per-agent permissions ke saath orchestrator."
+"Ek planner jo goal todta hai, har kism ke kaam ke liye specialised executors, shared durable state aur ek supervisor jo failure sambhalta hai aur budgets enforce karta hai, use kijiye. Hand-offs typed rakhiye, agent permissions alag se seemit kijiye aur har delegation trace kijiye. Sabse simple arrangement se shuru kijiye jo kaam kare.",
+"Ek research workflow mein planner, retrieval executor aur writer ek structured findings object paas karte the. Jab retrieval executor fail hua, supervisor ne use retry kiya, phir planner se alternative maanga. Har agent ko sirf utni permissions mili jitni uske kaam ko chahiye.",
+"Shared state par planner, executors aur supervisor."
 ],
 [
-"MCP ko integration boundary ki tarah treat kijiye. Servers typed tools aur resources expose karte hain, clients ek gateway se jude hote hain jo allowlists, scopes aur audit enforce karta hai. Security reviews tab ek governed surface cover karte hain, kai custom connectors nahi.",
-"Chhe assistants wali ek company ke chhe haath se bane CRM integrations the. Ek gateway ke peeche ek MCP server banane ke baad, naye assistants dinon mein jude aur security ne ek policy set review kiya.",
-"Central authentication, tool allowlists aur audit wala MCP gateway."
+"Har enterprise system ke liye MCP servers use kijiye, host application mein client ke saath. Users ko authenticate kijiye aur scoped access se map kijiye, tools typed banaiye, allowlist aur logging se policy centrally enforce kijiye, aur approved servers register kijiye. Third-party servers par default bharosa mat kijiye, aur tool descriptions review kijiye, kyunki unme instructions ho sakte hain.",
+"Ek company ne apne ticketing, CRM aur knowledge base ko ek gateway ke peeche MCP servers ki tarah publish kiya jo user ki identity check karta tha aur har call log karta tha. Ek naya third-party server tab tak roka gaya jab tak review ne nahi paaya ki uske tool descriptions mein anchahe instructions the.",
+"Allowlist, identity mapping aur audit ke saath MCP gateway."
 ],
 [
-"Voice ek latency problem hai. Main streaming speech recognition, fast model, streaming speech synthesis use karunga, interruptions handle karunga aur har stage ke liye latency budget rakhunga. Frustration ya risk ke liye hamesha human handoff dijiye.",
-"Callers tab phone rakh dete the jab jawab do second se zyada lete the. Har stage stream karne aur prompt chhota karne se response ki shuruaat ek second se kam ho gayi aur abandonment ghata.",
-"Ek second se kam response budget aur live-agent handoff wala voice agent."
+"Audio ko speech recognition tak stream kijiye, tez model chalaiye, text stream hote hi speech synthesise kijiye, aur barge-in sambhaliye taaki user beech mein tok sake. Latency hi product hai: pehle audio tak chhota samay rakhiye, simple turns ke liye chhote tez models use kijiye aur tool calls ko tez rakhiye ya announce kijiye. Shor, accents, escalation aur recording ki sahmati ki yojna banaiye.",
+"Ek phone agent ne poora jawab banne ka intezaar karne ke bajay pehla vakya taiyar hote hi bolna shuru kiya, jisse woh responsive laga. Barge-in ne speech tab roki jab caller ne tok diya. Kam confidence wali calls transcript ke saath insaan ko transfer hui.",
+"Streaming, barge-in aur latency budget wali voice pipeline."
 ],
 [
-"Pehle se job-related criteria define kijiye, system ko screening mein madad ke liye use kijiye, protected groups par bias ke liye test kijiye, results samjhaiye aur decisions insaan se karwaiye. Aise attributes hataiye jo protected characteristics ke proxy ban jaate hain.",
-"Ek audit ne ek aisa feature paya jo gender se correlate karta tha. Use hata diya gaya aur team ne niyamit fairness checks aur har rejection recommendation ke liye review step jodha.",
-"Documented skills se rank karne wala hiring assistant, fairness monitoring aur human decision ke saath."
+"Hiring AI ka high-risk use hai, isliye fairness aur oversight ke liye design kijiye. Job-related criteria, structured aur explainable screening use kijiye, protected attributes aur proxies hataiye, groups ke beech adverse impact test kijiye, faisle insaan se karwaiye aur candidates ko nateeje par sawal uthane dijiye. Model aur uski seemaon ko document kijiye aur lagu kanoon ka paalan kijiye.",
+"Ek screening tool ne resumes ko skills match se rank kiya, dikhne wali explanation ke saath. Monthly bias checks ne groups ke beech pass rates compare kiye, aur har rejection bheji jaane se pehle recruiter ne review kiya. Team ne document kiya ki tool ko kis kaam ke liye use nahi karna hai.",
+"Bias audits aur human decision ke saath explainable screening."
 ],
 [
-"Teen layers ko owners ke saath dobara batayein: input checks, runtime permissions aur output validation. Har block log kijiye, kyunki block saboot hai. Guardrails ko adversarial cases se test kijiye, sirf happy paths se nahi.",
-"Ek bank ne document kiya ki har guardrail ka owner kaun hai, use kaise test kiya jaata hai aur kaise monitor kiya jaata hai, jisse audit baatcheet chhoti aur tathyatmak hui.",
-"Guardrail register jisme har control ke liye owner, test aur metric ho."
+"Guardrails ko teen jagah ke controls batayein: input (injection, abuse, sensitive data), runtime (tool permissions, budgets, approvals) aur output (grounding, policy, format, PII). Inhe code mein enforce kijiye, naapi hui effectiveness ke saath, aur adversarial cases se test kijiye. False positives kam rakhiye, kyunki jo guardrails jaayaz use ko rokte hain unhe log bypass kar dete hain.",
+"Ek banking assistant ne input par prompt-injection patterns roke, runtime par tools seemit kiye aur outputs mein account numbers check kiye. Blocked cases ko weekly review karne se false positives ghate, aur adversarial test suite har release par chala.",
+"Metrics aur adversarial tests ke saath teen-jagah guardrails."
 ],
 [
-"Responsible AI process se deliver hota hai: fairness evaluation, intended use aur limits ka documentation, traceability, audit trails aur human oversight. Yeh release criteria ka hissa hai, slide nahi.",
-"Ek model card ne intended use, known limits, evaluation results aur monitoring list ki, aur kisi bhi production launch se pehle required artefact ban gaya.",
-"Har AI system ke liye governance pack aur release gate."
+"Responsible AI ka matlab hai practice mein fairness, transparency, accountability aur safety. Bias ke liye evaluate kijiye, output se data aur model version tak traceability rakhiye, audit logs rakhiye, jahan chahiye wahan explanations dijiye aur parinaam wale faislon ke liye insaan ko charge mein rakhiye. Owners assign kijiye, launch se pehle reviews chalaiye aur baad mein monitor kijiye.",
+"Ek lending assistant ne specific factors cite karne wali explanations dee, har case ke saath model aur prompt versions log kiye aur borderline cases officer ko bheje. Pre-launch review ne customer groups ke beech fairness check ki aur swikar kiye gaye risks record kiye.",
+"Launch se pehle model card, audit trail aur review gate."
 ],
 [
-"Banane se pehle success measures define kijiye, golden data par test kijiye, online outcomes monitor kijiye aur feedback jutaiye. Thumbs up jaise proxy metrics ke bajay 'bina human madad ke resolved' jaise outcome metrics ko tarjeeh dijiye.",
-"Ek project ne success ko 'human dakhal ke bina resolved aur ek hafte mein reopen nahi hua' define kiya. Is measure ne jaldbaazi mein closures ujagar kiye jo thumbs-up scores ne chhupa rakhe the.",
-"Original business goal se jude outcome dashboards."
+"Saboot ke saath dikhaiye: asli tasks ka golden dataset, business se jude success metrics, har change par regression tests, online monitoring, user feedback aur periodic human review. Batayein ki aap kya saabit nahi kar sakte, jaise rare failures, aur unhe kaise detect karte hain. Numbers ke bina 'yeh kaam karta hai' architect ka jawab nahi hai.",
+"Ek team ne 300 golden cases par 92 percent task success, 4 percent escalation aur users ki thumbs-up rate report ki. Unhone kamzor kshetra bhi bataya, jo lambe multi-step requests the, aur use sudharne ki yojna.",
+"Scorecard: golden-set success, online metrics, gyaat kamzor kshetra."
 ],
 [
-"Judges ke biases hote hain jaise lambe jawab, pehla option ya apni style pasand karna. Main structured rubrics use karunga, order randomise karunga aur scores par bharosa karne se pehle ek sample par human labels se calibrate karunga.",
-"Ek judge lagatar lambe jawabon ko zyada rate karta tha. Rubric jodne aur 200 human-labelled cases ke against calibrate karne se agreement sudhra aur length bias gira.",
-"Har evaluation suite ke saath rakhi gayi judge calibration report."
+"LLM judges ke gyaat biases hain: pehli position ko, lambe jawabon ko ya apni style ko tarjeeh, inconsistent scoring aur factual errors. Woh un tasks par sabse zyada fail hote hain jinhe domain knowledge ya exact verification chahiye. Saaf rubrics, positions badalna, kai samples, reference answers, human labels se calibration aur spot-checks se kam kijiye. Jahan ho sake code-based checks use kijiye.",
+"Ek judge lambe jawabon ko tarjeeh deta tha chahe woh kam sahi hon. Padding ko saza dene wala rubric jodne, positions randomise karne aur sample par human labels se compare karne se agreement badha. Exact figures judge nahi, code ne check kiye.",
+"Human labels aur bias tests wala judge calibration set."
 ],
 [
-"Hallucination aur repetition ko alag karan maniye. Hallucination ke liye evidence maangiye aur claims verify kijiye. Repetition ke liye repetition penalties se decoding adjust kijiye aur output limits lagaiye. Abstention ek valid outcome hai.",
-"Ek model token limit tak ek closing sentence dohrata raha. Repetition penalty aur stop sequence ne prompt badle bina ise theek kiya.",
-"Tested limits ke saath per-route decoding profile."
+"Hallucination aur repetition ko alag failures maniye. Hallucination ke liye: grounding, evidence validation, abstention aur citations. Repetition ke liye: repetition penalties aur temperature jaise decoding controls, bounded output length, stop sequences aur saaf context, kyunki repetition aksar dohrate input se aati hai. Dono naapiye aur samples review kijiye.",
+"Ek summariser ek vakya dohraata tha kyunki input mein duplicated paragraphs the. Context deduplicate karne aur repetition penalty jodne se theek hua. Gadhe hue details ko alag unsupported-claim check ne sambhala.",
+"Unsupported claims aur repetition ke liye alag checks."
 ],
 [
-"Micro saari predictions ko pool karta hai, isliye aam classes haavi hoti hain. Macro classes ke scores ka barabar average leta hai, jisse kamzor rare classes dikhti hain. Main dono report karta hoon aur business cost ke hisaab se chunta hoon.",
-"Ek classifier ka micro F1 shaandar dikha jabki macro F1 ne dikhaya ki ek rare par zaroori category kharab perform kar rahi hai. Team ne us category ko prathmikta di.",
-"Per-class breakdown ke saath dono metrics ki reporting."
+"Micro F1 classes ke aar-paar true positives, false positives aur false negatives ke counts ko pool karta hai, isliye frequent classes haavi hoti hain. Macro F1 har class ke F1 ka barabar average leta hai, isliye rare classes common jitni matter karti hain. Is se chuniye ki kya zaroori hai: overall volume ya classes ke beech fairness. Per-class results bhi report kijiye.",
+"Ek ticket classifier ka micro F1 high tha kyunki common class haavi thi, jabki ek rare par urgent class ka recall kharab tha. Macro F1 aur per-class scores ne yeh khola, aur us class ke liye targeted data collection hua.",
+"Micro, macro aur per-class metrics report kijiye."
 ],
 [
-"Prompts, models aur datasets ko version kijiye, CI mein evaluations chalaiye, canary se release kijiye aur tez rollback rakhiye. Deploy rokne wala regression gate us dashboard se zyada keemti hai jise log baad mein dekhte hain.",
-"Ek chhote prompt edit ne ek segment ka score aath points ghata diya. CI gate ne build fail kar diya, aur badlaav users tak pahunchne se pehle dobara kiya gaya.",
-"Release pipeline mein evaluation gate."
+"Evaluation ko release gate banaiye. Prompts, models aur datasets ko version kijiye, CI mein golden set chalaiye, thresholds ke saath pichhle release se compare kijiye, live metrics ke saath canary deployments use kijiye aur rollback taiyar rakhiye. Sirf accuracy nahi, safety aur cost bhi shamil kijiye, aur har incident ko naye test ki tarah jodiye.",
+"Ek prompt tweak ne ek metric badhayi aur chupchap ek aur case tod diya. CI gate ne poore golden set ko pichhle version se compare kiya aur release roka. Canary monitoring ne baad mein naye model se latency regression pakda, aur rollback minutes mein hua.",
+"Canary aur rollback ke saath eval CI gate."
 ],
 [
-"Correlation ids, tool calls, state transitions, errors, latency aur cost ke saath instrument kijiye, aur sensitive data redact kijiye. Kisi bhi incident ke baad pehla sawal hai 'agent ne kya kiya aur kyun', isliye traces ko ise jawab dena chahiye.",
-"Ek trace ne ek run mein ek tool ko 40 baar bulaya jata dikhaya, jisne ek missing stop condition ujagar ki jo akele metrics ne nahi dikhayi thi.",
-"Replay aur redaction wala agent trace viewer."
+"Har service aur model call mein correlation ids use kijiye, redaction ke saath tool inputs aur outputs trace kijiye, state transitions, latency, errors aur cost record kijiye, aur traces ko searchable aur replayable banaiye. Loop counts, repeated calls, approval rates aur escalations jaise agent-specific signals track kijiye.",
+"Ek user ne galat action report kiya. Trace id search karne se agent ki plan, har tool call, approval aur antim result kram mein dikha. Badle hue prompt ke saath replay ne issue reproduce kiya, aur fix usi view mein verify hua.",
+"Replay aur agent-specific dashboards wala trace view."
 ],
 [
-"Atomic updates, tenant quotas aur global cap ke saath distributed token bucket use kijiye. Fail-open ya fail-closed explicitly tay kijiye. Clear rate-limit signals lautaiye taaki clients peeche hat sakein.",
-"Cache mein ek script ne bucket tokens ko atomically update kiya, jisse woh race conditions hat gayi jo burst traffic ko limits se zyada hone deti thin.",
-"Global ceiling ke saath per-user aur per-tenant limiter."
+"User aur tenant se keyed distributed token buckets use kijiye, Redis jaise shared store mein atomic updates ke saath, saath mein poore system aur model provider ke liye global limits. Saaf retry-after hints lautaiye, burst ko sustained limits se alag kijiye aur requests ko token cost se wazan dijiye. Limiter store unavailable ho to safe fail kijiye.",
+"Ek tenant ke batch job ne shared quota kha liya aur sabko dheema kar diya. Weighted costs ke saath per-tenant token buckets ne doosron ko bachaya, aur global limiter ne kul use ko provider cap ke neeche rakha. Rejected calls ke saath retry-after header tha.",
+"Token-weighted cost ke saath per-tenant aur global limiters."
 ],
 [
-"Sirf retryable errors ko retry kijiye, exponential backoff, jitter aur total deadline ke saath, aur operation ko idempotent banaiye. Inke bina retries outage ke dauran load ko kai guna kar sakte hain.",
-"Jitter ke bina, outage ke baad hazaron clients ne ek hi pal par retry kiya aur doosra outage kar diya. Jitter aur deadline jodne se recovery chikni hui.",
-"Jitter aur deadlines wali shared retry policy library."
+"Sirf retryable errors retry kijiye, exponential backoff, jitter, deadline aur maximum attempt count ke saath. Retry-after headers ka samman kijiye, operations ko idempotent banaiye taaki repeats safe hon aur circuit breaker trip hone par retries rokiye. Randomness jodkar synchronised retry storms se bachiye.",
+"Ek service rate limits se takrayi aur har client ne ek saath retry kiya, jisse haalat aur bigdi. Jitter, deadlines aur retry budget jodne se load phail gaya, aur idempotency keys ne duplicate writes roke.",
+"Sab services dwara saajha retry policy library."
 ],
 [
-"Files load kijiye, parse, split, embed, index aur answer kijiye, incremental updates, failure queue aur status view ke saath. Architect detail renames, deletes aur permissions sambhalna hai, sirf files jodna nahi.",
-"Ek watched folder ne naye files ko ek minute mein index kiya. Ek reconciliation job ne deleted files bhi hataye, jisse stale answers theek hue.",
-"Incremental sync aur reconciliation wali folder-to-RAG service."
+"Pipeline batayein: files load, type ke hisaab se parse, clean, split, embed, metadata ke saath index, filters ke saath retrieve aur citations ke saath generate. Ise incremental banaiye file hashes track karke, failures per file sambhaliye, report kijiye kya index hua aur folder permissions ko metadata ki tarah rakhiye.",
+"Mixed PDFs, Word files aur spreadsheets wale ek folder ko ek job dekhti thi. Badli hui files hash se re-index hui, failures ek report mein list hue aur folder permissions metadata bani, isliye users sirf woh retrieve karte the jo woh khol sakte the.",
+"Per-file report ke saath incremental folder ingestion."
 ],
 [
-"Ordering ke liye entity ke hisaab se partition kijiye, idempotent consumers use kijiye, lag monitor kijiye, poison messages dead-letter queue mein bhejiye aur replay support kijiye. Tay kijiye ki model call fail hone par kya hoga: retry, skip ya park.",
-"Ek fail hua message dead-letter queue mein gaya, diagnose hua, phir fix ke baad bina events khoye ya results duplicate kiye replay hua.",
-"DLQ aur replay ke saath event-driven AI pipeline."
+"Kafka decoupling aur buffering ke liye use kijiye. Entity se partition kijiye taaki jahan chahiye wahan ordering bani rahe, consumers ko idempotent banaiye, consumer lag monitor kijiye, dead-letter queue ke saath retries use kijiye aur backpressure sambhaliye. Processing steps chhote aur observable rakhiye, aur delivery semantics sochkar tay kijiye.",
+"Document events Kafka se embedding workers tak gaye. Document id se partition karne se order bacha, dead-letter queue ne kharab files review ke liye roke, aur lag alert ne bulk import ke dauran bataya ki embedding peeche rah gayi.",
+"Idempotent consumers, DLQ aur lag alerts wali event pipeline."
 ],
 [
-"Private networking, encryption, authorised retrieval, sharding, audit logs aur data minimisation use kijiye, health-data regulations se mapped. De-identification aur har query ke liye strict role-based access par vichar kijiye.",
-"Clinicians ko sirf apne patients ke records dikhe, jo ACL filters se enforce hua, aur har access compliance review ke liye log hua.",
+"Ise pehle din se sensitive data maniye: private networking, transit aur rest mein encryption, har clinician ya case ke liye authorised retrieval, scale ke liye sharding, har access ke audit logs, data minimisation aur jahan ho sake de-identification, aur sambandhit regulations se mapping. Breach response aur retention tatha deletion rules ki yojna banaiye.",
+"Clinicians ne sirf apne assigned patients ke records retrieve kiye, jo retrieval layer par filters se enforce hua, aur har access review ke liye log hua. Records region ke hisaab se shard hue, aur non-clinical analytics ne de-identified data use kiya.",
 "Patient-level authorisation aur audit ke saath healthcare retrieval."
 ],
 [
-"Search ko generation se alag kijiye. Aam queries cache kijiye, indexes tune kijiye, lookups parallelise kijiye, payloads chhote kijiye aur critical path par LLM call mat rakhiye. Results dikhne ke baad generated summary stream kijiye.",
-"Search results lagbhag 100 millisecond mein aaye jabki summary baad mein stream hui, isliye users ko system turant laga.",
-"Do-phase response: pehle tez results, baad mein generated summary."
+"Pehle naapiye, phir act kijiye. Frequent queries cache kijiye, index parameters tune kijiye, naapi hui recall ke saath approximate search use kijiye, retrieval parallel kijiye, rerank candidates ghataiye, jahan sambhav ho precompute kijiye aur generation ko critical path se bahar rakhiye, jaise streaming ya pehle results lautana. Verify kijiye ki recall na gire.",
+"Search ka zyadatar samay ek sequential pipeline mein jaata tha. Do retrievers parallel chalane, common queries cache karne aur rerank candidates ghatane se zyadatar traffic ke liye woh 1.5 second se lagbhag 100 millisecond ho gaya, recall baseline ke against confirm hui.",
+"Recall guardrail ke saath latency budget."
 ],
 [
-"Timestamps ke saath transcribe kijiye, structured facts nikaliye, audio se verify kijiye, aur file karne se pehle human approval rakhiye. Report ke har statement ko uske source segment se link hona chahiye.",
-"Ek call-centre tool ne aisa incident draft banaya jisme har sentence ek audio timestamp se linked tha, isliye reviewers ne facts jaldi verify kiye.",
-"Human approval ke saath evidence-linked incident reports."
+"Ek pipeline banaiye: speaker labels aur timestamps ke saath transcribe kijiye, samay, jagah aur actions jaise structured fields nikaliye, har statement ko uske audio segment se evidence ki tarah jodiye, rules se verify kijiye aur report final hone se pehle insaan se approve karwaiye. Kharab audio ko andaza lagane ke bajay low confidence flag karke sambhaliye.",
+"Ek field recording ek draft incident report ban gayi jisme har claim timestamp se juda tha. Low-confidence segments review ke liye highlight hue, aur supervisor ne final version approve kiya. Evidence links ne vivad nipatana aasan kar diya.",
+"Evidence links aur human approval ke saath audio-to-report."
 ],
 [
-"Systems aur data ki suchi banaiye, event contracts standardise kijiye, baseline metrics define kijiye, charan-charan integrate kijiye aur shadow runs se validate kijiye. 90 din mein, ek shared event layer aur unified view ka lakshya rakhiye, rewrite ka nahi.",
-"Models ko milane se pehle teen fraud systems ko ek common event schema se joda gaya, jisne hafton mein value di aur risk ghataya.",
-"Shadow validation ke saath staged integration."
+"Systems, data aur owners ki inventory se shuru kijiye, phir event contracts aur ek common schema par sahmat hoiye. Kuch badalne se pehle baseline metrics tay kijiye, adapter ke peeche incrementally integrate kijiye, purana aur naya parallel chalaiye, aur ownership, risk aur rollback yojna mein rakhiye. Imaandaari se batayein ki 90 din mein kya ho sakta hai aur kya nahi.",
+"Yojna ke charan the: hafta 1 se 3 inventory aur baseline, hafta 4 se 8 shared event schema aur ek pilot integration, hafta 9 se 12 parallel run aur pehle system ka cut-over. Dependencies aur risks owners ke saath list hue, aur leadership ke saath apekshayein tay hui.",
+"Baselines, milestones, parallel run aur owners ke saath 90-din ki yojna."
 ],
 [
-"Ek asli system chuniye. Context, aapka role, mukhya decisions aur trade-offs, kya galat gaya aur kaunse numbers badle, yeh describe kijiye. Ise aise taiyar kijiye ki aap kisi bhi hisse par ek star aur gehre ja sakein.",
-"Ek candidate ne ek incident ke dauran rollback decision aur uske baad reliability mein sudhaar ka varnan kiya, jisse ownership aur judgement dikhe.",
-"Taiyar kiye gaye project stories ka set."
+"Ek asli system batayein: aapke paas kya ownership thi, architecture, trade-offs, ek failure aur aapne kya naapa. Apni aur team ki bhumika ke baare mein precise rahiye. Numbers nahi hain to batayein kaise naapenge. Ek udaharan mein gehrai kai udaharanon ki chaudai se behtar hai.",
+"Ek illustrative jawab: ek support assistant ki retrieval layer ki ownership li, bake-off ke baad hybrid search chuna, fallback ke saath ek index outage sambhala, aur naape hue baseline se answer acceptance sudhari. Apne asli project se badliye.",
+"Numbers ke saath ek gehrai se taiyar owned-system kahani."
 ],
 [
-"Jawabdeh rahiye: impact, root cause, recovery plan, revised dates aur owners batayein, aur niyamit cadence par communicate kijiye. Agar woh value bachaye to chhota pehla release offer kijiye.",
-"Ek late hua launch hafte ke updates aur chhote pehle release se sambhala gaya, jisne stakeholder ka bharosa banaye rakha.",
-"Kam scope ke saath delivery recovery plan."
+"Ise apna maaniye aur jaldi baat kijiye. Asar, bina dosh ke root cause, milestones ke saath nayi yojna, scope ya samay waapas paane ke options aur stakeholders se aapko kya chahiye bataiye. Dikhaiye ki dobara na ho iske liye kya badla. Shaant, specific updates ummeed se zyada bharosa banate hain.",
+"Ek dependency ki wajah se delivery teen hafte late hui. Lead ne karan, nayi dates, do recovery options aur faisle ke anurodh ke saath chhota note bheja. Weekly updates aaye, aur aage ki yojnaon mein risk review jodi gayi.",
+"Delay communication template: asar, karan, yojna, options, maang."
 ],
 [
-"Main ise model problem nahi, control failure maanunga. Typed errors lautaunga taaki failure khaali success se alag ho, calls cap karunga, baar-baar ek jaisi calls detect karunga, backoff aur deadline lagaunga, circuit breaker jodunga aur incident se regression test likhunga. Orchestrator in sabko enforce karta hai.",
-"Outage ke dauran ek search tool ne khaali results lautaye, aur agent 300 baar search karta raha kyunki usne khaali ko 'dobara try karo' padha. Containment ek kill switch tha; permanent fix typed UPSTREAM_UNAVAILABLE errors, step cap aur incident-replay test tha.",
-"Aisa post-incident review jo naye automated test par khatam ho."
+"Ise control failure maniye. Agent ne failed API ke empty response ko aur search karte rehne ka karan samjha. Typed errors lautaiye taaki failure empty success se alag dikhe, calls cap kijiye, baar-baar ek jaise calls detect kijiye, backoff aur deadline use kijiye, circuit breaker jodiye aur incident se regression test likhiye. Orchestrator yeh sab enforce karta hai.",
+"Outage ke dauran ek search tool ne empty results lautaye, aur agent 300 baar search karta raha. Containment kill switch tha. Permanent fix typed UPSTREAM_UNAVAILABLE errors, step cap aur incident-replay test tha. Yeh ek illustrative scenario hai.",
+"Post-incident review jo ek naye automated test par khatam ho."
 ]
 ]
 },
