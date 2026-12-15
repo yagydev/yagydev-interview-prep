@@ -4,7 +4,11 @@
 .ib-side a b{color:var(--y);min-width:22px}.ib-side a:hover{background:var(--panel2)}
 .ib-side a.on{background:var(--mc-selected);color:var(--mc-heading)}.ib-side .ib-all{font-weight:600;color:var(--y);margin-bottom:4px}
 .ib-layout main{min-width:0}
-.ib-filter{width:100%;max-width:460px;margin:8px 0 14px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.ib-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0 14px}
+.ib-expand{padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;font-weight:600;min-height:40px}
+.ib-expand:hover,.ib-expand[aria-pressed=true]{border-color:var(--y);color:var(--y)}
+.ib-count{color:var(--mute);font-size:14px}
+.ib-filter{flex:1 1 260px;width:auto;max-width:460px;margin:0;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
 .ib-sec h2{margin:22px 0 10px;font-size:18px;color:var(--mc-heading)}
 .ib-q{border:1px solid var(--line);border-radius:9px;margin:7px 0;background:var(--panel)}
 .ib-q.on{border-color:var(--y)}

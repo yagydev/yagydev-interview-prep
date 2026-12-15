@@ -45,8 +45,8 @@ function Sampling() {
 const CALC = { m01: <Sampling />, m05: <Capacity />, m11: <KvCache /> };
 
 const LB = {
-  en: { all: 'All 11 modules', crumb: 'Interview bank', filter: 'Filter questions in this module', arch: 'Solution architect answer', story: 'Story', use: 'Use case', nf: 'Module not found', back: 'Back to the interview bank', idxT: 'GenAI and agentic AI architect interview bank', mc: 'Masterclass' },
-  hi: { all: 'Saare 11 modules', crumb: 'Interview bank', filter: 'Is module ke sawal filter kijiye', arch: 'Solution architect ka jawab', story: 'Kahani', use: 'Use case', nf: 'Module nahi mila', back: 'Interview bank par wapas', idxT: 'GenAI aur agentic AI architect interview bank', mc: 'Masterclass' }
+  en: { all: 'All 11 modules', crumb: 'Interview bank', filter: 'Filter questions in this module', arch: 'Solution architect answer', story: 'Story', use: 'Use case', nf: 'Module not found', back: 'Back to the interview bank', idxT: 'GenAI and agentic AI architect interview bank', mc: 'Masterclass', expand: 'Expand all', collapse: 'Collapse all', qs: 'questions' },
+  hi: { all: 'Saare 11 modules', crumb: 'Interview bank', filter: 'Is module ke sawal filter kijiye', arch: 'Solution architect ka jawab', story: 'Kahani', use: 'Use case', nf: 'Module nahi mila', back: 'Interview bank par wapas', idxT: 'GenAI aur agentic AI architect interview bank', mc: 'Masterclass', expand: 'Sab kholiye', collapse: 'Sab band kijiye', qs: 'sawal' }
 };
 function useLang() {
   const [lang, set] = useState(() => { try { return localStorage.getItem('mc-lang') || 'en'; } catch { return 'en'; } });
@@ -94,8 +94,8 @@ export function InterviewIndex() {
 export function InterviewPage() {
   const { id } = useParams(); const i = ibModules.findIndex(m => m.id === id); const m = ibModules[i];
   const [lang, setLang] = useLang(); const L = LB[lang];
-  const [q, setQ] = useState(''); const [open, setOpen] = useState(null);
-  useEffect(() => { setQ(''); setOpen(null); window.scrollTo(0, 0); }, [id]);
+  const [q, setQ] = useState(''); const [open, setOpen] = useState(null); const [all, setAll] = useState(false);
+  useEffect(() => { setQ(''); setOpen(null); setAll(false); window.scrollTo(0, 0); }, [id]);
   if (!m) return <div className="ib-layout"><Side lang={lang} /><main><h1 className="page">{L.nf}</h1><Link to="/masterclass/interview">{L.back}</Link></main></div>;
   const needle = q.trim().toLowerCase();
   const key = (s, j) => s + ':' + j;
@@ -107,11 +107,15 @@ export function InterviewPage() {
     <h1 className="page">{m.num} · {mt(m, lang)}</h1>
     <Toggle lang={lang} setLang={setLang} />
     <p className="lead">{mb(m, lang)}</p>
-    <input className="ib-filter" type="search" placeholder={L.filter} aria-label={L.filter} value={q} onChange={e => setQ(e.target.value)} />
+    <div className="ib-bar">
+      <input className="ib-filter" type="search" placeholder={L.filter} aria-label={L.filter} value={q} onChange={e => setQ(e.target.value)} />
+      <button type="button" className="ib-expand" aria-pressed={all} onClick={() => { setAll(!all); setOpen(null); }}>{all ? L.collapse : L.expand}</button>
+      <span className="ib-count">{m.sections.reduce((n, sec) => n + sec.rows.filter(r => !/^Not available/.test(r[1] || '')).length, 0)} {L.qs}</span>
+    </div>
     {CALC[m.id]}
     {m.sections.map((s, si) => { const rows = s.rows.map((r, j) => [r, j]).filter(([r]) => !needle || (txt(r).join(' ') + ' ' + (xs(r) ? xs(r).join(' ') : '')).toLowerCase().includes(needle));
       return rows.length ? <section key={si} className="ib-sec"><h2>{hi && s.hh ? s.hh : s.h}</h2>
-        {rows.map(([r, j]) => { const k = key(si, j); const on = open === k || !!needle; const t = txt(r); const x = xs(r);
+        {rows.map(([r, j]) => { const k = key(si, j); const on = open === k || !!needle || all; const t = txt(r); const x = xs(r);
           const body = hi && r.hi ? t[1] + (refBlocks(r[1]) ? '\n\n' + refBlocks(r[1]) : '') : t[1];
           const short = body.length < 330 && !body.includes('\n');
           return <article key={k} className={'ib-q' + (on ? ' on' : '')}>
