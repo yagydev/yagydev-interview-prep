@@ -1,3 +1,4 @@
+import {Progress} from './McpTrack.jsx';
 import {useEffect,useRef,useState} from 'react';
 import {Link} from 'react-router-dom';
 import {kitGroups} from '../data.js';
@@ -6,6 +7,7 @@ import './masterclass.css';
 // New kit groups ending in Masterclass become series automatically.
 export const series=kitGroups.filter(g=>g.name.endsWith('Masterclass')||g.name==='System Design').map(g=>({...g,items:[...g.items].sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}))})).sort((a,b)=>Number(b.name==='MCP Masterclass')-Number(a.name==='MCP Masterclass'));
 export const lessons=series.flatMap(g=>g.items);
+const modules=series.find(g=>g.name==='MCP Masterclass').items;
 const href=k=>'/masterclass/'+k.id;
 export function ClassPanel({id,learned}){
   const drawer=useRef(null);
@@ -13,7 +15,7 @@ export function ClassPanel({id,learned}){
   useEffect(()=>{drawer.current?.close()},[id]);
   const nav=<nav aria-label="Masterclass lessons">
     <Link className="mc-home" to="/masterclass" aria-current={!active?'page':undefined}>All classes</Link>
-    <span>{lessons.filter(k=>learned.includes(k.id)).length} / {lessons.length} completed</span>
+    <Progress compact items={modules} learned={learned}/>
     {series.map(group=><section key={group.name}><h3>{group.name}</h3>
       {group.items.map(k=><Link key={k.id} to={href(k)} aria-current={k.id===id?'page':undefined} onClick={()=>drawer.current?.close()}>{learned.includes(k.id)?'✓ ':''}{k.title}</Link>)}
     </section>)}
@@ -24,14 +26,16 @@ export function ClassPanel({id,learned}){
       <div><button onClick={()=>drawer.current.close()}>Close ×</button>{nav}</div>
     </dialog></>;
 }
-export function ClassHome({learned}){
-  const next=lessons.find(k=>!learned.includes(k.id));
+export function ClassHome({learned,toggle,save,error}){
   return <div className="mc-layout"><ClassPanel learned={learned}/><main>
     <h1 className="page">Masterclass</h1>
     <p className="lead">Trace a request, inspect the messages and decide how the system should recover.</p>
-    {next&&<Link className="mc-start" to={href(next)}>{lessons.some(k=>learned.includes(k.id))?'Continue':'Start'} · {next.title} →</Link>}
-    {series.map(g=><section key={g.name}><h2>{g.name}</h2>{g.items.map(k=><Link key={k.id} className="mc-card" to={href(k)}>
-      <strong>{learned.includes(k.id)?'✓ ':''}{k.title} →</strong><span>{k.summary}</span></Link>)}</section>)}
+    <Progress items={modules} learned={learned} save={save}/>
+    {error&&<p role="alert">Browser storage unavailable. Changes only last on this page.</p>}
+    {series.map(g=><section key={g.name}><h2>{g.name}</h2>{g.items.map(k=><article key={k.id} className="track-card">
+      <Link to={href(k)}><strong>{k.title} →</strong><span>{k.summary}</span></Link>
+      <label className="mc-check"><input type="checkbox" aria-label={'Completed '+k.title} checked={learned.includes(k.id)} onChange={()=>toggle(k.id)}/>{learned.includes(k.id)?'Completed':'Mark as complete'}</label>
+    </article>)}</section>)}
   </main></div>;
 }
 

@@ -1,5 +1,5 @@
 ---
-title: MCP.01 — Foundations and Architecture
+title: MCP.01 — Architecture and MCP Primitives
 group: MCP Masterclass
 summary: Follow one banking case through a host, two MCP clients and two servers. Decide when to read a resource, invoke a tool or use a prompt template.
 ---

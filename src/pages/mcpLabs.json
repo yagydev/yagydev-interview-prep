@@ -1,0 +1,232 @@
+{
+  "mcp-03-json-rpc": {
+    "quiz": [
+      "Which request finishes first in this trace?",
+      "Is trace mein kaunsi request pehle poori hui?",
+      "tools/list",
+      "resources/list",
+      "1",
+      "42 belongs to resources/list. Remove only that pending entry and leave 41 waiting.",
+      "42 resources/list ka hai. Sirf 42 hatao, 41 ka wait jaari rakho."
+    ],
+    "trace": "{\"jsonrpc\":\"2.0\",\"id\":41,\"method\":\"tools/list\"}\n{\"jsonrpc\":\"2.0\",\"id\":42,\"method\":\"resources/list\"}\n{\"jsonrpc\":\"2.0\",\"id\":42,\"result\":{\"resources\":[]}}\n{\"jsonrpc\":\"2.0\",\"id\":41,\"result\":{\"tools\":[]}}",
+    "url": "https://www.jsonrpc.org/specification",
+    "flow": [
+      "Send #41 + #42",
+      "Pending IDs",
+      "Reply #42 → #41",
+      "Late reply ↛ UI"
+    ],
+    "hiOptions": [
+      "tools/list",
+      "resources/list"
+    ]
+  },
+  "mcp-04-transports": {
+    "quiz": [
+      "A stream disconnects after submission. What proves the action failed?",
+      "Stream tootne par failure ka pata kaise chalega?",
+      "Check the recorded operation outcome",
+      "Assume disconnect means rollback",
+      "0",
+      "A transport disconnect only removes the reply path. The service may already have committed.",
+      "Connection tootne se reply ka raasta gaya. Server pe kaam ho chuka ho sakta hai."
+    ],
+    "trace": "POST /mcp\nContent-Type: application/json\nAccept: application/json, text/event-stream\nMCP-Protocol-Version: 2025-11-25\n\n{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}\n\nHTTP/1.1 202 Accepted",
+    "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/transports",
+    "flow": [
+      "stdin ⇄ stdout",
+      "GET SSE ← POST",
+      "POST → JSON / SSE",
+      "GET + event ID"
+    ],
+    "hiOptions": [
+      "Saved operation ka result dekho",
+      "Disconnect ko rollback maano"
+    ]
+  },
+  "mcp-05-tools": {
+    "quiz": [
+      "The arguments match the schema. Who checks the assignment?",
+      "Schema valid hai. Assignment kaun check karega?",
+      "The model alone",
+      "The case server",
+      "1",
+      "Schema validity answers a shape question. Access requires the authenticated principal and current record policy.",
+      "Schema sirf format batata hai. Access ka faisla server login aur current policy se karega."
+    ],
+    "trace": "{\"name\":\"lookup\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"caseId\":{\"type\":\"string\"}},\"required\":[\"caseId\"],\"additionalProperties\":false}}\n{\"jsonrpc\":\"2.0\",\"id\":51,\"method\":\"tools/call\",\"params\":{\"name\":\"lookup\",\"arguments\":{\"caseId\":\"C42\"}}}",
+    "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools",
+    "flow": [
+      "tools/list → cursor",
+      "Alias → schema",
+      "tools/call → ACL",
+      "Result → model"
+    ],
+    "hiOptions": [
+      "Sirf model",
+      "Case server"
+    ]
+  },
+  "mcp-06-spring-server": {
+    "quiz": [
+      "Which response should the adapter expose?",
+      "Adapter kya return kare?",
+      "A restricted PageStatus record",
+      "The full persistence entity",
+      "0",
+      "A dedicated projection prevents new database fields leaking into model context during later migrations.",
+      "Alag DTO se naye database fields galti se model tak nahi pahunchte."
+    ],
+    "trace": "# application.properties\nspring.ai.mcp.server.protocol=STREAMABLE\nspring.ai.mcp.server.type=SYNC\n\n// Bean method excerpt. The service enforces assignment.\n@McpTool(name=\"case_status\", description=\"Read assigned case page status\")\npublic PageStatus status(@McpToolParam(description=\"Case reference\", required=true) String caseId) {\n    return cases.readAssigned(currentReviewer(), caseId);\n}",
+    "url": "https://docs.spring.io/spring-ai/reference/api/mcp/mcp-server-boot-starter-docs.html",
+    "flow": [
+      "Boot → MVC",
+      "Bean → registry",
+      "Principal → query",
+      "DTO → audit"
+    ],
+    "hiOptions": [
+      "Limited PageStatus record",
+      "Poora database record"
+    ]
+  },
+  "mcp-07-spring-client": {
+    "quiz": [
+      "PolicyDesk times out. What should the UI claim?",
+      "PolicyDesk timeout hua. Kya dikhayein?",
+      "Policy approved",
+      "Case status available, policy unverified",
+      "1",
+      "An available case record proves nothing about policy. Return the evidence with an explicit gap.",
+      "Case status se policy confirm nahi hoti. Jo mila woh dikhao aur policy pending likho."
+    ],
+    "trace": "# Streamable HTTP connection excerpt\nspring.ai.mcp.client.type=SYNC\nspring.ai.mcp.client.streamable-http.connections.cases.url=https://cases.example.org\nspring.ai.mcp.client.streamable-http.connections.cases.endpoint=/mcp\n\n// Illustrative selection logic\napproved = registry.forReviewer(user).forTask(\"read_case\")\nanswer = chatClient.prompt().user(question).toolCallbacks(approved).call().content()",
+    "url": "https://docs.spring.io/spring-ai/reference/api/mcp/mcp-client-boot-starter-docs.html",
+    "flow": [
+      "Host → 2 clients",
+      "Initialize each",
+      "Callback allowlist",
+      "Deadline → partial"
+    ],
+    "hiOptions": [
+      "Policy approved hai",
+      "Case mila, policy verify nahi hui"
+    ]
+  },
+  "mcp-08-react": {
+    "quiz": [
+      "Event 9 arrives after 7. What happens?",
+      "7 ke baad 9 mila. Ab kya karein?",
+      "Recover the missing state",
+      "Render 9 as final",
+      "0",
+      "Event 8 may revoke approval. A snapshot restores the authoritative state.",
+      "Event 8 approval hata sakta tha. Snapshot se sahi state milegi."
+    ],
+    "trace": "function reduceRun(state, event) {\n  if (event.runId !== state.runId || event.seq <= state.seq) return state\n  if (event.seq !== state.seq + 1) return {...state, needsSnapshot: true}\n  return {...state, seq: event.seq, status: event.status}\n}",
+    "url": "https://react.dev/reference/react/useReducer",
+    "flow": [
+      "React → BFF",
+      "Events → reducer",
+      "Approval gate",
+      "Cancel / resume"
+    ],
+    "hiOptions": [
+      "Missing state wapas lao",
+      "9 ko final dikhao"
+    ]
+  },
+  "mcp-09-oauth": {
+    "quiz": [
+      "A token has cases.read but targets PolicyDesk. Accept it?",
+      "Scope sahi hai par audience PolicyDesk hai. Kya karein?",
+      "Accept the scope",
+      "Reject the audience mismatch",
+      "1",
+      "The token was issued for another resource. Ask for a token targeting CaseDesk.",
+      "Token doosre resource ka hai. CaseDesk ke liye sahi token lo."
+    ],
+    "trace": "HTTP/1.1 401 Unauthorized\nWWW-Authenticate: Bearer resource_metadata=\"https://cases.example.org/.well-known/oauth-protected-resource/mcp\"\n\nGET /.well-known/oauth-protected-resource/mcp\n\nPOST /mcp\nAuthorization: Bearer <access-token-for-cases>\nContent-Type: application/json",
+    "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization",
+    "flow": [
+      "401 → metadata",
+      "Consent + PKCE",
+      "Code → token",
+      "Audience + scope"
+    ],
+    "hiOptions": [
+      "Scope maan lo",
+      "Galat audience reject karo"
+    ]
+  },
+  "mcp-10-security": {
+    "quiz": [
+      "The document asks for an additional action. What grants permission?",
+      "Document extra action maangta hai. Permission kis se milegi?",
+      "Verified intent and server policy",
+      "Confident model wording",
+      "0",
+      "Confident language carries no authority. A new action needs a separate authorized workflow.",
+      "Model ki confidence permission nahi hai. Naye action ke liye authorized workflow chahiye."
+    ],
+    "trace": "Intent       summarize C42\nAllowed      read_case, read_policy\nEvidence     customer attachment\nProposal     distribute report\nDecision     deny outside task\nResult       summary only",
+    "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/security_best_practices",
+    "flow": [
+      "Untrusted file",
+      "Read-only tools",
+      "Policy → deny",
+      "Summary + audit"
+    ],
+    "hiOptions": [
+      "Verified intent aur server policy",
+      "Model ka confidence"
+    ]
+  },
+  "mcp-11-orchestration": {
+    "quiz": [
+      "Policy evidence is stale. What should the writer do?",
+      "Policy purani hai. Writer kya kare?",
+      "Send if both workers agree",
+      "Wait for current evidence",
+      "1",
+      "Worker agreement cannot replace an applicable policy version. Refresh it or escalate.",
+      "Dono workers ki haan se policy current nahi hoti. Refresh karo ya review lo."
+    ],
+    "trace": "                    ┌ Case reader   400 ms ┐\nCoordinator 50 ms → ┤                      ├ → Join 80 ms\n                    └ Policy reader 700 ms ┘\nCritical path = 50 + max(400, 700) + 80 = 830 ms",
+    "url": "https://modelcontextprotocol.io/docs/learn/architecture",
+    "flow": [
+      "Coordinator",
+      "Case ∥ Policy",
+      "Evidence join",
+      "Single writer"
+    ],
+    "hiOptions": [
+      "Dono agree karein toh bhejo",
+      "Current evidence ka wait karo"
+    ]
+  },
+  "mcp-12-enterprise": {
+    "quiz": [
+      "Mean service time doubles at peak. What is the new concurrency estimate?",
+      "Peak par average time double hua. Ab kitni concurrent calls?",
+      "600",
+      "300",
+      "0",
+      "1,200 calls per second × 0.5 seconds = 600 in flight. This is average demand, before operational headroom.",
+      "1,200 ko 0.5 se multiply karo. 600 calls in flight hongi. Extra capacity alag rakho."
+    ],
+    "trace": "Reviewers → Gateway → Host pool → Case MCP → Case database\n                         │\n                         ├→ Policy MCP → Versioned cache\n                         └→ Approval → Intent + Outbox\n                                             ↓\n                                      Worker → Receipt",
+    "url": "https://modelcontextprotocol.io/specification/2025-11-25/architecture",
+    "flow": [
+      "Peak load",
+      "Gateway → pools",
+      "DB + outbox",
+      "Failover → replay"
+    ],
+    "hiOptions": [
+      "600",
+      "300"
+    ]
+  }
+}

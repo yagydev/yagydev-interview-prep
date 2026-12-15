@@ -1,3 +1,4 @@
+import {Lab,hasLab} from './McpTrack.jsx';
 import {ClassHome,ClassPanel,Foundations,lessons} from './Masterclass.jsx';
 import McpLifecycle from './McpLifecycle.jsx';
 import { useEffect, useState } from 'react';
@@ -15,8 +16,17 @@ const readL = () => { try { return JSON.parse(localStorage.getItem(LKEY) || '[]'
 function useLearnedKit() {
   const [l, setL] = useState(readL);
   useEffect(() => { const f = () => setL(readL()); window.addEventListener('learned-kit', f); return () => window.removeEventListener('learned-kit', f); }, []);
-  const toggle = id => { const n = l.includes(id) ? l.filter(x => x !== id) : [...l, id]; try { localStorage.setItem(LKEY, JSON.stringify(n)); } catch {} setL(n); window.dispatchEvent(new Event('learned-kit')); };
-  return [l, toggle];
+  const [error,setError]=useState(false);
+  const save=n=>{
+    setL(n);
+    try {
+      localStorage.setItem(LKEY,JSON.stringify(n));
+      setError(false);
+      window.dispatchEvent(new Event('learned-kit'));
+    } catch { setError(true); }
+  };
+  const toggle=id=>save(l.includes(id)?l.filter(x=>x!==id):[...l,id]);
+  return [l,toggle,save,error];
 }
 const qn = {}; const qCount = k => (qn[k.id] ??= countQs(k.md));
 const PIC = { id: 'ai-in-18-pictures', title: 'AI in 18 pictures: zero to agents', summary: 'One-page visual revision: a sketch, a story and a line to say for each step from “what is AI” to multi-agent systems.' };
@@ -114,8 +124,8 @@ export function KitIndex() {
 }
 
 export function KitPage({masterclass=false}) {
-  const { id } = useParams(); const [learned, toggle] = useLearnedKit();
-  if (masterclass && !id) return <ClassHome learned={learned}/>;
+  const { id } = useParams(); const [learned, toggle, save, error] = useLearnedKit();
+  if (masterclass && !id) return <ClassHome learned={learned} toggle={toggle} save={save} error={error}/>;
   if (id === PIC.id) return (
     <div className="wrap two"><KitSide /><main>
       <div className="crumb"><Link to="/kit">Interview kit</Link> › Visual revision</div>
@@ -144,7 +154,9 @@ export function KitPage({masterclass=false}) {
       <PathwayHint href={'/kit/' + k.id} />
       {['52-ai-architect-complete-preparation','54-ai-architect-study-guide'].includes(k.id) && <p><Link to="/ai-architect">Open the interactive AI Architect course →</Link></p>}
       <div className="kit-top">{deep && <ChapterDeepButton id={deep} />}<Refs id={k.id} /></div>
-      {k.id === '17-llm-transformer-140-answers' ? <Llm140 k={k} /> : <KitBody k={k} />}
+      {hasLab(id)?<Lab lesson={k}/>:k.id === '17-llm-transformer-140-answers' ? <Llm140 k={k} /> : <KitBody k={k} />}
+      {k.group==='MCP Masterclass'&&<label className="mc-check"><input type="checkbox" checked={isL} onChange={()=>toggle(id)}/>{isL?'Completed · '+id.slice(0,6).toUpperCase().replace('-','.'):'Mark this module complete'}</label>}
+      {error&&<p role="alert">Browser storage unavailable. Changes only last on this page.</p>}
       <nav className="pager">
         {prev ? <Link to={base + prev.id}><small>Previous</small>{prev.title}</Link> : <span />}
         {next ? <Link to={base + next.id}><small>Next</small>{next.title}</Link> : <span />}
