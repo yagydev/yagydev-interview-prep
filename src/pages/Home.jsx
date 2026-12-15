@@ -24,6 +24,7 @@ export default function Home() {
         <h2 className="sec">Pick your path</h2>
         <div className="cards">
           <Link to="/masterclass"><b>Masterclass</b><span>Open MCP Foundations, Lifecycle and Capability Negotiation, or System Design — Distributed Transactions.</span></Link>
+          <Link to="/masterclass/interview"><b>Interview question bank</b><span>247 real questions in 11 modules, each with a short answer, a solution architect answer, a story and a use case, in English and Hinglish.</span></Link>
           <Link to="/book"><b>The Complete Poster Book</b><span>Every topic in depth: concepts, real examples, the architect's view, traps and interview answers.</span></Link>
           <Link to="/masterclass/frontend"><b>Frontend and AI masterclass</b><span>24 topics from JavaScript internals to agentic AI frontends and system design cases, in English and Hinglish, with diagrams.</span></Link>
           <Link to="/kit"><b>Interview kit</b><span>The FDE loop, banking and retail role plays, your project stories, hands-on builds, the LLM and Transformer question banks, and a question bank from real interview reports.</span></Link>

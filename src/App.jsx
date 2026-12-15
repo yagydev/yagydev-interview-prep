@@ -32,11 +32,11 @@ function TopBar() {
   const nav = useNavigate(); const loc = useLocation();
   const [q, setQ] = useState(new URLSearchParams(loc.search).get('q') || '');
   useEffect(() => { if (!loc.pathname.startsWith('/search')) setQ(''); }, [loc.pathname]);
-  const links = [['/masterclass', 'Masterclass'], ['/ai-architect', 'AI Architect'], ['/paths', 'Learning paths'], ['/sprint', '15-day plan'], ['/project', 'My project'], ['/book', 'Book'], ['/posters', 'Posters'], ['/kit', 'Interview kit'], ['/patterns', 'Patterns'], ['/trail', 'Story trail'], ['/story', 'KisaanMela story'], ['/glossary', 'Glossary']];
+  const links = [['/masterclass', 'Masterclass'], ['/masterclass/interview', 'Interview bank'], ['/ai-architect', 'AI Architect'], ['/paths', 'Learning paths'], ['/sprint', '15-day plan'], ['/project', 'My project'], ['/book', 'Book'], ['/posters', 'Posters'], ['/kit', 'Interview kit'], ['/patterns', 'Patterns'], ['/trail', 'Story trail'], ['/story', 'KisaanMela story'], ['/glossary', 'Glossary']];
   return (
     <header className="top"><div className="in">
       <Link to="/" className="brand"><i />Interview Prep</Link>
-      <nav className="nav" aria-label="Main">{links.map(([to, t]) => <NavLink key={to} to={to}>{t}</NavLink>)}</nav>
+      <nav className="nav" aria-label="Main">{links.map(([to, t]) => <NavLink key={to} to={to} className={({ isActive }) => (to === '/masterclass' ? isActive && !loc.pathname.startsWith('/masterclass/interview') : isActive) ? 'active' : ''}>{t}</NavLink>)}</nav>
       <form role="search" onSubmit={e => { e.preventDefault(); if (q.trim()) nav('/search?q=' + encodeURIComponent(q.trim())); }}>
         <input className="search" type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search everything" aria-label="Search everything" />
       </form>
