@@ -1,0 +1,182 @@
+{
+ "F01": {
+  "en": {
+   "say": "The event loop lets single-threaded JavaScript stay responsive. The call stack runs synchronous code to the end. Then the engine drains every microtask (promise callbacks, queueMicrotask), the browser may render a frame, and only then one macrotask (timer, event, message) is taken. So microtasks always run between macrotasks, and rendering is possible only when the stack and microtask queue are empty.",
+   "tq": "What does this print? console.log('A'); setTimeout(()=>console.log('T')); Promise.resolve().then(()=>console.log('P')); (async()=>{console.log('B'); await null; console.log('C')})(); console.log('D');",
+   "ta": "A, B, D, P, C, T. A, B and D are synchronous (the async function runs synchronously until its first await). P and C are microtasks queued in order. T is a macrotask, so it comes last.",
+   "pit": [
+    "Thinking setTimeout(fn, 0) runs immediately: it only schedules a later task.",
+    "Forgetting that a promise executor is synchronous, only .then callbacks are microtasks.",
+    "Starving rendering with a microtask that keeps scheduling itself.",
+    "Running 50 ms or longer tasks on the main thread, which hurts INP.",
+    "Using setTimeout for animation instead of requestAnimationFrame, which runs just before paint."
+   ],
+   "ai": "Streaming chat: each SSE message is a short macrotask. Batch token updates into requestAnimationFrame, and move JSON parsing or Markdown processing of large histories to a Web Worker.",
+   "take": "Explain order, then connect it to a real symptom: frozen UI, jank, or a stalled stream."
+  },
+  "hi": {
+   "say": "Event loop single-thread wale JavaScript ko responsive rakhta hai. Call stack synchronous code poora chalata hai. Phir engine saare microtasks (promise callbacks, queueMicrotask) khali karta hai, browser ek frame render kar sakta hai, aur tab ek macrotask (timer, event, message) uthta hai. Isliye do macrotask ke beech microtasks hamesha chalte hain, aur rendering tabhi ho sakti hai jab stack aur microtask queue khali hon.",
+   "tq": "Yeh kya print karega? console.log('A'); setTimeout(()=>console.log('T')); Promise.resolve().then(()=>console.log('P')); (async()=>{console.log('B'); await null; console.log('C')})(); console.log('D');",
+   "ta": "A, B, D, P, C, T. A, B aur D synchronous hain (async function pehle await tak synchronously chalta hai). P aur C kram se queue hue microtasks hain. T macrotask hai, isliye sabse baad mein.",
+   "pit": [
+    "Maan lena ki setTimeout(fn, 0) turant chalta hai: woh sirf baad ka task schedule karta hai.",
+    "Bhool jana ki promise executor synchronous hai, sirf .then callbacks microtask hote hain.",
+    "Aisa microtask jo khud ko baar baar schedule kare aur rendering ko bhookha rakhe.",
+    "50 ms ya usse lambe tasks main thread par chalana, jisse INP bigadta hai.",
+    "Animation ke liye setTimeout use karna, requestAnimationFrame ke bajay jo paint se theek pehle chalta hai."
+   ],
+   "ai": "Streaming chat: har SSE message ek chhota macrotask hai. Token updates ko requestAnimationFrame mein batch karein, aur bade history ka JSON parse ya Markdown processing Web Worker mein bhej dein.",
+   "take": "Pehle kram samjhayein, phir use asli lakshan se jodein: frozen UI, jank ya ruki hui stream."
+  }
+ },
+ "F02": {
+  "en": {
+   "say": "TypeScript gives compile-time safety, but types are erased at runtime. I use generics to keep types through reusable code, conditional and mapped types to derive types instead of copying them, and narrowing (typeof, in, discriminated unions) to move from wide to precise types. At every boundary I take unknown, never any, and validate with a schema such as zod, then infer the type from that schema.",
+   "tq": "type Res<T> = T extends Promise<infer R> ? R : T. What is Res<Promise<number[]>>, and what is Res<number>?",
+   "ta": "Res<Promise<number[]>> is number[] because infer pulls out the resolved type. Res<number> is number because the condition is false. Conditional types distribute over unions, so Res<Promise<string> | number> is string | number.",
+   "pit": [
+    "Casting with 'as' to silence the compiler, which proves nothing about the data.",
+    "Reaching for any instead of unknown, which switches safety off.",
+    "Writing the type and the validator separately so they drift apart.",
+    "Generics without constraints (extends), giving useless error messages.",
+    "Forgetting that mapped types can carry optional or readonly modifiers you did not intend."
+   ],
+   "ai": "An LLM must return structured JSON. Parse the text with a zod schema, show a safe fallback or retry with the error message if it fails, and model message states as a discriminated union (loading, streaming, done, error).",
+   "take": "Types guard my own code, schemas guard the trust boundary. I need both."
+  },
+  "hi": {
+   "say": "TypeScript compile-time suraksha deta hai, par types runtime par hat jate hain. Generics se reusable code mein types bachate hain, conditional aur mapped types se types ko copy karne ki jagah derive karte hain, aur narrowing (typeof, in, discriminated unions) se chaude type se sahi type tak aate hain. Har seema par any nahi unknown lete hain aur zod jaise schema se validate karke type usi se infer karte hain.",
+   "tq": "type Res<T> = T extends Promise<infer R> ? R : T. Res<Promise<number[]>> kya hai aur Res<number> kya?",
+   "ta": "Res<Promise<number[]>> number[] hai kyunki infer resolved type nikalta hai. Res<number> number hai kyunki shart galat hai. Conditional types unions par baant jate hain, to Res<Promise<string> | number> string | number hota hai.",
+   "pit": [
+    "Compiler ko chup karane ke liye 'as' se cast karna, jo data ke baare mein kuch saabit nahi karta.",
+    "unknown ki jagah any use karna, jo suraksha band kar deta hai.",
+    "Type aur validator alag alag likhna jisse woh alag ho jate hain.",
+    "Bina constraint (extends) ke generics, jinke error messages bekaar hote hain.",
+    "Bhool jana ki mapped types mein anchaahe optional ya readonly modifiers chale aate hain."
+   ],
+   "ai": "LLM ko structured JSON lautana hai. Text ko zod schema se parse karein, fail hone par surakshit fallback dikhayein ya error message ke saath retry karein, aur message states ko discriminated union banayein (loading, streaming, done, error).",
+   "take": "Types mere apne code ki raksha karte hain, schema bharose ki seema ki. Dono chahiye."
+  }
+ },
+ "F03": {
+  "en": {
+   "say": "The browser turns HTML and CSS into a DOM and a CSSOM, merges them into a render tree, computes layout, paints, and composites layers on the GPU. I optimise by keeping the main thread free, avoiding forced layout, animating only transform and opacity, prioritising the critical resources, and virtualising big lists. I judge the result with real-user LCP, INP and CLS.",
+   "tq": "for each item: el.style.width = '10px'; total += el.offsetHeight; What is wrong and how do you fix it?",
+   "ta": "Writing a style then reading offsetHeight forces a synchronous layout on every loop turn (layout thrashing). Read all values first, then write all styles, or let requestAnimationFrame batch the writes. The cost drops from N layouts to one.",
+   "pit": [
+    "Mixing DOM reads and writes in a loop and causing layout thrashing.",
+    "Overusing will-change, which creates many layers and eats GPU memory.",
+    "Lazy-loading the above-the-fold hero image, which worsens LCP.",
+    "Preloading too many things so they fight for bandwidth.",
+    "Measuring only Lighthouse, not the field data from real users."
+   ],
+   "ai": "A streaming chat grows its message height on every token. Batch updates per animation frame, contain each message with CSS contain, reserve space for images to avoid CLS, and virtualise old messages.",
+   "take": "Reduce the pixels and DOM nodes the browser must process, not only the React render count."
+  },
+  "hi": {
+   "say": "Browser HTML aur CSS se DOM aur CSSOM banata hai, unhe render tree mein milata hai, layout nikalta hai, paint karta hai aur layers ko GPU par composite karta hai. Main thread khali rakhkar, forced layout se bachkar, sirf transform aur opacity animate karke, zaroori resources ko prathamikta dekar aur bade lists ko virtualise karke optimise karta hoon. Nateeja asli users ke LCP, INP aur CLS se naapta hoon.",
+   "tq": "for each item: el.style.width = '10px'; total += el.offsetHeight; Isme kya galat hai aur kaise theek karein?",
+   "ta": "Style likhkar turant offsetHeight padhna har round par synchronous layout force karta hai (layout thrashing). Pehle saari values padhein, phir saare styles likhein, ya requestAnimationFrame se writes batch karein. Cost N layouts se ek par aa jati hai.",
+   "pit": [
+    "Loop mein DOM read aur write milana aur layout thrashing karna.",
+    "will-change ka zyada use, jo bahut layers banakar GPU memory khata hai.",
+    "Above-the-fold hero image ko lazy-load karna, jisse LCP bigadta hai.",
+    "Bahut cheezein preload karna jo bandwidth ke liye ladti hain.",
+    "Sirf Lighthouse naapna, asli users ka field data nahi."
+   ],
+   "ai": "Streaming chat har token par message ki height badhata hai. Updates ko har animation frame mein batch karein, har message ko CSS contain se alag rakhein, images ki jagah pehle se reserve karein taki CLS na ho, aur purane messages virtualise karein.",
+   "take": "Sirf React render ginti nahi, browser ko jitne pixels aur DOM nodes process karne padte hain unhe ghataiye."
+  }
+ },
+ "F04": {
+  "en": {
+   "say": "A component is a function from props and state to a description of UI. React compares the new tree with the old one (reconciliation) and uses keys to keep identity in lists. Fiber turns rendering into small units of work with priorities, so React can pause, resume or discard it. Render computes changes and must be pure, commit applies them to the DOM, and effects run after. Hooks live in an ordered list attached to the fiber, which is why call order must never change.",
+   "tq": "function Counter(){ const [c,setC]=useState(0); const inc=()=>{ setC(c+1); setC(c+1); setC(x=>x+1) }; return <button onClick={inc}>{c}</button> } What does one click show?",
+   "ta": "2. The first two calls both queue 'set to 1' because c is 0 in that render. The third is a functional update that reads the latest queued value, 1, and returns 2. With three setC(c+1) calls it would show 1, with three functional updates it would show 3.",
+   "pit": [
+    "Using array index as key when items can reorder, insert or delete, which mixes up state.",
+    "Doing side effects during render instead of in effects or handlers.",
+    "Calling hooks conditionally, which breaks the hook order.",
+    "Thinking Strict Mode double rendering also happens in production: it is development only.",
+    "Defining a component inside another component, which remounts it every render."
+   ],
+   "ai": "In a streaming chat, give each message a stable id as key so it never remounts, keep stream state in a reducer, and abort and clean up the connection in an effect cleanup.",
+   "take": "React internals are about identity, scheduling, consistency and effect management working together."
+  },
+  "hi": {
+   "say": "Component props aur state se UI ka varnan lautane wala function hai. React naye tree ko purane se milata hai (reconciliation) aur lists mein pehchaan ke liye keys use karta hai. Fiber rendering ko prathamikta wale chhote kaam ke tukdon mein badalta hai, isliye React ruk sakta, dobara shuru kar sakta ya fenk sakta hai. Render badlav nikalta hai aur pure hona chahiye, commit unhe DOM mein lagata hai, aur effects baad mein chalte hain. Hooks fiber se jude ek kram wale list mein rehte hain, isliye call ka kram kabhi nahi badalna chahiye.",
+   "tq": "function Counter(){ const [c,setC]=useState(0); const inc=()=>{ setC(c+1); setC(c+1); setC(x=>x+1) }; return <button onClick={inc}>{c}</button> } Ek click par kya dikhega?",
+   "ta": "2. Pehli do calls dono 'set to 1' queue karti hain kyunki us render mein c 0 hai. Teesri functional update hai jo latest queued value 1 padhkar 2 lautati hai. Teen setC(c+1) se 1 dikhta, teen functional updates se 3.",
+   "pit": [
+    "Aisi list mein index ko key banana jahan items reorder, insert ya delete hote hain, jisse state mil jati hai.",
+    "Render ke dauran side effects karna, effects ya handlers mein nahi.",
+    "Hooks ko shart ke andar call karna, jisse hook ka kram toot jata hai.",
+    "Sochna ki Strict Mode ka double render production mein bhi hota hai: yeh sirf development mein hota hai.",
+    "Component ke andar dusra component define karna, jo har render par remount hota hai."
+   ],
+   "ai": "Streaming chat mein har message ko stable id key dein taki woh kabhi remount na ho, stream state reducer mein rakhein, aur effect cleanup mein connection abort karke saaf karein.",
+   "take": "React internals ka matlab hai pehchaan, scheduling, consistency aur effect management ka saath kaam karna."
+  }
+ },
+ "F05": {
+  "en": {
+   "say": "Concurrent React can prepare, pause and drop renders, so urgent updates such as typing stay instant while non-urgent ones wait. useTransition and useDeferredValue mark work as low priority, Suspense coordinates loading, streaming SSR sends HTML in pieces, error boundaries contain failures, and useOptimistic shows expected results at once. It is about priority and perceived speed, not about parallel threads.",
+   "tq": "Does useDeferredValue debounce a search box or cancel network calls?",
+   "ta": "No. It only lets React render the old value first and the new one later at lower priority, so the input stays fast. There is no fixed delay and no request cancellation. If you fire a request per keystroke you still need debounce, AbortController or a query library to ignore stale responses.",
+   "pit": [
+    "Believing concurrent means multi-threaded: rendering still runs on one thread.",
+    "Putting a controlled input update inside startTransition, which makes typing lag.",
+    "Expecting Suspense to catch any promise: the data source must integrate with it.",
+    "Mixing up Suspense (waiting) and error boundaries (failures).",
+    "Letting an older response overwrite a newer one because nothing cancels or orders requests."
+   ],
+   "ai": "Chat: show the user's message instantly with useOptimistic, wrap history panels in Suspense, mark non-urgent list updates as transitions, and isolate a failing AI widget with its own error boundary.",
+   "take": "It controls render priority. It does not make a slow backend faster."
+  },
+  "hi": {
+   "say": "Concurrent React renders ko taiyar, roka aur chhoda ja sakta hai, isliye typing jaise urgent updates turant rehte hain aur non-urgent intezaar karte hain. useTransition aur useDeferredValue kaam ko kam prathamikta dete hain, Suspense loading sambhalta hai, streaming SSR HTML tukdon mein bhejta hai, error boundaries failure rokti hain, aur useOptimistic ummeed kiya nateeja turant dikhata hai. Yeh prathamikta aur mehsoos hone wali speed ke baare mein hai, parallel threads ke baare mein nahi.",
+   "tq": "Kya useDeferredValue search box ko debounce karta hai ya network calls cancel karta hai?",
+   "ta": "Nahi. Yeh sirf React ko pehle purani value aur baad mein kam prathamikta par nayi value render karne deta hai, isliye input tez rehta hai. Koi tay delay ya request cancel nahi hota. Har keystroke par request jati hai to debounce, AbortController ya query library se purane responses ignore karne padte hain.",
+   "pit": [
+    "Concurrent ka matlab multi-threaded samajhna: rendering ab bhi ek thread par chalti hai.",
+    "Controlled input ka update startTransition mein daalna, jisse typing atakti hai.",
+    "Suspense se kisi bhi promise ke pakde jane ki ummeed: data source ko uske saath integrate hona padta hai.",
+    "Suspense (intezaar) aur error boundary (failure) ko ek samajhna.",
+    "Purana response naye ko dhak de kyunki koi cancel ya kram nahi rakhta."
+   ],
+   "ai": "Chat: user ka message useOptimistic se turant dikhayein, history panels ko Suspense mein lapetein, non-urgent list updates ko transitions banayein, aur fail hone wale AI widget ko apni error boundary mein alag rakhein.",
+   "take": "Yeh render ki prathamikta niyantrit karta hai. Dheeme backend ko tez nahi banata."
+  }
+ },
+ "F06": {
+  "en": {
+   "say": "I pick hooks by state ownership. useState for simple local state, useReducer for many related transitions, useEffect only to synchronise with something outside React, and custom hooks to package reusable logic. useRef keeps mutable values without re-rendering, useMemo and useCallback are for measured needs, context is for rarely changing shared values, and useSyncExternalStore subscribes safely to outside stores. Compound components and render props give flexible APIs.",
+   "tq": "A callback inside useEffect reads a state value but the effect has [] as dependencies. What goes wrong?",
+   "ta": "The callback keeps the value from the first render forever (a stale closure), so the UI and the effect disagree. Fix it by adding the dependency, using a functional update, or keeping the latest value in a ref. The exhaustive-deps lint rule catches most of these.",
+   "pit": [
+    "Putting derived state in an effect instead of calculating it during render.",
+    "Wrapping everything in useMemo and useCallback without measuring.",
+    "Stale closures from missing dependencies.",
+    "One huge context that re-renders every consumer on any change.",
+    "Subscribing to external stores in useEffect instead of useSyncExternalStore."
+   ],
+   "ai": "A useAIChat hook owns a reducer for messages and stream status, an AbortController in a ref, and an effect that opens and cleans up the SSE connection. Components just render what it returns.",
+   "take": "I choose hooks for state ownership, synchronisation and maintainability, not for fashion."
+  },
+  "hi": {
+   "say": "Hooks state ke maalik ke hisaab se chunta hoon. Saada local state ke liye useState, kai jude badlav ke liye useReducer, React ke bahar ki cheez se sync karne ke liye hi useEffect, aur reusable logic ke liye custom hooks. useRef bina re-render ke badalne wali values rakhta hai, useMemo aur useCallback naapi hui zarurat ke liye, context kam badalne wali shared values ke liye, aur useSyncExternalStore bahar ke stores se surakshit subscribe karta hai. Compound components aur render props lachile APIs dete hain.",
+   "tq": "useEffect ke andar callback ek state value padhta hai par effect ki dependencies [] hain. Kya galat hoga?",
+   "ta": "Callback pehle render ki value hamesha ke liye pakde rehta hai (stale closure), isliye UI aur effect ek dusre se alag dikhte hain. Dependency jodein, functional update use karein ya latest value ref mein rakhein. exhaustive-deps lint rule zyadatar aise bug pakad leta hai.",
+   "pit": [
+    "Derived state ko effect mein rakhna, render ke dauran nikalne ki jagah.",
+    "Bina naape sab kuch useMemo aur useCallback mein lapetna.",
+    "Dependencies chhoot jane se stale closures.",
+    "Ek bada context jo har badlav par har consumer ko re-render karta hai.",
+    "Bahar ke stores ko useSyncExternalStore ke bajay useEffect mein subscribe karna."
+   ],
+   "ai": "useAIChat hook messages aur stream status ka reducer, ref mein AbortController, aur SSE connection kholne aur saaf karne wala effect rakhta hai. Components sirf wahi dikhate hain jo woh lautata hai.",
+   "take": "Hooks state ke swamitva, synchronisation aur maintainability ke liye chunta hoon, fashion ke liye nahi."
+  }
+ }
+}

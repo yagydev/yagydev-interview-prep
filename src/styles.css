@@ -900,3 +900,17 @@ section.oneline{max-width:none}
 .cviz .cmp.single{grid-template-columns:1fr}
 .cmp-when{margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--gr);background:var(--bg);border-radius:0 8px 8px 0;font-size:15.5px;line-height:1.65}
 @media(max-width:700px){.fv-chain{flex-direction:column;gap:22px}.fv-chain li:not(:last-child)::after{content:'↓';right:auto;left:22px;top:auto;bottom:-22px;transform:none}.fv-chain button{width:100%}}
+
+/* interview-ready answer */
+.mcs.best{border-left:4px solid var(--y)}
+.best h3{margin:0 0 6px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--cy)}
+.best h4{margin:12px 0 4px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--gr)}
+.best p{margin:0;line-height:1.7;font-size:16.5px}
+.bsay{background:var(--mc-selected,#2a2a14);border:1px solid var(--y);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px;margin-bottom:14px}
+.btq,.bpit,.bai{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.bq{font-family:ui-monospace,Menlo,monospace;font-size:14.5px!important;background:var(--bg);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere}
+.bpit ol{margin:0;padding-left:22px}
+.bpit li{margin:0 0 7px;line-height:1.6;font-size:16px}
+.btake{margin-top:14px!important;padding:10px 14px;border-left:3px solid var(--gr);background:var(--bg);border-radius:0 8px 8px 0}
+.btake b{color:var(--gr)}
