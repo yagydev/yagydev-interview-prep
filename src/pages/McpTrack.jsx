@@ -12,6 +12,7 @@ export function Progress({items,learned,save,compact=false}){
     <strong>MCP · {Math.round(done*100/items.length)}%</strong>
     <progress value={done} max={items.length} aria-label="MCP lessons completed"/>
     <small aria-live="polite">{done} / {items.length} completed · This browser</small>
+    {compact&&next&&<Link to={'/masterclass/'+next.id}>Next · {next.title.split(' — ')[0]} →</Link>}
     {!compact&&<>
       <p>{next?<Link to={'/masterclass/'+next.id}>Next learning module → {next.title}</Link>:'All 12 modules completed ✓'}</p>
       {missing.length>0&&<button onClick={()=>save([...learned,...missing.map(k=>k.id)])}>I’ve completed MCP.01–03 · Mark all three</button>}
