@@ -23,6 +23,10 @@ export const bookGroups = [
   { name: 'GenAI engineering and agents', ids: book.filter(c => +c.num >= 32).map(c => c.id) },
 ];
 
+const mcRaw = import.meta.glob('./data/masterclass/*.json', { eager: true, import: 'default' });
+export const masterclass = Object.assign({}, ...Object.values(mcRaw));
+export const mcTopics = Object.entries(masterclass).sort(([a], [b]) => a.localeCompare(b)).map(([n, t]) => ({ ...t, n, id: n.toLowerCase() + '-' + t.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') }));
+export const mcGroups = [...new Set(mcTopics.map(t => t.group))].map(name => ({ name, items: mcTopics.filter(t => t.group === name) }));
 const kitRaw = import.meta.glob('./data/kit/*.md', { query: '?raw', import: 'default', eager: true });
 const kitOrder = ['FDE interview (Microsoft style)', 'Case studies and role plays', 'Your project stories', 'Hands-on projects', 'Question bank', 'LLM and Transformer (topic-wise)', 'Core .NET, cloud and architecture (Q&A)', 'Study plans'];
 const gi = g => { const i = kitOrder.indexOf(g); return i < 0 ? kitOrder.length : i; };
@@ -44,6 +48,7 @@ export const index = [
   ...book.flatMap(c => sections(c.md).map(s => ({ kind: 'Book', title: (c.num ? c.num + ' · ' : '') + c.title + (s.head ? ' › ' + s.head : ''), href: '/book/' + c.id + (s.head ? '#' + slug(s.head) : ''), text: s.text }))),
   ...story.flatMap(c => sections(c.md).map(s => ({ kind: 'Story', title: (c.num ? 'Chapter ' + c.num + ' · ' : '') + c.title + (s.head ? ' › ' + s.head : ''), href: '/story/' + c.id + (s.head ? '#' + slug(s.head) : ''), text: s.text }))),
   ...kit.flatMap(c => sections(c.md).map(s => ({ kind: 'Kit', title: c.title + (s.head ? ' › ' + s.head : ''), href: '/kit/' + c.id + (s.head ? '#' + slug(s.head) : ''), text: s.text }))),
+  ...mcTopics.map(t => ({ kind: 'Masterclass', title: t.n + ' · ' + t.title, href: '/masterclass/' + t.id, text: [t.sum, t.hsum, ...['en', 'hi'].flatMap(l => [t[l].story, t[l].ai, t[l].ex, ...t[l].concepts.map(c => c.join(' ')), ...t[l].qa.map(q => q.join(' '))])].join(' ') })),
   ...patterns.map(p => ({ kind: 'Pattern', title: p.n + '. ' + p.name, href: '/patterns/' + p.n, text: [p.what, p.simple, p.story, p.prob, p.how, p.when, p.trade, p.ex].join(' ') })),
   ...glossary.map(([t, d]) => ({ kind: 'Term', title: t, href: '/glossary#' + termId(t), text: d })),
 ];

@@ -8,6 +8,7 @@ import Glossary from './pages/Glossary.jsx';
 import Search from './pages/Search.jsx';
 import Posters from './pages/Posters.jsx';
 import { KitIndex, KitPage } from './pages/Kit.jsx';
+import { MasterIndex, MasterPage } from './pages/Masterclass.jsx';
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -24,7 +25,7 @@ function TopBar() {
   const nav = useNavigate(); const loc = useLocation();
   const [q, setQ] = useState(new URLSearchParams(loc.search).get('q') || '');
   useEffect(() => { if (!loc.pathname.startsWith('/search')) setQ(''); }, [loc.pathname]);
-  const links = [['/book', 'Book'], ['/posters', 'Posters'], ['/kit', 'Interview kit'], ['/patterns', 'Patterns'], ['/trail', 'Story trail'], ['/story', 'KisaanMela story'], ['/glossary', 'Glossary']];
+  const links = [['/book', 'Book'], ['/posters', 'Posters'], ['/kit', 'Interview kit'], ['/masterclass', 'Masterclass'], ['/patterns', 'Patterns'], ['/trail', 'Story trail'], ['/story', 'KisaanMela story'], ['/glossary', 'Glossary']];
   return (
     <header className="top"><div className="in">
       <Link to="/" className="brand"><i />Interview Prep</Link>
@@ -48,6 +49,8 @@ export default function App() {
         <Route path="/posters" element={<Posters />} />
         <Route path="/kit" element={<KitIndex />} />
         <Route path="/kit/:id" element={<KitPage />} />
+        <Route path="/masterclass" element={<MasterIndex />} />
+        <Route path="/masterclass/:id" element={<MasterPage />} />
         <Route path="/story" element={<StoryIndex />} />
         <Route path="/story/:id" element={<StoryChapter />} />
         <Route path="/patterns" element={<PatternsHome />} />

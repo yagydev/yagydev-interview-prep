@@ -23,10 +23,10 @@ export function parseLlm(md) {
   return blocks.map(b => ({ ...b, md: b.md.join('\n').trim() }));
 }
 
-function Flow({ steps }) {
+export function Flow({ steps }) {
   return <ol className="flow">{steps.map((s, i) => { const [t, d] = s.split('::'); return <li key={i}><b>{t}</b>{d && <span>{d}</span>}</li>; })}</ol>;
 }
-function Compare({ d }) {
+export function Compare({ d }) {
   return <div className="cmp">
     <div className="a"><h5>{d.a}</h5><ul>{d.ai.map((x, i) => <li key={i}>{x}</li>)}</ul></div>
     <div className="vs">vs</div>
