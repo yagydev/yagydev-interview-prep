@@ -27,6 +27,8 @@ const mcRaw = import.meta.glob('./data/masterclass/*.json', { eager: true, impor
 export const masterclass = Object.assign({}, ...Object.values(mcRaw));
 const bestRaw = import.meta.glob('./data/masterclass-best/*.json', { eager: true, import: 'default' });
 export const mcBest = Object.assign({}, ...Object.values(bestRaw));
+const ibRaw = import.meta.glob('./data/interview-bank/*.json', { eager: true, import: 'default' });
+export const ibModules = Object.entries(ibRaw).sort(([a], [b]) => a.localeCompare(b)).flatMap(([, v]) => v).map((m, i) => ({ ...m, num: String(i + 1).padStart(2, '0') }));
 const flowRaw = import.meta.glob('./data/masterclass-flows/*.json', { eager: true, import: 'default' });
 export const mcFlows = Object.assign({}, ...Object.values(flowRaw));
 const deepRaw = import.meta.glob('./data/masterclass-deep/*.json', { eager: true, import: 'default' });
@@ -51,6 +53,7 @@ function sections(md) {
   return out;
 }
 export const index = [
+  ...ibModules.map(m => ({ kind: 'Masterclass', title: 'Interview bank ' + m.num + ' · ' + m.title, href: '/masterclass/interview/' + m.id, text: [m.blurb, ...m.sections.flatMap(x => x.rows.map(r => r[0] + ' ' + r[1]))].join(' ') })),
   ...book.flatMap(c => sections(c.md).map(s => ({ kind: 'Book', title: (c.num ? c.num + ' · ' : '') + c.title + (s.head ? ' › ' + s.head : ''), href: '/book/' + c.id + (s.head ? '#' + slug(s.head) : ''), text: s.text }))),
   ...story.flatMap(c => sections(c.md).map(s => ({ kind: 'Story', title: (c.num ? 'Chapter ' + c.num + ' · ' : '') + c.title + (s.head ? ' › ' + s.head : ''), href: '/story/' + c.id + (s.head ? '#' + slug(s.head) : ''), text: s.text }))),
   ...kit.flatMap(c => sections(c.md).map(s => ({ kind: 'Kit', title: c.title + (s.head ? ' › ' + s.head : ''), href: '/kit/' + c.id + (s.head ? '#' + slug(s.head) : ''), text: s.text }))),

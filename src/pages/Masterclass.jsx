@@ -86,6 +86,9 @@ export function ClassHome({learned,toggle,save,error}){
       <Link to={href(k)}><strong>{k.title} →</strong><span>{k.summary}</span></Link>
       <label className="mc-check"><input type="checkbox" aria-label={'Completed '+k.title} checked={learned.includes(k.id)} onChange={()=>toggle(k.id)}/>{learned.includes(k.id)?'Completed':'Mark as complete'}</label>
     </article>)}</section>)}
+    <section><h2>Interview question bank</h2>
+      <article className="track-card"><Link to="/masterclass/interview"><strong>GenAI and agentic AI architect: 11 modules of real interview questions with answers →</strong><span>Company-wise and topic-wise questions from Accenture, EY, Deloitte, TCS, Microsoft and more: RAG, agents, MCP, LLM inference, production failures. With capacity and KV-cache calculators.</span></Link></article>
+    </section>
     <section><h2>Frontend and AI architecture</h2>
       <article className="track-card"><Link to="/masterclass/frontend"><strong>24 topics, English and Hinglish →</strong><span>JavaScript internals to agentic AI frontends and system design cases. Every concept has an explanation, a worked example, the AI architect angle and code.</span></Link></article>
       {mcTopics.map(t=><article key={t.id} className="track-card"><Link to={'/masterclass/frontend/'+t.id}><strong>{t.n} · {t.title} →</strong><span>{t.sum}</span></Link>

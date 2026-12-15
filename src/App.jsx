@@ -10,6 +10,7 @@ import Search from './pages/Search.jsx';
 import Posters from './pages/Posters.jsx';
 import MyProject from './pages/MyProject.jsx';
 import { KitIndex, KitPage } from './pages/Kit.jsx';
+import { InterviewIndex, InterviewPage } from './pages/InterviewBank.jsx';
 import { FrontendIndex, FrontendPage } from './pages/FrontendMasterclass.jsx';
 import { SprintHome, SprintDay } from './pages/Sprint.jsx';
 import { LearningPathsPage } from './pages/LearningPaths.jsx';
@@ -60,6 +61,8 @@ export default function App() {
         <Route path="/book" element={<BookIndex />} />
         <Route path="/book/:id" element={<BookChapter />} />
         <Route path="/posters" element={<Posters />} />
+        <Route path="/masterclass/interview" element={<InterviewIndex />} />
+        <Route path="/masterclass/interview/:id" element={<InterviewPage />} />
         <Route path="/masterclass/frontend" element={<FrontendIndex />} />
         <Route path="/masterclass/frontend/:id" element={<FrontendPage />} />
         <Route path="/masterclass" element={<KitPage masterclass />} />

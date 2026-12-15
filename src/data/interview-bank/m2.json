@@ -1,0 +1,149 @@
+[
+{"id":"m04","title":"Embeddings, ANN, LoRA and fine-tuning","blurb":"Twenty-three questions on RAG building blocks, vector search internals, BERT, bi- and cross-encoders, parameter-efficient fine-tuning, decoding and latency.",
+"sections":[{"h":"Questions and answers","rows":[
+["RAG architecture","Ingestion, indexing, retrieval, augmentation and generation.",null,"1"],
+["Parsing strategies","Extract the document structure, text, tables, images and metadata.",null,"2"],
+["Chunking strategies","Recursive, semantic, structural and parent-child splitting.",null,"3"],
+["What does chunking change?","It sets retrieval precision, how complete the context is, and token consumption.",null,"4"],
+["What do vector databases do?","Store embeddings and their metadata so similar items can be retrieved.",null,"5"],
+["Retrieval configuration","Top-k, score thresholds, metadata filters, search type and reranking.",null,"6"],
+["ANN algorithms","HNSW, IVF and related approximate search methods trade exactness for speed.",null,"7"],
+["BERT: masked language modelling (MLM)","MLM hides some input tokens and trains the model to predict them.",null,"8"],
+["BERT: next sentence prediction (NSP)","In the original BERT objective, NSP learns whether one sentence follows another.",null,"9"],
+["Bi-encoder vs cross-encoder","A bi-encoder embeds query and document separately, so it is fast for retrieval. A cross-encoder scores the pair jointly, so it is more accurate but slower, which makes it a good reranker.",null,"10"],
+["How do you fine-tune embeddings?","Train on relevant query-document pairs together with informative negative examples.",null,"11"],
+["What is triplet loss?","It pulls an anchor towards a positive example and pushes it away from a negative one.",null,"12"],
+["What is LLM fine-tuning?","Updating model parameters to improve behaviour on a specialised task.",null,"13"],
+["PEFT and LoRA","Adapt a model by training only a small number of extra parameters.",null,"14"],
+["Instruction tuning","Train on instruction and response examples so the model follows instructions.",null,"15"],
+["What are adapters?","Small trainable modules inserted into a largely frozen model.",null,"16"],
+["Decoding strategies","Greedy decoding, temperature sampling, top-k and top-p.",null,"17"],
+["How do you evaluate RAG?","Retrieval relevance, answer correctness and faithfulness.",null,"18"],
+["How do you cut RAG latency?","Parallel retrieval, caching, efficient reranking and model routing.",null,"19"],
+["What is semantic caching?","Reuse a response for sufficiently similar queries, inside the right security and freshness boundaries.",null,"20"],
+["Pretrained vs fine-tuned models","General capability versus behaviour adapted to a task.",null,"21"],
+["Prompting techniques","Zero-shot, few-shot, structured instructions and contextual grounding.",null,"22"],
+["How do you improve GenAI classification?","Clearer label definitions, representative examples, structured outputs and evaluation on a labelled dataset.",null,"23"]
+]}]},
+{"id":"m05","title":"Enterprise RAG, authorisation and scalability","blurb":"What happens to a query inside an LLM, embedding privacy, document-level security, capacity planning, traffic spikes, skill ranking and failure handling.",
+"sections":[{"h":"Questions and answers","rows":[
+["Explain the complete journey of a user query through an LLM.","The text is turned into tokens and token representations. The prompt is processed in the **prefill** step, then the model generates tokens one at a time (**autoregressive decoding**). A KV cache stores the attention keys and values already computed, so they are not recalculated for each new token."],
+["Can embeddings be reversed into the original text?","Embeddings are lossy, so there is no reliable, unique inverse mapping to the exact sentence. **But** reconstruction and inference attacks exist. Do not treat embeddings as encrypted or anonymised data."],
+["How do you implement document-level authorisation?","Authenticate through the identity provider, then use user and group permissions, ACL metadata on every document, retrieval-time security filters and server-side checks.\n\nExample: an HR employee must not retrieve confidential investment-banking documents just because they are semantically relevant."],
+["Design RAG for 20,000 users, 5,000 concurrent users and 10,000 documents.","Size it from numbers, not guesses. With 5,000 active users sending a request every 30 seconds, one model call each, 2,000 input and 500 output tokens: about **166.7 requests per second**, **10,000 requests per minute**, **20 million input and 5 million output tokens per minute**. Use the capacity planner below. This is an illustrative steady state with no cache hits or retries, so real provisioning needs load testing."],
+["How do you handle sudden traffic spikes on Azure?","Azure Front Door, API Management, autoscaled application instances, Redis, asynchronous queues, model quota management, admission control and fallback deployments."],
+["How do you rank employees with specific skills?","Combine structured skill matching with semantic retrieval and verified project experience. An illustrative score: `Score = 0.4·S + 0.3·E + 0.2·R + 0.1·C` where S is skill match, E experience, R recency and C certification relevance. Validate the weights, avoid inappropriate personal attributes, and keep a human review."],
+["How does a vector database work internally?","Vectors are stored with ids and metadata. An index such as HNSW or IVF enables approximate nearest-neighbour search using cosine similarity, dot product or Euclidean distance."],
+["How do you handle vector database failure?","Replicated indexes, circuit breakers, an authorised keyword-search fallback, valid cached evidence, and index restoration from durable document storage."],
+["How do you handle LLM failure?","A provider-independent model gateway, bounded retries, health checks, circuit breakers and compatible fallback models. If no model is available, return a clear degraded response or offer asynchronous completion."]
+]}]},
+{"id":"m06","title":"AI/ML engineer loop: coding, ML, GenAI and system design","blurb":"Data-structure problems with complexity, ML fundamentals, GenAI at scale and ML system design questions.",
+"sections":[{"h":"Coding and data structures","rows":[
+["Valid palindrome","Two pointers moving inward. **O(n) time, O(1) space.**"],
+["Coin change","Bottom-up dynamic programming. **O(amount × coins).**\n\n```java\npublic int coinChange(int[] coins, int amount) {\n    int[] dp = new int[amount + 1];\n    Arrays.fill(dp, amount + 1);\n    dp[0] = 0;\n    for (int i = 1; i <= amount; i++) {\n        for (int coin : coins) {\n            if (coin <= i) {\n                dp[i] = Math.min(dp[i], dp[i - coin] + 1);\n            }\n        }\n    }\n    return dp[amount] > amount ? -1 : dp[amount];\n}\n```"],
+["Longest palindromic subsequence","Interval dynamic programming. **O(n²) time.**"],
+["Binary tree diameter","Postorder DFS, tracking the longest path through each node. **O(n) time, O(h) stack.**"],
+["Processing millions of records","Partitioning, streaming and distributed processing. Cost depends on the workload."]
+]},{"h":"ML fundamentals","rows":[
+["95% accuracy but poor production performance. Why?","Class imbalance, data drift, label leakage, poor calibration or unsuitable evaluation metrics."],
+["Imbalanced fraud dataset?","Class weighting, suitable resampling, PR-AUC, recall and cost-sensitive threshold selection."],
+["Bias vs variance?","Underfitting versus sensitivity to the training data."],
+["How do you compare two ML models?","A controlled offline evaluation, followed by shadow testing or a randomised A/B test."],
+["How do you select evaluation metrics?","Align them with business impact, the class distribution and the cost of each type of error."]
+]},{"h":"GenAI and LLM","rows":[
+["Q&A over millions of documents?","Distributed ingestion, sharded indexes, hybrid retrieval, reranking and independently scalable generation."],
+["How do you evaluate answer quality?","Correctness, relevance, faithfulness, citation accuracy and human evaluation."],
+["Relevant documents are retrieved but the model hallucinates. Why?","Inspect how the context is built, truncation, contradictory evidence, prompt instructions and generation behaviour."],
+["RAG vs fine-tuning vs prompting?","Knowledge augmentation versus model adaptation versus runtime guidance."],
+["How do you reduce LLM latency?","Smaller models, caching, shorter context, streaming and optimised inference."]
+]},{"h":"ML system design","rows":[
+["Design a production RAG system.","Independent ingestion and query pipelines, with security, evaluation and observability."],
+["How do you do model failover?","Health-aware model routing, bounded retries and compatible secondary models."],
+["How do you monitor deployed model quality?","Drift detection, labelled feedback, periodic evaluation and business metrics."],
+["How do you balance quality, latency and cost?","Benchmark model tiers and route queries by complexity and SLO."],
+["How do you build an evaluation pipeline?","Versioned datasets, automated evaluators, human calibration and CI/CD release gates."]
+]}]},
+{"id":"m07","title":"RAG complete question bank (69 positions)","blurb":"The full RAG ladder from fundamentals to agentic RAG. The source numbers 69 positions; positions 27 and 40 were unreadable in the original, so they are listed as unavailable and no question has been invented for them.",
+"sections":[{"h":"1. Fundamentals","rows":[
+["What is RAG?","Retrieval of external knowledge followed by grounded LLM generation.",null,"1"],
+["What are the limitations of pure LLMs?","Stale knowledge, hallucinations, limited private knowledge and weak source traceability.",null,"2"],
+["RAG vs fine-tuning?","Runtime context versus parameter adaptation.",null,"3"],
+["When do you prefer RAG?","For knowledge that changes often, is private, or needs citations.",null,"4"],
+["What problems does RAG solve?","Enterprise search, policy assistants, support and document Q&A.",null,"5"],
+["Which data sources can it use?","PDFs, websites, databases, APIs, images, tables and enterprise repositories.",null,"6"]
+]},{"h":"2. Architecture","rows":[
+["Two main components?","The indexing pipeline and the retrieval-and-generation pipeline.",null,"7"],
+["How does indexing work?","Parse, split, embed and store documents with searchable metadata.",null,"8"],
+["Complete RAG workflow?","Ingest → index → retrieve → rerank → augment → generate.",null,"9"],
+["Role of retrieval?","Find relevant, authorised evidence.",null,"10"],
+["Why integrate retrieval and generation?","Better knowledge coverage, grounding and traceability.",null,"11"]
+]},{"h":"3. Document ingestion","rows":[
+["Purpose of DocumentLoaders?","Convert external sources into standard document objects.",null,"12"],
+["What is WebBaseLoader?","It fetches and parses web pages into documents.",null,"13"],
+["WebBaseLoader vs RecursiveCharacterTextSplitter?","One loads content, the other divides it into chunks.",null,"14"],
+["How do you customise HTML parsing?","Configure parsing options, selectors and BeautifulSoup arguments.",null,"15"],
+["What is BeautifulSoup?","A library that parses HTML and extracts the relevant elements.",null,"16"],
+["What is SoupStrainer?","It limits parsing to selected HTML elements, where supported.",null,"17"],
+["Why customise parsing?","To drop navigation, adverts and irrelevant page content.",null,"18"]
+]},{"h":"4. Chunking","rows":[
+["Why split documents?","Precise retrieval and manageable context.",null,"19"],
+["Why split before embedding?","To respect model input limits and avoid mixing unrelated topics.",null,"20"],
+["What is overlap?","Shared content between neighbouring chunks that keeps boundary context.",null,"21"],
+["What does chunk size change?","Precision, completeness and context consumption.",null,"22"],
+["Large vs small chunks?","Larger chunks keep context, smaller chunks are more specific.",null,"23"],
+["Can poor chunking cause hallucination?","Yes. Missing or fragmented evidence can lead to unsupported generation.",null,"24"],
+["Why recursive splitting?","It tries natural text boundaries first, then falls back to smaller separators.",null,"25"],
+["What does add_start_index=True do?","It records each chunk's starting character offset in the source text.",null,"26"],
+["Position 27","Not available: this question was not visible in the source.",null,"27"]
+]},{"h":"5. Embeddings and vector stores","rows":[
+["Purpose of embeddings?","Represent meaning numerically so similar items can be retrieved.",null,"28"],
+["How do you select an embedding model?","Domain relevance, dimensions, language coverage, quality and cost.",null,"29"],
+["What if indexing and query use different models?","Their embedding spaces are incompatible, which gives invalid or inaccurate retrieval. Use compatible models.",null,"30"],
+["What does a vector store contain?","An embedding model, vectors, an index, metadata, ids and a query interface.",null,"31"],
+["What is cosine similarity?","The similarity of two vectors by the angle between them: `cos θ = (A · B) / (‖A‖ ‖B‖)`.",null,"32"]
+]},{"h":"6. Retrieval techniques","rows":[
+["What is a LangChain Retriever?","A standard interface for retrieving relevant documents.",null,"33"],
+["What is VectorStoreRetriever?","It wraps vector-store search behind the retriever interface.",null,"34"],
+["What is k?","The number of results requested.",null,"35"],
+["Similarity search vs MMR?","Similarity maximises relevance. MMR balances relevance with diversity.",null,"36"],
+["What is hybrid search?","It combines lexical and semantic retrieval.",null,"37"],
+["What are metadata filters?","They restrict results by permission, document type, date or other attributes.",null,"38"],
+["What is reranking?","Re-scoring the retrieved candidates for a more accurate order.",null,"39"],
+["Position 40","Not available: this question was not visible in the source.",null,"40"]
+]},{"h":"7. Vector store operations","rows":[
+["What are the challenges with Chroma?","Persistence, duplicate ids, embedding mismatch, metadata constraints and deployment scalability.",null,"41"],
+["How do you inspect a vector store?","Read ids, documents, metadata, embeddings and collection counts through the supported APIs.",null,"42"],
+["How do you embed and store documents?","Load, split, assign stable ids, embed, upsert and verify.",null,"43"]
+]},{"h":"8. Prompting","rows":[
+["How do you inject retrieved context?","Include clearly delimited evidence with source identifiers in the model request.",null,"44"],
+["What is context stuffing?","Too much context raises cost and can distract the model from the relevant evidence.",null,"45"],
+["How do prompts help prevent hallucination?","Require evidence-based answers, citations and abstention when evidence is insufficient.",null,"46"],
+["What about contradictory documents?","Apply authority, version and effective-date rules, and show any unresolved conflict.",null,"47"],
+["How do you limit answers to the context?","Grounding instructions plus claim validation and evidence-based abstention.",null,"48"]
+]},{"h":"9. Evaluation","rows":[
+["How do you evaluate RAG quality?","Use separate retrieval and generation metrics.",null,"49"],
+["Which retrieval metrics?","Recall@K, Precision@K, MRR and nDCG.",null,"50"],
+["How do you detect hallucinations?","Compare generated claims with the retrieved evidence and reference answers.",null,"51"],
+["Why configure LangSmith?","It provides tracing, debugging and evaluation for complex applications.",null,"52"],
+["How does LangSmith help?","You can inspect each retrieval, prompt, model and tool step.",null,"53"],
+["Common failure modes?","Bad parsing, stale indexes, weak retrieval, missing evidence and unsupported answers.",null,"54"]
+]},{"h":"10. Performance and scalability","rows":[
+["How do you reduce latency?","Caching, parallel retrieval, efficient models, dynamic top-k and streaming.",null,"55"],
+["How do you optimise embedding cost?","Deduplication, batching, incremental indexing and content-hash caching.",null,"56"],
+["Caching strategies?","Query embedding, retrieval, semantic response and provider prompt caching.",null,"57"],
+["Large-scale document updates?","Change events, incremental re-indexing, versioned records and cache invalidation.",null,"58"],
+["Production RAG design?","Independent scaling, security, evaluation, monitoring, failover and cost controls.",null,"59"]
+]},{"h":"11. Security","rows":[
+["RAG with private data?","It retrieves authorised private knowledge at runtime without necessarily retraining the model.",null,"60"],
+["Security risks?","Prompt injection, unauthorised retrieval, poisoning, PII exposure and cache leakage.",null,"61"],
+["How do you prevent leakage?","ACL filtering, tenant isolation, encryption, redaction and output validation.",null,"62"],
+["Enterprise access controls?","Identity-based authorisation and document-level security trimming.",null,"63"],
+["How do you ensure compliance?","Data residency, retention, access auditing, encryption and the applicable regulatory controls.",null,"64"]
+]},{"h":"12. Advanced RAG","rows":[
+["What is agentic RAG?","The agent controls retrieval, query reformulation and evidence gathering.",null,"65"],
+["RAG with tools and agents?","Expose retrieval as a controlled tool next to other business capabilities.",null,"66"],
+["What is self-reflection?","Evaluating an answer or the retrieved evidence, then making bounded corrections.",null,"67"],
+["What is multi-step retrieval?","Break a complex question into parts and retrieve evidence for each.",null,"68"],
+["How do feedback loops help?","Validated feedback improves retrieval, prompts, datasets and model selection.",null,"69"]
+]}]}
+]

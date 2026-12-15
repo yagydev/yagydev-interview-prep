@@ -1,0 +1,83 @@
+[
+{"id":"m08","title":"Advanced production AI: 33 architect-level questions","blurb":"GPU batching, KV cache, autoscaling, distillation, latency diagnosis, stale documents, large tables, agents, MCP, voice, guardrails, responsible AI, evaluation, rate limiting, Kafka, healthcare and delivery management. Includes the 'agent called a tool 300 times' failure scenario.",
+"sections":[{"h":"Questions 1 to 33","rows":[
+["How do you batch LLM requests on a GPU?","Continuous batching with token-aware scheduling and admission control.",null,"1"],
+["How do the KV cache and concurrency relate?","Each active sequence consumes cache memory, so available GPU memory limits how many sequences can run at once.",null,"2"],
+["How do you autoscale LLMs on Kubernetes?","Scale on queue depth, waiting requests, token throughput, GPU memory and latency rather than CPU alone.",null,"3"],
+["Distillation vs quantisation?","Distillation trains a smaller student model. Quantisation lowers numerical precision.",null,"4"],
+["How do you diagnose high latency?","Separate queue time, retrieval, prefill, time to first token, decode and network delay.",null,"5"],
+["How do you prevent stale documents?","Stable ids, active-version filters, validated version switching and cache invalidation.",null,"6"],
+["How do you ingest large tables?","Preserve headers, row structure, units and table relationships. Use structured queries for exact calculations.",null,"7"],
+["Prompting vs RAG vs fine-tuning?","Choose by need: instructions, knowledge or behaviour.",null,"8"],
+["Design a claims agent with a token budget.","Deterministic eligibility rules, bounded evidence retrieval, token caps and human approval.",null,"9"],
+["Design a customer support agent.","Tools, conversation state, knowledge retrieval, permissions and human handoff.",null,"10"],
+["Build a LangGraph summariser.","Map-summarise each chunk, aggregate the results and verify source coverage.",null,"11"],
+["Multi-agent orchestration?","A planner, specialised executors, shared durable state and controlled recovery.",null,"12"],
+["Enterprise MCP integration?","MCP clients and servers, scoped authorisation, typed tools and policy enforcement.",null,"13"],
+["Voice agent architecture?","Streaming speech recognition, fast inference, speech synthesis, interruption handling and human handoff.",null,"14"],
+["Design an AI recruiter.","Job-related criteria, validated screening, bias checks and human oversight.",null,"15"],
+["Guardrails?","Input, runtime and output controls.",null,"16"],
+["Responsible AI?","Fairness evaluation, traceability, auditability and human oversight.",null,"17"],
+["How do you know the AI works?","Golden datasets, task success metrics, online monitoring and user feedback.",null,"18"],
+["When does LLM-as-a-judge fail?","Position bias, verbosity bias, inconsistency and wrong factual judgements. Calibrate against human labels.",null,"19"],
+["Hallucination and repetition?","Evidence validation, decoding controls, bounded generation and abstention.",null,"20"],
+["Micro vs macro F1?","Micro aggregates the classification counts. Macro averages the per-class F1 scores equally.",null,"21"],
+["How do you catch model and prompt regressions?","Versioned evaluations, CI gates, canary releases and rollback.",null,"22"],
+["Agent observability?","Correlation ids, tool traces, state transitions, latency, errors and cost.",null,"23"],
+["Per-user and global rate limiter?","Distributed token buckets with atomic updates and tenant-level quotas.",null,"24"],
+["Async retries?","Exponential backoff, jitter, deadlines and classification of retryable errors.",null,"25"],
+["Folder-based RAG pipeline?","Load, parse, split, embed, index, retrieve and generate.",null,"26"],
+["How do you bring Kafka into an AI pipeline?","Partition by entity, idempotent consumers, lag monitoring, retries, a dead-letter queue and replay.",null,"27"],
+["RAG over 50 million patient records?","Private networking, authorised retrieval, encryption, sharding, audit and HIPAA-aligned controls.",null,"28"],
+["Cut search from 1.5 s to 100 ms?","Cache frequent queries, optimise indexes, parallelise retrieval and keep generation off the critical path where possible.",null,"29"],
+["Audio to an incident report?","Transcription, timestamped evidence, structured extraction, verification and human approval.",null,"30"],
+["Unify fraud systems in 90 days?","Inventory the data, standardise event contracts, set baseline metrics, integrate incrementally and validate.",null,"31"],
+["Describe a system you owned.","Explain real ownership, architecture, trade-offs, failures and measured improvements.",null,"32"],
+["Your deployment is delayed by three weeks.","Communicate the impact, root cause, revised milestones, recovery options and accountable owners.",null,"33"]
+]},{"h":"Failure scenario: the agent called a tool 300 times","rows":[
+["What happened and how do you fix it?","The agent got an **empty response from a failed API** and read it as a reason to keep searching.\n\nA production-grade fix:\n\n- Return explicit structured errors that separate *failure* from *an empty successful result*.\n- Enforce a maximum tool-call count and detect repeated calls.\n- Use exponential backoff with jitter and a global deadline.\n- Add a circuit breaker and an alternative data source.\n- Set token and spending limits.\n- End gracefully and tell the user clearly what happened.\n\n```json\n{\n  \"status\": \"FAILED\",\n  \"errorCode\": \"UPSTREAM_UNAVAILABLE\",\n  \"retryable\": false\n}\n```\n\n**The orchestration engine, not the model alone, must enforce these limits.**"]
+]}]},
+{"id":"m09","title":"Multi-document reasoning for a senior AI architect","blurb":"Reliable reasoning across 20 to 30 documents: decomposition, evidence tables and verification checkpoints.",
+"sections":[{"h":"Questions and answers","rows":[
+["How would you design reliable multi-document reasoning across 20 to 30 documents?","This is multi-hop retrieval, evidence aggregation and error propagation. Do **not** send all 30 documents to the LLM at once. Instead: decompose the question, retrieve evidence for each part independently, build a structured evidence table, and synthesise only verified claims."],
+["How do you prevent cumulative errors?","Every intermediate claim keeps its source document, version and supporting evidence.\n\n| Claim | Evidence | Status |\n|---|---|---|\n| Settlement period is T+1 | Policy A, section 4 | Verified |\n| Exception applies to market B | Policy B, section 7 | Verified |\n| All transactions qualify | No supporting evidence | Rejected |\n\nAdd verification checkpoints after each reasoning stage, and never treat an earlier model-written summary as authoritative evidence."]
+]}]},
+{"id":"m10","title":"Multimodal RAG, forecasting and optimisation","blurb":"Memory evaluation, multimodal ingestion at 10,000 documents, data drift, intermittent demand forecasting, storage compression and P95 latency.",
+"sections":[{"h":"Questions and answers","rows":[
+["How do you evaluate LLM memory?","Measure memory recall, relevance, consistency, handling of stale memory and privacy isolation."],
+["Which retrieval and generation metrics?","Recall@K, Precision@K, MRR, faithfulness and correctness."],
+["RAG over 10,000 multimodal documents?","Layout-aware ingestion, OCR where needed, table extraction, image representations, metadata and multimodal retrieval."],
+["How do you explain your personal projects?","Describe the real architecture, your responsibilities, trade-offs and measurable outcomes."],
+["Python coding question?","The source does not give the actual problem. Prepare collections, Pandas, generators and asynchronous programming."],
+["How do you detect data drift?","Compare production and reference distributions using PSI, KS tests, distribution metrics and data-quality monitoring."],
+["Forecast intermittent demand for umbrellas.","Include rainfall, seasonality, location, promotions and inventory. Benchmark Croston, SBA and TSB against feature-based forecasting models."],
+["How do you compress stored documents?","Deduplicate, compress raw files losslessly, optimise vector storage, and validate retrieval quality before discarding any information."],
+["How do you improve P95 RAG latency?","Caching, model routing, dynamic top-k, component-level profiling and independent scaling."]
+]}]},
+{"id":"m11","title":"LLM inference, GPU optimisation and production architecture","blurb":"Two technical rounds: serving microservices, batching, KV cache, autoscaling, evaluation, deployment frameworks and generation parameters, plus a KV-cache deep dive with a calculator.",
+"sections":[{"h":"Round 1: technical","rows":[
+["Design an LLM inference microservice.","Separate model serving from business applications behind a secured, scalable inference API.",null,"1"],
+["How do you optimise inference?","Continuous batching, KV caching, quantisation, token limits and GPU-aware scheduling.",null,"2"],
+["How does the KV cache work?","It stores the attention keys and values from earlier tokens so they are not recomputed at every decoding step.",null,"3"],
+["Which parameters matter when serving?","Maximum concurrent sequences, batched tokens, context length, GPU memory utilisation and output limits.",null,"4"],
+["How do you autoscale with HPA?","On queue depth, waiting requests, token throughput and latency metrics.",null,"5"],
+["How do you use LLM-as-a-judge?","Evaluate representative outputs with structured rubrics, calibrated against human judgements.",null,"6"],
+["Distillation and quantisation?","A smaller student model versus reduced numerical precision. Both need a quality evaluation.",null,"7"],
+["Why does an LLM repeat itself?","Repetitive context, decoding behaviour or model limits. Apply repetition controls and generation limits.",null,"8"],
+["How do you handle hallucinations?","Grounded retrieval, citations, verification, abstention and human review.",null,"9"],
+["Document versioning?","Stable ids, version metadata, active-version filtering and cache invalidation.",null,"10"],
+["Large tables that span pages?","Rebuild the logical table, keep the headers and use structured data for exact aggregations.",null,"11"],
+["Table parsing and ingestion?","Extract rows, columns, merged cells, units and source coordinates.",null,"12"],
+["Imbalanced datasets?","Class weights, resampling, suitable metrics and threshold optimisation.",null,"13"],
+["Micro vs macro F1?","Global count aggregation versus equal averaging across classes.",null,"14"]
+]},{"h":"Round 2: technical and project","rows":[
+["Explain your project architecture.","Requirements, components, data flow, security, scaling, reliability and trade-offs.",null,"15"],
+["Which latency metrics?","TTFT (time to first token), time per output token, end-to-end latency, and P50, P95 and P99.",null,"16"],
+["Which LLM deployment frameworks?","Compare managed inference, vLLM, Triton and others against the workload.",null,"17"],
+["LangGraph summariser agent?","Define the state, summarisation nodes, aggregation, conditional routing and verification.",null,"18"],
+["Role and responsibilities?","Explain real technical ownership, architecture governance, mentoring and delivery.",null,"19"],
+["Which generation parameters?","Temperature, top-k, top-p, maximum output tokens, stop sequences and supported repetition controls.",null,"20"]
+]},{"h":"Deep dive: KV cache","rows":[
+["What does the KV cache save, and how much memory does it need?","Without the cache, every new token would recompute attention keys and values for the whole prompt. With it, only the new token is computed and the earlier keys and values are read from memory.\n\nApproximate memory for a conventional Transformer:\n\n`M = 2 × L × H_kv × D_h × S × B`\n\nwhere **L** is layers, **H_kv** the number of KV heads, **D_h** the head dimension, **S** the sequence length and **B** bytes per element. Use the calculator below. It excludes model weights, activations, allocator overhead and cache-sharing optimisations."]
+]}]}
+]
