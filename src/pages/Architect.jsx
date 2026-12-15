@@ -102,7 +102,7 @@ function Lesson({n,done,save}){
     {error&&<p>Language preference could not be saved.</p>}
     <p className="arc-caption">{hi?'Flow, kahaani, explanations, practice answers, exercises aur checklist Hinglish mein hain. Original notes aur technical labels English mein hain.':'Switch the flow, story, explanations, practice answers, exercises and checklist to Hinglish. The reference material and technical labels stay in English.'}</p>
     <div className="ai-links"><Link to="#flow">Diagram</Link><Link to="#map">{hi?'Poora system':'System map'}</Link><a href="#story">{hi?'Kahaani':'Story'}</a><a href="#explain">Study notes</a><a href="#exercise">Exercise</a><a href="#deeper">Go deeper</a><Link to="/ai-architect/14#exercise">40 questions</Link></div>
-    {n===6&&<p><Link to="/kit/mcp-02-lifecycle">MCP Masterclass · 02 — Lifecycle and Capability Negotiation →</Link></p>}
+    {n===6&&<p><Link to="/masterclass">MCP Masterclass</Link> · <Link to="/masterclass/mcp-01-foundations">01 Foundations</Link> · <Link to="/masterclass/mcp-02-lifecycle">02 Lifecycle and Capability Negotiation</Link></p>}
       <ArchitectFlow n={n} hi={hi}/>
     <div id="story"><ArchitectStory n={n} hi={hi} raw={raw}/></div>
     <div id="explain"><p className="ai-focus">{hi?decisionsHi[n-1][2]:item[2]}</p>

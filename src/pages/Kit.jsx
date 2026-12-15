@@ -1,3 +1,4 @@
+import {ClassHome,ClassPanel,Foundations,lessons} from './Masterclass.jsx';
 import McpLifecycle from './McpLifecycle.jsx';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useNavigate, useParams } from 'react-router-dom';
@@ -112,8 +113,9 @@ export function KitIndex() {
   );
 }
 
-export function KitPage() {
+export function KitPage({masterclass=false}) {
   const { id } = useParams(); const [learned, toggle] = useLearnedKit();
+  if (masterclass && !id) return <ClassHome learned={learned}/>;
   if (id === PIC.id) return (
     <div className="wrap two"><KitSide /><main>
       <div className="crumb"><Link to="/kit">Interview kit</Link> › Visual revision</div>
@@ -123,25 +125,29 @@ export function KitPage() {
   );
   const i = kit.findIndex(k => k.id === id); const k = kit[i];
   if (!k) return <div className="wrap"><h1 className="page">Page not found</h1><Link to="/kit">Interview kit</Link></div>;
-  const prev = kit[i - 1], next = kit[i + 1];
+  const pos=lessons.findIndex(x=>x.id===id);
+  const inClass=pos>=0;
+  const prev=inClass?lessons[pos-1]:kit[i-1],next=inClass?lessons[pos+1]:kit[i+1];
+  const base=inClass?'/masterclass/':'/kit/';
   const n = qCount(k); const mins = Math.max(1, Math.round(k.md.split(/\s+/).length / 200)); const isL = learned.includes(k.id);
   const deep = KIT_REFS[k.id]?.deep;
   return (
-    <div className="wrap two"><KitSide /><main>
-      <div className="crumb"><Link to="/kit">Interview kit</Link> › {k.group}</div>
+    <div className={inClass?'mc-layout':'wrap two'}>{inClass?<ClassPanel id={id} learned={learned}/>:<KitSide />}<main key={id}>
+      <div className="crumb">{inClass?<Link to="/masterclass">Masterclass</Link>:<Link to="/kit">Interview kit</Link>} › {k.group}</div>
       <h1 className="page">{k.title}</h1>
       <div className="meta">{n >= 8 ? n + ' questions · ' : ''}{mins} min read
         <button type="button" className={'learn' + (isL ? ' on' : '')} aria-pressed={isL} onClick={() => toggle(k.id)}>{isL ? '✓ Done' : 'Mark as done'}</button></div>
       {k.summary && <p className="oneline" style={{ marginTop: 12 }}>{k.summary}</p>}
+      {k.id==='mcp-01-foundations'&&<Foundations/>}
       {k.id==='mcp-02-lifecycle'&&<McpLifecycle/>}
-      {['10-project-bugflow-mcp','13-qb-agents-and-mcp'].includes(k.id)&&<p><Link to="/kit/mcp-02-lifecycle">MCP Masterclass · 02 — Lifecycle and Capability Negotiation →</Link></p>}
+      {['10-project-bugflow-mcp','13-qb-agents-and-mcp'].includes(k.id)&&<p><Link to="/masterclass">MCP Masterclass</Link> · <Link to="/masterclass/mcp-01-foundations">01 Foundations</Link> · <Link to="/masterclass/mcp-02-lifecycle">02 Lifecycle and Capability Negotiation</Link></p>}
       <PathwayHint href={'/kit/' + k.id} />
       {['52-ai-architect-complete-preparation','54-ai-architect-study-guide'].includes(k.id) && <p><Link to="/ai-architect">Open the interactive AI Architect course →</Link></p>}
       <div className="kit-top">{deep && <ChapterDeepButton id={deep} />}<Refs id={k.id} /></div>
       {k.id === '17-llm-transformer-140-answers' ? <Llm140 k={k} /> : <KitBody k={k} />}
       <nav className="pager">
-        {prev ? <Link to={'/kit/' + prev.id}><small>Previous</small>{prev.title}</Link> : <span />}
-        {next ? <Link to={'/kit/' + next.id}><small>Next</small>{next.title}</Link> : <span />}
+        {prev ? <Link to={base + prev.id}><small>Previous</small>{prev.title}</Link> : <span />}
+        {next ? <Link to={base + next.id}><small>Next</small>{next.title}</Link> : <span />}
       </nav>
     </main></div>
   );

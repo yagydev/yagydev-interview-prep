@@ -23,6 +23,7 @@ export default function Home() {
         </div>
         <h2 className="sec">Pick your path</h2>
         <div className="cards">
+          <Link to="/masterclass"><b>Masterclass</b><span>Open MCP Foundations, Lifecycle and Capability Negotiation, or System Design — Distributed Transactions.</span></Link>
           <Link to="/book"><b>The Complete Poster Book</b><span>Every topic in depth: concepts, real examples, the architect's view, traps and interview answers.</span></Link>
           <Link to="/kit"><b>Interview kit</b><span>The FDE loop, banking and retail role plays, your project stories, hands-on builds, the LLM and Transformer question banks, and a question bank from real interview reports.</span></Link>
           <Link to="/posters"><b>The posters</b><span>All 42 one-page cheat sheet posters, from AWS vs Azure to agent frameworks in production.</span></Link>

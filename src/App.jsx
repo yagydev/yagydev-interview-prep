@@ -30,7 +30,7 @@ function TopBar() {
   const nav = useNavigate(); const loc = useLocation();
   const [q, setQ] = useState(new URLSearchParams(loc.search).get('q') || '');
   useEffect(() => { if (!loc.pathname.startsWith('/search')) setQ(''); }, [loc.pathname]);
-  const links = [['/ai-architect', 'AI Architect'], ['/paths', 'Learning paths'], ['/sprint', '15-day plan'], ['/project', 'My project'], ['/book', 'Book'], ['/posters', 'Posters'], ['/kit', 'Interview kit'], ['/patterns', 'Patterns'], ['/trail', 'Story trail'], ['/story', 'KisaanMela story'], ['/glossary', 'Glossary']];
+  const links = [['/masterclass', 'Masterclass'], ['/ai-architect', 'AI Architect'], ['/paths', 'Learning paths'], ['/sprint', '15-day plan'], ['/project', 'My project'], ['/book', 'Book'], ['/posters', 'Posters'], ['/kit', 'Interview kit'], ['/patterns', 'Patterns'], ['/trail', 'Story trail'], ['/story', 'KisaanMela story'], ['/glossary', 'Glossary']];
   return (
     <header className="top"><div className="in">
       <Link to="/" className="brand"><i />Interview Prep</Link>
@@ -59,6 +59,8 @@ export default function App() {
         <Route path="/book" element={<BookIndex />} />
         <Route path="/book/:id" element={<BookChapter />} />
         <Route path="/posters" element={<Posters />} />
+        <Route path="/masterclass" element={<KitPage masterclass />} />
+        <Route path="/masterclass/:id" element={<KitPage masterclass />} />
         <Route path="/kit" element={<KitIndex />} />
         <Route path="/kit/:id" element={<KitPage />} />
         <Route path="/story" element={<StoryIndex />} />
