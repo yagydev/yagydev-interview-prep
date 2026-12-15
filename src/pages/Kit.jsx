@@ -108,18 +108,26 @@ function MobilePick({ value }) {
 }
 
 export function KitIndex() {
-  const [learned] = useLearnedKit();
+  const [learned] = useLearnedKit(); const [q, setQ] = useState('');
+  const needle = q.trim().toLowerCase();
+  const all = kitGroups.reduce((n, g) => n + g.items.length, 0); const alld = kitGroups.reduce((n, g) => n + g.items.filter(k => learned.includes(k.id)).length, 0);
+  const groups = kitGroups.map(g => ({ ...g, its: g.items.filter(k => !needle || (k.title + ' ' + (k.summary || '')).toLowerCase().includes(needle)) })).filter(g => g.its.length);
   return (
     <div className="wrap two"><KitSide /><main>
       <h1 className="page">Interview kit</h1>
       <p className="lead">Interview-day material beside the book: the FDE loop and answer frameworks, banking and retail case studies and role plays, your project stories, hands-on builds you can demo, question banks, 20 core .NET, cloud and architecture Q&A sets, and a study plan. Q&A pages have a Read and a Practice mode, a filter, and progress you can tick off.</p>
-      <LearningPathsLink>Choose a canonical topic page, then follow its practice links.</LearningPathsLink>
-      <Link to={'/kit/' + PIC.id} className="pic-banner"><b>🖼 {PIC.title}</b><span>{PIC.summary}</span><em>Open the visual revision sheet ⟩</em></Link>
-      {kitGroups.map(g => { const done = g.items.filter(k => learned.includes(k.id)).length; return <section key={g.name}>
+      <div className="idx-bar">
+        <input className="idx-filter" type="search" placeholder="Filter the kit by topic" aria-label="Filter the kit by topic" value={q} onChange={e => setQ(e.target.value)} />
+        <div className="idx-prog" role="status"><span>{alld} of {all} pages marked as done</span><i style={{ width: (all ? Math.round(100 * alld / all) : 0) + '%' }} /></div>
+      </div>
+      {!needle && <><LearningPathsLink>Choose a canonical topic page, then follow its practice links.</LearningPathsLink>
+      <Link to={'/kit/' + PIC.id} className="pic-banner"><b>🖼 {PIC.title}</b><span>{PIC.summary}</span><em>Open the visual revision sheet ⟩</em></Link></>}
+      {groups.map(g => { const done = g.items.filter(k => learned.includes(k.id)).length; return <section key={g.name}>
         <h2 className="sec">{g.name} <small className="kq-c">{done}/{g.items.length} done</small></h2>
-        <div className="cards kcards">{g.items.map(k => { const n = qCount(k); return <Link key={k.id} to={'/kit/' + k.id} className={learned.includes(k.id) ? 'done' : ''}>
+        <div className="cards kcards">{g.its.map(k => { const n = qCount(k); return <Link key={k.id} to={'/kit/' + k.id} className={learned.includes(k.id) ? 'done' : ''}>
           <b>{k.title}</b><span>{k.summary}</span>
           <em>{n >= 8 ? n + ' questions' : 'Guide'}{KIT_REFS[k.id]?.deep ? ' · deep dive' : ''}{learned.includes(k.id) ? ' · ✓ done' : ''}</em></Link>; })}</div></section>; })}
+      {needle && !groups.length && <p className="lead">No kit page matches "{q}".</p>}
     </main></div>
   );
 }

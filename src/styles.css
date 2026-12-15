@@ -917,3 +917,9 @@ section.oneline{max-width:none}
 .bpit li{margin:0 0 7px;line-height:1.6;font-size:16px}
 .btake{margin-top:14px!important;padding:10px 14px;border-left:3px solid var(--gr);background:var(--bg);border-radius:0 8px 8px 0}
 .btake b{color:var(--gr)}
+
+.idx-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:6px 0 20px}
+.idx-filter{flex:1 1 260px;max-width:460px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);min-height:44px}
+.idx-prog{flex:1 1 220px;max-width:360px;font-size:14px;color:var(--mute)}
+.idx-prog i{display:block;height:6px;border-radius:999px;background:var(--y);margin-top:6px;min-width:4px;transition:width .3s}
+.cards a.done{border-color:var(--y)}

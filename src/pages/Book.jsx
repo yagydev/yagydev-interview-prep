@@ -82,14 +82,24 @@ function BookSide() {
   </>);
 }
 export function BookIndex() {
+  const [learned] = useLearned(); const [q, setQ] = useState('');
+  const needle = q.trim().toLowerCase();
+  const total = book.filter(c => c.num).length; const done = book.filter(c => c.num && learned.includes(c.id)).length;
+  const hit = c => !needle || (label(c) + ' ' + (c.summary || '')).toLowerCase().includes(needle);
+  const groups = bookGroups.map(g => ({ ...g, cs: g.ids.map(byId).filter(c => c && hit(c)) })).filter(g => g.cs.length);
   return (
     <div className="wrap two"><BookSide /><main>
       <h1 className="page">The Complete Poster Book</h1>
       <p className="lead">Every topic in depth, one chapter per poster. Each chapter: in one line, concepts in depth, real example, architect's view, watch out, and interview answers.</p>
-      <LearningPathsLink />
-      <section className="hot-index"><h2 className="sec">🔥 Most-asked AI Architect topics</h2><p className="lead">Tap a topic for an architect-level deep dive: a 1-minute answer, a decision framework, a whiteboard diagram, trade-offs, red flags and follow-up questions.</p><HotChips /></section>
-      {bookGroups.map(g => <section key={g.name}><h2 className="sec">{g.name}</h2>
-        <div className="cards">{g.ids.map(byId).map(c => <Link key={c.id} to={'/book/' + c.id}><b>{label(c)}</b><span>{c.summary || 'How the book is organised and how to read it.'}</span></Link>)}</div></section>)}
+      <div className="idx-bar">
+        <input className="idx-filter" type="search" placeholder="Filter chapters by topic" aria-label="Filter chapters by topic" value={q} onChange={e => setQ(e.target.value)} />
+        <div className="idx-prog" role="status"><span>{done} of {total} chapters marked as learned</span><i style={{ width: (total ? Math.round(100 * done / total) : 0) + '%' }} /></div>
+      </div>
+      {!needle && <><LearningPathsLink />
+      <section className="hot-index"><h2 className="sec">🔥 Most-asked AI Architect topics</h2><p className="lead">Tap a topic for an architect-level deep dive: a 1-minute answer, a decision framework, a whiteboard diagram, trade-offs, red flags and follow-up questions.</p><HotChips /></section></>}
+      {groups.map(g => <section key={g.name}><h2 className="sec">{g.name}</h2>
+        <div className="cards">{g.cs.map(c => <Link key={c.id} to={'/book/' + c.id} className={learned.includes(c.id) ? 'done' : ''}><b>{label(c)}{learned.includes(c.id) ? ' ✓' : ''}</b><span>{c.summary || 'How the book is organised and how to read it.'}</span></Link>)}</div></section>)}
+      {needle && !groups.length && <p className="lead">No chapter matches "{q}". Try a shorter word, or use the search box at the top for the whole site.</p>}
     </main></div>
   );
 }
