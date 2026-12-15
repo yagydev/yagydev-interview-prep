@@ -1,0 +1,27 @@
+.mcp2{border:1px solid #374849;background:#111819;padding:clamp(12px,3vw,26px);border-radius:18px;margin:20px 0;overflow-wrap:anywhere}
+.mcp2 h2,.mcp2 h3{line-height:1.25;margin:24px 0 12px}
+.mcp2 small{color:var(--y);font-weight:700;letter-spacing:.045em}
+.mcp2-top,.mcp2-lanes{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mcp2 button,.mcp2 select{background:#161d20;color:var(--ink);border:1px solid #516063;border-radius:8px;padding:9px 12px;font:inherit;font-size:14px;cursor:pointer}
+.mcp2 button:hover,.mcp2 select:hover{border-color:var(--cy)}
+.mcp2 button:disabled{opacity:.45;cursor:default}
+.mcp2-controls{display:grid;grid-template-columns:2fr 3fr;gap:12px}
+.mcp2 label,.mcp2-note{font-size:14px;color:var(--mute)}
+.mcp2 select{display:block;width:100%;margin-top:5px}
+.mcp2-chart{display:grid;gap:22px;background:radial-gradient(#293939 1px,transparent 1px) 0 0/16px 16px;padding:14px 0;text-align:center;font-size:14px}
+.mcp2-chart>div{position:relative}
+.mcp2-chart>div+div:before{content:'↓';position:absolute;top:-24px;left:50%;line-height:22px;color:var(--cy);font-size:18px}
+.mcp2-node,.mcp2-fork b,.mcp2-chart span{background:#182528;border:1px solid #42565d;padding:10px;border-radius:10px}
+.mcp2-node{justify-self:center;width:85%}
+.mcp2-fork,.mcp2-ends{display:flex;gap:9px}
+.mcp2-fork b{flex:3;color:var(--cy)}.mcp2-chart span{flex:2}
+.mcp2-chart .hit,.mcp2 button[aria-pressed=true]{background:#302b14;color:var(--y);border-color:var(--y)}
+.mcp2-lanes{font-size:13px;color:var(--cy)}
+.mcp2-wire{border-inline:2px dashed #446774;padding:6px;margin:8px 6px 16px}
+.mcp2-wire button{display:flex;align-items:center;justify-content:space-between;width:100%;margin:4px 0;padding:8px 4px}
+.mcp2-wire span{color:var(--cy)}
+.mcp2-wire code{font-size:13px;overflow-wrap:anywhere}
+.mcp2-detail{background:#090e0f;border-left:3px solid var(--y);padding:14px;margin-bottom:14px}
+.mcp2-detail strong{display:block;font-size:18px}
+.mcp2-detail pre{overflow:auto;font-size:13px;color:var(--gr)}
+@media(max-width:560px){.mcp2-controls{grid-template-columns:1fr}.mcp2-ends{flex-direction:column}.mcp2-node{width:100%}.mcp2-lanes{font-size:11px}.mcp2-wire code{font-size:11px}}

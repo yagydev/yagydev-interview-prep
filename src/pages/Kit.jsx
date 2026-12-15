@@ -1,3 +1,4 @@
+import McpLifecycle from './McpLifecycle.jsx';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useNavigate, useParams } from 'react-router-dom';
 import KitBody, { countQs } from '../KitBody.jsx';
@@ -132,6 +133,8 @@ export function KitPage() {
       <div className="meta">{n >= 8 ? n + ' questions · ' : ''}{mins} min read
         <button type="button" className={'learn' + (isL ? ' on' : '')} aria-pressed={isL} onClick={() => toggle(k.id)}>{isL ? '✓ Done' : 'Mark as done'}</button></div>
       {k.summary && <p className="oneline" style={{ marginTop: 12 }}>{k.summary}</p>}
+      {k.id==='mcp-02-lifecycle'&&<McpLifecycle/>}
+      {['10-project-bugflow-mcp','13-qb-agents-and-mcp'].includes(k.id)&&<p><Link to="/kit/mcp-02-lifecycle">MCP Masterclass · 02 — Lifecycle and Capability Negotiation →</Link></p>}
       <PathwayHint href={'/kit/' + k.id} />
       {['52-ai-architect-complete-preparation','54-ai-architect-study-guide'].includes(k.id) && <p><Link to="/ai-architect">Open the interactive AI Architect course →</Link></p>}
       <div className="kit-top">{deep && <ChapterDeepButton id={deep} />}<Refs id={k.id} /></div>

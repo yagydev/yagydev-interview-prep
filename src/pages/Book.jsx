@@ -125,6 +125,7 @@ export function BookChapter() {
           <div className="meta">{mins} min read · {hs.length} sections
             <button type="button" className={'learn' + (isL ? ' on' : '')} aria-pressed={isL} onClick={() => toggle(c.id)}>{isL ? '✓ Learned' : 'Mark as learned'}</button></div></div>
       </div>
+      {c.id==='5-mcp-model-context-protocol'&&<p><Link to="/kit/mcp-02-lifecycle">MCP Masterclass · 02 — Lifecycle and Capability Negotiation →</Link></p>}
       {c.summary && <section className="oneline" aria-label="Topic summary">
         <p className="ol-1"><b>In one line: </b>{c.summary}</p>
         {OVERVIEW[c.id] && <>
