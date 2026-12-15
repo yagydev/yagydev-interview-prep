@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ClassPanel } from './Masterclass.jsx';
 import { useLearnedKit } from './Kit.jsx';
 import { mcTopics, mcGroups } from '../data.js';
-import { Flow, Compare } from './Llm140.jsx';
+import { FlowViz, CompareViz } from './FlowViz.jsx';
 
 const LABELS = {
   en: { story: 'The story', concepts: 'Key concepts in depth', explain: 'How it works', example: 'Worked example', archAngle: 'AI architect angle', codeL: 'Code', flow: 'Diagrams and flows', ai: 'Think like an AI solution architect', ex: 'A real scenario', pit: 'Watch out', qa: 'Interview questions', ck: 'Checklist before you ship', ref: 'Official reference', lead: 'Pick a topic below. Each page has the story, the key ideas, diagrams, the AI solution architect view, a real scenario, interview questions and a checklist.' },
@@ -46,7 +46,7 @@ export function FrontendPage() {
     <div className="mctools"><Toggle lang={lang} setLang={setLang} /><a className="refbtn" href={t.ref} target="_blank" rel="noreferrer">{L.ref} ↗ <small>{new URL(t.ref).hostname}</small></a></div>
     <Block cls="story" title={L.story}><p>{c.story}</p></Block>
     <Block cls="concepts" title={L.concepts}>{t.deep && t.deep[lang] ? <div className="clist">{c.concepts.map(([a, b], k) => { const d = t.deep[lang][k], code = t.deep.code && t.deep.code[k]; return <article key={k} className="deepc"><h3><span>{k + 1}</span>{a}</h3><p className="gist">{b}</p>{d && <><div className="dx"><h4>{L.explain}</h4><p>{d.x}</p></div><div className="de"><h4>{L.example}</h4><p>{d.e}</p></div><div className="da"><h4>{L.archAngle}</h4><p>{d.a}</p></div></>}{code && <pre className="dcode"><code>{code}</code></pre>}</article>; })}</div> : <div className="cgrid">{c.concepts.map(([a, b], k) => <div key={k}><h3>{a}</h3><p>{b}</p></div>)}</div>}</Block>
-    <Block cls="flows" title={L.flow}>{t.d.map((d, k) => <figure key={k}><figcaption>{d.t}</figcaption>{d.steps ? <Flow steps={d.steps} /> : <Compare d={d} />}</figure>)}</Block>
+    <Block cls="flows" title={L.flow}>{t.d.map((d, k) => <figure key={k}><figcaption>{d.t}</figcaption>{d.steps ? <FlowViz d={d} x={t.fx && t.fx[k] && t.fx[k][lang]} lang={lang} /> : <CompareViz d={d} x={t.fx && t.fx[k] && t.fx[k][lang]} lang={lang} />}</figure>)}</Block>
     <Block cls="ai" title={L.ai}><p>{c.ai}</p></Block>
     <Block cls="ex" title={L.ex}><p>{c.ex}</p></Block>
     <Block cls="pit" title={L.pit}><ul>{c.pit.map((p, k) => <li key={k}>{p}</li>)}</ul></Block>
