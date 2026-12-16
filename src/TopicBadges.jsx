@@ -86,6 +86,12 @@ export default function TopicBadges({ data }) {
           </div>
           <div className="tdlg-story"><h4>📖 {t.story_title}</h4><p>{t.story}</p>
             <small>{L('An illustrative story, not a real client case.', 'Ek kaalpanik kahani hai, asli client case nahi.')}</small></div>
+          {cur.code && <div className="tdlg-code"><h4>{L('Python example', 'Python example')}</h4><pre><code>{cur.code}</code></pre></div>}
+          {t.failures && t.failures.length > 0 && <div className="tdlg-fail"><h4>{L('Production failure analysis', 'Production failure ka vishleshan')}</h4>
+            <table><thead><tr><th>{L('Failure', 'Failure')}</th><th>{L('Design response', 'Design ka jawab')}</th></tr></thead>
+              <tbody>{t.failures.map(f => <tr key={f.n}><td>{f.n}</td><td>{f.r}</td></tr>)}</tbody></table></div>}
+          {t.bank && <div className="tdlg-card u"><h4>{L('In an enterprise banking application', 'Enterprise banking application mein')}</h4><p>{t.bank}</p></div>}
+          {t.lab && <div className="tdlg-card u"><h4>{L('Hands-on assignment', 'Hands-on assignment')}</h4><p>{t.lab}</p></div>}
           {cur.refs && cur.refs.length > 0 && <div className="tdlg-refs"><h4>{L('Sources to read', 'Padhne ke liye sources')}</h4>
             <ul>{cur.refs.map(u => <li key={u}><a href={u} target="_blank" rel="noopener noreferrer">{u.replace(/^https?:\/\//, '')}</a></li>)}</ul></div>}
           <div className="tdlg-nav">
