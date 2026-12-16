@@ -1,0 +1,75 @@
+import { useEffect, useRef, useState } from 'react';
+import { useLang } from './useLang.js';
+
+// Clickable topic badges for a book chapter. Each opens a dialog with a summary,
+// the best way to understand it, key points, when to pick it, and a short story.
+export default function TopicBadges({ data }) {
+  const [lang, setLang] = useLang(); const hi = lang === 'hi';
+  const [open, setOpen] = useState(null); // item id
+  const ref = useRef(null); const opener = useRef(null);
+  const all = data.groups.flatMap(g => g.items.map(it => ({ ...it, color: g.color, group: g })));
+  const cur = all.find(x => x.id === open);
+  const idx = cur ? all.indexOf(cur) : -1;
+
+  useEffect(() => {
+    const d = ref.current; if (!d) return;
+    if (cur && !d.open) { d.showModal(); document.body.style.overflow = 'hidden'; d.scrollTop = 0; }
+    if (!cur && d.open) d.close();
+    return () => { document.body.style.overflow = ''; };
+  }, [cur]);
+
+  const close = () => { setOpen(null); opener.current?.focus?.(); };
+  const t = cur ? (hi ? cur.hi : cur.en) : null;
+  const L = (en, h) => (hi ? h : en);
+
+  return (
+    <section className="tbadges" aria-label={L(data.title, data.title_hi)}>
+      <h2 className="tb-h">{L(data.title, data.title_hi)}</h2>
+      <p className="tb-intro">{L(data.intro, data.intro_hi)}</p>
+      {data.groups.map(g => (
+        <div key={g.id} className="tb-group">
+          <h3>{L(g.title, g.title_hi)}</h3>
+          <div className="tb-row">
+            {g.items.map(it => (
+              <button key={it.id} type="button" className={'tbadge c-' + g.color} aria-haspopup="dialog"
+                onClick={e => { opener.current = e.currentTarget; setOpen(it.id); }}>
+                <b>{it.name}</b><span>{L(it.tag, it.tag_hi)}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+      <dialog ref={ref} className="tdlg" aria-labelledby="tdlg-title"
+        onClose={() => setOpen(null)}
+        onClick={e => { if (e.target === ref.current) close(); }}>
+        {cur && t && <div className={'tdlg-in c-' + cur.color}>
+          <div className="tdlg-top">
+            <div className="langtog" role="group" aria-label="Language">
+              <button type="button" className={lang === 'en' ? 'on' : ''} aria-pressed={lang === 'en'} onClick={() => setLang('en')}>English</button>
+              <button type="button" className={lang === 'hi' ? 'on' : ''} aria-pressed={lang === 'hi'} onClick={() => setLang('hi')}>Hinglish</button>
+            </div>
+            <button type="button" className="tdlg-x" onClick={close} aria-label={L('Close', 'Band kijiye')}>✕</button>
+          </div>
+          <p className="tdlg-kind">{L(cur.group.title, cur.group.title_hi)}</p>
+          <h2 id="tdlg-title">{cur.name}</h2>
+          <p className="tdlg-tag">{L(cur.tag, cur.tag_hi)}</p>
+          <p className="tdlg-sum">{t.summary}</p>
+          <div className="tdlg-card u"><h4>{L('Best way to understand it', 'Samajhne ka sabse achha tareeka')}</h4><p>{t.understand}</p></div>
+          <h4>{L('Key points', 'Mukhya baatein')}</h4>
+          <ul>{t.points.map(p => <li key={p}>{p}</li>)}</ul>
+          <div className="tdlg-two">
+            <div className="pick"><h4>{L('Pick it when', 'Kab chunein')}</h4><p>{t.pick}</p></div>
+            <div className="skip"><h4>{L('Skip it when', 'Kab na chunein')}</h4><p>{t.skip}</p></div>
+          </div>
+          <div className="tdlg-story"><h4>📖 {t.story_title}</h4><p>{t.story}</p>
+            <small>{L('An illustrative story, not a real client case.', 'Ek kaalpanik kahani hai, asli client case nahi.')}</small></div>
+          <div className="tdlg-nav">
+            <button type="button" className="ghost" disabled={idx <= 0} onClick={() => setOpen(all[idx - 1].id)}>← {idx > 0 ? all[idx - 1].name : ''}</button>
+            <span>{idx + 1} / {all.length}</span>
+            <button type="button" className="ghost" disabled={idx >= all.length - 1} onClick={() => setOpen(all[idx + 1].id)}>{idx < all.length - 1 ? all[idx + 1].name : ''} →</button>
+          </div>
+        </div>}
+      </dialog>
+    </section>
+  );
+}

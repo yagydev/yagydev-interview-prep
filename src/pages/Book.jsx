@@ -7,7 +7,8 @@ import { ARCH_LENS } from '../data/archLens.js';
 import { CHECK_ANS } from '../data/checkAnswers.js';
 import { HotChips, useHot, useMastered } from '../HotTopics.jsx';
 import { HOT } from '../data/hotTopics.js';
-import { book, bookGroups, bookX, POSTER, posterFile, useCase, slug } from '../data.js';
+import TopicBadges from '../TopicBadges.jsx';
+import { book, bookGroups, bookX, bookTopics, POSTER, posterFile, useCase, slug } from '../data.js';
 import Markdown from '../Markdown.jsx';
 import { useLang } from '../useLang.js';
 import { LearningPathsLink, PathwayHint } from './LearningPaths.jsx';
@@ -163,6 +164,7 @@ export function BookChapter() {
       <PathwayHint href={'/book/' + c.id} />
       <ChapterDeepButton id={c.id} />
       {hs.length > 1 && <nav className="onpage" aria-label="On this page">{hs.map(h => <a key={h} href={'#' + slug(h)}>{h}</a>)}{bx && <a href="#architect-deep-dive">Architect deep dive</a>}</nav>}
+      {c.num && bookTopics[c.num] && <TopicBadges data={bookTopics[c.num]} />}
       <div className={'chapter' + (c.num ? ' has-poster' : '')}>
         {c.num && <figure className="poster">
           <a href={POSTER + posterFile(c.num)} target="_blank" rel="noreferrer" title="Open the poster full size">

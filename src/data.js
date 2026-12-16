@@ -13,6 +13,7 @@ export const posterFile = num => (num ? String(num).padStart(2, '0') + '.webp' :
 for (const g of parts) for (const p of g.pats) p.img = p.img.replace(/^\/img\//, IMG);
 export const patterns = parts.flatMap(p => p.pats);
 export const byN = n => patterns[n - 1];
+const btRaw = import.meta.glob('./data/book-topics/*.json', { eager: true, import: 'default' }); export const bookTopics = Object.assign({}, ...Object.values(btRaw));
 const bxRaw = import.meta.glob('./data/book-extra/*.json', { eager: true, import: 'default' });
 export const bookX = Object.assign({}, ...Object.values(bxRaw));
 const pexRaw = import.meta.glob('./data/pattern-extra/*.json', { eager: true, import: 'default' });

@@ -1,0 +1,536 @@
+{
+ "4": {
+  "title": "Topic badges",
+  "title_hi": "Topic badges",
+  "intro": "Tap a badge to open a short explanation, the best way to understand it, and a story.",
+  "intro_hi": "Kisi badge par tap kijiye: chhota explanation, samajhne ka sabse achha tareeka aur ek kahani.",
+  "groups": [
+   {
+    "id": "frameworks",
+    "title": "Frameworks and platforms",
+    "title_hi": "Frameworks aur platforms",
+    "color": "cy",
+    "items": [
+     {
+      "id": "langchain",
+      "name": "LangChain",
+      "tag": "Glue and integrations",
+      "tag_hi": "Jodne wala gaon",
+      "en": {
+       "summary": "LangChain is a library of building blocks for LLM apps: model wrappers, prompt templates, retrievers, tools and output parsers, joined together with LCEL (a pipe syntax for chains). Its biggest value is the long list of ready integrations.",
+       "understand": "Think of a box of electrical adapters. You rarely build the plug yourself; you pick the adapter that connects your model to your vector store, your tool or your parser, then clip them in a row. Use it as glue, not as the architecture.",
+       "points": [
+        "Models, prompts, retrievers, tools and parsers share small common interfaces.",
+        "LCEL pipes the output of one step into the next: prompt | model | parser.",
+        "Hundreds of integrations: vector stores, loaders, model providers.",
+        "Streaming, batching and retries come with the runnable interface."
+       ],
+       "pick": "A simple chain or a RAG app where you want to swap providers quickly.",
+       "skip": "A stateful, auditable agent where deep abstractions hide what is sent to the model.",
+       "story_title": "The travel adapter",
+       "story": "Meera's team had a demo due in two days. Her model was from one vendor, her documents sat in a different store, and her output needed a strict format. Instead of writing three clients, she clipped together three LangChain pieces and the demo ran on day one. Months later the demo grew into a product and nobody could tell which hidden prompt each wrapper added. They kept LangChain for the plugs and moved the logic out into their own code. The lesson: adapters are wonderful for connecting, risky for hiding."
+      },
+      "hi": {
+       "summary": "LangChain ek library hai LLM apps ke building blocks ki: model wrappers, prompt templates, retrievers, tools aur output parsers, jinhe LCEL (chains ke liye pipe syntax) se jodte hain. Iski sabse badi keemat hai taiyar integrations ki lambi suchi.",
+       "understand": "Ise bijli ke adapters ka dabba samjhiye. Plug khud nahi banate; woh adapter chunte hain jo aapke model ko vector store, tool ya parser se jode, phir unhe ek qatar mein lagate hain. Ise glue ki tarah use kijiye, architecture ki tarah nahi.",
+       "points": [
+        "Models, prompts, retrievers, tools aur parsers ke chhote saajha interfaces hote hain.",
+        "LCEL ek step ka output agle step mein pipe karta hai: prompt | model | parser.",
+        "Sainkdon integrations: vector stores, loaders, model providers.",
+        "Streaming, batching aur retries runnable interface ke saath aate hain."
+       ],
+       "pick": "Saade chain ya RAG app mein jahan providers jaldi badalne hon.",
+       "skip": "Stateful, audit yogya agent mein, jahan gehri abstractions chhupa deti hain ki model ko kya bheja ja raha hai.",
+       "story_title": "Travel adapter ki kahani",
+       "story": "Meera ki team ko do din mein demo dena tha. Model ek vendor ka tha, documents doosre store mein, aur output ek sakht format mein chahiye tha. Teen clients likhne ke bajay usne LangChain ke teen tukde jode aur demo pehle hi din chal gaya. Mahino baad demo product ban gaya aur kisi ko samajh nahi aata tha ki har wrapper ne kaun sa chhupa prompt jodd diya hai. Unhone plugs ke liye LangChain rakha aur logic apne code mein nikaal liya. Seekh: adapters jodne ke liye bahut achhe hain, chhupane ke liye jokhim bhare."
+      }
+     },
+     {
+      "id": "langgraph",
+      "name": "LangGraph",
+      "tag": "Explicit, resumable flows",
+      "tag_hi": "Saaf aur resume hone wale flows",
+      "en": {
+       "summary": "LangGraph models an agent as a graph: typed shared state, nodes that are functions, and edges that are fixed or conditional. A checkpointer saves state per thread so runs can resume, retry or be replayed, and interrupts pause for a human.",
+       "understand": "Picture a board game with a saved position. The board is the state, each square is a node, the arrows are edges, and the checkpointer is a photo of the board after every move. If the power goes out you reopen the photo, not the whole game.",
+       "points": [
+        "State: a typed object every node reads and updates.",
+        "Nodes do the work; conditional edges choose the next node.",
+        "Checkpointer: state saved per thread for resume, retry and time travel.",
+        "Interrupt: pause before a risky step until a person approves."
+       ],
+       "pick": "Stateful, auditable agents that must pause for approval or survive a crash.",
+       "skip": "A single prompt with retrieval, where a graph is more code than the problem needs.",
+       "story_title": "The agent that survived the Friday outage",
+       "story": "A bank's loan-review agent was halfway through a long file when the server restarted. The old loop version started again from scratch and sent two emails to the same customer. The rebuilt version used LangGraph with a Postgres checkpointer: after the restart it read the saved state, saw that the email node had already run, and carried on from the next node. The approval interrupt meant an officer signed off before anything left the building. Same model, same prompts; the difference was an explicit map and a saved photo of every step."
+      },
+      "hi": {
+       "summary": "LangGraph agent ko graph ki tarah model karta hai: typed shared state, functions jaise nodes, aur fixed ya conditional edges. Checkpointer har thread ka state save karta hai taaki run resume, retry ya replay ho sake, aur interrupts insaan ke liye ruk jaate hain.",
+       "understand": "Ek board game ki tasveer sochiye jiski position save hai. Board state hai, har khana ek node, teer edges, aur checkpointer har chaal ke baad board ki photo. Bijli jaaye to poora khel nahi, photo kholte hain.",
+       "points": [
+        "State: typed object jise har node padhta aur update karta hai.",
+        "Nodes kaam karte hain; conditional edges agla node chunte hain.",
+        "Checkpointer: resume, retry aur time travel ke liye har thread ka state.",
+        "Interrupt: jokhim wale step se pehle insaan ke approve karne tak rukna."
+       ],
+       "pick": "Stateful, audit yogya agents jinhe approval ke liye rukna ho ya crash se bachna ho.",
+       "skip": "Retrieval ke saath ek hi prompt, jahan graph samasya se zyada code hai.",
+       "story_title": "Shukrawar ke outage se bacha agent",
+       "story": "Ek bank ka loan-review agent lambi file ke beech mein tha jab server restart hua. Purane loop version ne shuru se dobara chalna shuru kiya aur ek hi customer ko do email bhej diye. Naye version mein LangGraph aur Postgres checkpointer tha: restart ke baad usne saved state padha, dekha ki email node chal chuka hai, aur agle node se aage badha. Approval interrupt ka matlab tha ki kuch bhi bahar jaane se pehle ek officer sign karta tha. Model wahi, prompts wahi; fark tha ek saaf naksha aur har step ki saved photo."
+      }
+     },
+     {
+      "id": "llamaindex",
+      "name": "LlamaIndex",
+      "tag": "Data and retrieval first",
+      "tag_hi": "Data aur retrieval pehle",
+      "en": {
+       "summary": "LlamaIndex focuses on getting your data into a form the model can use: loaders read sources, node parsers chunk them, indexes store them, and query engines answer questions. Workflows add event-driven control for more complex flows.",
+       "understand": "Think of a librarian before a chef. Before any clever cooking, someone has to sort, label and shelve the ingredients so the right one is found quickly. LlamaIndex is that librarian.",
+       "points": [
+        "Loaders read PDFs, databases and APIs into documents.",
+        "Node parsers split documents into chunks with metadata.",
+        "Indexes (vector, keyword, graph) make chunks searchable.",
+        "Query engines and retrievers answer questions; Workflows add events."
+       ],
+       "pick": "Document-heavy RAG where data quality and retrieval tooling decide success.",
+       "skip": "Agents with complex branching and approvals as the main problem.",
+       "story_title": "The librarian who fixed the answers",
+       "story": "A law firm's assistant kept quoting the wrong clause. The team blamed the model and tried three bigger ones. Then Imran looked at the data: contracts had been chopped into equal slabs that cut clauses in half. He switched to LlamaIndex node parsers that split on headings and kept the clause title as metadata. Answers improved the same day, without touching the model. The lesson he told his team: when the answer is wrong, check the shelf before you blame the chef."
+      },
+      "hi": {
+       "summary": "LlamaIndex is par kendrit hai ki aapka data model ke upyog layak kaise bane: loaders sources padhte hain, node parsers chunk karte hain, indexes store karte hain, aur query engines sawalon ke jawab dete hain. Workflows jatil flows ke liye event-driven control jodte hain.",
+       "understand": "Ise rasoiye se pehle librarian samjhiye. Chaalaak pakane se pehle koi saamagri ko chhant, label aur shelf mein rakhe taaki sahi cheez jaldi mile. LlamaIndex wahi librarian hai.",
+       "points": [
+        "Loaders PDFs, databases aur APIs ko documents mein padhte hain.",
+        "Node parsers documents ko metadata ke saath chunks mein todte hain.",
+        "Indexes (vector, keyword, graph) chunks ko khoj yogya banate hain.",
+        "Query engines aur retrievers jawab dete hain; Workflows events jodte hain."
+       ],
+       "pick": "Document-bhari RAG jahan data quality aur retrieval tooling safalta tay karti hai.",
+       "skip": "Aise agents jahan jatil branching aur approvals mukhya samasya hon.",
+       "story_title": "Librarian jisne jawab sudhare",
+       "story": "Ek law firm ka assistant galat clause quote karta rehta tha. Team ne model ko dosh diya aur teen bade model aazmaye. Phir Imran ne data dekha: contracts ko barabar tukdon mein kaata gaya tha jo clauses ko beech se kaat dete the. Usne LlamaIndex ke node parsers par switch kiya jo headings par todte the aur clause ka title metadata mein rakhte the. Jawab usi din sudhar gaye, model ko chhue bina. Usne team ko seekh di: jawab galat ho to rasoiye ko dosh dene se pehle shelf dekhiye."
+      }
+     },
+     {
+      "id": "strands",
+      "name": "Strands Agents",
+      "tag": "Few lines, AWS native",
+      "tag_hi": "Kam lines, AWS ke saath",
+      "en": {
+       "summary": "Strands is an open-source SDK where an agent is a model plus tools, and the model plans the steps itself. Tools are plain functions with a decorator, MCP servers plug in directly, and it defaults to Bedrock models.",
+       "understand": "Imagine hiring a capable assistant and handing over a toolbox with a short note. You do not script each move; you describe the goal and let them choose the tools. That is model-driven, and the code stays tiny.",
+       "points": [
+        "Agent(model, tools) is the core; a @tool decorator turns a function into a tool.",
+        "MCP tools can be attached with little code.",
+        "Works with Bedrock by default and supports other providers.",
+        "Multi-agent graphs, swarms and workflows are available."
+       ],
+       "pick": "AWS-first teams who want a working agent in a few lines and a managed runtime.",
+       "skip": "Flows that need strict, fixed control or are not on AWS.",
+       "story_title": "Twelve lines and a Monday demo",
+       "story": "Kabir had one weekend to show a support agent that could look up orders and refund small amounts. He wrote two functions, decorated them as tools, passed them with a Bedrock model to an Agent and ran it. By Sunday night it answered real questions. On Monday the manager asked the sharp question: what stops it refunding a million? Kabir added a limit inside the refund function and an approval step for large amounts. Short code got the demo; limits in the tools made it safe."
+      },
+      "hi": {
+       "summary": "Strands ek open-source SDK hai jisme agent ek model aur tools hota hai, aur model khud steps plan karta hai. Tools decorator wale saade functions hain, MCP servers seedhe jud jaate hain, aur default Bedrock models hai.",
+       "understand": "Ek kabil assistant rakhne aur use chhote note ke saath toolbox thamane ki kalpana kijiye. Har chaal ki script nahi likhte; lakshya batate hain aur tool woh khud chunta hai. Yeh model-driven hai, aur code chhota rehta hai.",
+       "points": [
+        "Agent(model, tools) mool hai; @tool decorator function ko tool bana deta hai.",
+        "MCP tools thode code se jodi ja sakti hain.",
+        "Default roop se Bedrock ke saath chalta hai aur doosre providers bhi support karta hai.",
+        "Multi-agent graphs, swarms aur workflows uplabdh hain."
+       ],
+       "pick": "AWS-first teams jo kuch lines mein kaam karta agent aur managed runtime chahti hain.",
+       "skip": "Aise flows jinhe sakht, tay niyantran chahiye ya jo AWS par nahi hain.",
+       "story_title": "Barah lines aur Somvar ka demo",
+       "story": "Kabir ke paas ek weekend tha ek support agent dikhane ke liye jo orders dekhe aur chhote refund de. Usne do functions likhe, unhe tools ki tarah decorate kiya, Bedrock model ke saath Agent ko diya aur chala diya. Ravivar raat tak woh asli sawalon ke jawab dene laga. Somvar ko manager ne tez sawal poochha: ise das lakh refund karne se kya rokta hai? Kabir ne refund function ke andar limit aur bade raashi ke liye approval step jod diya. Chhote code ne demo diya; tools ki limits ne use surakshit banaya."
+      }
+     },
+     {
+      "id": "bedrock-agents",
+      "name": "Bedrock Agents",
+      "tag": "Managed, no servers",
+      "tag_hi": "Managed, bina server",
+      "en": {
+       "summary": "Bedrock Agents is AWS's managed agent: you write instructions, attach action groups (Lambda or OpenAPI), connect Knowledge Bases and Guardrails, and AWS runs the loop for you. Setup is mostly console or infrastructure code.",
+       "understand": "It is like renting a fully staffed kitchen. You bring the menu and the recipes, the kitchen supplies the stove, staff and safety inspector. You cook less freely, but you never fix the gas line.",
+       "points": [
+        "Instructions describe the agent's job and limits.",
+        "Action groups expose Lambda functions or OpenAPI APIs as tools.",
+        "Knowledge Bases give managed retrieval; Guardrails filter content.",
+        "Multi-agent collaboration lets a supervisor use collaborators."
+       ],
+       "pick": "Teams that want an agent running quickly with little code and no servers to manage.",
+       "skip": "Cases that need fine control over the loop, custom state or other clouds.",
+       "story_title": "The kitchen that opened in a day",
+       "story": "A small insurance team had no platform engineers but needed an internal claims helper by Friday. They wrote the instructions, connected one Lambda that read claim status, pointed a Knowledge Base at the policy documents and switched on Guardrails. It was live by Thursday. Two months later they wanted a custom retry rule inside the loop and found they could not change it. They kept the helper for simple questions and moved the complex flow to code. Renting the kitchen was the right call until the menu outgrew it."
+      },
+      "hi": {
+       "summary": "Bedrock Agents AWS ka managed agent hai: aap instructions likhte hain, action groups (Lambda ya OpenAPI) jodte hain, Knowledge Bases aur Guardrails jodte hain, aur loop AWS chalata hai. Setup zyadatar console ya infrastructure code se hota hai.",
+       "understand": "Yeh poori staff wali kitchen kiraye par lene jaisa hai. Aap menu aur recipes late hain, kitchen chulha, staff aur safety inspector deti hai. Aap kam azaadi se pakate hain, par gas line kabhi theek nahi karte.",
+       "points": [
+        "Instructions agent ka kaam aur seemayein batate hain.",
+        "Action groups Lambda functions ya OpenAPI APIs ko tools ki tarah dikhate hain.",
+        "Knowledge Bases managed retrieval dete hain; Guardrails content filter karte hain.",
+        "Multi-agent collaboration mein supervisor collaborators ko use karta hai."
+       ],
+       "pick": "Teams jo kam code aur bina server sambhale jaldi agent chalana chahti hain.",
+       "skip": "Aise cases jinhe loop par barik niyantran, custom state ya doosre clouds chahiye.",
+       "story_title": "Ek din mein khuli kitchen",
+       "story": "Ek chhoti insurance team ke paas platform engineers nahi the par Shukrawar tak internal claims helper chahiye tha. Unhone instructions likhe, claim status padhne wala ek Lambda jodda, policy documents par Knowledge Base lagaya aur Guardrails on kiye. Brihaspativar tak woh live tha. Do mahine baad unhe loop ke andar custom retry rule chahiye tha aur dekha ki woh badla nahi ja sakta. Unhone saade sawalon ke liye helper rakha aur jatil flow code mein le gaye. Kitchen kiraye par lena tab tak sahi tha jab tak menu usse bada nahi ho gaya."
+      }
+     },
+     {
+      "id": "maf",
+      "name": "Microsoft Agent Framework",
+      "tag": "Azure and .NET successor",
+      "tag_hi": "Azure aur .NET ka uttaradhikari",
+      "en": {
+       "summary": "Microsoft Agent Framework combines Semantic Kernel's enterprise features with AutoGen's multi-agent ideas, for Python and .NET. It adds graph workflows, telemetry and integration with Azure AI Foundry.",
+       "understand": "Think of two good teams merging into one company: one brought discipline and compliance, the other brought clever collaboration. The new company keeps both, and moves into the Azure office.",
+       "points": [
+        "Agents with tools, plus graph-based workflows with checkpoints.",
+        "Python and .NET, with strong typing on the .NET side.",
+        "OpenTelemetry tracing and filters for logging and approval.",
+        "Designed to run well with Azure AI Foundry."
+       ],
+       "pick": "Azure clients and .NET-heavy teams, especially those already using Semantic Kernel.",
+       "skip": "Teams on other clouds who want the most mature, widely documented option.",
+       "story_title": "Two codebases, one road",
+       "story": "Nandini's client ran on Azure with a large .NET estate and had already built plugins with Semantic Kernel. A separate research group had prototypes in AutoGen. Keeping both meant two styles, two sets of tracing and two upgrade paths. She proposed moving both onto the Agent Framework, starting with the least risky agent, and kept a thin interface so tools stayed reusable. The first migration took a week and produced a single trace view. The benefit was not magic; it was one road instead of two."
+      },
+      "hi": {
+       "summary": "Microsoft Agent Framework Semantic Kernel ke enterprise features ko AutoGen ke multi-agent vicharon se milata hai, Python aur .NET ke liye. Yeh graph workflows, telemetry aur Azure AI Foundry ke saath integration jodta hai.",
+       "understand": "Do achhi teams ke ek company mein milne ki kalpana kijiye: ek anushasan aur compliance laayi, doosri chaalaak sahyog. Nayi company dono rakhti hai aur Azure office mein jaati hai.",
+       "points": [
+        "Tools wale agents, saath mein checkpoints wale graph-based workflows.",
+        "Python aur .NET, .NET taraf mazboot typing ke saath.",
+        "Logging aur approval ke liye OpenTelemetry tracing aur filters.",
+        "Azure AI Foundry ke saath achhe se chalne ke liye banaya gaya."
+       ],
+       "pick": "Azure clients aur .NET-bhari teams, khaaskar jo Semantic Kernel pehle se use karti hain.",
+       "skip": "Doosre clouds par teams jo sabse paripakv, vyapak documented vikalp chahti hain.",
+       "story_title": "Do codebases, ek raasta",
+       "story": "Nandini ka client Azure par tha, bade .NET estate ke saath, aur Semantic Kernel se plugins bana chuka tha. Ek alag research group ke paas AutoGen mein prototypes the. Dono rakhne ka matlab tha do shailiyan, do tracing aur do upgrade raaste. Usne dono ko Agent Framework par le jaane ka prastav diya, sabse kam jokhim wale agent se shuru karke, aur patla interface rakha taaki tools dobara use ho sakein. Pehla migration ek hafte mein hua aur ek hi trace drishya mila. Fayda jaadu nahi tha; do raaston ke bajay ek raasta tha."
+      }
+     },
+     {
+      "id": "crewai",
+      "name": "CrewAI",
+      "tag": "Roles and crews",
+      "tag_hi": "Roles aur crews",
+      "en": {
+       "summary": "CrewAI organises agents as a crew: each agent has a role, goal and backstory, tasks are assigned to them, and the crew works through the tasks. Flows add more explicit control on top.",
+       "understand": "It reads like a small project team on paper: researcher, writer, reviewer, each with a job description. That makes prototypes easy to explain to non-engineers, but a team of personalities can wander if nobody holds the plan.",
+       "points": [
+        "Agent: role, goal, backstory and tools.",
+        "Task: a described unit of work with expected output.",
+        "Crew: agents and tasks run sequentially or hierarchically.",
+        "Flows: event-driven control around crews for production use."
+       ],
+       "pick": "Fast multi-agent prototypes and content or research pipelines with clear roles.",
+       "skip": "Auditable production flows where each run must be reproducible.",
+       "story_title": "The crew that wrote five versions",
+       "story": "Aman built a research crew in an afternoon: a researcher, a writer and a critic. The first demo dazzled the sales team. In production the critic kept asking the writer for rewrites, each run produced a different article, and the bill varied by three times. Aman added a step limit, fixed the order of tasks with a Flow and wrote the expected output format into each task. The crew became useful once it had a manager's checklist. Role play is a great start and a poor guarantee."
+      },
+      "hi": {
+       "summary": "CrewAI agents ko crew ki tarah sangathit karta hai: har agent ka role, goal aur backstory hota hai, tasks unhe diye jaate hain, aur crew tasks ko poora karti hai. Flows upar se adhik spasht niyantran jodte hain.",
+       "understand": "Yeh kaagaz par chhoti project team jaisa padhta hai: researcher, writer, reviewer, har ek ka job description. Isse prototypes non-engineers ko samjhana aasan hota hai, par personalities ki team bhatak sakti hai agar yojna kisi ke haath mein na ho.",
+       "points": [
+        "Agent: role, goal, backstory aur tools.",
+        "Task: apekshit output ke saath varnit kaam ki ikai.",
+        "Crew: agents aur tasks kramik ya hierarchical roop se chalte hain.",
+        "Flows: production ke liye crews ke aas-paas event-driven niyantran."
+       ],
+       "pick": "Tez multi-agent prototypes aur saaf roles wali content ya research pipelines.",
+       "skip": "Audit yogya production flows jahan har run dohraya ja sake.",
+       "story_title": "Crew jisne paanch version likhe",
+       "story": "Aman ne ek dopahar mein research crew banayi: researcher, writer aur critic. Pehle demo ne sales team ko chaunka diya. Production mein critic writer se baar-baar rewrite maangta tha, har run alag lekh deta tha, aur bill teen guna badalta tha. Aman ne step limit lagayi, Flow se tasks ka kram tay kiya aur har task mein apekshit output format likha. Crew tab upyogi hui jab use manager ki checklist mili. Role play shandar shuruaat hai par kamzor guarantee."
+      }
+     },
+     {
+      "id": "openai-sdk",
+      "name": "OpenAI Agents SDK",
+      "tag": "Simple handoffs",
+      "tag_hi": "Saade handoffs",
+      "en": {
+       "summary": "The OpenAI Agents SDK keeps the loop small: agents with instructions and tools, handoffs that pass a conversation to another agent, guardrails on input and output, and sessions for memory. It includes tracing.",
+       "understand": "Picture a help desk where the first person greets you and then says, 'let me hand you to billing'. The handoff is the whole idea: each specialist stays simple and the greeter routes.",
+       "points": [
+        "Agent: instructions, model and tools.",
+        "Handoff: transfer control to another specialist agent.",
+        "Guardrails: checks on input and output that can stop a run.",
+        "Sessions keep conversation history; tracing records each step."
+       ],
+       "pick": "Quick assistants that route between a few specialists, especially with OpenAI models.",
+       "skip": "Long-running, durable workflows that must survive restarts, or non-OpenAI-first setups.",
+       "story_title": "Three desks and one greeter",
+       "story": "A telecom support bot used to be one giant prompt that tried to handle billing, network faults and plan changes. It confused them often. Sana split it into three small agents and a greeter that only decided who should answer. Each specialist had a short prompt and two tools. Mistakes fell, and the traces showed exactly where each hand-off happened. Later she noticed that a long refund conversation could not resume after a restart, which was the sign to add durable state. Small handoffs for clarity, real storage for memory."
+      },
+      "hi": {
+       "summary": "OpenAI Agents SDK loop ko chhota rakhta hai: instructions aur tools wale agents, handoffs jo baatcheet doosre agent ko saunpte hain, input aur output par guardrails, aur memory ke liye sessions. Isme tracing shamil hai.",
+       "understand": "Ek help desk sochiye jahan pehla vyakti aapka swagat karta hai aur kehta hai, 'main aapko billing ko deta hoon'. Handoff hi poora vichar hai: har specialist saada rehta hai aur swagat karne wala route karta hai.",
+       "points": [
+        "Agent: instructions, model aur tools.",
+        "Handoff: niyantran doosre specialist agent ko saunpna.",
+        "Guardrails: input aur output par checks jo run rok sakte hain.",
+        "Sessions baatcheet ka itihas rakhte hain; tracing har step record karti hai."
+       ],
+       "pick": "Tez assistants jo kuch specialists ke beech route karte hain, khaaskar OpenAI models ke saath.",
+       "skip": "Lambe, durable workflows jinhe restart se bachna ho, ya gair-OpenAI-first setups.",
+       "story_title": "Teen desk aur ek swagat karne wala",
+       "story": "Ek telecom support bot pehle ek bade prompt ka tha jo billing, network faults aur plan changes teeno sambhalne ki koshish karta tha. Woh unhe aksar uljha deta tha. Sana ne use teen chhote agents aur ek swagat karne wale mein baanta jo sirf tay karta tha ki kaun jawab de. Har specialist ka chhota prompt aur do tools the. Galtiyan ghati, aur traces ne dikhaya ki har handoff kahan hua. Baad mein usne dekha ki lamba refund conversation restart ke baad resume nahi ho sakta tha, jo durable state jodne ka sanket tha. Saaf-pan ke liye chhote handoffs, memory ke liye asli storage."
+      }
+     },
+     {
+      "id": "adk",
+      "name": "Google ADK",
+      "tag": "Built-in evaluation",
+      "tag_hi": "Evaluation andar hi",
+      "en": {
+       "summary": "Google's Agent Development Kit builds agents from tools and sub-agents and ships with evaluation tooling, so you can test behaviour as you build. It fits naturally on Google Cloud and Vertex AI Agent Engine.",
+       "understand": "Imagine a workshop where the test bench is built into the workbench. You do not wait until the end to check the part; you measure as you cut.",
+       "points": [
+        "Agents with tools and sub-agents for delegation.",
+        "Evaluation sets run against expected behaviour and tool use.",
+        "Local dev tools for quick iteration and tracing.",
+        "Deploys to Vertex AI Agent Engine."
+       ],
+       "pick": "Google Cloud teams that want evaluation habits from day one.",
+       "skip": "Teams standardised on another cloud with no Google footprint.",
+       "story_title": "The test that caught the polite wrong answer",
+       "story": "Leela's travel-booking agent always sounded confident. Her evaluation set had forty scenarios, including ones where the correct move was to refuse a date in the past. Each build ran those scenarios and compared tool calls to the expected ones. One Tuesday a prompt tweak made the agent politely book a past date and every eyeball test still looked fine. The evaluation run failed three cases and the change never shipped. She now says that charm is not correctness, and the test bench is cheaper than the apology."
+      },
+      "hi": {
+       "summary": "Google ka Agent Development Kit tools aur sub-agents se agents banata hai aur evaluation tooling ke saath aata hai, taaki aap banate samay behaviour test kar sakein. Yeh Google Cloud aur Vertex AI Agent Engine par swabhavik roop se fit hota hai.",
+       "understand": "Ek workshop sochiye jahan test bench workbench mein hi bana hai. Aap ant tak intezaar nahi karte; kaatte hue naapte hain.",
+       "points": [
+        "Tools aur delegation ke liye sub-agents wale agents.",
+        "Evaluation sets apekshit behaviour aur tool use ke viruddh chalte hain.",
+        "Tez iteration aur tracing ke liye local dev tools.",
+        "Vertex AI Agent Engine par deploy hota hai."
+       ],
+       "pick": "Google Cloud teams jo pehle din se evaluation ki aadat chahti hain.",
+       "skip": "Doosre cloud par standardise teams jinka Google se koi vasta nahi.",
+       "story_title": "Test jisne vinamra galat jawab pakda",
+       "story": "Leela ka travel-booking agent hamesha aatmvishwas se bolta tha. Uske evaluation set mein chalis scenarios the, jinme woh bhi the jahan sahi kadam beeti hui tareekh ko mana karna tha. Har build un scenarios ko chalata aur tool calls ko apekshit calls se milata. Ek Mangalvar ek prompt tweak ne agent ko vinamrata se beeti tareekh book karwa di aur har aankh se jaanch fir bhi theek lagi. Evaluation run ne teen cases fail kiye aur badlaav kabhi ship nahi hua. Ab woh kehti hai ki aakarshan sahi hona nahi hai, aur test bench maafi se sasta hai."
+      }
+     },
+     {
+      "id": "pydantic-ai",
+      "name": "Pydantic AI",
+      "tag": "Typed outputs",
+      "tag_hi": "Typed outputs",
+      "en": {
+       "summary": "Pydantic AI makes agents return validated, typed objects instead of free text. It uses dependency injection to pass clients and settings into tools, and fits teams that already love type hints and Pydantic.",
+       "understand": "Think of a form with required fields instead of a blank page. The model must fill the form correctly or the framework asks again, so the rest of your code receives clean data.",
+       "points": [
+        "Result type: the agent must return a validated model.",
+        "Dependencies are injected into tools and prompts, which helps testing.",
+        "Retries when validation fails, with the error shown to the model.",
+        "Supports several model providers."
+       ],
+       "pick": "Extraction and structured-output tasks where clean data into your systems is the goal.",
+       "skip": "Cases needing a large ecosystem of ready integrations or complex multi-agent graphs.",
+       "story_title": "The invoice that finally parsed",
+       "story": "Rohan's team extracted fields from supplier invoices and kept finding totals returned as text like 'about 1,200'. Downstream code crashed at night. He changed the agent to return an Invoice model with a decimal total and a date. When the model returned nonsense, validation failed, the error went back to the model, and it corrected itself. The crashes stopped, and tests were simple because the database client was injected as a dependency. A typed form, he said, turned an argument with the model into a contract with it."
+      },
+      "hi": {
+       "summary": "Pydantic AI agents se free text ke bajay validate kiye gaye, typed objects lautata hai. Yeh dependency injection se tools mein clients aur settings pahunchata hai, aur un teams ke liye theek hai jo type hints aur Pydantic pasand karti hain.",
+       "understand": "Khaali kaagaz ke bajay zaroori fields wala form sochiye. Model ko form sahi bharna hai warna framework dobara poochta hai, isliye baaki code ko saaf data milta hai.",
+       "points": [
+        "Result type: agent ko validate kiya hua model lautana hota hai.",
+        "Dependencies tools aur prompts mein inject hoti hain, jisse testing aasan hoti hai.",
+        "Validation fail hone par retry, error model ko dikhate hue.",
+        "Kai model providers support karta hai."
+       ],
+       "pick": "Extraction aur structured-output kaam jahan aapke systems ko saaf data dena lakshya hai.",
+       "skip": "Aise cases jinhe taiyar integrations ka bada ecosystem ya jatil multi-agent graphs chahiye.",
+       "story_title": "Invoice jo aakhirkar parse hua",
+       "story": "Rohan ki team supplier invoices se fields nikalti thi aur total aksar 'lagbhag 1,200' jaisa text ban kar aata tha. Downstream code raat ko crash hota tha. Usne agent ko Invoice model lautane ke liye badla jisme decimal total aur date thi. Model bekar nateeja deta to validation fail hoti, error model ko jaata, aur woh khud sudhar leta. Crashes ruk gaye, aur tests saade the kyunki database client dependency ki tarah inject tha. Usne kaha, typed form ne model ke saath bahas ko contract bana diya."
+      }
+     }
+    ]
+   },
+   {
+    "id": "concepts",
+    "title": "Core concepts",
+    "title_hi": "Mool concepts",
+    "color": "or",
+    "items": [
+     {
+      "id": "langgraph-six",
+      "name": "LangGraph in six words",
+      "tag": "State, node, edge, checkpointer, interrupt, subgraph",
+      "tag_hi": "Six shabdon mein LangGraph",
+      "en": {
+       "summary": "Six terms explain LangGraph: state (typed shared data), node (a function), edge (fixed or conditional link), checkpointer (saved state per thread), interrupt (pause for a human) and subgraph (a graph used as one node).",
+       "understand": "Use a metro map. Stations are nodes, lines are edges, the passenger's ticket and bags are the state, the station photo-booth is the checkpointer, a security gate is an interrupt, and a branch line that works as one station on the main map is a subgraph.",
+       "points": [
+        "State is the single source of truth every node reads and updates.",
+        "Conditional edges decide the next node from the state.",
+        "A checkpointer keyed by thread ID enables resume, retry and time travel.",
+        "Subgraphs let you test and reuse a piece on its own."
+       ],
+       "pick": "Learning the vocabulary before reading any LangGraph code or interview answer.",
+       "skip": "Treating it as a list to memorise instead of a map to draw.",
+       "story_title": "The metro map on a napkin",
+       "story": "In an interview, Farah was asked to explain LangGraph. She grabbed a napkin and drew five stations and two arrows. 'This is the state the passenger carries. Each station changes it. At this fork the arrow depends on what the passenger holds. After every station I take a photo, so if the train breaks down we restart from the last photo. And at this gate a guard must approve.' The interviewer smiled and asked about subgraphs next. She drew a small map inside one station. Drawing beat reciting."
+      },
+      "hi": {
+       "summary": "Chhe shabd LangGraph samjhate hain: state (typed saajha data), node (ek function), edge (fixed ya conditional jod), checkpointer (har thread ka saved state), interrupt (insaan ke liye rukna) aur subgraph (graph jo ek node ki tarah use ho).",
+       "understand": "Metro ka naksha sochiye. Station node hain, line edges, yatri ka ticket aur saman state, station ka photo-booth checkpointer, security gate interrupt, aur woh shakha line jo mukhya naksha par ek station ki tarah dikhti hai subgraph.",
+       "points": [
+        "State woh ek hi satya-srot hai jise har node padhta aur update karta hai.",
+        "Conditional edges state se agla node tay karte hain.",
+        "Thread ID se key kiya checkpointer resume, retry aur time travel deta hai.",
+        "Subgraphs ek hisse ko akele test aur dobara use karne dete hain."
+       ],
+       "pick": "Koi bhi LangGraph code ya interview jawab padhne se pehle shabdawali seekhne ke liye.",
+       "skip": "Ise yaad karne ki suchi samajhna, jabki yeh banane ka naksha hai.",
+       "story_title": "Napkin par metro ka naksha",
+       "story": "Ek interview mein Farah se LangGraph samjhane ko kaha gaya. Usne napkin li aur paanch station aur do teer banaye. 'Yeh woh state hai jo yatri apne saath rakhta hai. Har station use badalta hai. Is mod par teer is par nirbhar hai ki yatri ke paas kya hai. Har station ke baad main photo leti hoon, isliye train kharab ho to aakhri photo se dobara shuru karte hain. Aur is gate par ek guard ko approve karna hai.' Interviewer muskuraya aur agla sawal subgraphs par poochha. Usne ek station ke andar chhota naksha banaya. Banana ratne se jeeta."
+      }
+     },
+     {
+      "id": "memory",
+      "name": "Agent memory",
+      "tag": "Short-term, long-term, semantic, episodic",
+      "tag_hi": "Short-term, long-term, semantic, episodic",
+      "en": {
+       "summary": "Agent memory has layers. Short-term memory is the current thread's state. Long-term memory keeps facts across sessions. Semantic memory is what is true; episodic memory is what happened. On AWS this is AgentCore Memory; on Azure, Foundry threads with a Cosmos DB store.",
+       "understand": "Compare it to how you remember. Today's chat is your working notes, your profile is facts you know about a friend, and the story of last Diwali is an episode. A good agent keeps each in the right drawer and forgets on purpose.",
+       "points": [
+        "Short-term: thread state for this conversation, often checkpointed.",
+        "Long-term: user facts and preferences saved across sessions.",
+        "Semantic: stable facts; episodic: past events and outcomes.",
+        "Set retention, deletion and privacy rules for what is remembered."
+       ],
+       "pick": "Agents that must personalise or continue work over days.",
+       "skip": "Storing everything forever: it raises cost, noise and privacy risk.",
+       "story_title": "The assistant that remembered too much",
+       "story": "Tara's shopping assistant remembered every chat and began to mention a gift the user had bought for a surprise party, right in front of the recipient. The team rethought memory. Short-term state stayed per session. Long-term memory kept only stable preferences, such as size and favourite colours, with an expiry. Past purchases lived in episodic memory, shown only when asked. A button let users see and delete what was saved. Customers felt looked after instead of watched."
+      },
+      "hi": {
+       "summary": "Agent memory ki parten hoti hain. Short-term memory maujooda thread ka state hai. Long-term memory sessions ke aar-paar facts rakhti hai. Semantic memory woh hai jo sach hai; episodic memory woh hai jo hua. AWS par yeh AgentCore Memory hai; Azure par Foundry threads aur Cosmos DB store.",
+       "understand": "Ise apni yaaddasht se tauliye. Aaj ki chat aapke kaam ke notes hain, doston ke baare mein jo aap jaante hain woh facts hain, aur pichhli Diwali ki kahani ek episode. Achha agent har ek ko sahi daraaz mein rakhta hai aur jaan-boojhkar bhoolta hai.",
+       "points": [
+        "Short-term: is baatcheet ka thread state, aksar checkpoint kiya hua.",
+        "Long-term: sessions ke aar-paar save kiye user facts aur pasand.",
+        "Semantic: sthir facts; episodic: beeti ghatnayein aur nateeje.",
+        "Jo yaad rakha jaaye uske retention, deletion aur privacy niyam tay kijiye."
+       ],
+       "pick": "Agents jinhe vyaktigat banana ho ya dinon tak kaam jaari rakhna ho.",
+       "skip": "Sab kuch hamesha ke liye store karna: isse cost, shor aur privacy jokhim badhta hai.",
+       "story_title": "Assistant jo bahut kuch yaad rakhta tha",
+       "story": "Tara ka shopping assistant har chat yaad rakhta tha aur ek din usne surprise party ke liye khareeda gaya tohfa prapt karne wale ke saamne hi bata diya. Team ne memory dobara soochi. Short-term state har session mein rakha gaya. Long-term memory mein sirf sthir pasand, jaise size aur pasandida rang, expiry ke saath. Pichhle khareed episodic memory mein rahe, sirf poochhne par dikhaye jaate the. Ek button se users dekh aur hata sakte the ki kya save hai. Customers ko dekhbhal mehsoos hui, nigrani nahi."
+      }
+     },
+     {
+      "id": "framework-platform",
+      "name": "Framework vs platform",
+      "tag": "Code you write vs where it runs",
+      "tag_hi": "Jo code likhte hain bamukabil jahan woh chalta hai",
+      "en": {
+       "summary": "A framework is the code you write: how the agent reasons, loops and calls tools. A platform runs it safely: hosting, memory, a tool gateway, identity, observability, code sandboxes. AgentCore and Foundry Agent Service are platforms.",
+       "understand": "A recipe versus a restaurant. The framework is the recipe and the cooking technique. The platform is the licensed restaurant with kitchen, fridge, security and a health inspector. You can cook the same dish in many restaurants.",
+       "points": [
+        "Framework: control flow, state shape, tool calling, memory logic.",
+        "Platform: runtime isolation, scaling, identity, gateway, tracing.",
+        "On AWS: AgentCore Runtime, Memory, Gateway, Identity, Observability.",
+        "Mix them: framework code of your choice deployed on a managed runtime."
+       ],
+       "pick": "Deciding what to build, what to rent, and what to keep portable.",
+       "skip": "Choosing a framework and a platform as if they were the same decision.",
+       "story_title": "Same recipe, new restaurant",
+       "story": "Vikram's team had a LangGraph agent running on a single server with a cron job. When the client asked for per-user isolation, audit trails and managed memory, they feared a rewrite. They found that the framework code could stay; only the hosting changed. They packaged it onto a managed runtime, replaced home-made tool wiring with a gateway, and sent traces to the platform's dashboards. The agent logic was untouched. Keeping the recipe separate from the restaurant made the move a weekend task instead of a quarter."
+      },
+      "hi": {
+       "summary": "Framework woh code hai jo aap likhte hain: agent kaise sochta, loop karta aur tools bulata hai. Platform use surakshit roop se chalata hai: hosting, memory, tool gateway, identity, observability, code sandboxes. AgentCore aur Foundry Agent Service platforms hain.",
+       "understand": "Recipe bamukabil restaurant. Framework recipe aur pakane ki technique hai. Platform licensed restaurant hai jisme kitchen, fridge, security aur health inspector hain. Wahi dish kai restaurants mein pak sakti hai.",
+       "points": [
+        "Framework: control flow, state ka aakar, tool calling, memory logic.",
+        "Platform: runtime isolation, scaling, identity, gateway, tracing.",
+        "AWS par: AgentCore Runtime, Memory, Gateway, Identity, Observability.",
+        "Milaiye: apni pasand ka framework code managed runtime par deploy."
+       ],
+       "pick": "Yeh tay karne mein ki kya banayein, kya kiraye par lein, aur kya portable rakhein.",
+       "skip": "Framework aur platform ko ek hi faisla samajh kar chunna.",
+       "story_title": "Wahi recipe, naya restaurant",
+       "story": "Vikram ki team ka LangGraph agent ek server par cron job se chal raha tha. Jab client ne per-user isolation, audit trails aur managed memory maange, unhe rewrite ka dar tha. Unhone paya ki framework code rah sakta hai; sirf hosting badli. Unhone use managed runtime par package kiya, ghar ke bane tool wiring ko gateway se badla, aur traces platform ke dashboards mein bheje. Agent logic ko chhua nahi gaya. Recipe ko restaurant se alag rakhne se yeh badlaav ek quarter ke bajay ek weekend ka kaam ban gaya."
+      }
+     },
+     {
+      "id": "patterns",
+      "name": "Agent patterns",
+      "tag": "ReAct, plan-and-execute, router, supervisor, reflection, human-in-the-loop",
+      "tag_hi": "ReAct, plan-and-execute, router, supervisor, reflection, human-in-the-loop",
+      "en": {
+       "summary": "Agent patterns are reusable shapes for control flow: ReAct (think, act, observe), plan-and-execute, router, supervisor with workers, reflection and human-in-the-loop. Chapter 40 covers them in depth.",
+       "understand": "Think of ways to run a shop. ReAct is one clerk looking, trying and adjusting. Plan-and-execute is writing the shopping list first. A router is the front desk sending people to counters. A supervisor is a manager with staff. Reflection is checking your own work. Human-in-the-loop is asking the owner before a big sale.",
+       "points": [
+        "ReAct: think, call a tool, observe, repeat, with a step cap.",
+        "Plan-and-execute: plan first, then run steps and re-plan on failure.",
+        "Router and supervisor: send work to specialists.",
+        "Reflection and human-in-the-loop: check quality and approve risky actions."
+       ],
+       "pick": "Choosing the simplest pattern that handles your task and risk.",
+       "skip": "Adding more agents or loops than the task needs.",
+       "story_title": "The shop that started with one clerk",
+       "story": "Dev opened a small online shop and gave his assistant one job: answer order questions. A single ReAct loop was enough. When returns arrived, he added a router so refund questions went to a careful path. When refunds grew large, he added a human approval before any payment over a limit. Only later did he add a supervisor for a seasonal rush. Each pattern arrived because a real problem demanded it. His rule became: start with the clerk, and hire a manager only when the queue forces you."
+      },
+      "hi": {
+       "summary": "Agent patterns control flow ke dohraye ja sakne wale aakar hain: ReAct (socho, karo, dekho), plan-and-execute, router, workers ke saath supervisor, reflection aur human-in-the-loop. Chapter 40 inhe gehrai se samjhata hai.",
+       "understand": "Dukaan chalane ke tareeke sochiye. ReAct ek clerk hai jo dekhta, aazmata aur sudharta hai. Plan-and-execute pehle khareed ki suchi likhna hai. Router front desk hai jo logon ko counters par bhejta hai. Supervisor staff wala manager hai. Reflection apna kaam khud jaanchna hai. Human-in-the-loop bade saude se pehle maalik se poochna hai.",
+       "points": [
+        "ReAct: socho, tool bulao, dekho, dohrao, step cap ke saath.",
+        "Plan-and-execute: pehle yojna, phir steps chalao aur fail hone par dobara plan karo.",
+        "Router aur supervisor: kaam specialists ko bhejte hain.",
+        "Reflection aur human-in-the-loop: quality jaanchte hain aur jokhim wale actions approve karte hain."
+       ],
+       "pick": "Aisa sabse saada pattern chunna jo aapka kaam aur jokhim sambhale.",
+       "skip": "Kaam se zyada agents ya loops jodna.",
+       "story_title": "Dukaan jo ek clerk se shuru hui",
+       "story": "Dev ne chhoti online dukaan kholi aur apne assistant ko ek kaam diya: order ke sawalon ke jawab. Ek hi ReAct loop kaafi tha. Jab returns aaye to usne router jodda taaki refund ke sawal saavdhan raaste par jaayein. Refunds bade hue to limit se upar ke har payment se pehle insaani approval jodda. Baad mein hi mausami bheed ke liye supervisor jodda. Har pattern isliye aaya kyunki asli samasya ne use maanga. Uska niyam bana: clerk se shuru kijiye, manager tabhi rakhiye jab queue majboor kare."
+      }
+     },
+     {
+      "id": "checklist",
+      "name": "Production checklist",
+      "tag": "Limits, allow-lists, guardrails, tracing, evals",
+      "tag_hi": "Limits, allow-lists, guardrails, tracing, evals",
+      "en": {
+       "summary": "Before an agent goes live: set max steps and timeouts, allow-list tools with least privilege, put guardrails on input, output and tool results, trace every step, evaluate task success and cost, keep a fallback model, and make tools idempotent.",
+       "understand": "It is the pre-flight checklist a pilot runs even after ten thousand flights. Each item is boring, and each one exists because someone once skipped it.",
+       "points": [
+        "Max steps and timeouts stop loops and runaway cost.",
+        "A tool allow-list with least privilege limits what a mistake can touch.",
+        "Guardrails on input, output and tool results; full tracing of each step.",
+        "Evals for task success and cost, a fallback model and idempotent tools."
+       ],
+       "pick": "Before any agent reaches real users or real systems.",
+       "skip": "Treating it as paperwork to finish after launch.",
+       "story_title": "The loop that ran all night",
+       "story": "A reporting agent retried a failing tool again and again, because nobody had set a step limit. By morning it had made thousands of calls and a surprising bill. Ishaan's fix was a one-page checklist: ten steps maximum, a two-minute timeout, an allow-list of three tools, alerts on cost per run and a fallback to a human queue. The next time a tool broke, the agent stopped after ten steps and left a clear message. Boring limits saved real money."
+      },
+      "hi": {
+       "summary": "Agent ke live hone se pehle: max steps aur timeouts lagaiye, tools ko least privilege ke saath allow-list kijiye, input, output aur tool results par guardrails rakhiye, har step trace kijiye, task success aur cost evaluate kijiye, fallback model rakhiye, aur tools ko idempotent banaiye.",
+       "understand": "Yeh woh pre-flight checklist hai jo pilot das hazaar udaanon ke baad bhi chalata hai. Har item ukta dene wala hai, aur har ek isliye hai kyunki kisi ne kabhi use chhoda tha.",
+       "points": [
+        "Max steps aur timeouts loops aur bekaabu cost rokte hain.",
+        "Least privilege wali tool allow-list galti ki pahunch seemit karti hai.",
+        "Input, output aur tool results par guardrails; har step ki poori tracing.",
+        "Task success aur cost ke evals, fallback model aur idempotent tools."
+       ],
+       "pick": "Kisi bhi agent ke asli users ya asli systems tak pahunchne se pehle.",
+       "skip": "Ise launch ke baad poore karne wala kaagazi kaam samajhna.",
+       "story_title": "Loop jo poori raat chala",
+       "story": "Ek reporting agent fail hote tool ko baar-baar retry karta raha, kyunki kisi ne step limit nahi lagayi thi. Subah tak usne hazaaron calls kar di thi aur chaukane wala bill aa gaya. Ishaan ka fix ek panne ki checklist thi: adhikatam das steps, do minute ka timeout, teen tools ki allow-list, har run ki cost par alert aur insaani queue par fallback. Agli baar jab tool toota, agent das steps ke baad ruka aur saaf sandesh chhod gaya. Ukta dene wali limits ne asli paisa bachaya."
+      }
+     }
+    ]
+   }
+  ]
+ }
+}
