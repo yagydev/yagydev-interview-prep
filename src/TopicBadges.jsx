@@ -58,8 +58,8 @@ export default function TopicBadges({ data }) {
           <h4>{L('Key points', 'Mukhya baatein')}</h4>
           <ul>{t.points.map(p => <li key={p}>{p}</li>)}</ul>
           <div className="tdlg-two">
-            <div className="pick"><h4>{L('Pick it when', 'Kab chunein')}</h4><p>{t.pick}</p></div>
-            <div className="skip"><h4>{L('Skip it when', 'Kab na chunein')}</h4><p>{t.skip}</p></div>
+            <div className="pick"><h4>{L('Use it when', 'Kab use karein')}</h4><p>{t.pick}</p></div>
+            <div className="skip"><h4>{L('Watch out when', 'Kab saavdhan rahein')}</h4><p>{t.skip}</p></div>
           </div>
           <div className="tdlg-story"><h4>📖 {t.story_title}</h4><p>{t.story}</p>
             <small>{L('An illustrative story, not a real client case.', 'Ek kaalpanik kahani hai, asli client case nahi.')}</small></div>
