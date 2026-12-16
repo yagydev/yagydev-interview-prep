@@ -28,7 +28,25 @@
        "pick": "Choosing how to split documents before building the index.",
        "skip": "Cutting every document into equal slabs regardless of its structure.",
        "story_title": "The clause cut in half",
-       "story": "A contract assistant kept giving half-answers. Fixed-size chunks were slicing clauses in the middle, so the condition sat in one chunk and the exception in another. Ritu switched to structure-aware chunking, one clause per chunk with the clause title as a header. The exception and the rule finally travelled together. Where you cut decides what the model can ever see."
+       "story": "A contract assistant kept giving half-answers. Fixed-size chunks were slicing clauses in the middle, so the condition sat in one chunk and the exception in another. Ritu switched to structure-aware chunking, one clause per chunk with the clause title as a header. The exception and the rule finally travelled together. Where you cut decides what the model can ever see.",
+       "design": "Chunk size trades precision against context. The trade-off is more chunks and storage for sharper retrieval.",
+       "example": "A 100,000-token document in 500-token chunks with 50 overlap gives about 222 chunks.",
+       "question": "Why use overlap?",
+       "answer": "So a fact near a boundary appears whole in at least one chunk instead of being cut in half.",
+       "failures": [
+        {
+         "n": "Facts split across chunks",
+         "r": "Overlap and chunk on headings."
+        },
+        {
+         "n": "No metadata",
+         "r": "Store source, section and permissions."
+        },
+        {
+         "n": "Oversized chunks",
+         "r": "Test sizes against recall."
+        }
+       ]
       },
       "hi": {
        "summary": "Chunk document ka chhota, swayam-purna tukda hai jo index hota hai. Overlap padosi chunks ke beech 10 se 15 pratishat dohrata hai. Recursive chunking paragraph phir vaakya se todta hai; structure-aware headings ya clauses par; semantic jahan arth badalta hai. Parent-child chhote chunks khojta hai par bada parent bhejta hai. Contextual header ya contextual retrieval embedding se pehle har chunk mein document aur section ka context jodta hai.",
@@ -42,8 +60,32 @@
        "pick": "Index banane se pehle documents ko todne ka tareeka chunne ke liye.",
        "skip": "Har document ko uski sanrachna dekhe bina barabar slabs mein kaatna.",
        "story_title": "Beech se kata clause",
-       "story": "Ek contract assistant aadhe-adhoore jawab deta tha. Fixed-size chunks clauses ko beech se kaat rahe the, isliye shart ek chunk mein aur apvaad doosre mein tha. Ritu ne structure-aware chunking apnayi, ek clause ek chunk, clause ka title header ke roop mein. Apvaad aur niyam aakhirkar saath chalne lage. Aap kahan kaatte hain, yeh tay karta hai ki model kabhi kya dekh sakta hai."
-      }
+       "story": "Ek contract assistant aadhe-adhoore jawab deta tha. Fixed-size chunks clauses ko beech se kaat rahe the, isliye shart ek chunk mein aur apvaad doosre mein tha. Ritu ne structure-aware chunking apnayi, ek clause ek chunk, clause ka title header ke roop mein. Apvaad aur niyam aakhirkar saath chalne lage. Aap kahan kaatte hain, yeh tay karta hai ki model kabhi kya dekh sakta hai.",
+       "design": "Chunk size sateekta aur context ke beech sauda hai. Sauda tez retrieval ke liye zyada chunks aur storage ka hai.",
+       "example": "100,000-token document 500-token chunks aur 50 overlap ke saath lagbhag 222 chunks deta hai.",
+       "question": "Overlap kyun?",
+       "answer": "Taaki seema ke paas ka tathya kam se kam ek chunk mein poora aaye, aadha kata hua nahi.",
+       "failures": [
+        {
+         "n": "Facts split across chunks",
+         "r": "Overlap rakhiye aur headings par chunk kijiye."
+        },
+        {
+         "n": "No metadata",
+         "r": "Srot, section aur anumatiyan sahejiye."
+        },
+        {
+         "n": "Oversized chunks",
+         "r": "Recall se sizes aazmaiye."
+        }
+       ]
+      },
+      "route": [
+       "Parse structure",
+       "Split with overlap",
+       "Attach metadata",
+       "Index chunks"
+      ]
      },
      {
       "id": "rg-embed",
@@ -62,7 +104,25 @@
        "pick": "Explaining why one search method is not enough.",
        "skip": "Using dense vectors alone for product codes, error numbers or policy IDs.",
        "story_title": "Searching for HR-204",
-       "story": "Employees searched for policy HR-204 and the vector search returned loosely related leave policies. Dense embeddings treated the code as noise. Adding BM25 alongside brought the exact document to the top because the token matched literally. Aditi explained it with two images: a friend who understands meaning and a librarian who finds exact titles. The team kept both."
+       "story": "Employees searched for policy HR-204 and the vector search returned loosely related leave policies. Dense embeddings treated the code as noise. Adding BM25 alongside brought the exact document to the top because the token matched literally. Aditi explained it with two images: a friend who understands meaning and a librarian who finds exact titles. The team kept both.",
+       "design": "Dense vectors find meaning; sparse vectors find exact terms. The trade-off is index memory and tuning for recall.",
+       "example": "1 million chunks at 1,024 dimensions of 4 bytes is about 4 GB.",
+       "question": "Dense or sparse retrieval?",
+       "answer": "Both: dense for paraphrase and meaning, sparse for identifiers and rare terms, combined in hybrid search.",
+       "failures": [
+        {
+         "n": "Mixed models",
+         "r": "Use one model for both sides."
+        },
+        {
+         "n": "Model upgrade",
+         "r": "Re-embed everything."
+        },
+        {
+         "n": "Exact terms missed",
+         "r": "Add keyword search."
+        }
+       ]
       },
       "hi": {
        "summary": "Embedding woh vector hai jo arth pakadta hai. Dense vectors paryayvachi dhoondhte hain; sparse vectors (BM25, SPLADE) 'HR-204' jaise exact shabd. Cosine similarity kon se najdeeki maapti hai. ANN tez anumanit khoj hai; HNSW aam graph index hai; IVF aur PQ arabon vectors ke liye cluster aur compress karte hain. Inverted index (shabd se documents) BM25 ko chalata hai.",
@@ -76,8 +136,32 @@
        "pick": "Yeh samjhane ke liye ki ek khoj tareeka kaafi kyun nahi.",
        "skip": "Product codes, error numbers ya policy IDs ke liye sirf dense vectors use karna.",
        "story_title": "HR-204 ki khoj",
-       "story": "Karmchari policy HR-204 khoj rahe the aur vector search dhile-dhale judi leave policies de raha tha. Dense embeddings ne code ko shor maana. Saath mein BM25 jodne se exact document oopar aaya kyunki token akshar-ba-akshar mel khaya. Aditi ne do tasveeron se samjhaya: arth samajhne wala dost aur exact title dhoondhne wala librarian. Team ne dono rakhe."
-      }
+       "story": "Karmchari policy HR-204 khoj rahe the aur vector search dhile-dhale judi leave policies de raha tha. Dense embeddings ne code ko shor maana. Saath mein BM25 jodne se exact document oopar aaya kyunki token akshar-ba-akshar mel khaya. Aditi ne do tasveeron se samjhaya: arth samajhne wala dost aur exact title dhoondhne wala librarian. Team ne dono rakhe.",
+       "design": "Dense vectors arth dhoondhte hain; sparse vectors sateek shabd. Sauda recall ke liye index memory aur tuning ka hai.",
+       "example": "10 lakh chunks 1,024 dimensions 4 bytes ke lagbhag 4 GB hain.",
+       "question": "Dense ya sparse retrieval?",
+       "answer": "Dono: paraphrase aur arth ke liye dense, identifiers aur durlabh shabdon ke liye sparse, hybrid search mein milakar.",
+       "failures": [
+        {
+         "n": "Mixed models",
+         "r": "Dono taraf ek hi model."
+        },
+        {
+         "n": "Model upgrade",
+         "r": "Sab dobara embed kijiye."
+        },
+        {
+         "n": "Exact terms missed",
+         "r": "Keyword search jodiye."
+        }
+       ]
+      },
+      "route": [
+       "Embed chunks",
+       "Embed query",
+       "Search index",
+       "Return neighbours"
+      ]
      },
      {
       "id": "rg-hybrid",
@@ -96,7 +180,25 @@
        "pick": "A strong default retrieval stack for mixed queries.",
        "skip": "Weighting raw scores from different systems as if they were comparable.",
        "story_title": "Two lists, no arguments",
-       "story": "Vijay's team tried to combine BM25 scores and cosine scores with a hand-tuned weight, and every new corpus needed new tuning. They switched to reciprocal rank fusion: only ranks, no scales. Results were steady across datasets and the tuning meetings stopped. Simple ideas that ignore units often travel best."
+       "story": "Vijay's team tried to combine BM25 scores and cosine scores with a hand-tuned weight, and every new corpus needed new tuning. They switched to reciprocal rank fusion: only ranks, no scales. Results were steady across datasets and the tuning meetings stopped. Simple ideas that ignore units often travel best.",
+       "design": "Reciprocal rank fusion combines lists without comparing raw scores. The trade-off is two indexes for better recall.",
+       "example": "An item ranked 1st in one list and 5th in another gets 1/61 plus 1/65, higher than one ranked 2nd in only one list.",
+       "question": "Why fuse by rank?",
+       "answer": "BM25 and vector scores sit on different scales, so ranks are a safe common currency.",
+       "failures": [
+        {
+         "n": "Mixed score scales",
+         "r": "Fuse by rank."
+        },
+        {
+         "n": "Slow double search",
+         "r": "Run both in parallel."
+        },
+        {
+         "n": "Weights guessed",
+         "r": "Tune on your eval set."
+        }
+       ]
       },
       "hi": {
        "summary": "Hybrid search keyword aur vector khoj saath chalata hai, jaise BM25 ke top 50 aur dense ke top 50. Reciprocal rank fusion (RRF) suchiyon ko 1 bhaag (60 plus rank) jodkar milata hai, isliye bemel scores ko scale nahi karna padta.",
@@ -110,8 +212,32 @@
        "pick": "Mili-juli queries ke liye mazboot default retrieval stack ke liye.",
        "skip": "Alag systems ke kachche scores ko tulna yogya maan kar tolna.",
        "story_title": "Do suchiyan, koi bahas nahi",
-       "story": "Vijay ki team ne BM25 scores aur cosine scores ko haath se tune kiye weight se milane ki koshish ki, aur har naye corpus ko nayi tuning chahiye thi. Unhone reciprocal rank fusion apnaya: sirf ranks, koi scale nahi. Nateeje datasets ke aar-paar sthir rahe aur tuning meetings band ho gayi. Jo saade vichar ikaiyon ko anadekha karte hain woh aksar sabse achhe chalte hain."
-      }
+       "story": "Vijay ki team ne BM25 scores aur cosine scores ko haath se tune kiye weight se milane ki koshish ki, aur har naye corpus ko nayi tuning chahiye thi. Unhone reciprocal rank fusion apnaya: sirf ranks, koi scale nahi. Nateeje datasets ke aar-paar sthir rahe aur tuning meetings band ho gayi. Jo saade vichar ikaiyon ko anadekha karte hain woh aksar sabse achhe chalte hain.",
+       "design": "Reciprocal rank fusion kachche ank tulna kiye bina soochiyan milata hai. Sauda behtar recall ke liye do indexes ka hai.",
+       "example": "Ek soochi mein 1st aur doosri mein 5th wala item 1/61 jod 1/65 paata hai, jo sirf ek mein 2nd wale se zyada hai.",
+       "question": "Rank se kyun milate hain?",
+       "answer": "BM25 aur vector ank alag paimane par hain, isliye rank surakshit saajhi mudra hai.",
+       "failures": [
+        {
+         "n": "Mixed score scales",
+         "r": "Rank se milaiye."
+        },
+        {
+         "n": "Slow double search",
+         "r": "Dono samantar chalaiye."
+        },
+        {
+         "n": "Weights guessed",
+         "r": "Apne eval set par tune kijiye."
+        }
+       ]
+      },
+      "route": [
+       "BM25 top 50",
+       "Vector top 50",
+       "Fuse with RRF",
+       "Top candidates"
+      ]
      },
      {
       "id": "rg-rerank",
@@ -130,7 +256,25 @@
        "pick": "Raising precision and enforcing permissions in retrieval.",
        "skip": "Relying on the model to hide documents the user should not see.",
        "story_title": "The salary file that stayed hidden",
-       "story": "An HR assistant indexed every policy and a confidential compensation review. A tester asked a casual question that matched the confidential file. Because retrieval applied the user's access groups before anything reached the model, the file was never returned. Bhavna told the review board that the model cannot leak what it never receives. Security belongs in retrieval, not in the prompt."
+       "story": "An HR assistant indexed every policy and a confidential compensation review. A tester asked a casual question that matched the confidential file. Because retrieval applied the user's access groups before anything reached the model, the file was never returned. Bhavna told the review board that the model cannot leak what it never receives. Security belongs in retrieval, not in the prompt.",
+       "design": "A cross-encoder reads query and chunk together, so it is sharper but slower. The trade-off is milliseconds for precision.",
+       "example": "Reranking 40 candidates at 3 ms in a batch adds about 120 ms but can lift top-5 precision noticeably.",
+       "question": "Why rerank after retrieval?",
+       "answer": "Retrieval is fast but coarse; a cross-encoder rescoring a small candidate set picks the best few for the prompt.",
+       "failures": [
+        {
+         "n": "Latency",
+         "r": "Rerank only the top 20 to 50."
+        },
+        {
+         "n": "Permission leaks",
+         "r": "Filter by access before ranking."
+        },
+        {
+         "n": "No gain",
+         "r": "Measure with and without reranker."
+        }
+       ]
       },
       "hi": {
        "summary": "Cross-encoder reranker query aur chunk ko saath padhkar candidates ko dobara score karta hai, jaise 50 mein se best 5 rakhna. Metadata filters aur security trimming fields aur user ke access groups se results seemit karte hain. MMR relevant par gair-duplicate chunks chunta hai.",
@@ -144,8 +288,32 @@
        "pick": "Retrieval mein precision badhane aur permissions lagu karne ke liye.",
        "skip": "Model par nirbhar rehna ki woh woh documents chhupa dega jo user ko nahi dekhne chahiye.",
        "story_title": "Salary file jo chhupi rahi",
-       "story": "Ek HR assistant ne har policy aur ek gopniya compensation review index ki. Ek tester ne ek saamanya sawal poochha jo gopniya file se mel khata tha. Kyunki retrieval ne kuch bhi model tak pahunchne se pehle user ke access groups lagaye, file kabhi lauti hi nahi. Bhavna ne review board ko kaha ki model woh leak nahi kar sakta jo use mila hi nahi. Security retrieval mein hoti hai, prompt mein nahi."
-      }
+       "story": "Ek HR assistant ne har policy aur ek gopniya compensation review index ki. Ek tester ne ek saamanya sawal poochha jo gopniya file se mel khata tha. Kyunki retrieval ne kuch bhi model tak pahunchne se pehle user ke access groups lagaye, file kabhi lauti hi nahi. Bhavna ne review board ko kaha ki model woh leak nahi kar sakta jo use mila hi nahi. Security retrieval mein hoti hai, prompt mein nahi.",
+       "design": "Cross-encoder query aur chunk saath padhta hai, isliye tez par dheema. Sauda sateekta ke liye milliseconds ka hai.",
+       "example": "40 ummeedwaron ko batch mein 3 ms par rerank karna lagbhag 120 ms jodta hai par top-5 sateekta dikhne layak badha sakta hai.",
+       "question": "Retrieval ke baad rerank kyun?",
+       "answer": "Retrieval tez par motha hai; chhote ummeedwar set ko rescore karne wala cross-encoder prompt ke liye sabse achhe kuch chunta hai.",
+       "failures": [
+        {
+         "n": "Latency",
+         "r": "Sirf top 20 se 50 rerank kijiye."
+        },
+        {
+         "n": "Permission leaks",
+         "r": "Rank se pehle access se filter kijiye."
+        },
+        {
+         "n": "No gain",
+         "r": "Reranker ke saath aur bina naapiye."
+        }
+       ]
+      },
+      "route": [
+       "Retrieve 50",
+       "Cross-encode",
+       "Filter by metadata",
+       "Top 5 to model"
+      ]
      },
      {
       "id": "rg-query",
@@ -164,7 +332,25 @@
        "pick": "Conversational assistants and multi-part questions.",
        "skip": "Sending the raw follow-up sentence straight to the index.",
        "story_title": "'And for interns?'",
-       "story": "An employee asked about leave and then followed with 'and for interns?'. The index received just those four words and returned nonsense. Harini added a rewrite step that used the chat history to produce 'What is the annual leave policy for interns?'. Retrieval worked immediately. People talk in fragments; the system must turn them into questions before searching."
+       "story": "An employee asked about leave and then followed with 'and for interns?'. The index received just those four words and returned nonsense. Harini added a rewrite step that used the chat history to produce 'What is the annual leave policy for interns?'. Retrieval worked immediately. People talk in fragments; the system must turn them into questions before searching.",
+       "design": "Rewriting and routing improve recall for vague or multi-part questions. The trade-off is an extra model call.",
+       "example": "A follow-up like what about 2023 retrieves poorly alone; rewritten to include the topic it can lift recall a lot.",
+       "question": "What does query rewriting fix?",
+       "answer": "Vague or context-dependent questions, by turning them into standalone queries that retrieval can match.",
+       "failures": [
+        {
+         "n": "Lost context",
+         "r": "Rewrite follow-ups using history."
+        },
+        {
+         "n": "Over-expansion",
+         "r": "Cap the number of queries."
+        },
+        {
+         "n": "Wrong route",
+         "r": "Evaluate the router."
+        }
+       ]
       },
       "hi": {
        "summary": "Query rewriting vague follow-up ko swatantra sawal banata hai. Multi-query aur HyDE kai shabd-roop ya kaalpanik jawab se khojte hain. Decomposition jatil sawal ko upsawalon mein todta hai. Self-query sawal ko search text plus filters mein badalta hai. Query routing use sahi index, tool ya database ko bhejta hai.",
@@ -178,8 +364,32 @@
        "pick": "Baatcheet wale assistants aur kai-hisson ke sawalon ke liye.",
        "skip": "Kacchi follow-up line ko seedha index ko bhej dena.",
        "story_title": "'Aur interns ke liye?'",
-       "story": "Ek karmchari ne chhutti ke baare mein poochha aur phir 'aur interns ke liye?' poochha. Index ko sirf wahi chaar shabd mile aur bekaar nateeje aaye. Harini ne rewrite step jodiya jisne chat itihas se 'interns ke liye salana chhutti policy kya hai?' banaya. Retrieval turant kaam karne laga. Log tukdon mein baat karte hain; system ko khojne se pehle unhe sawal banana chahiye."
-      }
+       "story": "Ek karmchari ne chhutti ke baare mein poochha aur phir 'aur interns ke liye?' poochha. Index ko sirf wahi chaar shabd mile aur bekaar nateeje aaye. Harini ne rewrite step jodiya jisne chat itihas se 'interns ke liye salana chhutti policy kya hai?' banaya. Retrieval turant kaam karne laga. Log tukdon mein baat karte hain; system ko khojne se pehle unhe sawal banana chahiye.",
+       "design": "Dobara likhna aur routing dhundhle ya kai-bhaag sawalon ke liye recall sudharte hain. Sauda ek ataarikt model call ka hai.",
+       "example": "what about 2023 jaisa follow-up akela kharab retrieve hota hai; vishay jodkar dobara likhne par recall bahut badh sakta hai.",
+       "question": "Query rewriting kya theek karti hai?",
+       "answer": "Dhundhle ya sandarbh-nirbhar sawal, unhe swatantra queries mein badalkar jinhe retrieval mila sake.",
+       "failures": [
+        {
+         "n": "Lost context",
+         "r": "Itihaas se follow-ups dobara likhiye."
+        },
+        {
+         "n": "Over-expansion",
+         "r": "Queries ki sankhya seemit kijiye."
+        },
+        {
+         "n": "Wrong route",
+         "r": "Router evaluate kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Rewrite question",
+       "Expand or split",
+       "Route to source",
+       "Retrieve"
+      ]
      },
      {
       "id": "rg-variants",
@@ -198,7 +408,25 @@
        "pick": "Matching the RAG style to the problem instead of the trend.",
        "skip": "Jumping to GraphRAG or agents when better chunking would solve it.",
        "story_title": "A graph for a question that needed a list",
-       "story": "A team built a knowledge graph for an assistant that mostly answered leave and expense questions. It took months and added little. A similar team with relationship-heavy questions, such as which suppliers connect to which delayed shipments, found the graph transformative. Teja's note to both: choose the variant from the shape of the questions, not from the conference talks."
+       "story": "A team built a knowledge graph for an assistant that mostly answered leave and expense questions. It took months and added little. A similar team with relationship-heavy questions, such as which suppliers connect to which delayed shipments, found the graph transformative. Teja's note to both: choose the variant from the shape of the questions, not from the conference talks.",
+       "design": "Climb from naive to advanced to modular to agentic only as measured failures demand. The trade-off is simplicity against capability.",
+       "example": "If naive RAG gets 70% and adding rerank gets 82%, the 12 points justify the extra 100 ms; a further agentic loop must beat that too.",
+       "question": "Naive, advanced or agentic RAG?",
+       "answer": "The simplest that meets the evaluation target; add rewrite, hybrid and rerank first, agentic only for multi-step questions.",
+       "failures": [
+        {
+         "n": "Over-building",
+         "r": "Start naive and add parts on failure."
+        },
+        {
+         "n": "No baseline",
+         "r": "Evaluate each upgrade."
+        },
+        {
+         "n": "Agent loops",
+         "r": "Cap steps."
+        }
+       ]
       },
       "hi": {
        "summary": "Naive RAG top k thoons deta hai; advanced rewrite, hybrid aur rerank jodta hai; modular hisson ko milata hai. Agentic RAG agent ko tay karne deta hai ki kab aur kahan retrieve karna hai. Corrective RAG aur Self-RAG retrieval ko grade ya critique karte hain. GraphRAG multi-hop sawalon ke liye entity graph use karta hai. CAG chhota, sthir gyaan cached prompt mein pehle se rakhta hai. Vectorless RAG model ko table of contents par chalne deta hai.",
@@ -212,8 +440,32 @@
        "pick": "RAG ki shaili ko trend nahi, samasya se milane ke liye.",
        "skip": "Behtar chunking se hal hone par bhi GraphRAG ya agents par kood jaana.",
        "story_title": "Sawal jise suchi chahiye thi, uske liye graph",
-       "story": "Ek team ne aise assistant ke liye knowledge graph banaya jo zyadatar chhutti aur kharch ke sawal sambhalta tha. Mahine lage aur fayda kam hua. Rishton-bhare sawalon wali ek milti-julti team, jaise kaun se suppliers kaun si der se aane wali shipments se jude hain, ko graph parivartankari laga. Teja ka dono ko sandesh: variant sawalon ke aakar se chuniye, conference talks se nahi."
-      }
+       "story": "Ek team ne aise assistant ke liye knowledge graph banaya jo zyadatar chhutti aur kharch ke sawal sambhalta tha. Mahine lage aur fayda kam hua. Rishton-bhare sawalon wali ek milti-julti team, jaise kaun se suppliers kaun si der se aane wali shipments se jude hain, ko graph parivartankari laga. Teja ka dono ko sandesh: variant sawalon ke aakar se chuniye, conference talks se nahi.",
+       "design": "Naive se advanced, modular, agentic tak tabhi chadhiye jab maape gaye failures maangein. Sauda saralta aur kshamta ka hai.",
+       "example": "Agar naive RAG 70% aur rerank 82% laye, 12 ank ataarikt 100 ms ko nyayochit karte hain; aage ka agentic loop ko bhi use harana hoga.",
+       "question": "Naive, advanced ya agentic RAG?",
+       "answer": "Sabse saral jo evaluation lakshya poora kare; pehle rewrite, hybrid aur rerank, agentic sirf kai-charan sawalon ke liye.",
+       "failures": [
+        {
+         "n": "Over-building",
+         "r": "Naive se shuru, failure par hisse jodiye."
+        },
+        {
+         "n": "No baseline",
+         "r": "Har upgrade evaluate kijiye."
+        },
+        {
+         "n": "Agent loops",
+         "r": "Charan seemit kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Naive retrieve",
+       "Advanced with rewrite and rerank",
+       "Modular components",
+       "Agentic loop"
+      ]
      },
      {
       "id": "rg-quality",
@@ -232,7 +484,25 @@
        "pick": "Reading a RAG evaluation report or answering quality questions.",
        "skip": "Mixing up faithfulness (true to the context) with correctness (true in the world).",
        "story_title": "True to the document, wrong in the world",
-       "story": "An assistant scored perfectly on faithfulness yet gave an outdated tax rate. Sunil checked: the answer matched the document exactly, but the document itself was old. Faithfulness only says the answer follows the context; it cannot say the context is right. They added a freshness check on source documents. The vocabulary mattered: two words, two different problems."
+       "story": "An assistant scored perfectly on faithfulness yet gave an outdated tax rate. Sunil checked: the answer matched the document exactly, but the document itself was old. Faithfulness only says the answer follows the context; it cannot say the context is right. They added a freshness check on source documents. The vocabulary mattered: two words, two different problems.",
+       "design": "Quality needs retrieval, ordering and faithfulness checks; operations need freshness and cost. The trade-off is monitoring effort for trust.",
+       "example": "If 30 passages are sent but only 3 matter and sit in the middle, trimming to 6 can improve answers and cut tokens by 80%.",
+       "question": "What is lost in the middle?",
+       "answer": "Models use facts at the start and end of long context better than those buried in the middle, so I send fewer, better ordered passages.",
+       "failures": [
+        {
+         "n": "Lost in the middle",
+         "r": "Put key passages first or last."
+        },
+        {
+         "n": "Unfaithful answers",
+         "r": "Measure faithfulness to sources."
+        },
+        {
+         "n": "Stale index",
+         "r": "Refresh on schedule."
+        }
+       ]
       },
       "hi": {
        "summary": "Lost in the middle ka matlab hai ki model context ke beech dabe facts chhod deta hai. Faithfulness context se samarthit claims ka hissa hai; context precision retrieved chunks ka relevant hissa; recall@k poochta hai ki sahi chunk top k mein hai ya nahi. Golden set versioned test sawal hain. Blue-green re-indexing saath mein naya index banata hai aur evaluation paas hone par switch karta hai. Semantic cache lagbhag ek-se sawalon ke jawab dobara use karta hai.",
@@ -246,8 +516,32 @@
        "pick": "RAG evaluation report padhne ya quality ke sawalon ke jawab dene ke liye.",
        "skip": "Faithfulness (context se sach) ko correctness (duniya mein sach) se milana.",
        "story_title": "Document se sach, duniya mein galat",
-       "story": "Ek assistant faithfulness mein poora score laya phir bhi purani tax dar batayi. Sunil ne jaancha: jawab document se haath-ba-haath mel khata tha, par document hi purana tha. Faithfulness sirf yeh batati hai ki jawab context ka paalan karta hai; yeh nahi ki context sahi hai. Unhone source documents par freshness check jodiya. Shabdawali matter thi: do shabd, do alag samasyayein."
-      }
+       "story": "Ek assistant faithfulness mein poora score laya phir bhi purani tax dar batayi. Sunil ne jaancha: jawab document se haath-ba-haath mel khata tha, par document hi purana tha. Faithfulness sirf yeh batati hai ki jawab context ka paalan karta hai; yeh nahi ki context sahi hai. Unhone source documents par freshness check jodiya. Shabdawali matter thi: do shabd, do alag samasyayein.",
+       "design": "Gunvatta ko retrieval, kram aur faithfulness jaanch chahiye; sanchalan ko taazgi aur laagat. Sauda bharose ke liye monitoring mehnat ka hai.",
+       "example": "Agar 30 passages bheje jaayein par sirf 3 maayne rakhte hon aur beech mein hon, to 6 tak chhantna jawab sudhar aur tokens 80% ghata sakta hai.",
+       "question": "Lost in the middle kya hai?",
+       "answer": "Models lambe context ke shuru aur ant ke tathya beech mein dabe tathyon se behtar use karte hain, isliye main kam, behtar kramit passages bhejta hoon.",
+       "failures": [
+        {
+         "n": "Lost in the middle",
+         "r": "Mukhya passages shuru ya ant mein rakhiye."
+        },
+        {
+         "n": "Unfaithful answers",
+         "r": "Sroton ke prati faithfulness naapiye."
+        },
+        {
+         "n": "Stale index",
+         "r": "Samay par taaza kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Retrieve",
+       "Order context",
+       "Generate",
+       "Check faithfulness"
+      ]
      }
     ]
    }
@@ -282,7 +576,25 @@
        "pick": "Answering 'how does an LLM work?' at the right depth.",
        "skip": "Throwing around terms without linking them to cost, memory or latency.",
        "story_title": "The glossary that explained a bill",
-       "story": "Anil kept hearing that long prompts were expensive but not why. A colleague connected three terms: attention cost grows with length, the KV cache stores earlier work, and prompt caching reuses that cache for repeated prefixes. Suddenly the team understood why moving the fixed instructions to the front, and keeping them identical, cut their bill. Vocabulary is useful when it ties to a decision."
+       "story": "Anil kept hearing that long prompts were expensive but not why. A colleague connected three terms: attention cost grows with length, the KV cache stores earlier work, and prompt caching reuses that cache for repeated prefixes. Suddenly the team understood why moving the fixed instructions to the front, and keeping them identical, cut their bill. Vocabulary is useful when it ties to a decision.",
+       "design": "Attention lets every token weigh every other, which gives power and a quadratic cost. The trade-off is capability against context cost.",
+       "example": "Doubling context from 8k to 16k tokens roughly quadruples attention work for that layer.",
+       "question": "Explain self-attention simply.",
+       "answer": "Each token looks at all others and weights how relevant each is, building a context-aware representation.",
+       "failures": [
+        {
+         "n": "Long context cost",
+         "r": "Attention cost grows with length; trim."
+        },
+        {
+         "n": "Assuming reasoning",
+         "r": "Test on your own tasks."
+        },
+        {
+         "n": "Ignoring position",
+         "r": "Order context deliberately."
+        }
+       ]
       },
       "hi": {
        "summary": "Transformer attention aur feed-forward layers hai. Self-attention har token ko doosron ko tolne deta hai, aur multi-head attention yeh kai pattern mein ek saath karta hai. RoPE jaisa positional encoding kram deta hai. Decoder-only models generate karte hain; encoder-style models samajhte hain aur aksar embeddings chalate hain. Parameters seekhe gaye weights hain. Logits softmax se probabilities bante hain. KV cache pehle ka attention state rakhta hai. Mixture of Experts har token par sirf kuch sub-networks chalata hai. Reasoning models jawab se pehle sochte hain; SLMs chhote aur sasta hote hain.",
@@ -296,8 +608,32 @@
        "pick": "'LLM kaise kaam karta hai?' ka jawab sahi gehrai par dene ke liye.",
        "skip": "Shabdon ko cost, memory ya latency se jode bina uchhalna.",
        "story_title": "Glossary jisne bill samjhaya",
-       "story": "Anil sunta rehta tha ki lambe prompts mehnge hain par kyun nahi samajhta tha. Ek sahkarmi ne teen shabd jode: attention ki cost lambai ke saath badhti hai, KV cache pehle ka kaam rakhta hai, aur prompt caching wahi cache dohraye prefixes ke liye dobara use karti hai. Achanak team ko samajh aaya ki tay nirdeshon ko aage rakhne aur ek-sa rakhne se bill kyun ghata. Shabdawali tab kaam ki hai jab woh kisi faisle se judti hai."
-      }
+       "story": "Anil sunta rehta tha ki lambe prompts mehnge hain par kyun nahi samajhta tha. Ek sahkarmi ne teen shabd jode: attention ki cost lambai ke saath badhti hai, KV cache pehle ka kaam rakhta hai, aur prompt caching wahi cache dohraye prefixes ke liye dobara use karti hai. Achanak team ko samajh aaya ki tay nirdeshon ko aage rakhne aur ek-sa rakhne se bill kyun ghata. Shabdawali tab kaam ki hai jab woh kisi faisle se judti hai.",
+       "design": "Attention har token ko doosre ko tolne deta hai, jo shakti aur vargiya laagat deta hai. Sauda kshamta aur context laagat ka hai.",
+       "example": "Context 8k se 16k tokens karna us parat ka attention kaam lagbhag chaar guna karta hai.",
+       "question": "Self-attention saral shabdon mein samjhaiye.",
+       "answer": "Har token sabhi doosron ko dekhta hai aur tolta hai ki kitna maayne rakhta hai, sandarbh-jagruk roop banata hai.",
+       "failures": [
+        {
+         "n": "Long context cost",
+         "r": "Attention laagat lambai ke saath badhti hai; kaatiye."
+        },
+        {
+         "n": "Assuming reasoning",
+         "r": "Apne kaamon par test kijiye."
+        },
+        {
+         "n": "Ignoring position",
+         "r": "Context ka kram soch kar rakhiye."
+        }
+       ]
+      },
+      "route": [
+       "Tokenise",
+       "Embed",
+       "Attention layers",
+       "Output distribution"
+      ]
      },
      {
       "id": "lg-gen",
@@ -316,7 +652,25 @@
        "pick": "Tuning output behaviour per task.",
        "skip": "Assuming a seed guarantees identical outputs on every provider.",
        "story_title": "The poem that repeated itself",
-       "story": "A creative-writing tool kept repeating a favourite phrase in long outputs. Nisha raised the frequency penalty a little and the loops faded without hurting the style. She noted the change and its reason in the prompt repository. Small controls can fix behaviour that no amount of prompt rewording achieves."
+       "story": "A creative-writing tool kept repeating a favourite phrase in long outputs. Nisha raised the frequency penalty a little and the loops faded without hurting the style. She noted the change and its reason in the prompt repository. Small controls can fix behaviour that no amount of prompt rewording achieves.",
+       "design": "Generation settings steer variety and length. The trade-off is determinism against diversity.",
+       "example": "Top-p 0.9 keeps the smallest set of tokens covering 90% of probability, cutting the unlikely tail.",
+       "question": "Temperature versus top-p?",
+       "answer": "Temperature reshapes the probabilities; top-p cuts the unlikely tail. I usually tune one at a time.",
+       "failures": [
+        {
+         "n": "Randomness for facts",
+         "r": "Use low temperature."
+        },
+        {
+         "n": "Repetition",
+         "r": "Add penalties carefully."
+        },
+        {
+         "n": "Unbounded output",
+         "r": "Set max tokens and stop sequences."
+        }
+       ]
       },
       "hi": {
        "summary": "Temperature randomness tay karta hai: 0 purvanumeya, 1 vividh. Top-p aur top-k sabse sambhav tokens se probability mass ya ginti ke hisaab se sample karte hain. Greedy decoding hamesha ek sabse sambhav token leta hai. Max tokens lambai ki cap hai aur stop sequence use rokta hai. Frequency aur presence penalties dohrav ko hatotsahit karte hain. Seed jahan supported ho sampling dohraya ja sakne wala banata hai. Streaming tokens bante hi bhejti hai; TTFT pehle token tak ka samay hai.",
@@ -330,8 +684,32 @@
        "pick": "Har kaam ke liye output vyavhar tune karne ke liye.",
        "skip": "Yeh maanna ki seed har provider par ek-se outputs ki guarantee deta hai.",
        "story_title": "Kavita jo khud ko dohrati rahi",
-       "story": "Ek creative-writing tool lambe outputs mein ek pasandida vakyansh dohrata rehta tha. Nisha ne frequency penalty thodi badhayi aur loops style ko nuksan pahunchaye bina kam ho gaye. Usne badlaav aur uska karan prompt repository mein likha. Chhote controls woh vyavhar theek kar sakte hain jo prompt ke shabd badalne se nahi hota."
-      }
+       "story": "Ek creative-writing tool lambe outputs mein ek pasandida vakyansh dohrata rehta tha. Nisha ne frequency penalty thodi badhayi aur loops style ko nuksan pahunchaye bina kam ho gaye. Usne badlaav aur uska karan prompt repository mein likha. Chhote controls woh vyavhar theek kar sakte hain jo prompt ke shabd badalne se nahi hota.",
+       "design": "Generation settings vividhta aur lambai chalate hain. Sauda nirdharan aur vividhta ka hai.",
+       "example": "Top-p 0.9 sabse chhota token set rakhta hai jo 90% sambhavna dhakta hai, asambhav poonch kaat deta hai.",
+       "question": "Temperature ya top-p?",
+       "answer": "Temperature sambhavnayein dhalta hai; top-p asambhav poonch kaatta hai. Aam taur par ek samay ek tune karta hoon.",
+       "failures": [
+        {
+         "n": "Randomness for facts",
+         "r": "Kam temperature use kijiye."
+        },
+        {
+         "n": "Repetition",
+         "r": "Penalties sambhal kar lagaiye."
+        },
+        {
+         "n": "Unbounded output",
+         "r": "Max tokens aur stop sequences lagaiye."
+        }
+       ]
+      },
+      "route": [
+       "Logits",
+       "Temperature",
+       "Top-p or top-k",
+       "Sampled token"
+      ]
      },
      {
       "id": "lg-prompt",
@@ -350,7 +728,25 @@
        "pick": "Naming techniques precisely in design discussions.",
        "skip": "Using 'prompt engineering' for everything and missing that context selection is the bigger lever.",
        "story_title": "From prompt to context",
-       "story": "Rajan spent weeks polishing a prompt for a support bot with little improvement. A mentor asked what was actually in the window. It held ten loosely relevant documents and a long chat history. He trimmed to three reranked chunks and a short summary, and quality jumped. The prompt had never been the problem; the context was. Naming the right concept pointed him at the right fix."
+       "story": "Rajan spent weeks polishing a prompt for a support bot with little improvement. A mentor asked what was actually in the window. It held ten loosely relevant documents and a long chat history. He trimmed to three reranked chunks and a short summary, and quality jumped. The prompt had never been the problem; the context was. Naming the right concept pointed him at the right fix.",
+       "design": "Prompt vocabulary gives names to levers: role, examples, format and reasoning. The trade-off is brittleness for flexibility.",
+       "example": "Moving format rules into a JSON schema with validation can raise parse success from 90% to 99%.",
+       "question": "What goes in a system prompt?",
+       "answer": "Standing role, rules, tone, format and safety limits, kept stable so it can be cached.",
+       "failures": [
+        {
+         "n": "Leaked instructions",
+         "r": "Do not rely on secrecy of prompts."
+        },
+        {
+         "n": "Format drift",
+         "r": "Use schemas and validation."
+        },
+        {
+         "n": "Overlong prompts",
+         "r": "Trim and cache static parts."
+        }
+       ]
       },
       "hi": {
        "summary": "System prompt sthayi role, niyam, tone aur format rakhta hai. Zero-shot, few-shot aur in-context learning udaharanon se alag hain. Chain of thought, self-consistency aur tree of thoughts pehle sochte hain, namunon par vote karte hain ya shakhayein khojte hain. ReAct sochta hai, tool bulata hai aur dekhta hai. Structured output schema lagu karta hai; tool calling aapke code ke liye structured call lautata hai. Prefill jawab shuru karta hai. Prompt caching tay prefix dobara use karti hai. Context engineering yeh chunna hai ki window mein kya jaaye, aur kis kram mein.",
@@ -364,8 +760,32 @@
        "pick": "Design charchaon mein techniques ko sateek naam dene ke liye.",
        "skip": "Sab kuch ko 'prompt engineering' kehna aur yeh chhodna ki context chayan bada lever hai.",
        "story_title": "Prompt se context tak",
-       "story": "Rajan ne support bot ke prompt ko chamkane mein hafte lagaye par sudhar kam hua. Ek margdarshak ne poochha ki window mein asal mein kya hai. Usme das dheele-relevant documents aur lamba chat itihas tha. Usne teen reranked chunks aur chhote saransh tak kaata, aur quality kood gayi. Prompt kabhi samasya nahi tha; context tha. Sahi concept ka naam lene se use sahi fix dikha."
-      }
+       "story": "Rajan ne support bot ke prompt ko chamkane mein hafte lagaye par sudhar kam hua. Ek margdarshak ne poochha ki window mein asal mein kya hai. Usme das dheele-relevant documents aur lamba chat itihas tha. Usne teen reranked chunks aur chhote saransh tak kaata, aur quality kood gayi. Prompt kabhi samasya nahi tha; context tha. Sahi concept ka naam lene se use sahi fix dikha.",
+       "design": "Prompt shabdavali upayon ko naam deti hai: role, udaharan, format aur tark. Sauda lachilapan ke liye nazukta ka hai.",
+       "example": "Format niyam validation ke saath JSON schema mein le jaana parse safalta 90% se 99% kar sakta hai.",
+       "question": "System prompt mein kya jaata hai?",
+       "answer": "Sthayi role, niyam, lahja, format aur suraksha seemayein, sthir rakhi gayi taaki cache ho sakein.",
+       "failures": [
+        {
+         "n": "Leaked instructions",
+         "r": "Prompts ki gopniyata par nirbhar mat rahiye."
+        },
+        {
+         "n": "Format drift",
+         "r": "Schemas aur validation use kijiye."
+        },
+        {
+         "n": "Overlong prompts",
+         "r": "Chhantiye aur sthir hisse cache kijiye."
+        }
+       ]
+      },
+      "route": [
+       "System prompt",
+       "Few-shot examples",
+       "Chain of thought if useful",
+       "Structured output"
+      ]
      },
      {
       "id": "lg-adapt",
@@ -384,7 +804,25 @@
        "pick": "Answering questions on fine-tuning methods precisely.",
        "skip": "Using the word fine-tuning for prompting or RAG, which change inputs, not weights.",
        "story_title": "A course, not a new degree",
-       "story": "Seema's manager asked whether the company needed to train its own model. She drew four boxes: school, coaching class, teacher feedback, specialist course. The company needed only the last one, a LoRA adapter on an existing model to learn its tone, and the plan shrank from a quarter to two weeks. A good glossary lets you shrink a scary project to its honest size."
+       "story": "Seema's manager asked whether the company needed to train its own model. She drew four boxes: school, coaching class, teacher feedback, specialist course. The company needed only the last one, a LoRA adapter on an existing model to learn its tone, and the plan shrank from a quarter to two weeks. A good glossary lets you shrink a scary project to its honest size.",
+       "design": "Pre-training gives knowledge, instruction tuning gives behaviour, alignment gives preferences, and you adapt cheaply on top. The trade-off is data and compute per stage.",
+       "example": "Pre-training uses trillions of tokens; an instruction-tuning set may be tens of thousands of examples, a tiny fraction.",
+       "question": "What does SFT do?",
+       "answer": "Supervised fine-tuning trains on example instruction and answer pairs so the model follows instructions in the desired style.",
+       "failures": [
+        {
+         "n": "Fine-tuning for knowledge",
+         "r": "Use retrieval for facts."
+        },
+        {
+         "n": "Catastrophic forgetting",
+         "r": "Test general skills after tuning."
+        },
+        {
+         "n": "Preference over-optimisation",
+         "r": "Check outputs beyond reward scores."
+        }
+       ]
       },
       "hi": {
        "summary": "Pre-training bade text se tokens ka anumaan lagakar bhasha seekhti hai. SFT ya instruction tuning prompt aur aadarsh jawab jodiyon par train karta hai. RLHF reward model ke zariye insaani pasand se seekhta hai; DPO seedhe pasandida aur asweekrit jodiyon se. PEFT, LoRA aur QLoRA chhota hissa, low-rank adapters, ya 4-bit base par adapters train karte hain. Continued pre-training tuning se pehle bina label ka domain text jodti hai.",
@@ -398,8 +836,32 @@
        "pick": "Fine-tuning ke tareekon par sawalon ke sateek jawab dene ke liye.",
        "skip": "Fine-tuning shabd prompting ya RAG ke liye use karna, jo inputs badalte hain, weights nahi.",
        "story_title": "Course, nayi degree nahi",
-       "story": "Seema ke manager ne poochha ki kya company ko apna model train karna hoga. Usne chaar dibbe banaye: school, coaching class, shikshak ka feedback, specialist course. Company ko sirf aakhri chahiye tha, maujooda model par LoRA adapter jo uska tone seekhe, aur yojna ek quarter se do hafte ki rah gayi. Achha glossary darawani project ko uske imaandar aakar tak chhota kar deta hai."
-      }
+       "story": "Seema ke manager ne poochha ki kya company ko apna model train karna hoga. Usne chaar dibbe banaye: school, coaching class, shikshak ka feedback, specialist course. Company ko sirf aakhri chahiye tha, maujooda model par LoRA adapter jo uska tone seekhe, aur yojna ek quarter se do hafte ki rah gayi. Achha glossary darawani project ko uske imaandar aakar tak chhota kar deta hai.",
+       "design": "Pre-training gyaan, instruction tuning vyavahar, alignment pasand deti hai, aur aap upar se sasta adapt karte hain. Sauda har charan ke data aur compute ka hai.",
+       "example": "Pre-training khabron tokens use karta hai; instruction-tuning set hazaron udaharan ho sakta hai, ek chhota hissa.",
+       "question": "SFT kya karta hai?",
+       "answer": "Supervised fine-tuning udaharan nirdesh aur jawab joron par train karta hai taaki model chaahi shaili mein nirdesh maane.",
+       "failures": [
+        {
+         "n": "Fine-tuning for knowledge",
+         "r": "Tathyon ke liye retrieval."
+        },
+        {
+         "n": "Catastrophic forgetting",
+         "r": "Tuning ke baad saamanya kaushal test kijiye."
+        },
+        {
+         "n": "Preference over-optimisation",
+         "r": "Reward ankon se aage outputs dekhiye."
+        }
+       ]
+      },
+      "route": [
+       "Pre-train",
+       "Instruction tune",
+       "Align",
+       "Adapt for your task"
+      ]
      },
      {
       "id": "lg-serve",
@@ -418,7 +880,25 @@
        "pick": "Explaining how a model is made fast and safe before it reaches users.",
        "skip": "Treating safety as a one-time review instead of a recurring exercise.",
        "story_title": "The red team that found the polite trick",
-       "story": "Before launch, Imtiaz asked two colleagues to attack the assistant for a day. They broke obvious jailbreaks quickly, but the real finding was a polite request that made the bot summarise a confidential attachment. The team added permission checks and a regression test. Because red teaming was scheduled each quarter, the next round found a smaller issue. Safety is a habit, not a signature on a form."
+       "story": "Before launch, Imtiaz asked two colleagues to attack the assistant for a day. They broke obvious jailbreaks quickly, but the real finding was a polite request that made the bot summarise a confidential attachment. The team added permission checks and a regression test. Because red teaming was scheduled each quarter, the next round found a smaller issue. Safety is a habit, not a signature on a form.",
+       "design": "Serving is about throughput, latency and memory: batching, KV caching and quantisation. The trade-off is quality for cost.",
+       "example": "Continuous batching keeps the GPU busy across requests and can raise throughput several times over serving one at a time.",
+       "question": "What does a KV cache save?",
+       "answer": "It stores attention keys and values for earlier tokens so each new token does not recompute them, at the cost of memory.",
+       "failures": [
+        {
+         "n": "Memory exhaustion",
+         "r": "Budget KV cache per request."
+        },
+        {
+         "n": "Quantisation loss",
+         "r": "Evaluate quality."
+        },
+        {
+         "n": "Unsafe output",
+         "r": "Add output filters."
+        }
+       ]
       },
       "hi": {
        "summary": "Serving mein models ko kushalta se chalana aata hai: continuous batching, quantisation, KV-cache management aur speculative decoding. Safety mein guardrails, jailbreak aur prompt-injection pratirodh, red teaming (kamzoriyan dhoondhne ke liye apne hi system par hamla) aur content aur privacy controls aate hain. Dono is baare mein hain ki model load aur hamle mein kaisa vyavhar karta hai.",
@@ -432,8 +912,32 @@
        "pick": "Yeh samjhane ke liye ki model users tak pahunchne se pehle tez aur surakshit kaise banta hai.",
        "skip": "Safety ko baar-baar kiye jaane wale abhyas ke bajay ek baar ka review samajhna.",
        "story_title": "Red team jisne vinamra chaal pakdi",
-       "story": "Launch se pehle Imtiaz ne do sahkarmiyon se ek din assistant par hamla karne ko kaha. Unhone saaf jailbreaks jaldi toden, par asli khoj ek vinamra request thi jisne bot ko gopniya attachment ka saransh karne par majboor kiya. Team ne permission checks aur regression test jode. Kyunki red teaming har quarter tay thi, agle round ne chhota mudda dhoondha. Safety aadat hai, form par dastakhat nahi."
-      }
+       "story": "Launch se pehle Imtiaz ne do sahkarmiyon se ek din assistant par hamla karne ko kaha. Unhone saaf jailbreaks jaldi toden, par asli khoj ek vinamra request thi jisne bot ko gopniya attachment ka saransh karne par majboor kiya. Team ne permission checks aur regression test jode. Kyunki red teaming har quarter tay thi, agle round ne chhota mudda dhoondha. Safety aadat hai, form par dastakhat nahi.",
+       "design": "Serving throughput, latency aur memory ki baat hai: batching, KV caching aur quantisation. Sauda laagat ke liye gunvatta ka hai.",
+       "example": "Continuous batching requests ke aar-paar GPU ko vyast rakhta hai aur ek-ek karke parosne se kai guna throughput badha sakta hai.",
+       "question": "KV cache kya bachata hai?",
+       "answer": "Wo pichhle tokens ke attention keys aur values sahejta hai taaki har naya token unhe dobara na nikaale, memory ke badle.",
+       "failures": [
+        {
+         "n": "Memory exhaustion",
+         "r": "Har request ke liye KV cache budget kijiye."
+        },
+        {
+         "n": "Quantisation loss",
+         "r": "Gunvatta evaluate kijiye."
+        },
+        {
+         "n": "Unsafe output",
+         "r": "Output filters jodiye."
+        }
+       ]
+      },
+      "route": [
+       "Batch requests",
+       "Use KV cache",
+       "Quantise",
+       "Monitor safety"
+      ]
      }
     ]
    }
@@ -468,7 +972,25 @@
        "pick": "Reading an MCP spec or answering terminology questions precisely.",
        "skip": "Confusing resources (read-only app-chosen data) with tools (model-called actions).",
        "story_title": "The destructive hint",
-       "story": "A server exposed a delete_records tool without any annotation, so the host treated it like any other. Chaitra added the destructive hint and the host started requiring explicit confirmation before each call. The code of the tool did not change at all. Annotations are tiny words with big effects, which is why interviewers like to ask about them."
+       "story": "A server exposed a delete_records tool without any annotation, so the host treated it like any other. Chaitra added the destructive hint and the host started requiring explicit confirmation before each call. The code of the tool did not change at all. Annotations are tiny words with big effects, which is why interviewers like to ask about them.",
+       "design": "MCP standardises how AI apps reach tools and data. The trade-off is a new trust boundary for fewer custom integrations.",
+       "example": "Ten tools times four apps is up to 40 integrations; with MCP it is 10 servers and 4 clients.",
+       "question": "What problem does MCP solve?",
+       "answer": "It replaces many custom tool integrations with one open protocol between AI apps and tool servers.",
+       "failures": [
+        {
+         "n": "Untrusted servers",
+         "r": "Allow-list reviewed servers."
+        },
+        {
+         "n": "Capability mismatch",
+         "r": "Negotiate at initialize."
+        },
+        {
+         "n": "Overbroad scope",
+         "r": "Least privilege."
+        }
+       ]
       },
       "hi": {
        "summary": "MCP AI apps ko tools aur data se jodne wala open standard hai. Host AI app hai, client uska connector aur server woh program jo system dikhata hai, JSON-RPC 2.0 mein baat karte hue. Handshake capabilities tay karta hai. Tools, resources aur prompts model-dwara bulaye actions, app-chuna data aur user-chune templates hain; resource templates URIs ko parameterise karte hain. Sampling, roots aur elicitation servers ko wapas poochhne dete hain. Tool annotations read-only, destructive, idempotent ya open-world ka sanket dete hain. Transports stdio (local) aur Streamable HTTP (remote) hain.",
@@ -482,8 +1004,32 @@
        "pick": "MCP spec padhne ya shabdawali ke sawalon ka sateek jawab dene ke liye.",
        "skip": "Resources (read-only app-chuna data) ko tools (model-dwara bulaye actions) se milana.",
        "story_title": "Destructive ka sanket",
-       "story": "Ek server ne bina kisi annotation ke delete_records tool dikhaya, isliye host ne use kisi bhi doosre tool jaisa maana. Chaitra ne destructive sanket jodiya aur host har call se pehle spasht confirmation maangne laga. Tool ka code bilkul nahi badla. Annotations chhote shabd hain jinke bade asar hote hain, isliye interviewers inke baare mein poochhna pasand karte hain."
-      }
+       "story": "Ek server ne bina kisi annotation ke delete_records tool dikhaya, isliye host ne use kisi bhi doosre tool jaisa maana. Chaitra ne destructive sanket jodiya aur host har call se pehle spasht confirmation maangne laga. Tool ka code bilkul nahi badla. Annotations chhote shabd hain jinke bade asar hote hain, isliye interviewers inke baare mein poochhna pasand karte hain.",
+       "design": "MCP tay karta hai ki AI apps tools aur data tak kaise pahunchein. Sauda kam custom integrations ke liye nayi bharose ki seema ka hai.",
+       "example": "Das tools guna chaar apps 40 tak integrations; MCP ke saath 10 servers aur 4 clients.",
+       "question": "MCP kaun si samasya sulajhata hai?",
+       "answer": "Wo kai custom tool integrations ko AI apps aur tool servers ke beech ek khule protocol se badalta hai.",
+       "failures": [
+        {
+         "n": "Untrusted servers",
+         "r": "Jaanchi hui servers ki allow-list."
+        },
+        {
+         "n": "Capability mismatch",
+         "r": "Initialize par tay kijiye."
+        },
+        {
+         "n": "Overbroad scope",
+         "r": "Sabse kam adhikar."
+        }
+       ]
+      },
+      "route": [
+       "Host",
+       "Client",
+       "Server",
+       "Tools, resources, prompts"
+      ]
      },
      {
       "id": "mg-sec",
@@ -502,7 +1048,25 @@
        "pick": "Answering MCP security questions with the right terms.",
        "skip": "Using 'confused deputy' to mean any bug; it is specifically about borrowed authority.",
        "story_title": "The deputy with the master key",
-       "story": "An internal MCP server used its own admin credentials to fetch data for any user who asked. A junior employee asked for the executive salary report and received it, because the server never checked whose request it was. Gopal explained the term to the team: a confused deputy. The fix was per-user scoped tokens and a check on every call. Naming the pattern made it easy to spot in the next three designs."
+       "story": "An internal MCP server used its own admin credentials to fetch data for any user who asked. A junior employee asked for the executive salary report and received it, because the server never checked whose request it was. Gopal explained the term to the team: a confused deputy. The fix was per-user scoped tokens and a check on every call. Naming the pattern made it easy to spot in the next three designs.",
+       "design": "Remote MCP servers need OAuth with audience-bound tokens and no passthrough. The trade-off is auth work for safe sharing.",
+       "example": "Passing a user's token to a downstream API gives that API every right the token has; an audience-bound token limits it to one service.",
+       "question": "What is token passthrough and why avoid it?",
+       "answer": "Forwarding a client token to another service; it breaks audience checks and creates a confused-deputy risk, so I exchange tokens instead.",
+       "failures": [
+        {
+         "n": "Token passthrough",
+         "r": "Never forward user tokens to other services."
+        },
+        {
+         "n": "Confused deputy",
+         "r": "Bind tokens to audience."
+        },
+        {
+         "n": "Broad scopes",
+         "r": "Request the least."
+        }
+       ]
       },
       "hi": {
        "summary": "OAuth 2.1 remote servers ke clients ko authorise karne ka tareeka hai. Token passthrough, user ka token aage bhejna, mana hai. Tool poisoning descriptions mein nirdesh chhupata hai, rug pull approval ke baad tool badal deta hai, aur confused deputy user se zyada adhikaron se kaam karta hai. Gateway kendriya proxy hai, registry approved servers ki suchi, aur Inspector developer ka test tool. AgentCore Gateway aur APIM APIs ko MCP tools ki tarah dikha sakte hain.",
@@ -516,8 +1080,32 @@
        "pick": "MCP security sawalon ke jawab sahi shabdon mein dene ke liye.",
        "skip": "'Confused deputy' ko har bug ke liye use karna; yeh khaas taur par udhaar ke adhikar ke baare mein hai.",
        "story_title": "Master key wala deputy",
-       "story": "Ek internal MCP server apni admin credentials se kisi bhi user ke liye data laata tha. Ek junior karmchari ne executive salary report maangi aur mil gayi, kyunki server ne kabhi nahi jaancha ki request kiski hai. Gopal ne team ko shabd samjhaya: confused deputy. Fix per-user scoped tokens aur har call par jaanch tha. Pattern ko naam dene se agle teen designs mein use pakadna aasan hua."
-      }
+       "story": "Ek internal MCP server apni admin credentials se kisi bhi user ke liye data laata tha. Ek junior karmchari ne executive salary report maangi aur mil gayi, kyunki server ne kabhi nahi jaancha ki request kiski hai. Gopal ne team ko shabd samjhaya: confused deputy. Fix per-user scoped tokens aur har call par jaanch tha. Pattern ko naam dene se agle teen designs mein use pakadna aasan hua.",
+       "design": "Remote MCP servers ko audience-bound tokens ke saath OAuth aur passthrough nahi chahiye. Sauda surakshit saajhedari ke liye auth kaam ka hai.",
+       "example": "User ka token downstream API ko dene se use token ke saare adhikar milte hain; audience-bound token use ek service tak seemit karta hai.",
+       "question": "Token passthrough kya hai aur kyun bachein?",
+       "answer": "Client token ko doosri service ko aage bhejna; wo audience jaanch todta hai aur confused-deputy jokhim banata hai, isliye main tokens ka vinimay karta hoon.",
+       "failures": [
+        {
+         "n": "Token passthrough",
+         "r": "User tokens doosri services ko kabhi aage mat bhejiye."
+        },
+        {
+         "n": "Confused deputy",
+         "r": "Tokens ko audience se baandhiye."
+        },
+        {
+         "n": "Broad scopes",
+         "r": "Sabse kam maangiye."
+        }
+       ]
+      },
+      "route": [
+       "Authenticate",
+       "Authorise scopes",
+       "Validate tokens",
+       "Audit"
+      ]
      },
      {
       "id": "mg-agents",
@@ -536,7 +1124,25 @@
        "pick": "Describing an agent design in a precise sentence.",
        "skip": "Calling any chatbot with a tool an 'agent'.",
        "story_title": "Is it a workflow or an agent?",
-       "story": "In a design review, Ishita was asked whether the claims bot was an agent. She answered: the path is fixed, so it is a workflow with LLM steps, not an agent. The reviewers relaxed, because workflows need lighter controls. A month later the team added a step where the model could choose which tools to call, and then she said: now it is an agent, and it needs a step limit and approvals. One precise word changed the controls they asked for."
+       "story": "In a design review, Ishita was asked whether the claims bot was an agent. She answered: the path is fixed, so it is a workflow with LLM steps, not an agent. The reviewers relaxed, because workflows need lighter controls. A month later the team added a step where the model could choose which tools to call, and then she said: now it is an agent, and it needs a step limit and approvals. One precise word changed the controls they asked for.",
+       "design": "An agent is an LLM in a loop with tools and a stop rule. The trade-off is autonomy against predictability.",
+       "example": "A 10-step cap at 1,000 tokens bounds a run to 10,000 tokens.",
+       "question": "What is the difference between an agent and a workflow?",
+       "answer": "A workflow follows fixed steps; an agent decides the next step itself from results.",
+       "failures": [
+        {
+         "n": "Runaway loops",
+         "r": "Set limits."
+        },
+        {
+         "n": "Wrong tool",
+         "r": "Precise descriptions."
+        },
+        {
+         "n": "Unlogged steps",
+         "r": "Trace every step."
+        }
+       ]
       },
       "hi": {
        "summary": "Agent ek LLM hai jo loop mein plan karta hai, tools bulata hai aur tay karta hai ki kab poora hua. Loop hai socho, karo, dekho, dohrao, step limit ke saath. Workflow tay code path par chalta hai jabki agent model ko chunne deta hai. Planner aur executor yojna ko karne se alag karte hain. ReAct, plan-and-execute aur reflection reasoning patterns hain. Router classify karke bhejta hai, supervisor saunpta hai, aur handoff ya swarm agents ke beech niyantran dete hain. Multi-agent systems alag roles aur tools use karte hain. Human-in-the-loop approval ke liye rukta hai. Computer use aur code interpreters agents ko screens chalane ya sandbox mein code chalane dete hain.",
@@ -550,8 +1156,32 @@
        "pick": "Ek sateek vaakya mein agent design batane ke liye.",
        "skip": "Tool wale har chatbot ko 'agent' kehna.",
        "story_title": "Workflow hai ya agent?",
-       "story": "Design review mein Ishita se poochha gaya ki claims bot agent hai ya nahi. Usne kaha: raasta tay hai, isliye yeh LLM steps wala workflow hai, agent nahi. Reviewers nishchint hue, kyunki workflows ko halke niyantran chahiye. Ek mahine baad team ne ek step jodiya jahan model chun sakta tha ki kaun se tools bulane hain, aur tab usne kaha: ab yeh agent hai, aur ise step limit aur approvals chahiye. Ek sateek shabd ne unke maange niyantran badal diye."
-      }
+       "story": "Design review mein Ishita se poochha gaya ki claims bot agent hai ya nahi. Usne kaha: raasta tay hai, isliye yeh LLM steps wala workflow hai, agent nahi. Reviewers nishchint hue, kyunki workflows ko halke niyantran chahiye. Ek mahine baad team ne ek step jodiya jahan model chun sakta tha ki kaun se tools bulane hain, aur tab usne kaha: ab yeh agent hai, aur ise step limit aur approvals chahiye. Ek sateek shabd ne unke maange niyantran badal diye.",
+       "design": "Agent tools aur ruk jaane ke niyam ke saath loop mein LLM hai. Sauda swayattata aur purvanumeyata ka hai.",
+       "example": "1,000 tokens par 10-charan seema run ko 10,000 tokens tak baandhti hai.",
+       "question": "Agent aur workflow mein kya antar hai?",
+       "answer": "Workflow tay charan chalta hai; agent natijon se agla charan khud tay karta hai.",
+       "failures": [
+        {
+         "n": "Runaway loops",
+         "r": "Seemayein lagaiye."
+        },
+        {
+         "n": "Wrong tool",
+         "r": "Sateek vivaran."
+        },
+        {
+         "n": "Unlogged steps",
+         "r": "Har charan trace kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Plan",
+       "Act with tool",
+       "Observe",
+       "Decide done"
+      ]
      },
      {
       "id": "mg-mem",
@@ -570,7 +1200,25 @@
        "pick": "Designing what an agent should remember and forget.",
        "skip": "Appending every turn forever instead of summarising and expiring.",
        "story_title": "A conversation that outgrew its window",
-       "story": "A planning agent worked well for ten turns and then started forgetting early decisions. The history had filled the window. Lalit added compaction: every ten turns the old messages were summarised into a short decision log, and open questions stayed verbatim. The agent stayed coherent over a hundred turns. Remembering well is mostly choosing what to forget."
+       "story": "A planning agent worked well for ten turns and then started forgetting early decisions. The history had filled the window. Lalit added compaction: every ten turns the old messages were summarised into a short decision log, and open questions stayed verbatim. The agent stayed coherent over a hundred turns. Remembering well is mostly choosing what to forget.",
+       "design": "Short-term memory is the thread; long-term memory is facts and preferences kept across sessions. The trade-off is personalisation against privacy.",
+       "example": "Keeping only a summary plus the last 6 turns can cut context from 20,000 tokens to under 3,000.",
+       "question": "How do you handle long conversations?",
+       "answer": "Summarise old turns, keep recent ones verbatim, and retrieve long-term facts on demand.",
+       "failures": [
+        {
+         "n": "Cross-user leak",
+         "r": "Key by tenant and user."
+        },
+        {
+         "n": "Stale memory",
+         "r": "Timestamp and expire."
+        },
+        {
+         "n": "Over-saving",
+         "r": "Store only what helps."
+        }
+       ]
       },
       "hi": {
        "summary": "Short-term memory maujooda thread hai; long-term memory sessions ke aar-paar facts aur pasand rakhti hai. Semantic memory facts, episodic beeti ghatnayein aur procedural seekhe hue tareeke rakhti hai. Context compaction purane turns ka saransh banata hai taaki window ke andar rahe. Scratchpad kaam ke dauran working notes rakhta hai.",
@@ -584,8 +1232,32 @@
        "pick": "Yeh design karne ke liye ki agent ko kya yaad rakhna aur bhoolna chahiye.",
        "skip": "Saransh aur expiry ke bajay har turn hamesha jodte jaana.",
        "story_title": "Baatcheet jo apni window se bahar ho gayi",
-       "story": "Ek planning agent das turns tak achha chala phir shuruaati faisle bhoolne laga. Itihas ne window bhar di thi. Lalit ne compaction jodi: har das turns par purane messages ka chhote decision log mein saransh bana aur khule sawal jyon ke tyon rahe. Agent sau turns tak ek-sa raha. Achhe se yaad rakhna zyadatar yeh chunna hai ki kya bhoolna hai."
-      }
+       "story": "Ek planning agent das turns tak achha chala phir shuruaati faisle bhoolne laga. Itihas ne window bhar di thi. Lalit ne compaction jodi: har das turns par purane messages ka chhote decision log mein saransh bana aur khule sawal jyon ke tyon rahe. Agent sau turns tak ek-sa raha. Achhe se yaad rakhna zyadatar yeh chunna hai ki kya bhoolna hai.",
+       "design": "Short-term memory thread hai; long-term memory sessions ke aar-paar rakhe tathya aur pasand hain. Sauda vyaktigat banane aur gopniyata ka hai.",
+       "example": "Sirf saar aur aakhri 6 turns rakhna context 20,000 tokens se 3,000 se kam kar sakta hai.",
+       "question": "Lambi baatcheet kaise sambhalte hain?",
+       "answer": "Purane turns ka saar, haal ke turns jyon ke tyon, aur long-term tathya maang par retrieve.",
+       "failures": [
+        {
+         "n": "Cross-user leak",
+         "r": "Tenant aur user se key kijiye."
+        },
+        {
+         "n": "Stale memory",
+         "r": "Timestamp aur expiry."
+        },
+        {
+         "n": "Over-saving",
+         "r": "Sirf wahi sahejiye jo madad kare."
+        }
+       ]
+      },
+      "route": [
+       "Load scoped memory",
+       "Assemble context",
+       "Act",
+       "Save and expire"
+      ]
      },
      {
       "id": "mg-proto",
@@ -604,7 +1276,25 @@
        "pick": "Designing multi-agent hand-offs and measuring agent quality.",
        "skip": "Scoring only the final answer when the path was risky or wasteful.",
        "story_title": "Right answer, wrong road",
-       "story": "An agent answered a refund query correctly, so its score was perfect. Then Madhuri looked at the trajectory: it had called the delete-account tool first, then undone it, before reaching the right result. The final answer hid a dangerous path. She added trajectory checks and tool-call accuracy to the evaluation suite. A passing answer is not a passing agent."
+       "story": "An agent answered a refund query correctly, so its score was perfect. Then Madhuri looked at the trajectory: it had called the delete-account tool first, then undone it, before reaching the right result. The final answer hid a dangerous path. She added trajectory checks and tool-call accuracy to the evaluation suite. A passing answer is not a passing agent.",
+       "design": "A2A connects agents to agents; MCP connects agents to tools. The trade-off is open interoperability against more trust boundaries.",
+       "example": "Two agents from different teams cooperate through one agent card each instead of a bespoke integration of 2 times 2 adapters.",
+       "question": "A2A versus MCP?",
+       "answer": "MCP gives an agent tools and data; A2A lets agents discover and delegate to other agents.",
+       "failures": [
+        {
+         "n": "Untrusted peer agents",
+         "r": "Authenticate and limit delegation."
+        },
+        {
+         "n": "Vague tool schemas",
+         "r": "Write clear contracts."
+        },
+        {
+         "n": "No eval on tools",
+         "r": "Test tool selection."
+        }
+       ]
       },
       "hi": {
        "summary": "A2A agent-to-agent protocol hai aur agent card agent ki skills aur endpoint batata hai. Agent evaluation task success, tool-call accuracy, trajectory quality, steps aur cost dekhta hai. Achhe tool design ka matlab hai sankuchit tools, saaf descriptions, validate kiye arguments aur actionable errors, read aur write tools alag.",
@@ -618,8 +1308,32 @@
        "pick": "Multi-agent hand-offs design karne aur agent quality maapne ke liye.",
        "skip": "Sirf antim jawab ko score karna jab raasta jokhim bhara ya fuzool tha.",
        "story_title": "Sahi jawab, galat raasta",
-       "story": "Ek agent ne refund query ka sahi jawab diya, isliye uska score poora tha. Phir Madhuri ne trajectory dekhi: usne pehle delete-account tool bulaya, use ulta kiya, tab sahi nateeje tak pahuncha. Antim jawab ne khatarnak raasta chhupa diya. Usne evaluation suite mein trajectory checks aur tool-call accuracy jodi. Paas hota jawab paas hota agent nahi hai."
-      }
+       "story": "Ek agent ne refund query ka sahi jawab diya, isliye uska score poora tha. Phir Madhuri ne trajectory dekhi: usne pehle delete-account tool bulaya, use ulta kiya, tab sahi nateeje tak pahuncha. Antim jawab ne khatarnak raasta chhupa diya. Usne evaluation suite mein trajectory checks aur tool-call accuracy jodi. Paas hota jawab paas hota agent nahi hai.",
+       "design": "A2A agents ko agents se jodta hai; MCP agents ko tools se. Sauda khuli interoperability aur zyada bharose ki seemaon ka hai.",
+       "example": "Alag teams ke do agents ek-ek agent card se sahyog karte hain, 2 guna 2 adapters ke bespoke integration ke bajay.",
+       "question": "A2A ya MCP?",
+       "answer": "MCP agent ko tools aur data deta hai; A2A agents ko doosre agents khojne aur kaam saunpne deta hai.",
+       "failures": [
+        {
+         "n": "Untrusted peer agents",
+         "r": "Peer agents ko authenticate aur delegation seemit kijiye."
+        },
+        {
+         "n": "Vague tool schemas",
+         "r": "Saaf anubandh likhiye."
+        },
+        {
+         "n": "No eval on tools",
+         "r": "Tool chunav test kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Discover agent card",
+       "Delegate task",
+       "Call tools via MCP",
+       "Evaluate outcome"
+      ]
      }
     ]
    }

@@ -28,7 +28,25 @@
        "pick": "A simple chain or a RAG app where you want to swap providers quickly.",
        "skip": "A stateful, auditable agent where deep abstractions hide what is sent to the model.",
        "story_title": "The travel adapter",
-       "story": "Meera's team had a demo due in two days. Her model was from one vendor, her documents sat in a different store, and her output needed a strict format. Instead of writing three clients, she clipped together three LangChain pieces and the demo ran on day one. Months later the demo grew into a product and nobody could tell which hidden prompt each wrapper added. They kept LangChain for the plugs and moved the logic out into their own code. The lesson: adapters are wonderful for connecting, risky for hiding."
+       "story": "Meera's team had a demo due in two days. Her model was from one vendor, her documents sat in a different store, and her output needed a strict format. Instead of writing three clients, she clipped together three LangChain pieces and the demo ran on day one. Months later the demo grew into a product and nobody could tell which hidden prompt each wrapper added. They kept LangChain for the plugs and moved the logic out into their own code. The lesson: adapters are wonderful for connecting, risky for hiding.",
+       "design": "Use LangChain for its integrations and quick prototypes, and keep your domain logic outside its classes. The trade-off is speed and breadth of connectors against an API that changes often.",
+       "example": "Swapping a model provider in a chain built on the shared chat interface is one line plus an evaluation run of, say, 200 cases. Without the interface, 12 call sites mean 12 edits and 12 tests.",
+       "question": "When would you not use LangChain?",
+       "answer": "For one simple model call, or when I need exact control of every request and retry. A thin client and my own adapter are clearer there.",
+       "failures": [
+        {
+         "n": "Version drift",
+         "r": "Pin versions and run upgrade tests in CI."
+        },
+        {
+         "n": "Hidden prompt",
+         "r": "Print the final prompt while developing."
+        },
+        {
+         "n": "Business logic buried in chains",
+         "r": "Keep domain rules in plain functions you can unit test."
+        }
+       ]
       },
       "hi": {
        "summary": "LangChain ek library hai LLM apps ke building blocks ki: model wrappers, prompt templates, retrievers, tools aur output parsers, jinhe LCEL (chains ke liye pipe syntax) se jodte hain. Iski sabse badi keemat hai taiyar integrations ki lambi suchi.",
@@ -42,8 +60,32 @@
        "pick": "Saade chain ya RAG app mein jahan providers jaldi badalne hon.",
        "skip": "Stateful, audit yogya agent mein, jahan gehri abstractions chhupa deti hain ki model ko kya bheja ja raha hai.",
        "story_title": "Travel adapter ki kahani",
-       "story": "Meera ki team ko do din mein demo dena tha. Model ek vendor ka tha, documents doosre store mein, aur output ek sakht format mein chahiye tha. Teen clients likhne ke bajay usne LangChain ke teen tukde jode aur demo pehle hi din chal gaya. Mahino baad demo product ban gaya aur kisi ko samajh nahi aata tha ki har wrapper ne kaun sa chhupa prompt jodd diya hai. Unhone plugs ke liye LangChain rakha aur logic apne code mein nikaal liya. Seekh: adapters jodne ke liye bahut achhe hain, chhupane ke liye jokhim bhare."
-      }
+       "story": "Meera ki team ko do din mein demo dena tha. Model ek vendor ka tha, documents doosre store mein, aur output ek sakht format mein chahiye tha. Teen clients likhne ke bajay usne LangChain ke teen tukde jode aur demo pehle hi din chal gaya. Mahino baad demo product ban gaya aur kisi ko samajh nahi aata tha ki har wrapper ne kaun sa chhupa prompt jodd diya hai. Unhone plugs ke liye LangChain rakha aur logic apne code mein nikaal liya. Seekh: adapters jodne ke liye bahut achhe hain, chhupane ke liye jokhim bhare.",
+       "design": "LangChain ko uske integrations aur tez prototypes ke liye use kijiye, aur domain logic uski classes ke bahar rakhiye. Sauda connectors ki raftaar aur vistaar aur aksar badalti API ka hai.",
+       "example": "Saajhe chat interface par bani chain mein model provider badalna ek line aur, maaniye, 200 maamlon ka evaluation run hai. Interface ke bina 12 call sites matlab 12 edits aur 12 tests.",
+       "question": "LangChain kab use nahi karenge?",
+       "answer": "Ek saral model call ke liye, ya jab har request aur retry par sateek niyantran chahiye. Wahan patla client aur mera adapter zyada saaf hai.",
+       "failures": [
+        {
+         "n": "Version drift",
+         "r": "Versions pin kijiye aur CI mein upgrade tests chalaiye."
+        },
+        {
+         "n": "Hidden prompt",
+         "r": "Vikas mein antim prompt print kijiye."
+        },
+        {
+         "n": "Business logic buried in chains",
+         "r": "Domain niyam saadharan functions mein rakhiye jinhe unit test kar sakein."
+        }
+       ]
+      },
+      "route": [
+       "Prompt template",
+       "Chat model",
+       "Output parser",
+       "Validated result"
+      ]
      },
      {
       "id": "langgraph",
@@ -62,7 +104,25 @@
        "pick": "Stateful, auditable agents that must pause for approval or survive a crash.",
        "skip": "A single prompt with retrieval, where a graph is more code than the problem needs.",
        "story_title": "The agent that survived the Friday outage",
-       "story": "A bank's loan-review agent was halfway through a long file when the server restarted. The old loop version started again from scratch and sent two emails to the same customer. The rebuilt version used LangGraph with a Postgres checkpointer: after the restart it read the saved state, saw that the email node had already run, and carried on from the next node. The approval interrupt meant an officer signed off before anything left the building. Same model, same prompts; the difference was an explicit map and a saved photo of every step."
+       "story": "A bank's loan-review agent was halfway through a long file when the server restarted. The old loop version started again from scratch and sent two emails to the same customer. The rebuilt version used LangGraph with a Postgres checkpointer: after the restart it read the saved state, saw that the email node had already run, and carried on from the next node. The approval interrupt meant an officer signed off before anything left the building. Same model, same prompts; the difference was an explicit map and a saved photo of every step.",
+       "design": "Model the agent as an explicit graph so branches, loops and pauses are visible and resumable. The trade-off is upfront state design for control and durable execution.",
+       "example": "A 6-node graph at 2 s per node takes 12 s. After a crash at node 5, resuming from the checkpoint reruns about 2 nodes (4 s), not all 12 s.",
+       "question": "What does a checkpointer give you?",
+       "answer": "Saved state after each step, so runs resume after crashes, pause for human approval and can be inspected or rewound. Effects still need idempotency.",
+       "failures": [
+        {
+         "n": "Infinite loop",
+         "r": "Set a recursion limit and an explicit exit."
+        },
+        {
+         "n": "Conflicting writes",
+         "r": "Use reducers for keys written in parallel."
+        },
+        {
+         "n": "Replayed effects",
+         "r": "Make node side effects idempotent."
+        }
+       ]
       },
       "hi": {
        "summary": "LangGraph agent ko graph ki tarah model karta hai: typed shared state, functions jaise nodes, aur fixed ya conditional edges. Checkpointer har thread ka state save karta hai taaki run resume, retry ya replay ho sake, aur interrupts insaan ke liye ruk jaate hain.",
@@ -76,8 +136,32 @@
        "pick": "Stateful, audit yogya agents jinhe approval ke liye rukna ho ya crash se bachna ho.",
        "skip": "Retrieval ke saath ek hi prompt, jahan graph samasya se zyada code hai.",
        "story_title": "Shukrawar ke outage se bacha agent",
-       "story": "Ek bank ka loan-review agent lambi file ke beech mein tha jab server restart hua. Purane loop version ne shuru se dobara chalna shuru kiya aur ek hi customer ko do email bhej diye. Naye version mein LangGraph aur Postgres checkpointer tha: restart ke baad usne saved state padha, dekha ki email node chal chuka hai, aur agle node se aage badha. Approval interrupt ka matlab tha ki kuch bhi bahar jaane se pehle ek officer sign karta tha. Model wahi, prompts wahi; fark tha ek saaf naksha aur har step ki saved photo."
-      }
+       "story": "Ek bank ka loan-review agent lambi file ke beech mein tha jab server restart hua. Purane loop version ne shuru se dobara chalna shuru kiya aur ek hi customer ko do email bhej diye. Naye version mein LangGraph aur Postgres checkpointer tha: restart ke baad usne saved state padha, dekha ki email node chal chuka hai, aur agle node se aage badha. Approval interrupt ka matlab tha ki kuch bhi bahar jaane se pehle ek officer sign karta tha. Model wahi, prompts wahi; fark tha ek saaf naksha aur har step ki saved photo.",
+       "design": "Agent ko spasht graph ke roop mein banaiye taaki branches, loops aur pauses dikhein aur dobara shuru ho sakein. Sauda niyantran aur durable execution ke liye pehle se state design ka hai.",
+       "example": "2 s per node par 6-node graph 12 s leta hai. Node 5 par crash ke baad checkpoint se dobara shuru karne par lagbhag 2 nodes (4 s) dobara chalte hain, poore 12 s nahi.",
+       "question": "Checkpointer aapko kya deta hai?",
+       "answer": "Har charan ke baad sahejha state, isliye runs crash ke baad dobara shuru hote hain, insaani manjoori ke liye rukte hain aur dekhe ya peeche kiye ja sakte hain. Dusprabhav ko phir bhi idempotency chahiye.",
+       "failures": [
+        {
+         "n": "Infinite loop",
+         "r": "Recursion limit aur spasht nikasi lagaiye."
+        },
+        {
+         "n": "Conflicting writes",
+         "r": "Samantar likhi keys ke liye reducers use kijiye."
+        },
+        {
+         "n": "Replayed effects",
+         "r": "Node ke dusprabhav idempotent rakhiye."
+        }
+       ]
+      },
+      "route": [
+       "Define state",
+       "Run node",
+       "Conditional edge",
+       "Checkpoint"
+      ]
      },
      {
       "id": "llamaindex",
@@ -96,7 +180,25 @@
        "pick": "Document-heavy RAG where data quality and retrieval tooling decide success.",
        "skip": "Agents with complex branching and approvals as the main problem.",
        "story_title": "The librarian who fixed the answers",
-       "story": "A law firm's assistant kept quoting the wrong clause. The team blamed the model and tried three bigger ones. Then Imran looked at the data: contracts had been chopped into equal slabs that cut clauses in half. He switched to LlamaIndex node parsers that split on headings and kept the clause title as metadata. Answers improved the same day, without touching the model. The lesson he told his team: when the answer is wrong, check the shelf before you blame the chef."
+       "story": "A law firm's assistant kept quoting the wrong clause. The team blamed the model and tried three bigger ones. Then Imran looked at the data: contracts had been chopped into equal slabs that cut clauses in half. He switched to LlamaIndex node parsers that split on headings and kept the clause title as metadata. Answers improved the same day, without touching the model. The lesson he told his team: when the answer is wrong, check the shelf before you blame the chef.",
+       "design": "LlamaIndex is strongest where the hard part is turning messy data into good retrieval. The trade-off is a data-centric framework that you may still pair with another for orchestration.",
+       "example": "A 2,000-page corpus of 1 million tokens in 500-token nodes is about 2,000 nodes. Retrieving the top 5 sends 2,500 tokens, 0.25% of the corpus.",
+       "question": "When do you pick LlamaIndex over LangChain?",
+       "answer": "When the project is mainly ingestion, indexing and retrieval over many document types. For heavy agent control flow I may combine it with a graph framework.",
+       "failures": [
+        {
+         "n": "Poor chunking",
+         "r": "Tune node size and test retrieval recall."
+        },
+        {
+         "n": "Stale index",
+         "r": "Re-ingest changed documents incrementally."
+        },
+        {
+         "n": "Unfiltered access",
+         "r": "Filter by permission metadata at query time."
+        }
+       ]
       },
       "hi": {
        "summary": "LlamaIndex is par kendrit hai ki aapka data model ke upyog layak kaise bane: loaders sources padhte hain, node parsers chunk karte hain, indexes store karte hain, aur query engines sawalon ke jawab dete hain. Workflows jatil flows ke liye event-driven control jodte hain.",
@@ -110,8 +212,32 @@
        "pick": "Document-bhari RAG jahan data quality aur retrieval tooling safalta tay karti hai.",
        "skip": "Aise agents jahan jatil branching aur approvals mukhya samasya hon.",
        "story_title": "Librarian jisne jawab sudhare",
-       "story": "Ek law firm ka assistant galat clause quote karta rehta tha. Team ne model ko dosh diya aur teen bade model aazmaye. Phir Imran ne data dekha: contracts ko barabar tukdon mein kaata gaya tha jo clauses ko beech se kaat dete the. Usne LlamaIndex ke node parsers par switch kiya jo headings par todte the aur clause ka title metadata mein rakhte the. Jawab usi din sudhar gaye, model ko chhue bina. Usne team ko seekh di: jawab galat ho to rasoiye ko dosh dene se pehle shelf dekhiye."
-      }
+       "story": "Ek law firm ka assistant galat clause quote karta rehta tha. Team ne model ko dosh diya aur teen bade model aazmaye. Phir Imran ne data dekha: contracts ko barabar tukdon mein kaata gaya tha jo clauses ko beech se kaat dete the. Usne LlamaIndex ke node parsers par switch kiya jo headings par todte the aur clause ka title metadata mein rakhte the. Jawab usi din sudhar gaye, model ko chhue bina. Usne team ko seekh di: jawab galat ho to rasoiye ko dosh dene se pehle shelf dekhiye.",
+       "design": "LlamaIndex wahan sabse majboot hai jahan kathin hissa uljhe data ko achhi retrieval mein badalna hai. Sauda data-kendrit framework ka hai jise aap orchestration ke liye doosre ke saath jod sakte hain.",
+       "example": "10 lakh token ka 2,000-panna corpus 500-token nodes mein lagbhag 2,000 nodes hai. Top 5 laane par 2,500 tokens jaate hain, corpus ka 0.25%.",
+       "question": "LangChain ke bajay LlamaIndex kab chunte hain?",
+       "answer": "Jab project mukhya roop se kai document prakaron par ingestion, indexing aur retrieval ho. Bhaari agent control flow ke liye ise graph framework ke saath milata hoon.",
+       "failures": [
+        {
+         "n": "Poor chunking",
+         "r": "Node size tune kijiye aur retrieval recall test kijiye."
+        },
+        {
+         "n": "Stale index",
+         "r": "Badle documents ko incrementally dobara ingest kijiye."
+        },
+        {
+         "n": "Unfiltered access",
+         "r": "Query samay anumati metadata se filter kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Load sources",
+       "Parse into nodes",
+       "Embed and index",
+       "Query engine"
+      ]
      },
      {
       "id": "strands",
@@ -130,7 +256,25 @@
        "pick": "AWS-first teams who want a working agent in a few lines and a managed runtime.",
        "skip": "Flows that need strict, fixed control or are not on AWS.",
        "story_title": "Twelve lines and a Monday demo",
-       "story": "Kabir had one weekend to show a support agent that could look up orders and refund small amounts. He wrote two functions, decorated them as tools, passed them with a Bedrock model to an Agent and ran it. By Sunday night it answered real questions. On Monday the manager asked the sharp question: what stops it refunding a million? Kabir added a limit inside the refund function and an approval step for large amounts. Short code got the demo; limits in the tools made it safe."
+       "story": "Kabir had one weekend to show a support agent that could look up orders and refund small amounts. He wrote two functions, decorated them as tools, passed them with a Bedrock model to an Agent and ran it. By Sunday night it answered real questions. On Monday the manager asked the sharp question: what stops it refunding a million? Kabir added a limit inside the refund function and an approval step for large amounts. Short code got the demo; limits in the tools made it safe.",
+       "design": "A model-driven loop is quick to build and flexible, but the model chooses the path, so limits and good tool descriptions matter. The trade-off is less predictable flow than a fixed workflow.",
+       "example": "A run capped at 8 steps of 1,500 tokens costs at most 12,000 tokens, a known bound for budgeting.",
+       "question": "What risk comes with a model-driven agent?",
+       "answer": "It can wander or misuse tools, so I bound steps and spend, restrict tools to least privilege and trace every step.",
+       "failures": [
+        {
+         "n": "Unbounded loop",
+         "r": "Set step and time limits."
+        },
+        {
+         "n": "Over-broad tools",
+         "r": "Give least-privilege tools only."
+        },
+        {
+         "n": "Opaque decisions",
+         "r": "Enable tracing to see each step."
+        }
+       ]
       },
       "hi": {
        "summary": "Strands ek open-source SDK hai jisme agent ek model aur tools hota hai, aur model khud steps plan karta hai. Tools decorator wale saade functions hain, MCP servers seedhe jud jaate hain, aur default Bedrock models hai.",
@@ -144,8 +288,32 @@
        "pick": "AWS-first teams jo kuch lines mein kaam karta agent aur managed runtime chahti hain.",
        "skip": "Aise flows jinhe sakht, tay niyantran chahiye ya jo AWS par nahi hain.",
        "story_title": "Barah lines aur Somvar ka demo",
-       "story": "Kabir ke paas ek weekend tha ek support agent dikhane ke liye jo orders dekhe aur chhote refund de. Usne do functions likhe, unhe tools ki tarah decorate kiya, Bedrock model ke saath Agent ko diya aur chala diya. Ravivar raat tak woh asli sawalon ke jawab dene laga. Somvar ko manager ne tez sawal poochha: ise das lakh refund karne se kya rokta hai? Kabir ne refund function ke andar limit aur bade raashi ke liye approval step jod diya. Chhote code ne demo diya; tools ki limits ne use surakshit banaya."
-      }
+       "story": "Kabir ke paas ek weekend tha ek support agent dikhane ke liye jo orders dekhe aur chhote refund de. Usne do functions likhe, unhe tools ki tarah decorate kiya, Bedrock model ke saath Agent ko diya aur chala diya. Ravivar raat tak woh asli sawalon ke jawab dene laga. Somvar ko manager ne tez sawal poochha: ise das lakh refund karne se kya rokta hai? Kabir ne refund function ke andar limit aur bade raashi ke liye approval step jod diya. Chhote code ne demo diya; tools ki limits ne use surakshit banaya.",
+       "design": "Model-chalit loop banana tez aur lachila hai, par raasta model chunta hai, isliye seemayein aur achhe tool vivaran maayne rakhte hain. Sauda tay workflow se kam purvanumeya flow ka hai.",
+       "example": "8 charan ki seema wali run adhiktam 12,000 tokens leti hai, budget ke liye jaani seema.",
+       "question": "Model-chalit agent ke saath kaun sa jokhim aata hai?",
+       "answer": "Wo bhatak sakta ya tools ka galat use kar sakta hai, isliye main charan aur kharch seemit karta, tools sabse kam adhikar tak rakhta aur har charan trace karta hoon.",
+       "failures": [
+        {
+         "n": "Unbounded loop",
+         "r": "Charan aur samay seema lagaiye."
+        },
+        {
+         "n": "Over-broad tools",
+         "r": "Sirf sabse kam adhikar wale tools dijiye."
+        },
+        {
+         "n": "Opaque decisions",
+         "r": "Har charan dekhne ke liye tracing chalu kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Model plans",
+       "Call tool",
+       "Observe",
+       "Final answer"
+      ]
      },
      {
       "id": "bedrock-agents",
@@ -164,7 +332,25 @@
        "pick": "Teams that want an agent running quickly with little code and no servers to manage.",
        "skip": "Cases that need fine control over the loop, custom state or other clouds.",
        "story_title": "The kitchen that opened in a day",
-       "story": "A small insurance team had no platform engineers but needed an internal claims helper by Friday. They wrote the instructions, connected one Lambda that read claim status, pointed a Knowledge Base at the policy documents and switched on Guardrails. It was live by Thursday. Two months later they wanted a custom retry rule inside the loop and found they could not change it. They kept the helper for simple questions and moved the complex flow to code. Renting the kitchen was the right call until the menu outgrew it."
+       "story": "A small insurance team had no platform engineers but needed an internal claims helper by Friday. They wrote the instructions, connected one Lambda that read claim status, pointed a Knowledge Base at the policy documents and switched on Guardrails. It was live by Thursday. Two months later they wanted a custom retry rule inside the loop and found they could not change it. They kept the helper for simple questions and moved the complex flow to code. Renting the kitchen was the right call until the menu outgrew it.",
+       "design": "A managed agent removes infrastructure work and integrates with IAM and logging. The trade-off is less control over the loop than a code-first framework.",
+       "example": "Exposing 10 existing Lambda functions as action groups is days of work versus weeks rewriting them as framework tools.",
+       "question": "When is a managed agent the right call?",
+       "answer": "When the team is on AWS, wants quick delivery with IAM, networking and logging built in, and does not need custom control flow.",
+       "failures": [
+        {
+         "n": "Over-broad IAM",
+         "r": "Scope each action group role narrowly."
+        },
+        {
+         "n": "Opaque behaviour",
+         "r": "Use traces to inspect reasoning steps."
+        },
+        {
+         "n": "Quota limits",
+         "r": "Plan quotas and regions early."
+        }
+       ]
       },
       "hi": {
        "summary": "Bedrock Agents AWS ka managed agent hai: aap instructions likhte hain, action groups (Lambda ya OpenAPI) jodte hain, Knowledge Bases aur Guardrails jodte hain, aur loop AWS chalata hai. Setup zyadatar console ya infrastructure code se hota hai.",
@@ -178,8 +364,32 @@
        "pick": "Teams jo kam code aur bina server sambhale jaldi agent chalana chahti hain.",
        "skip": "Aise cases jinhe loop par barik niyantran, custom state ya doosre clouds chahiye.",
        "story_title": "Ek din mein khuli kitchen",
-       "story": "Ek chhoti insurance team ke paas platform engineers nahi the par Shukrawar tak internal claims helper chahiye tha. Unhone instructions likhe, claim status padhne wala ek Lambda jodda, policy documents par Knowledge Base lagaya aur Guardrails on kiye. Brihaspativar tak woh live tha. Do mahine baad unhe loop ke andar custom retry rule chahiye tha aur dekha ki woh badla nahi ja sakta. Unhone saade sawalon ke liye helper rakha aur jatil flow code mein le gaye. Kitchen kiraye par lena tab tak sahi tha jab tak menu usse bada nahi ho gaya."
-      }
+       "story": "Ek chhoti insurance team ke paas platform engineers nahi the par Shukrawar tak internal claims helper chahiye tha. Unhone instructions likhe, claim status padhne wala ek Lambda jodda, policy documents par Knowledge Base lagaya aur Guardrails on kiye. Brihaspativar tak woh live tha. Do mahine baad unhe loop ke andar custom retry rule chahiye tha aur dekha ki woh badla nahi ja sakta. Unhone saade sawalon ke liye helper rakha aur jatil flow code mein le gaye. Kitchen kiraye par lena tab tak sahi tha jab tak menu usse bada nahi ho gaya.",
+       "design": "Prabandhit agent infrastructure kaam hatata hai aur IAM aur logging se judta hai. Sauda code-first framework se loop par kam niyantran ka hai.",
+       "example": "10 maujooda Lambda functions ko action groups ke roop mein kholna dino ka kaam hai, unhe framework tools ke roop mein dobara likhne ke hafton ke mukable.",
+       "question": "Prabandhit agent kab sahi chunav hai?",
+       "answer": "Jab team AWS par ho, IAM, networking aur logging built-in ke saath jaldi delivery chahe, aur custom control flow na chahiye.",
+       "failures": [
+        {
+         "n": "Over-broad IAM",
+         "r": "Har action group ki role sankeerna rakhiye."
+        },
+        {
+         "n": "Opaque behaviour",
+         "r": "Soch ke charan dekhne ke liye traces use kijiye."
+        },
+        {
+         "n": "Quota limits",
+         "r": "Quotas aur kshetra pehle se tay kijiye."
+        }
+       ]
+      },
+      "route": [
+       "User request",
+       "Agent orchestration",
+       "Action group Lambda",
+       "Knowledge base"
+      ]
      },
      {
       "id": "maf",
@@ -198,7 +408,25 @@
        "pick": "Azure clients and .NET-heavy teams, especially those already using Semantic Kernel.",
        "skip": "Teams on other clouds who want the most mature, widely documented option.",
        "story_title": "Two codebases, one road",
-       "story": "Nandini's client ran on Azure with a large .NET estate and had already built plugins with Semantic Kernel. A separate research group had prototypes in AutoGen. Keeping both meant two styles, two sets of tracing and two upgrade paths. She proposed moving both onto the Agent Framework, starting with the least risky agent, and kept a thin interface so tools stayed reusable. The first migration took a week and produced a single trace view. The benefit was not magic; it was one road instead of two."
+       "story": "Nandini's client ran on Azure with a large .NET estate and had already built plugins with Semantic Kernel. A separate research group had prototypes in AutoGen. Keeping both meant two styles, two sets of tracing and two upgrade paths. She proposed moving both onto the Agent Framework, starting with the least risky agent, and kept a thin interface so tools stayed reusable. The first migration took a week and produced a single trace view. The benefit was not magic; it was one road instead of two.",
+       "design": "It combines enterprise features with multi-agent ideas for .NET and Python teams. The trade-off is a young, evolving framework against a strong enterprise fit.",
+       "example": "If two older SDKs merge, a team using both faces one migration; keeping tools as plain functions makes that a few files instead of the whole codebase.",
+       "question": "How do you manage framework churn?",
+       "answer": "Keep prompts, tools and business logic outside the framework, wrap model calls and keep evaluations so a switch can be verified.",
+       "failures": [
+        {
+         "n": "Moving roadmap",
+         "r": "Check current guidance before committing."
+        },
+        {
+         "n": "Mixed stacks",
+         "r": "Keep tools portable behind interfaces."
+        },
+        {
+         "n": "Unbounded agents",
+         "r": "Cap steps and spend."
+        }
+       ]
       },
       "hi": {
        "summary": "Microsoft Agent Framework Semantic Kernel ke enterprise features ko AutoGen ke multi-agent vicharon se milata hai, Python aur .NET ke liye. Yeh graph workflows, telemetry aur Azure AI Foundry ke saath integration jodta hai.",
@@ -212,8 +440,32 @@
        "pick": "Azure clients aur .NET-bhari teams, khaaskar jo Semantic Kernel pehle se use karti hain.",
        "skip": "Doosre clouds par teams jo sabse paripakv, vyapak documented vikalp chahti hain.",
        "story_title": "Do codebases, ek raasta",
-       "story": "Nandini ka client Azure par tha, bade .NET estate ke saath, aur Semantic Kernel se plugins bana chuka tha. Ek alag research group ke paas AutoGen mein prototypes the. Dono rakhne ka matlab tha do shailiyan, do tracing aur do upgrade raaste. Usne dono ko Agent Framework par le jaane ka prastav diya, sabse kam jokhim wale agent se shuru karke, aur patla interface rakha taaki tools dobara use ho sakein. Pehla migration ek hafte mein hua aur ek hi trace drishya mila. Fayda jaadu nahi tha; do raaston ke bajay ek raasta tha."
-      }
+       "story": "Nandini ka client Azure par tha, bade .NET estate ke saath, aur Semantic Kernel se plugins bana chuka tha. Ek alag research group ke paas AutoGen mein prototypes the. Dono rakhne ka matlab tha do shailiyan, do tracing aur do upgrade raaste. Usne dono ko Agent Framework par le jaane ka prastav diya, sabse kam jokhim wale agent se shuru karke, aur patla interface rakha taaki tools dobara use ho sakein. Pehla migration ek hafte mein hua aur ek hi trace drishya mila. Fayda jaadu nahi tha; do raaston ke bajay ek raasta tha.",
+       "design": "Yeh .NET aur Python teams ke liye enterprise features ko multi-agent vicharon ke saath milata hai. Sauda naye, badalte framework aur majboot enterprise mel ka hai.",
+       "example": "Agar do purane SDKs mil jayein, to dono use karne wali team ek migration jhelti hai; tools ko saadharan functions rakhne se yeh poore codebase ke bajay kuch files hai.",
+       "question": "Framework badlav kaise sambhalte hain?",
+       "answer": "Prompts, tools aur business logic framework ke bahar, model calls lapetiye aur evaluations rakhiye taaki badlav jaancha ja sake.",
+       "failures": [
+        {
+         "n": "Moving roadmap",
+         "r": "Tay karne se pehle maujooda margdarshan dekhiye."
+        },
+        {
+         "n": "Mixed stacks",
+         "r": "Tools ko interfaces ke peeche portable rakhiye."
+        },
+        {
+         "n": "Unbounded agents",
+         "r": "Charan aur kharch seemit kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Define agents",
+       "Orchestrate workflow",
+       "Tools and telemetry",
+       "Enterprise deploy"
+      ]
      },
      {
       "id": "crewai",
@@ -232,7 +484,25 @@
        "pick": "Fast multi-agent prototypes and content or research pipelines with clear roles.",
        "skip": "Auditable production flows where each run must be reproducible.",
        "story_title": "The crew that wrote five versions",
-       "story": "Aman built a research crew in an afternoon: a researcher, a writer and a critic. The first demo dazzled the sales team. In production the critic kept asking the writer for rewrites, each run produced a different article, and the bill varied by three times. Aman added a step limit, fixed the order of tasks with a Flow and wrote the expected output format into each task. The crew became useful once it had a manager's checklist. Role play is a great start and a poor guarantee."
+       "story": "Aman built a research crew in an afternoon: a researcher, a writer and a critic. The first demo dazzled the sales team. In production the critic kept asking the writer for rewrites, each run produced a different article, and the bill varied by three times. Aman added a step limit, fixed the order of tasks with a Flow and wrote the expected output format into each task. The crew became useful once it had a manager's checklist. Role play is a great start and a poor guarantee.",
+       "design": "Role-based crews are easy to explain and quick to prototype. The trade-off is that fine-grained control and testing are harder than in an explicit graph.",
+       "example": "Four agents at 3,000 tokens each is 12,000 tokens per task versus 4,000 for one agent, so the extra roles must buy measurable quality.",
+       "question": "When does a crew beat a single agent?",
+       "answer": "When roles are truly distinct, for example research, writing and review, and the extra cost improves quality measurably.",
+       "failures": [
+        {
+         "n": "Role overlap",
+         "r": "Give each agent a narrow role and clear task."
+        },
+        {
+         "n": "Cost creep",
+         "r": "Count tokens across the crew."
+        },
+        {
+         "n": "Weak control",
+         "r": "Add guardrails and limits."
+        }
+       ]
       },
       "hi": {
        "summary": "CrewAI agents ko crew ki tarah sangathit karta hai: har agent ka role, goal aur backstory hota hai, tasks unhe diye jaate hain, aur crew tasks ko poora karti hai. Flows upar se adhik spasht niyantran jodte hain.",
@@ -246,8 +516,32 @@
        "pick": "Tez multi-agent prototypes aur saaf roles wali content ya research pipelines.",
        "skip": "Audit yogya production flows jahan har run dohraya ja sake.",
        "story_title": "Crew jisne paanch version likhe",
-       "story": "Aman ne ek dopahar mein research crew banayi: researcher, writer aur critic. Pehle demo ne sales team ko chaunka diya. Production mein critic writer se baar-baar rewrite maangta tha, har run alag lekh deta tha, aur bill teen guna badalta tha. Aman ne step limit lagayi, Flow se tasks ka kram tay kiya aur har task mein apekshit output format likha. Crew tab upyogi hui jab use manager ki checklist mili. Role play shandar shuruaat hai par kamzor guarantee."
-      }
+       "story": "Aman ne ek dopahar mein research crew banayi: researcher, writer aur critic. Pehle demo ne sales team ko chaunka diya. Production mein critic writer se baar-baar rewrite maangta tha, har run alag lekh deta tha, aur bill teen guna badalta tha. Aman ne step limit lagayi, Flow se tasks ka kram tay kiya aur har task mein apekshit output format likha. Crew tab upyogi hui jab use manager ki checklist mili. Role play shandar shuruaat hai par kamzor guarantee.",
+       "design": "Role-aadharit crews samjhana aasan aur prototype mein tez hain. Sauda yeh hai ki sookshm niyantran aur testing spasht graph se kathin hai.",
+       "example": "Chaar agents 3,000 tokens each par 12,000 tokens per task hain, ek agent ke 4,000 ke mukable, isliye ataarikt roles ko maape ja sakne laayak gunvatta kharidni hogi.",
+       "question": "Crew ek agent ko kab haraati hai?",
+       "answer": "Jab roles sach mein alag hon, jaise research, writing aur review, aur ataarikt laagat gunvatta maape ja sakne tarah badhaye.",
+       "failures": [
+        {
+         "n": "Role overlap",
+         "r": "Har agent ko sankeerna role aur saaf task dijiye."
+        },
+        {
+         "n": "Cost creep",
+         "r": "Poori crew ke tokens ginie."
+        },
+        {
+         "n": "Weak control",
+         "r": "Guardrails aur seemayein jodiye."
+        }
+       ]
+      },
+      "route": [
+       "Define roles",
+       "Assign tasks",
+       "Agents collaborate",
+       "Aggregate output"
+      ]
      },
      {
       "id": "openai-sdk",
@@ -266,7 +560,25 @@
        "pick": "Quick assistants that route between a few specialists, especially with OpenAI models.",
        "skip": "Long-running, durable workflows that must survive restarts, or non-OpenAI-first setups.",
        "story_title": "Three desks and one greeter",
-       "story": "A telecom support bot used to be one giant prompt that tried to handle billing, network faults and plan changes. It confused them often. Sana split it into three small agents and a greeter that only decided who should answer. Each specialist had a short prompt and two tools. Mistakes fell, and the traces showed exactly where each hand-off happened. Later she noticed that a long refund conversation could not resume after a restart, which was the sign to add durable state. Small handoffs for clarity, real storage for memory."
+       "story": "A telecom support bot used to be one giant prompt that tried to handle billing, network faults and plan changes. It confused them often. Sana split it into three small agents and a greeter that only decided who should answer. Each specialist had a short prompt and two tools. Mistakes fell, and the traces showed exactly where each hand-off happened. Later she noticed that a long refund conversation could not resume after a restart, which was the sign to add durable state. Small handoffs for clarity, real storage for memory.",
+       "design": "A small set of primitives keeps it easy to learn. The trade-off is less structure for complex stateful graphs.",
+       "example": "Moving from one agent with 20 tools to three specialists with 7 each can lift correct tool choice from about 80% to 95% on a test set.",
+       "question": "What is a handoff?",
+       "answer": "One agent passing the conversation to another specialist agent with its own instructions and tools, for example triage to billing.",
+       "failures": [
+        {
+         "n": "Overloaded agent",
+         "r": "Split into specialists with short tool lists."
+        },
+        {
+         "n": "Unsafe input",
+         "r": "Run guardrails in parallel."
+        },
+        {
+         "n": "Hard debugging",
+         "r": "Use built-in tracing."
+        }
+       ]
       },
       "hi": {
        "summary": "OpenAI Agents SDK loop ko chhota rakhta hai: instructions aur tools wale agents, handoffs jo baatcheet doosre agent ko saunpte hain, input aur output par guardrails, aur memory ke liye sessions. Isme tracing shamil hai.",
@@ -280,8 +592,32 @@
        "pick": "Tez assistants jo kuch specialists ke beech route karte hain, khaaskar OpenAI models ke saath.",
        "skip": "Lambe, durable workflows jinhe restart se bachna ho, ya gair-OpenAI-first setups.",
        "story_title": "Teen desk aur ek swagat karne wala",
-       "story": "Ek telecom support bot pehle ek bade prompt ka tha jo billing, network faults aur plan changes teeno sambhalne ki koshish karta tha. Woh unhe aksar uljha deta tha. Sana ne use teen chhote agents aur ek swagat karne wale mein baanta jo sirf tay karta tha ki kaun jawab de. Har specialist ka chhota prompt aur do tools the. Galtiyan ghati, aur traces ne dikhaya ki har handoff kahan hua. Baad mein usne dekha ki lamba refund conversation restart ke baad resume nahi ho sakta tha, jo durable state jodne ka sanket tha. Saaf-pan ke liye chhote handoffs, memory ke liye asli storage."
-      }
+       "story": "Ek telecom support bot pehle ek bade prompt ka tha jo billing, network faults aur plan changes teeno sambhalne ki koshish karta tha. Woh unhe aksar uljha deta tha. Sana ne use teen chhote agents aur ek swagat karne wale mein baanta jo sirf tay karta tha ki kaun jawab de. Har specialist ka chhota prompt aur do tools the. Galtiyan ghati, aur traces ne dikhaya ki har handoff kahan hua. Baad mein usne dekha ki lamba refund conversation restart ke baad resume nahi ho sakta tha, jo durable state jodne ka sanket tha. Saaf-pan ke liye chhote handoffs, memory ke liye asli storage.",
+       "design": "Primitives ka chhota set ise seekhna aasan rakhta hai. Sauda jatil stateful graphs ke liye kam dhancha ka hai.",
+       "example": "20 tools wale ek agent se 7-7 tools ke teen visheshagyon par jaane se test set par sahi tool chunav lagbhag 80% se 95% ho sakta hai.",
+       "question": "Handoff kya hai?",
+       "answer": "Ek agent baatcheet doosre visheshagya agent ko saunpta hai jiske apne nirdesh aur tools hain, jaise triage se billing.",
+       "failures": [
+        {
+         "n": "Overloaded agent",
+         "r": "Chhoti tool soochi wale visheshagyon mein todiye."
+        },
+        {
+         "n": "Unsafe input",
+         "r": "Guardrails samantar chalaiye."
+        },
+        {
+         "n": "Hard debugging",
+         "r": "Built-in tracing use kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Triage agent",
+       "Handoff",
+       "Guardrails",
+       "Trace"
+      ]
      },
      {
       "id": "adk",
@@ -300,7 +636,25 @@
        "pick": "Google Cloud teams that want evaluation habits from day one.",
        "skip": "Teams standardised on another cloud with no Google footprint.",
        "story_title": "The test that caught the polite wrong answer",
-       "story": "Leela's travel-booking agent always sounded confident. Her evaluation set had forty scenarios, including ones where the correct move was to refuse a date in the past. Each build ran those scenarios and compared tool calls to the expected ones. One Tuesday a prompt tweak made the agent politely book a past date and every eyeball test still looked fine. The evaluation run failed three cases and the change never shipped. She now says that charm is not correctness, and the test bench is cheaper than the apology."
+       "story": "Leela's travel-booking agent always sounded confident. Her evaluation set had forty scenarios, including ones where the correct move was to refuse a date in the past. Each build ran those scenarios and compared tool calls to the expected ones. One Tuesday a prompt tweak made the agent politely book a past date and every eyeball test still looked fine. The evaluation run failed three cases and the change never shipped. She now says that charm is not correctness, and the test bench is cheaper than the apology.",
+       "design": "ADK ships evaluation with the framework and deploys to Vertex. The trade-off is strongest fit on Google Cloud.",
+       "example": "A 50-case eval run before each deploy catches regressions that would otherwise reach users.",
+       "question": "Why does ADK stress evaluation?",
+       "answer": "Agents are non-deterministic, so shipping without a repeatable test set means quality changes go unnoticed.",
+       "failures": [
+        {
+         "n": "No evaluation",
+         "r": "Use the built-in eval tooling early."
+        },
+        {
+         "n": "Vendor coupling",
+         "r": "Keep tools portable."
+        },
+        {
+         "n": "Protocol confusion",
+         "r": "Use MCP for tools, A2A for agents."
+        }
+       ]
       },
       "hi": {
        "summary": "Google ka Agent Development Kit tools aur sub-agents se agents banata hai aur evaluation tooling ke saath aata hai, taaki aap banate samay behaviour test kar sakein. Yeh Google Cloud aur Vertex AI Agent Engine par swabhavik roop se fit hota hai.",
@@ -314,8 +668,32 @@
        "pick": "Google Cloud teams jo pehle din se evaluation ki aadat chahti hain.",
        "skip": "Doosre cloud par standardise teams jinka Google se koi vasta nahi.",
        "story_title": "Test jisne vinamra galat jawab pakda",
-       "story": "Leela ka travel-booking agent hamesha aatmvishwas se bolta tha. Uske evaluation set mein chalis scenarios the, jinme woh bhi the jahan sahi kadam beeti hui tareekh ko mana karna tha. Har build un scenarios ko chalata aur tool calls ko apekshit calls se milata. Ek Mangalvar ek prompt tweak ne agent ko vinamrata se beeti tareekh book karwa di aur har aankh se jaanch fir bhi theek lagi. Evaluation run ne teen cases fail kiye aur badlaav kabhi ship nahi hua. Ab woh kehti hai ki aakarshan sahi hona nahi hai, aur test bench maafi se sasta hai."
-      }
+       "story": "Leela ka travel-booking agent hamesha aatmvishwas se bolta tha. Uske evaluation set mein chalis scenarios the, jinme woh bhi the jahan sahi kadam beeti hui tareekh ko mana karna tha. Har build un scenarios ko chalata aur tool calls ko apekshit calls se milata. Ek Mangalvar ek prompt tweak ne agent ko vinamrata se beeti tareekh book karwa di aur har aankh se jaanch fir bhi theek lagi. Evaluation run ne teen cases fail kiye aur badlaav kabhi ship nahi hua. Ab woh kehti hai ki aakarshan sahi hona nahi hai, aur test bench maafi se sasta hai.",
+       "design": "ADK framework ke saath evaluation deta hai aur Vertex par deploy hota hai. Sauda Google Cloud par sabse majboot mel ka hai.",
+       "example": "Har deploy se pehle 50-maamlon ka eval run un regressions ko pakadta hai jo warna users tak pahunchte.",
+       "question": "ADK evaluation par zor kyun deta hai?",
+       "answer": "Agents non-deterministic hote hain, isliye dohrane yogya test set ke bina bhejne se gunvatta badlav anjaane rehte hain.",
+       "failures": [
+        {
+         "n": "No evaluation",
+         "r": "Built-in eval tooling jaldi use kijiye."
+        },
+        {
+         "n": "Vendor coupling",
+         "r": "Tools portable rakhiye."
+        },
+        {
+         "n": "Protocol confusion",
+         "r": "Tools ke liye MCP, agents ke liye A2A."
+        }
+       ]
+      },
+      "route": [
+       "Define agent and tools",
+       "Sub-agents",
+       "Evaluate",
+       "Deploy to Vertex"
+      ]
      },
      {
       "id": "pydantic-ai",
@@ -334,7 +712,25 @@
        "pick": "Extraction and structured-output tasks where clean data into your systems is the goal.",
        "skip": "Cases needing a large ecosystem of ready integrations or complex multi-agent graphs.",
        "story_title": "The invoice that finally parsed",
-       "story": "Rohan's team extracted fields from supplier invoices and kept finding totals returned as text like 'about 1,200'. Downstream code crashed at night. He changed the agent to return an Invoice model with a decimal total and a date. When the model returned nonsense, validation failed, the error went back to the model, and it corrected itself. The crashes stopped, and tests were simple because the database client was injected as a dependency. A typed form, he said, turned an argument with the model into a contract with it."
+       "story": "Rohan's team extracted fields from supplier invoices and kept finding totals returned as text like 'about 1,200'. Downstream code crashed at night. He changed the agent to return an Invoice model with a decimal total and a date. When the model returned nonsense, validation failed, the error went back to the model, and it corrected itself. The crashes stopped, and tests were simple because the database client was injected as a dependency. A typed form, he said, turned an argument with the model into a contract with it.",
+       "design": "Typed outputs turn model text into objects your code can trust structurally. The trade-off is stricter contracts that sometimes retry.",
+       "example": "If 3% of 2,000 calls fail validation and one repair fixes two thirds, 20 still fail and go to a safe fallback.",
+       "question": "Does a valid typed output mean a correct answer?",
+       "answer": "No. It proves the shape, not the facts or authorisation, so I still verify values and permissions.",
+       "failures": [
+        {
+         "n": "Schema-valid but wrong",
+         "r": "Add business-rule checks after validation."
+        },
+        {
+         "n": "Retry loops",
+         "r": "Bound validation retries."
+        },
+        {
+         "n": "Hidden deps",
+         "r": "Inject dependencies explicitly for tests."
+        }
+       ]
       },
       "hi": {
        "summary": "Pydantic AI agents se free text ke bajay validate kiye gaye, typed objects lautata hai. Yeh dependency injection se tools mein clients aur settings pahunchata hai, aur un teams ke liye theek hai jo type hints aur Pydantic pasand karti hain.",
@@ -348,8 +744,32 @@
        "pick": "Extraction aur structured-output kaam jahan aapke systems ko saaf data dena lakshya hai.",
        "skip": "Aise cases jinhe taiyar integrations ka bada ecosystem ya jatil multi-agent graphs chahiye.",
        "story_title": "Invoice jo aakhirkar parse hua",
-       "story": "Rohan ki team supplier invoices se fields nikalti thi aur total aksar 'lagbhag 1,200' jaisa text ban kar aata tha. Downstream code raat ko crash hota tha. Usne agent ko Invoice model lautane ke liye badla jisme decimal total aur date thi. Model bekar nateeja deta to validation fail hoti, error model ko jaata, aur woh khud sudhar leta. Crashes ruk gaye, aur tests saade the kyunki database client dependency ki tarah inject tha. Usne kaha, typed form ne model ke saath bahas ko contract bana diya."
-      }
+       "story": "Rohan ki team supplier invoices se fields nikalti thi aur total aksar 'lagbhag 1,200' jaisa text ban kar aata tha. Downstream code raat ko crash hota tha. Usne agent ko Invoice model lautane ke liye badla jisme decimal total aur date thi. Model bekar nateeja deta to validation fail hoti, error model ko jaata, aur woh khud sudhar leta. Crashes ruk gaye, aur tests saade the kyunki database client dependency ki tarah inject tha. Usne kaha, typed form ne model ke saath bahas ko contract bana diya.",
+       "design": "Typed outputs model text ko aise objects mein badalte hain jin par aapka code sanrachna ke star par bharosa kar sake. Sauda kadi anubandh ka hai jo kabhi retry karte hain.",
+       "example": "Agar 2,000 calls mein 3% validation mein fail hon aur ek repair do tihai theek kare, to 20 phir bhi fail hote hain aur surakshit fallback par jaate hain.",
+       "question": "Kya sahi typed output ka matlab sahi jawab hai?",
+       "answer": "Nahi. Wo shape sabit karta hai, tathya ya authorisation nahi, isliye main maan aur anumatiyan phir bhi jaanchta hoon.",
+       "failures": [
+        {
+         "n": "Schema-valid but wrong",
+         "r": "Validation ke baad business-niyam jaanch jodiye."
+        },
+        {
+         "n": "Retry loops",
+         "r": "Validation retries seemit kijiye."
+        },
+        {
+         "n": "Hidden deps",
+         "r": "Tests ke liye dependencies spasht roop se inject kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Define output type",
+       "Inject dependencies",
+       "Run agent",
+       "Validated object"
+      ]
      }
     ]
    },
@@ -376,7 +796,25 @@
        "pick": "Learning the vocabulary before reading any LangGraph code or interview answer.",
        "skip": "Treating it as a list to memorise instead of a map to draw.",
        "story_title": "The metro map on a napkin",
-       "story": "In an interview, Farah was asked to explain LangGraph. She grabbed a napkin and drew five stations and two arrows. 'This is the state the passenger carries. Each station changes it. At this fork the arrow depends on what the passenger holds. After every station I take a photo, so if the train breaks down we restart from the last photo. And at this gate a guard must approve.' The interviewer smiled and asked about subgraphs next. She drew a small map inside one station. Drawing beat reciting."
+       "story": "In an interview, Farah was asked to explain LangGraph. She grabbed a napkin and drew five stations and two arrows. 'This is the state the passenger carries. Each station changes it. At this fork the arrow depends on what the passenger holds. After every station I take a photo, so if the train breaks down we restart from the last photo. And at this gate a guard must approve.' The interviewer smiled and asked about subgraphs next. She drew a small map inside one station. Drawing beat reciting.",
+       "design": "Six terms cover the model: state, node, edge, conditional edge, reducer and checkpointer. The trade-off is learning a small vocabulary for explicit control.",
+       "example": "Two parallel nodes both appending to a messages list need a reducer; otherwise one write overwrites the other and half the data is lost.",
+       "question": "What is a reducer?",
+       "answer": "A rule for merging updates to the same state key, such as appending to a list, so parallel nodes do not clobber each other.",
+       "failures": [
+        {
+         "n": "Missing reducer",
+         "r": "Declare how parallel updates merge."
+        },
+        {
+         "n": "No exit",
+         "r": "Add a limit on cycles."
+        },
+        {
+         "n": "Large state",
+         "r": "Store references, not full documents."
+        }
+       ]
       },
       "hi": {
        "summary": "Chhe shabd LangGraph samjhate hain: state (typed saajha data), node (ek function), edge (fixed ya conditional jod), checkpointer (har thread ka saved state), interrupt (insaan ke liye rukna) aur subgraph (graph jo ek node ki tarah use ho).",
@@ -390,8 +828,32 @@
        "pick": "Koi bhi LangGraph code ya interview jawab padhne se pehle shabdawali seekhne ke liye.",
        "skip": "Ise yaad karne ki suchi samajhna, jabki yeh banane ka naksha hai.",
        "story_title": "Napkin par metro ka naksha",
-       "story": "Ek interview mein Farah se LangGraph samjhane ko kaha gaya. Usne napkin li aur paanch station aur do teer banaye. 'Yeh woh state hai jo yatri apne saath rakhta hai. Har station use badalta hai. Is mod par teer is par nirbhar hai ki yatri ke paas kya hai. Har station ke baad main photo leti hoon, isliye train kharab ho to aakhri photo se dobara shuru karte hain. Aur is gate par ek guard ko approve karna hai.' Interviewer muskuraya aur agla sawal subgraphs par poochha. Usne ek station ke andar chhota naksha banaya. Banana ratne se jeeta."
-      }
+       "story": "Ek interview mein Farah se LangGraph samjhane ko kaha gaya. Usne napkin li aur paanch station aur do teer banaye. 'Yeh woh state hai jo yatri apne saath rakhta hai. Har station use badalta hai. Is mod par teer is par nirbhar hai ki yatri ke paas kya hai. Har station ke baad main photo leti hoon, isliye train kharab ho to aakhri photo se dobara shuru karte hain. Aur is gate par ek guard ko approve karna hai.' Interviewer muskuraya aur agla sawal subgraphs par poochha. Usne ek station ke andar chhota naksha banaya. Banana ratne se jeeta.",
+       "design": "Chhe shabd model dhakte hain: state, node, edge, conditional edge, reducer aur checkpointer. Sauda spasht niyantran ke liye chhoti shabdavali seekhne ka hai.",
+       "example": "Do samantar nodes jo messages list mein jodte hain unhe reducer chahiye; warna ek write doosre ko mita deta hai aur aadha data kho jaata hai.",
+       "question": "Reducer kya hai?",
+       "answer": "Ek hi state key ke updates milane ka niyam, jaise list mein jodna, taaki samantar nodes ek doosre ko na mitayein.",
+       "failures": [
+        {
+         "n": "Missing reducer",
+         "r": "Samantar updates kaise milte hain yeh batayiye."
+        },
+        {
+         "n": "No exit",
+         "r": "Cycles par seema lagaiye."
+        },
+        {
+         "n": "Large state",
+         "r": "Poore documents nahi, sandarbh sahejiye."
+        }
+       ]
+      },
+      "route": [
+       "State",
+       "Node",
+       "Edge",
+       "Checkpoint"
+      ]
      },
      {
       "id": "memory",
@@ -410,7 +872,25 @@
        "pick": "Agents that must personalise or continue work over days.",
        "skip": "Storing everything forever: it raises cost, noise and privacy risk.",
        "story_title": "The assistant that remembered too much",
-       "story": "Tara's shopping assistant remembered every chat and began to mention a gift the user had bought for a surprise party, right in front of the recipient. The team rethought memory. Short-term state stayed per session. Long-term memory kept only stable preferences, such as size and favourite colours, with an expiry. Past purchases lived in episodic memory, shown only when asked. A button let users see and delete what was saved. Customers felt looked after instead of watched."
+       "story": "Tara's shopping assistant remembered every chat and began to mention a gift the user had bought for a surprise party, right in front of the recipient. The team rethought memory. Short-term state stayed per session. Long-term memory kept only stable preferences, such as size and favourite colours, with an expiry. Past purchases lived in episodic memory, shown only when asked. A button let users see and delete what was saved. Customers felt looked after instead of watched.",
+       "design": "Memory has layers: thread state, long-term facts and checkpoints, each with its own scope and retention. The trade-off is personalisation against privacy duties.",
+       "example": "50,000 daily threads with 5 checkpoints of 40 KB is 10 GB a day; a 30-day retention caps storage near 300 GB.",
+       "question": "How do you stop memory leaking between users?",
+       "answer": "Include tenant and user in every key, enforce it in the store, and add a test that tries to read across tenants.",
+       "failures": [
+        {
+         "n": "Cross-user leakage",
+         "r": "Key memory by tenant and user."
+        },
+        {
+         "n": "Stale facts",
+         "r": "Timestamp and expire memories."
+        },
+        {
+         "n": "Oversized state",
+         "r": "Summarise old turns."
+        }
+       ]
       },
       "hi": {
        "summary": "Agent memory ki parten hoti hain. Short-term memory maujooda thread ka state hai. Long-term memory sessions ke aar-paar facts rakhti hai. Semantic memory woh hai jo sach hai; episodic memory woh hai jo hua. AWS par yeh AgentCore Memory hai; Azure par Foundry threads aur Cosmos DB store.",
@@ -424,8 +904,32 @@
        "pick": "Agents jinhe vyaktigat banana ho ya dinon tak kaam jaari rakhna ho.",
        "skip": "Sab kuch hamesha ke liye store karna: isse cost, shor aur privacy jokhim badhta hai.",
        "story_title": "Assistant jo bahut kuch yaad rakhta tha",
-       "story": "Tara ka shopping assistant har chat yaad rakhta tha aur ek din usne surprise party ke liye khareeda gaya tohfa prapt karne wale ke saamne hi bata diya. Team ne memory dobara soochi. Short-term state har session mein rakha gaya. Long-term memory mein sirf sthir pasand, jaise size aur pasandida rang, expiry ke saath. Pichhle khareed episodic memory mein rahe, sirf poochhne par dikhaye jaate the. Ek button se users dekh aur hata sakte the ki kya save hai. Customers ko dekhbhal mehsoos hui, nigrani nahi."
-      }
+       "story": "Tara ka shopping assistant har chat yaad rakhta tha aur ek din usne surprise party ke liye khareeda gaya tohfa prapt karne wale ke saamne hi bata diya. Team ne memory dobara soochi. Short-term state har session mein rakha gaya. Long-term memory mein sirf sthir pasand, jaise size aur pasandida rang, expiry ke saath. Pichhle khareed episodic memory mein rahe, sirf poochhne par dikhaye jaate the. Ek button se users dekh aur hata sakte the ki kya save hai. Customers ko dekhbhal mehsoos hui, nigrani nahi.",
+       "design": "Memory ki parten hain: thread state, long-term tathya aur checkpoints, har ek ka apna daayra aur retention. Sauda vyaktigat banane aur gopniyata ke kartavya ka hai.",
+       "example": "50,000 daily threads aur 40 KB ke 5 checkpoints roz 10 GB hain; 30 din ki retention storage ko 300 GB ke paas rokti hai.",
+       "question": "Memory ko users ke beech leak hone se kaise rokte hain?",
+       "answer": "Har key mein tenant aur user rakhta hoon, store mein lagu karta hoon, aur tenants ke aar-paar padhne ki koshish wala test jodta hoon.",
+       "failures": [
+        {
+         "n": "Cross-user leakage",
+         "r": "Memory ko tenant aur user se key kijiye."
+        },
+        {
+         "n": "Stale facts",
+         "r": "Memories par timestamp lagaiye aur samapt kijiye."
+        },
+        {
+         "n": "Oversized state",
+         "r": "Purane turns ka saar banaiye."
+        }
+       ]
+      },
+      "route": [
+       "Load scoped memory",
+       "Assemble context",
+       "Run agent",
+       "Save approved facts"
+      ]
      },
      {
       "id": "framework-platform",
@@ -444,7 +948,25 @@
        "pick": "Deciding what to build, what to rent, and what to keep portable.",
        "skip": "Choosing a framework and a platform as if they were the same decision.",
        "story_title": "Same recipe, new restaurant",
-       "story": "Vikram's team had a LangGraph agent running on a single server with a cron job. When the client asked for per-user isolation, audit trails and managed memory, they feared a rewrite. They found that the framework code could stay; only the hosting changed. They packaged it onto a managed runtime, replaced home-made tool wiring with a gateway, and sent traces to the platform's dashboards. The agent logic was untouched. Keeping the recipe separate from the restaurant made the move a weekend task instead of a quarter."
+       "story": "Vikram's team had a LangGraph agent running on a single server with a cron job. When the client asked for per-user isolation, audit trails and managed memory, they feared a rewrite. They found that the framework code could stay; only the hosting changed. They packaged it onto a managed runtime, replaced home-made tool wiring with a gateway, and sent traces to the platform's dashboards. The agent logic was untouched. Keeping the recipe separate from the restaurant made the move a weekend task instead of a quarter.",
+       "design": "A framework defines how the agent thinks; a platform defines how it runs safely at scale. The trade-off is flexibility against managed security and operations.",
+       "example": "Building identity, isolation, memory and observability yourself may take 8 to 12 engineer-weeks; a platform provides them for a monthly fee.",
+       "question": "Framework or platform, which do I need?",
+       "answer": "Usually both: a framework for the agent's logic and a platform for runtime, identity and operations.",
+       "failures": [
+        {
+         "n": "Mixing concerns",
+         "r": "Keep reasoning code separate from deployment."
+        },
+        {
+         "n": "Platform lock-in",
+         "r": "Keep tools portable."
+        },
+        {
+         "n": "DIY security",
+         "r": "Prefer platform identity and isolation."
+        }
+       ]
       },
       "hi": {
        "summary": "Framework woh code hai jo aap likhte hain: agent kaise sochta, loop karta aur tools bulata hai. Platform use surakshit roop se chalata hai: hosting, memory, tool gateway, identity, observability, code sandboxes. AgentCore aur Foundry Agent Service platforms hain.",
@@ -458,8 +980,32 @@
        "pick": "Yeh tay karne mein ki kya banayein, kya kiraye par lein, aur kya portable rakhein.",
        "skip": "Framework aur platform ko ek hi faisla samajh kar chunna.",
        "story_title": "Wahi recipe, naya restaurant",
-       "story": "Vikram ki team ka LangGraph agent ek server par cron job se chal raha tha. Jab client ne per-user isolation, audit trails aur managed memory maange, unhe rewrite ka dar tha. Unhone paya ki framework code rah sakta hai; sirf hosting badli. Unhone use managed runtime par package kiya, ghar ke bane tool wiring ko gateway se badla, aur traces platform ke dashboards mein bheje. Agent logic ko chhua nahi gaya. Recipe ko restaurant se alag rakhne se yeh badlaav ek quarter ke bajay ek weekend ka kaam ban gaya."
-      }
+       "story": "Vikram ki team ka LangGraph agent ek server par cron job se chal raha tha. Jab client ne per-user isolation, audit trails aur managed memory maange, unhe rewrite ka dar tha. Unhone paya ki framework code rah sakta hai; sirf hosting badli. Unhone use managed runtime par package kiya, ghar ke bane tool wiring ko gateway se badla, aur traces platform ke dashboards mein bheje. Agent logic ko chhua nahi gaya. Recipe ko restaurant se alag rakhne se yeh badlaav ek quarter ke bajay ek weekend ka kaam ban gaya.",
+       "design": "Framework tay karta hai agent kaise sochta hai; platform tay karta hai wo scale par surakshit kaise chalta hai. Sauda lachilapan aur prabandhit suraksha aur sanchalan ka hai.",
+       "example": "Identity, isolation, memory aur observability khud banana 8 se 12 engineer-hafte le sakta hai; platform wo maasik shulk par deta hai.",
+       "question": "Framework ya platform, mujhe kaun sa chahiye?",
+       "answer": "Aam taur par dono: agent ke logic ke liye framework aur runtime, identity aur sanchalan ke liye platform.",
+       "failures": [
+        {
+         "n": "Mixing concerns",
+         "r": "Reasoning code ko deployment se alag rakhiye."
+        },
+        {
+         "n": "Platform lock-in",
+         "r": "Tools portable rakhiye."
+        },
+        {
+         "n": "DIY security",
+         "r": "Platform ki pehchan aur isolation ko tarjeeh dijiye."
+        }
+       ]
+      },
+      "route": [
+       "Write agent logic",
+       "Package",
+       "Run on platform",
+       "Operate and secure"
+      ]
      },
      {
       "id": "patterns",
@@ -478,7 +1024,25 @@
        "pick": "Choosing the simplest pattern that handles your task and risk.",
        "skip": "Adding more agents or loops than the task needs.",
        "story_title": "The shop that started with one clerk",
-       "story": "Dev opened a small online shop and gave his assistant one job: answer order questions. A single ReAct loop was enough. When returns arrived, he added a router so refund questions went to a careful path. When refunds grew large, he added a human approval before any payment over a limit. Only later did he add a supervisor for a seasonal rush. Each pattern arrived because a real problem demanded it. His rule became: start with the clerk, and hire a manager only when the queue forces you."
+       "story": "Dev opened a small online shop and gave his assistant one job: answer order questions. A single ReAct loop was enough. When returns arrived, he added a router so refund questions went to a careful path. When refunds grew large, he added a human approval before any payment over a limit. Only later did he add a supervisor for a seasonal rush. Each pattern arrived because a real problem demanded it. His rule became: start with the clerk, and hire a manager only when the queue forces you.",
+       "design": "Match the pattern to the task: ReAct for open steps, plan-and-execute for long tasks, a router for different inputs. The trade-off is flexibility against predictability.",
+       "example": "A router sending 70% of simple requests to a cheap path cuts average cost by about half versus a full agent for every request.",
+       "question": "How do you pick a pattern?",
+       "answer": "Start from the steps: fixed means workflow, input-dependent means router, result-dependent means agent loop.",
+       "failures": [
+        {
+         "n": "Over-agentic",
+         "r": "Use a workflow when steps are known."
+        },
+        {
+         "n": "Loops",
+         "r": "Cap steps and time."
+        },
+        {
+         "n": "Duplicate work",
+         "r": "Run independent steps in parallel."
+        }
+       ]
       },
       "hi": {
        "summary": "Agent patterns control flow ke dohraye ja sakne wale aakar hain: ReAct (socho, karo, dekho), plan-and-execute, router, workers ke saath supervisor, reflection aur human-in-the-loop. Chapter 40 inhe gehrai se samjhata hai.",
@@ -492,8 +1056,32 @@
        "pick": "Aisa sabse saada pattern chunna jo aapka kaam aur jokhim sambhale.",
        "skip": "Kaam se zyada agents ya loops jodna.",
        "story_title": "Dukaan jo ek clerk se shuru hui",
-       "story": "Dev ne chhoti online dukaan kholi aur apne assistant ko ek kaam diya: order ke sawalon ke jawab. Ek hi ReAct loop kaafi tha. Jab returns aaye to usne router jodda taaki refund ke sawal saavdhan raaste par jaayein. Refunds bade hue to limit se upar ke har payment se pehle insaani approval jodda. Baad mein hi mausami bheed ke liye supervisor jodda. Har pattern isliye aaya kyunki asli samasya ne use maanga. Uska niyam bana: clerk se shuru kijiye, manager tabhi rakhiye jab queue majboor kare."
-      }
+       "story": "Dev ne chhoti online dukaan kholi aur apne assistant ko ek kaam diya: order ke sawalon ke jawab. Ek hi ReAct loop kaafi tha. Jab returns aaye to usne router jodda taaki refund ke sawal saavdhan raaste par jaayein. Refunds bade hue to limit se upar ke har payment se pehle insaani approval jodda. Baad mein hi mausami bheed ke liye supervisor jodda. Har pattern isliye aaya kyunki asli samasya ne use maanga. Uska niyam bana: clerk se shuru kijiye, manager tabhi rakhiye jab queue majboor kare.",
+       "design": "Pattern ko kaam se milaiye: khule charanon ke liye ReAct, lambe kaamon ke liye plan-and-execute, alag inputs ke liye router. Sauda lachilapan aur purvanumeyata ka hai.",
+       "example": "70% saral requests ko sasti raah par bhejne wala router har request ke liye poore agent ke mukable ausat laagat lagbhag aadhi kar deta hai.",
+       "question": "Pattern kaise chunte hain?",
+       "answer": "Charanon se shuru: tay matlab workflow, input par nirbhar matlab router, natije par nirbhar matlab agent loop.",
+       "failures": [
+        {
+         "n": "Over-agentic",
+         "r": "Charan pata hon to workflow use kijiye."
+        },
+        {
+         "n": "Loops",
+         "r": "Charan aur samay seemit kijiye."
+        },
+        {
+         "n": "Duplicate work",
+         "r": "Swatantra charan samantar chalaiye."
+        }
+       ]
+      },
+      "route": [
+       "Choose pattern",
+       "Execute loop or chain",
+       "Check result",
+       "Stop or replan"
+      ]
      },
      {
       "id": "checklist",
@@ -512,7 +1100,25 @@
        "pick": "Before any agent reaches real users or real systems.",
        "skip": "Treating it as paperwork to finish after launch.",
        "story_title": "The loop that ran all night",
-       "story": "A reporting agent retried a failing tool again and again, because nobody had set a step limit. By morning it had made thousands of calls and a surprising bill. Ishaan's fix was a one-page checklist: ten steps maximum, a two-minute timeout, an allow-list of three tools, alerts on cost per run and a fallback to a human queue. The next time a tool broke, the agent stopped after ten steps and left a clear message. Boring limits saved real money."
+       "story": "A reporting agent retried a failing tool again and again, because nobody had set a step limit. By morning it had made thousands of calls and a surprising bill. Ishaan's fix was a one-page checklist: ten steps maximum, a two-minute timeout, an allow-list of three tools, alerts on cost per run and a fallback to a human queue. The next time a tool broke, the agent stopped after ten steps and left a clear message. Boring limits saved real money.",
+       "design": "A short checklist turns a demo into something operable. The trade-off is time spent on limits and controls before launch.",
+       "example": "A 20-step cap at 1,500 tokens bounds a run at 30,000 tokens; without it a loop could cost many times more.",
+       "question": "What do you check before an agent goes live?",
+       "answer": "Limits, least-privilege tools, guardrails, human approval for risk, tracing, an evaluation gate and a rollback plan.",
+       "failures": [
+        {
+         "n": "Missing limits",
+         "r": "Cap steps, time, tokens and spend."
+        },
+        {
+         "n": "Excess privilege",
+         "r": "Allow-list tools with least privilege."
+        },
+        {
+         "n": "No visibility",
+         "r": "Trace every run."
+        }
+       ]
       },
       "hi": {
        "summary": "Agent ke live hone se pehle: max steps aur timeouts lagaiye, tools ko least privilege ke saath allow-list kijiye, input, output aur tool results par guardrails rakhiye, har step trace kijiye, task success aur cost evaluate kijiye, fallback model rakhiye, aur tools ko idempotent banaiye.",
@@ -526,8 +1132,32 @@
        "pick": "Kisi bhi agent ke asli users ya asli systems tak pahunchne se pehle.",
        "skip": "Ise launch ke baad poore karne wala kaagazi kaam samajhna.",
        "story_title": "Loop jo poori raat chala",
-       "story": "Ek reporting agent fail hote tool ko baar-baar retry karta raha, kyunki kisi ne step limit nahi lagayi thi. Subah tak usne hazaaron calls kar di thi aur chaukane wala bill aa gaya. Ishaan ka fix ek panne ki checklist thi: adhikatam das steps, do minute ka timeout, teen tools ki allow-list, har run ki cost par alert aur insaani queue par fallback. Agli baar jab tool toota, agent das steps ke baad ruka aur saaf sandesh chhod gaya. Ukta dene wali limits ne asli paisa bachaya."
-      }
+       "story": "Ek reporting agent fail hote tool ko baar-baar retry karta raha, kyunki kisi ne step limit nahi lagayi thi. Subah tak usne hazaaron calls kar di thi aur chaukane wala bill aa gaya. Ishaan ka fix ek panne ki checklist thi: adhikatam das steps, do minute ka timeout, teen tools ki allow-list, har run ki cost par alert aur insaani queue par fallback. Agli baar jab tool toota, agent das steps ke baad ruka aur saaf sandesh chhod gaya. Ukta dene wali limits ne asli paisa bachaya.",
+       "design": "Chhoti checklist demo ko chalane layak banati hai. Sauda launch se pehle seemaon aur niyantran par lagaye samay ka hai.",
+       "example": "1,500 tokens par 20-charan seema run ko 30,000 tokens par baandhti hai; uske bina loop kai guna zyada ka ho sakta hai.",
+       "question": "Agent live hone se pehle kya jaanchte hain?",
+       "answer": "Seemayein, sabse kam adhikar ke tools, guardrails, jokhim ke liye insaani manjoori, tracing, evaluation gate aur rollback yojana.",
+       "failures": [
+        {
+         "n": "Missing limits",
+         "r": "Charan, samay, tokens aur kharch seemit kijiye."
+        },
+        {
+         "n": "Excess privilege",
+         "r": "Tools ki allow-list sabse kam adhikar ke saath."
+        },
+        {
+         "n": "No visibility",
+         "r": "Har run trace kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Set limits",
+       "Secure tools",
+       "Add guardrails",
+       "Trace and evaluate"
+      ]
      }
     ]
    }

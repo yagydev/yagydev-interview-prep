@@ -28,7 +28,25 @@
        "pick": "Any open-ended system design question.",
        "skip": "Drawing boxes before knowing the scale.",
        "story_title": "The napkin numbers that changed the design",
-       "story": "Asked to design a photo-sharing service, Varun first wrote: 10 million daily users, 20 requests each, about 2,300 per second on average. The interviewer nodded: that was enough to justify a CDN and a cache but not yet sharding. His design stayed small and sensible. Another candidate drew a sharded cluster in the first minute and spent the rest defending it. Numbers first made the boxes honest."
+       "story": "Asked to design a photo-sharing service, Varun first wrote: 10 million daily users, 20 requests each, about 2,300 per second on average. The interviewer nodded: that was enough to justify a CDN and a cache but not yet sharding. His design stayed small and sensible. Another candidate drew a sharded cluster in the first minute and spent the rest defending it. Numbers first made the boxes honest.",
+       "design": "A fixed framework keeps 45 minutes on track and shows structured thinking. The trade-off is discipline over improvisation.",
+       "example": "Five minutes of requirements, 10 for design, 20 for deep dives and 10 for wrap-up leaves no time for rabbit holes.",
+       "question": "How do you start a system design interview?",
+       "answer": "Clarify functional and non-functional requirements, estimate scale, then outline APIs and data before drawing boxes.",
+       "failures": [
+        {
+         "n": "Jumping to boxes",
+         "r": "Clarify requirements first."
+        },
+        {
+         "n": "Ignoring non-functional needs",
+         "r": "State latency, availability and consistency targets."
+        },
+        {
+         "n": "No trade-offs",
+         "r": "Name what you gave up."
+        }
+       ]
       },
       "hi": {
        "summary": "Pehle paanch minute functional aur non-functional requirements aur scale ke numbers par lagaiye, phir high-level design banaiye, ek-do components mein gehre jaiye, aur ant mein trade-offs, jokhim aur agle kadam. Numbers design tay karte hain, isliye banane se pehle bolkar kahiye.",
@@ -42,8 +60,32 @@
        "pick": "Kisi bhi khule system design sawal ke liye.",
        "skip": "Scale jaane bina boxes banana.",
        "story_title": "Napkin ke numbers jinhone design badla",
-       "story": "Photo-sharing service design karne ko kaha gaya to Varun ne pehle likha: 1 crore daily users, har ek 20 requests, lagbhag 2,300 prati second ausat. Interviewer ne sir hilaya: CDN aur cache ke liye kaafi tha par sharding abhi nahi. Uska design chhota aur samajhdar raha. Ek aur candidate ne pehle minute mein sharded cluster banaya aur baaki samay uska bachav karta raha. Pehle numbers ne boxes ko imaandar banaya."
-      }
+       "story": "Photo-sharing service design karne ko kaha gaya to Varun ne pehle likha: 1 crore daily users, har ek 20 requests, lagbhag 2,300 prati second ausat. Interviewer ne sir hilaya: CDN aur cache ke liye kaafi tha par sharding abhi nahi. Uska design chhota aur samajhdar raha. Ek aur candidate ne pehle minute mein sharded cluster banaya aur baaki samay uska bachav karta raha. Pehle numbers ne boxes ko imaandar banaya.",
+       "design": "Tay framework 45 minute ko patri par rakhta hai aur sanrachit soch dikhata hai. Sauda improvisation ke bajay anushasan ka hai.",
+       "example": "Zarurton ke paanch minute, design ke 10, gehri jaanch ke 20 aur samapan ke 10 gadhon ke liye samay nahi chhodte.",
+       "question": "System design interview kaise shuru karte hain?",
+       "answer": "Functional aur non-functional zarurtein saaf, scale ka anumaan, phir boxes banane se pehle APIs aur data ki ruprekha.",
+       "failures": [
+        {
+         "n": "Jumping to boxes",
+         "r": "Pehle zarurtein saaf kijiye."
+        },
+        {
+         "n": "Ignoring non-functional needs",
+         "r": "Latency, availability aur consistency lakshya batayiye."
+        },
+        {
+         "n": "No trade-offs",
+         "r": "Batayiye kya chhoda."
+        }
+       ]
+      },
+      "route": [
+       "Requirements and scale",
+       "API and data model",
+       "High-level design",
+       "Deep dive and trade-offs"
+      ]
      },
      {
       "id": "sy-numbers",
@@ -62,7 +104,25 @@
        "pick": "Sizing quickly and defending a choice with arithmetic.",
        "skip": "Presenting false precision, such as 2,314.7 requests per second.",
        "story_title": "The disk that filled in a month",
-       "story": "A team stored uploaded documents without estimating. Each file was 5 MB, 2,000 uploads a day, three replicas, kept for a year: roughly 11 terabytes. They had provisioned one terabyte. Alka did the multiplication on a whiteboard in a minute during the postmortem. The lesson stuck: one honest multiplication before building is cheaper than an outage after."
+       "story": "A team stored uploaded documents without estimating. Each file was 5 MB, 2,000 uploads a day, three replicas, kept for a year: roughly 11 terabytes. They had provisioned one terabyte. Alka did the multiplication on a whiteboard in a minute during the postmortem. The lesson stuck: one honest multiplication before building is cheaper than an outage after.",
+       "design": "Back-of-envelope numbers decide whether one machine or a fleet is needed. The trade-off is rough accuracy for speed.",
+       "example": "100 million requests a day is about 1,150 per second on average and about 6,000 at peak.",
+       "question": "Estimate the load for 50 million daily users.",
+       "answer": "If each makes 10 requests, that is 500 million a day, about 5,800 per second average and roughly 29,000 at peak, which tells me caching and horizontal scaling are needed.",
+       "failures": [
+        {
+         "n": "Averages only",
+         "r": "Plan for peak, about 5 times the average."
+        },
+        {
+         "n": "Wrong units",
+         "r": "Check bytes versus bits."
+        },
+        {
+         "n": "False precision",
+         "r": "Round and state assumptions."
+        }
+       ]
       },
       "hi": {
        "summary": "Daily requests ko 86,400 se bhaag dene par ausat prati second milta hai; peak ke liye 5 se 10 se guna. Latency ke kram (memory, disk, network, cross-region) aur yeh yaad rakhiye ki storage barabar items guna size guna retention guna replicas.",
@@ -76,8 +136,32 @@
        "pick": "Tezi se size tay karne aur ganit se chunav ka bachav karne ke liye.",
        "skip": "Jhoothi sateekta dikhana, jaise 2,314.7 requests per second.",
        "story_title": "Disk jo ek mahine mein bhar gaya",
-       "story": "Ek team ne bina anumaan ke uploaded documents store kiye. Har file 5 MB, roz 2,000 uploads, teen replicas, ek saal tak: lagbhag 11 terabyte. Unhone ek terabyte provision kiya tha. Alka ne postmortem mein whiteboard par ek minute mein guna kiya. Seekh ruk gayi: banane se pehle ek imaandar guna ghatna ke baad ke outage se sasta hai."
-      }
+       "story": "Ek team ne bina anumaan ke uploaded documents store kiye. Har file 5 MB, roz 2,000 uploads, teen replicas, ek saal tak: lagbhag 11 terabyte. Unhone ek terabyte provision kiya tha. Alka ne postmortem mein whiteboard par ek minute mein guna kiya. Seekh ruk gayi: banane se pehle ek imaandar guna ghatna ke baad ke outage se sasta hai.",
+       "design": "Anumaan ke ank tay karte hain ki ek machine chahiye ya poora bede. Sauda raftaar ke liye mote taur par sateekta ka hai.",
+       "example": "10 crore requests roz ausat mein lagbhag 1,150 per second aur peak par lagbhag 6,000 hain.",
+       "question": "5 crore daily users ka load anumanit kijiye.",
+       "answer": "Agar har ek 10 requests kare, to 50 crore roz, ausat lagbhag 5,800 per second aur peak par lagbhag 29,000, jo batata hai ki caching aur horizontal scaling chahiye.",
+       "failures": [
+        {
+         "n": "Averages only",
+         "r": "Peak ke liye yojana, ausat ka lagbhag 5 guna."
+        },
+        {
+         "n": "Wrong units",
+         "r": "Bytes aur bits jaanchiye."
+        },
+        {
+         "n": "False precision",
+         "r": "Gol kijiye aur dharnayein batayiye."
+        }
+       ]
+      },
+      "route": [
+       "Estimate requests",
+       "Estimate storage",
+       "Estimate bandwidth",
+       "Pick design"
+      ]
      },
      {
       "id": "sy-scale",
@@ -96,7 +180,25 @@
        "pick": "Answering 'how would this scale to ten times?'.",
        "skip": "Sharding on day one for a modest workload.",
        "story_title": "The shard that nobody could query",
-       "story": "A startup sharded its database early. Soon reports needed data from every shard, transactions spanned two of them and engineers spent weeks on workarounds. A simple read replica and a cache would have carried them for two years. Dhruv now says: sharding is a one-way door, so walk through it late and with a reason."
+       "story": "A startup sharded its database early. Soon reports needed data from every shard, transactions spanned two of them and engineers spent weeks on workarounds. A simple read replica and a cache would have carried them for two years. Dhruv now says: sharding is a one-way door, so walk through it late and with a reason.",
+       "design": "Scale in order of cost and risk: measure, cache, replicate, scale out, then shard. The trade-off is complexity grows at each step.",
+       "example": "Adding a cache with 80% hit rate cuts database reads by 80%, often removing the need to shard for a long time.",
+       "question": "When do you shard a database?",
+       "answer": "After caching, replicas and vertical scaling are not enough, usually for write volume or data size, choosing a key that avoids hot spots.",
+       "failures": [
+        {
+         "n": "Premature sharding",
+         "r": "Exhaust simpler steps first."
+        },
+        {
+         "n": "Stateful servers",
+         "r": "Keep services stateless."
+        },
+        {
+         "n": "Hot partitions",
+         "r": "Choose keys that spread load."
+        }
+       ]
       },
       "hi": {
        "summary": "Kram se scale kijiye: maapiye, cache aur read replicas, load balancer ke peeche stateless horizontal scaling, async kaam ke liye queues, aur sharding sabse aakhir mein kyunki yeh queries aur transactions jatil karta hai. Static content ke liye CDN aur storage access pattern se chuniye.",
@@ -110,8 +212,32 @@
        "pick": "'Das guna scale kaise hoga?' ka jawab dene ke liye.",
        "skip": "Madhyam workload ke liye pehle din se sharding.",
        "story_title": "Shard jise koi query nahi kar paaya",
-       "story": "Ek startup ne jaldi database shard kar liya. Jald hi reports ko har shard ka data chahiye tha, transactions do shards mein phaile the aur engineers ne hafton workarounds mein lagaye. Ek saada read replica aur cache unhe do saal tak chala deta. Dhruv ab kehta hai: sharding ek-tarfa darwaza hai, isliye ise der se aur karan ke saath paar kijiye."
-      }
+       "story": "Ek startup ne jaldi database shard kar liya. Jald hi reports ko har shard ka data chahiye tha, transactions do shards mein phaile the aur engineers ne hafton workarounds mein lagaye. Ek saada read replica aur cache unhe do saal tak chala deta. Dhruv ab kehta hai: sharding ek-tarfa darwaza hai, isliye ise der se aur karan ke saath paar kijiye.",
+       "design": "Laagat aur jokhim ke kram mein scale kijiye: naapiye, cache, replicate, scale out, phir shard. Sauda har charan par jatilta badhne ka hai.",
+       "example": "80% hit dar wala cache database reads 80% ghata deta hai, aksar kaafi samay tak shard ki zarurat hata deta hai.",
+       "question": "Database kab shard karte hain?",
+       "answer": "Caching, replicas aur vertical scaling kaafi na hon tab, aam taur par write matra ya data size ke liye, hot spots se bachne wali key chunkar.",
+       "failures": [
+        {
+         "n": "Premature sharding",
+         "r": "Pehle saral kadam aazmaiye."
+        },
+        {
+         "n": "Stateful servers",
+         "r": "Services ko stateless rakhiye."
+        },
+        {
+         "n": "Hot partitions",
+         "r": "Aisi keys chuniye jo bhaar failayein."
+        }
+       ]
+      },
+      "route": [
+       "Measure",
+       "Cache and replicas",
+       "Scale out stateless tier",
+       "Shard data"
+      ]
      },
      {
       "id": "sy-consist",
@@ -130,7 +256,25 @@
        "pick": "Justifying CAP and PACELC trade-offs with concrete behaviour.",
        "skip": "Choosing eventual consistency for stock counts at checkout.",
        "story_title": "Two people bought the last ticket",
-       "story": "A ticketing site showed seat availability from a cache and sold the same seat twice. Mira split the design: browsing read from the cache, while the final seat reservation used a conditional write in the database. Users still saw slightly old availability while browsing, but nobody was double-booked. Precision went where it mattered."
+       "story": "A ticketing site showed seat availability from a cache and sold the same seat twice. Mira split the design: browsing read from the cache, while the final seat reservation used a conditional write in the database. Users still saw slightly old availability while browsing, but nobody was double-booked. Precision went where it mattered.",
+       "design": "Match consistency to the cost of being wrong: strong for money and permissions, eventual for feeds. The trade-off is latency and availability.",
+       "example": "A 5-minute TTL on a profile cache means up to 5 minutes of staleness, fine for a bio but not for a balance.",
+       "question": "Strong or eventual consistency?",
+       "answer": "Strong where wrong data causes real harm, such as money and access; eventual where brief staleness is acceptable, such as counters and feeds.",
+       "failures": [
+        {
+         "n": "Stale money data",
+         "r": "Use strong consistency for money."
+        },
+        {
+         "n": "Cache stampede",
+         "r": "Use locks or jittered TTLs."
+        },
+        {
+         "n": "Double write",
+         "r": "Use outbox for derived stores."
+        }
+       ]
       },
       "hi": {
        "summary": "Consistency model data ke prakar ke hisaab se chuniye: paisa, inventory aur permissions ko strong consistency chahiye; feeds, counters aur recommendations eventual consistency sah lete hain. Batayiye kitna purana chalega aur us dauran user kya dekhta hai. Saaf invalidation ke saath cache kijiye.",
@@ -144,8 +288,32 @@
        "pick": "CAP aur PACELC ke samjhautein thos vyavhar se uchit thehraane ke liye.",
        "skip": "Checkout par stock count ke liye eventual consistency chunna.",
        "story_title": "Do logon ne aakhri ticket khareedi",
-       "story": "Ek ticketing site cache se seat availability dikhati thi aur ek hi seat do baar bech di. Mira ne design baanta: browsing cache se padhti thi, jabki antim seat reservation database mein conditional write karti thi. Users ko browsing mein thodi purani availability dikhi, par kisi ki double booking nahi hui. Sateekta wahan gayi jahan zaroori thi."
-      }
+       "story": "Ek ticketing site cache se seat availability dikhati thi aur ek hi seat do baar bech di. Mira ne design baanta: browsing cache se padhti thi, jabki antim seat reservation database mein conditional write karti thi. Users ko browsing mein thodi purani availability dikhi, par kisi ki double booking nahi hui. Sateekta wahan gayi jahan zaroori thi.",
+       "design": "Consistency ko galat hone ki laagat se milaiye: paison aur anumatiyon ke liye strong, feeds ke liye eventual. Sauda latency aur availability ka hai.",
+       "example": "Profile cache par 5-minute TTL ka matlab 5 minute tak baasipan, bio ke liye theek par balance ke liye nahi.",
+       "question": "Strong ya eventual consistency?",
+       "answer": "Jahan galat data asli nuksaan kare, jaise paise aur access, wahan strong; jahan thodi der ka baasipan manya ho, jaise counters aur feeds, wahan eventual.",
+       "failures": [
+        {
+         "n": "Stale money data",
+         "r": "Paison ke liye strong consistency."
+        },
+        {
+         "n": "Cache stampede",
+         "r": "Locks ya jitter wale TTL."
+        },
+        {
+         "n": "Double write",
+         "r": "Vyutpann stores ke liye outbox."
+        }
+       ]
+      },
+      "route": [
+       "Classify data",
+       "Pick consistency",
+       "Add cache with TTL",
+       "Invalidate on change"
+      ]
      },
      {
       "id": "sy-reliab",
@@ -164,7 +332,25 @@
        "pick": "The last third of any design answer.",
        "skip": "Ending at the happy path and hoping the interviewer asks about failure.",
        "story_title": "The question nobody asked, answered anyway",
-       "story": "At the end of a design, Pooja volunteered: 'If the payment provider is down we queue the request, show pending status and retry with backoff; RPO is zero for orders, RTO ten minutes.' The interviewer had not asked. They said later that the unprompted failure story was why they rated her above two equally good candidates."
+       "story": "At the end of a design, Pooja volunteered: 'If the payment provider is down we queue the request, show pending status and retry with backoff; RPO is zero for orders, RTO ten minutes.' The interviewer had not asked. They said later that the unprompted failure story was why they rated her above two equally good candidates.",
+       "design": "For every dependency say what happens when it is slow or down. The trade-off is design effort for graceful failure.",
+       "example": "With 99.9% availability a service may be down about 43 minutes a month; two dependent 99.9% services in series give about 99.8%.",
+       "question": "How do you design for failure?",
+       "answer": "Timeouts, bounded retries with backoff, circuit breakers, fallbacks and load shedding, with alerts and tested recovery.",
+       "failures": [
+        {
+         "n": "Retry storms",
+         "r": "Backoff with jitter."
+        },
+        {
+         "n": "Cascading failures",
+         "r": "Bulkheads and load shedding."
+        },
+        {
+         "n": "No tested recovery",
+         "r": "Run game days."
+        }
+       ]
       },
       "hi": {
        "summary": "Har dependency ke liye batayiye ki dheemi ya down hone par kya hota hai: timeouts, backoff ke saath bounded retries, circuit breakers, bulkheads aur fallbacks. SLOs, RPO aur RTO tay kijiye, aur authentication, authorisation, rate limiting, encryption aur observability bina poochhe dhakiye.",
@@ -178,8 +364,32 @@
        "pick": "Kisi bhi design jawab ke aakhri tihai hisse ke liye.",
        "skip": "Sukhad raaste par ruk jaana aur ummeed karna ki interviewer failure ke baare mein poochhega.",
        "story_title": "Woh sawal jo kisi ne nahi poochha, phir bhi jawab diya",
-       "story": "Design ke ant mein Pooja ne khud kaha: 'Agar payment provider down hai to hum request queue karte hain, pending status dikhate hain aur backoff se retry karte hain; orders ke liye RPO zero, RTO das minute.' Interviewer ne poochha nahi tha. Baad mein unhone kaha ki bina poochhe di gayi failure kahani hi karan thi ki unhone use do barabar achhe candidates se upar rakha."
-      }
+       "story": "Design ke ant mein Pooja ne khud kaha: 'Agar payment provider down hai to hum request queue karte hain, pending status dikhate hain aur backoff se retry karte hain; orders ke liye RPO zero, RTO das minute.' Interviewer ne poochha nahi tha. Baad mein unhone kaha ki bina poochhe di gayi failure kahani hi karan thi ki unhone use do barabar achhe candidates se upar rakha.",
+       "design": "Har dependency ke liye batayiye ki dheemi ya band hone par kya hota hai. Sauda narm failure ke liye design mehnat ka hai.",
+       "example": "99.9% availability par service mahine mein lagbhag 43 minute band reh sakti hai; do 99.9% nirbhar services kram mein lagbhag 99.8% deti hain.",
+       "question": "Failure ke liye design kaise karte hain?",
+       "answer": "Timeouts, backoff ke saath seemit retries, circuit breakers, fallbacks aur load shedding, alerts aur jaanche gaye recovery ke saath.",
+       "failures": [
+        {
+         "n": "Retry storms",
+         "r": "Jitter ke saath backoff."
+        },
+        {
+         "n": "Cascading failures",
+         "r": "Bulkheads aur bhaar girana."
+        },
+        {
+         "n": "No tested recovery",
+         "r": "Game days chalaiye."
+        }
+       ]
+      },
+      "route": [
+       "Timeout",
+       "Retry and breaker",
+       "Degrade",
+       "Recover and alert"
+      ]
      },
      {
       "id": "sy-feed",
@@ -198,7 +408,25 @@
        "pick": "Recognising a known pattern and explaining its trade-off.",
        "skip": "Memorising diagrams without understanding why each choice was made.",
        "story_title": "The celebrity who posted",
-       "story": "In a pure push design, a user with fifty million followers posted and the system tried to write to fifty million feeds at once. Queues backed up for an hour. Hari proposed a hybrid: push for ordinary users, and merge the celebrity's posts at read time. The interviewer smiled: the story of the celebrity was the whole question."
+       "story": "In a pure push design, a user with fifty million followers posted and the system tried to write to fifty million feeds at once. Queues backed up for an hour. Hari proposed a hybrid: push for ordinary users, and merge the celebrity's posts at read time. The interviewer smiled: the story of the celebrity was the whole question.",
+       "design": "Push fan-out makes reads fast but writes costly; pull the opposite; real systems mix them. The trade-off is write cost against read latency.",
+       "example": "A user with 1,000 followers posting once is 1,000 timeline writes; a user with 10 million followers would be 10 million, so pull is used for them.",
+       "question": "Push or pull for a news feed?",
+       "answer": "Hybrid: push for ordinary users for fast reads, pull for very popular accounts to avoid huge write bursts.",
+       "failures": [
+        {
+         "n": "Celebrity fan-out",
+         "r": "Use pull for accounts with many followers."
+        },
+        {
+         "n": "Hot keys",
+         "r": "Shard and cache."
+        },
+        {
+         "n": "Unbounded timelines",
+         "r": "Cap stored length."
+        }
+       ]
       },
       "hi": {
        "summary": "Classic designs wahi vichar dohrate hain. News feed push fan-out (tez reads, celebrities ke liye mehnga), pull fan-out (sasti writes, dheemi reads) ya hybrid chunta hai. URL shorteners, chat, rate limiters aur notification systems har ek kuch mukhya faislon tak simat jaate hain.",
@@ -212,8 +440,32 @@
        "pick": "Jaane-pehchane pattern ko pehchanne aur uska samjhauta samjhane ke liye.",
        "skip": "Chunav ka karan samjhe bina diagrams ratna.",
        "story_title": "Celebrity jisne post kiya",
-       "story": "Pure push design mein paanch crore followers wale user ne post kiya aur system ne paanch crore feeds mein ek saath likhne ki koshish ki. Queues ek ghante tak rukin. Hari ne hybrid sujhaya: aam users ke liye push, aur celebrity ke posts padhte samay milana. Interviewer muskuraya: celebrity ki kahani hi poora sawal tha."
-      }
+       "story": "Pure push design mein paanch crore followers wale user ne post kiya aur system ne paanch crore feeds mein ek saath likhne ki koshish ki. Queues ek ghante tak rukin. Hari ne hybrid sujhaya: aam users ke liye push, aur celebrity ke posts padhte samay milana. Interviewer muskuraya: celebrity ki kahani hi poora sawal tha.",
+       "design": "Push fan-out reads tez par writes mehnge banata hai; pull ulta; asli systems milate hain. Sauda write laagat aur read latency ka hai.",
+       "example": "1,000 followers wala user ek baar post kare to 1,000 timeline writes; 1 crore followers wala 1 crore, isliye unke liye pull.",
+       "question": "News feed ke liye push ya pull?",
+       "answer": "Hybrid: aam users ke liye push tez reads ke liye, bahut lokpriya khaton ke liye pull bade write bursts se bachne ke liye.",
+       "failures": [
+        {
+         "n": "Celebrity fan-out",
+         "r": "Bahut followers wale khaton ke liye pull."
+        },
+        {
+         "n": "Hot keys",
+         "r": "Shard aur cache."
+        },
+        {
+         "n": "Unbounded timelines",
+         "r": "Sahejhi lambai seemit kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Post created",
+       "Fan-out strategy",
+       "Store timeline",
+       "Read feed"
+      ]
      }
     ]
    }
@@ -248,7 +500,25 @@
        "pick": "Tuning a Java service for latency or fitting it inside a container.",
        "skip": "Setting heap equal to the container memory limit.",
        "story_title": "Killed with no Java error",
-       "story": "A service kept restarting with no exception in the logs. Jatin found the container runtime was killing it for exceeding its memory limit. The heap was set to the whole limit, leaving nothing for metaspace and direct buffers. Lowering the heap to seventy per cent ended the restarts. The error was in the container, not in the code."
+       "story": "A service kept restarting with no exception in the logs. Jatin found the container runtime was killing it for exceeding its memory limit. The heap was set to the whole limit, leaving nothing for metaspace and direct buffers. Lowering the heap to seventy per cent ended the restarts. The error was in the container, not in the code.",
+       "design": "Generational GC exploits that most objects die young. The trade-off is pause time against throughput and memory.",
+       "example": "A 100 ms GC pause every 10 seconds costs 1% of time and adds 100 ms to unlucky requests, which shows up in p99.",
+       "question": "G1 or ZGC?",
+       "answer": "G1 is the sensible default; ZGC for very large heaps or strict low-pause needs, chosen by measuring p99.",
+       "failures": [
+        {
+         "n": "Long pauses",
+         "r": "Pick G1 or ZGC and set pause goals."
+        },
+        {
+         "n": "Heap too small",
+         "r": "Size from measurement."
+        },
+        {
+         "n": "Memory leaks",
+         "r": "Take heap dumps."
+        }
+       ]
       },
       "hi": {
        "summary": "JVM generational garbage collection use karta hai. G1 aam default hai, ZGC ya Shenandoah kam pause dete hain, Parallel throughput ko tarjeeh deta hai. Heap size soch-samajhkar tay kijiye, off-heap aur native memory ke liye jagah chhodiye, aur dhyan rakhiye ki JVM container limits ka samman kare.",
@@ -262,8 +532,32 @@
        "pick": "Java service ko latency ke liye tune karne ya container mein fit karne ke liye.",
        "skip": "Heap ko container memory limit ke barabar rakhna.",
        "story_title": "Bina Java error ke maara gaya",
-       "story": "Ek service baar-baar restart hoti thi aur logs mein koi exception nahi thi. Jatin ne paya ki container runtime use memory limit paar karne par maar raha tha. Heap poori limit par set tha, metaspace aur direct buffers ke liye kuch nahi bacha. Heap ko sattar pratishat karne se restarts band hue. Galti container mein thi, code mein nahi."
-      }
+       "story": "Ek service baar-baar restart hoti thi aur logs mein koi exception nahi thi. Jatin ne paya ki container runtime use memory limit paar karne par maar raha tha. Heap poori limit par set tha, metaspace aur direct buffers ke liye kuch nahi bacha. Heap ko sattar pratishat karne se restarts band hue. Galti container mein thi, code mein nahi.",
+       "design": "Generational GC is baat ka laabh uthata hai ki zyadatar objects jaldi mar jaate hain. Sauda pause samay aur throughput aur memory ka hai.",
+       "example": "Har 10 second mein 100 ms ka GC pause 1% samay leta hai aur kismat ke maare requests mein 100 ms jodta hai, jo p99 mein dikhta hai.",
+       "question": "G1 ya ZGC?",
+       "answer": "G1 samajhdaar default hai; bahut bade heaps ya kadi kam-pause zarurat ke liye ZGC, p99 naapkar chuna.",
+       "failures": [
+        {
+         "n": "Long pauses",
+         "r": "G1 ya ZGC chuniye aur pause lakshya tay kijiye."
+        },
+        {
+         "n": "Heap too small",
+         "r": "Naap se size tay kijiye."
+        },
+        {
+         "n": "Memory leaks",
+         "r": "Heap dumps lijiye."
+        }
+       ]
+      },
+      "route": [
+       "Allocate in young gen",
+       "Minor GC",
+       "Promote to old gen",
+       "Major GC or concurrent cycle"
+      ]
      },
      {
       "id": "jv-diag",
@@ -282,7 +576,25 @@
        "pick": "Any 'the service is slow' incident.",
        "skip": "Restarting the service and losing the evidence.",
        "story_title": "Three dumps, one lock",
-       "story": "Requests hung under load. Instead of restarting, Chetan took three thread dumps ten seconds apart. Forty threads were blocked on the same lock inside a logging call. Switching to async logging removed the contention. Restarting would have hidden it until the next peak. Evidence first, restart later."
+       "story": "Requests hung under load. Instead of restarting, Chetan took three thread dumps ten seconds apart. Forty threads were blocked on the same lock inside a logging call. Switching to async logging removed the contention. Restarting would have hidden it until the next peak. Evidence first, restart later.",
+       "design": "Match the tool to the symptom: GC logs for latency, thread dumps for hangs, profilers for CPU. The trade-off is learning tools for fast diagnosis.",
+       "example": "Three thread dumps 10 seconds apart showing the same thread blocked on one lock point straight to the contention.",
+       "question": "A service is slow. How do you diagnose it?",
+       "answer": "Check metrics, then GC logs for pauses, thread dumps for blocked threads, and a sampling profiler for hot code, testing one hypothesis at a time.",
+       "failures": [
+        {
+         "n": "Guessing",
+         "r": "Capture thread dumps and GC logs first."
+        },
+        {
+         "n": "Profiling in prod blindly",
+         "r": "Use low-overhead profilers."
+        },
+        {
+         "n": "One dump",
+         "r": "Take several dumps apart."
+        }
+       ]
       },
       "hi": {
        "summary": "Latency ke liye GC logs dekhiye; CPU ke liye thread dumps aur async-profiler ya JFR jaisa sampling profiler; memory ke liye heap histograms ya dump; atke requests ke liye kuch second ke antar par kai thread dumps. Routine metrics jodiye: GC pauses, pool queue depth, connection wait time.",
@@ -296,8 +608,32 @@
        "pick": "Kisi bhi 'service dheemi hai' ghatna ke liye.",
        "skip": "Service restart karke saboot kho dena.",
        "story_title": "Teen dumps, ek lock",
-       "story": "Load mein requests atak gayi. Restart karne ke bajay Chetan ne das second ke antar par teen thread dumps liye. Chalis threads ek logging call ke andar ek hi lock par blocked the. Async logging par jaane se contention hat gaya. Restart agle peak tak ise chhupa deta. Pehle saboot, restart baad mein."
-      }
+       "story": "Load mein requests atak gayi. Restart karne ke bajay Chetan ne das second ke antar par teen thread dumps liye. Chalis threads ek logging call ke andar ek hi lock par blocked the. Async logging par jaane se contention hat gaya. Restart agle peak tak ise chhupa deta. Pehle saboot, restart baad mein.",
+       "design": "Tool ko lakshan se milaiye: latency ke liye GC logs, atkne ke liye thread dumps, CPU ke liye profilers. Sauda tez nidan ke liye tools seekhne ka hai.",
+       "example": "10 second ke antar par teen thread dumps jo ek hi thread ko ek lock par atka dikhayein seedhe contention ki taraf ishara karte hain.",
+       "question": "Service dheemi hai. Nidan kaise karte hain?",
+       "answer": "Metrics, phir pauses ke liye GC logs, atke threads ke liye thread dumps, aur garam code ke liye sampling profiler, ek samay ek parikalpana test karte hue.",
+       "failures": [
+        {
+         "n": "Guessing",
+         "r": "Pehle thread dumps aur GC logs lijiye."
+        },
+        {
+         "n": "Profiling in prod blindly",
+         "r": "Kam-bhaar profilers use kijiye."
+        },
+        {
+         "n": "One dump",
+         "r": "Kai dumps alag samay par lijiye."
+        }
+       ]
+      },
+      "route": [
+       "Observe symptom",
+       "Capture evidence",
+       "Form hypothesis",
+       "Verify and fix"
+      ]
      },
      {
       "id": "jv-conc",
@@ -316,7 +652,25 @@
        "pick": "Answering 'when would you use virtual threads?'.",
        "skip": "Unlimited virtual threads against a small database pool.",
        "story_title": "Ten thousand threads, twenty connections",
-       "story": "A team adopted virtual threads and removed the thread pool. Throughput rose, then the database collapsed because ten thousand requests competed for twenty connections. Leela added a semaphore limiting database calls and the system stabilised at a higher throughput than before. Cheap threads need honest limits elsewhere."
+       "story": "A team adopted virtual threads and removed the thread pool. Throughput rose, then the database collapsed because ten thousand requests competed for twenty connections. Leela added a semaphore limiting database calls and the system stabilised at a higher throughput than before. Cheap threads need honest limits elsewhere.",
+       "design": "Virtual threads make blocking style scale for I/O; they do not speed up CPU work. The trade-off is simplicity against new pitfalls.",
+       "example": "A pool of 200 threads with 1-second blocking calls serves 200 requests per second; virtual threads can serve thousands.",
+       "question": "When do virtual threads not help?",
+       "answer": "For CPU-bound work, since cores are the limit, and when long synchronized blocks pin the carrier thread.",
+       "failures": [
+        {
+         "n": "Blocking pool exhaustion",
+         "r": "Use virtual threads for blocking I/O."
+        },
+        {
+         "n": "Pinning",
+         "r": "Avoid long synchronised blocks."
+        },
+        {
+         "n": "Unbounded work",
+         "r": "Bound with semaphores."
+        }
+       ]
       },
       "hi": {
        "summary": "Platform threads mehnge hain, isliye pool size throughput seemit karta hai. Virtual threads blocking I/O ko sasta banate hain aur database aur HTTP par intezaar karne wale request-per-thread servers ke liye theek hain, CPU-bound kaam ya blocking calls ke aas-paas lambe synchronized blocks ke liye nahi. Phir bhi downstream concurrency ko semaphores ya pools se bound kijiye.",
@@ -330,8 +684,32 @@
        "pick": "'Virtual threads kab use karenge?' ka jawab dene ke liye.",
        "skip": "Chhote database pool ke saamne anant virtual threads.",
        "story_title": "Das hazaar threads, bees connections",
-       "story": "Ek team ne virtual threads apnaye aur thread pool hata diya. Throughput badha, phir database dhah gaya kyunki das hazaar requests bees connections ke liye ladh rahi thi. Leela ne database calls seemit karne wala semaphore jodiya aur system pehle se zyada throughput par sthir hua. Sasti threads ko doosri jagah imaandar limits chahiye."
-      }
+       "story": "Ek team ne virtual threads apnaye aur thread pool hata diya. Throughput badha, phir database dhah gaya kyunki das hazaar requests bees connections ke liye ladh rahi thi. Leela ne database calls seemit karne wala semaphore jodiya aur system pehle se zyada throughput par sthir hua. Sasti threads ko doosri jagah imaandar limits chahiye.",
+       "design": "Virtual threads blocking shaili ko I/O ke liye scale karte hain; wo CPU kaam tez nahi karte. Sauda saralta aur naye gadhon ka hai.",
+       "example": "1-second blocking calls wala 200 threads ka pool 200 requests per second parosta hai; virtual threads hazaron parosh sakte hain.",
+       "question": "Virtual threads kab madad nahi karte?",
+       "answer": "CPU-bound kaam ke liye, kyunki cores seema hain, aur jab lambe synchronized blocks carrier thread ko pin karein.",
+       "failures": [
+        {
+         "n": "Blocking pool exhaustion",
+         "r": "Blocking I/O ke liye virtual threads."
+        },
+        {
+         "n": "Pinning",
+         "r": "Lambe synchronized blocks se bachiye."
+        },
+        {
+         "n": "Unbounded work",
+         "r": "Semaphores se seemit kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Submit task",
+       "Pool or virtual thread",
+       "Run",
+       "Complete"
+      ]
      },
      {
       "id": "jv-spring",
@@ -350,7 +728,25 @@
        "pick": "Debugging 'why did my @Transactional not roll back?'.",
        "skip": "Returning JPA entities straight from APIs.",
        "story_title": "The list page with 201 queries",
-       "story": "A list endpoint took four seconds. Mohan counted queries in a test: one for the list and two hundred more, one per row for a lazy association. A fetch join brought it to a single query and 90 milliseconds. He added a query-count assertion to the test suite so the mistake could never return quietly."
+       "story": "A list endpoint took four seconds. Mohan counted queries in a test: one for the list and two hundred more, one per row for a lazy association. A fetch join brought it to a single query and 90 milliseconds. He added a query-count assertion to the test suite so the mistake could never return quietly.",
+       "design": "Spring transactions are proxy-based, so where you call from matters. The trade-off is convenience against subtle bypasses.",
+       "example": "A method calling another @Transactional method in the same class runs without a new transaction because the proxy is bypassed.",
+       "question": "Why did my @Transactional not roll back?",
+       "answer": "Likely a checked exception, which does not roll back by default, or a self-invocation that bypassed the proxy.",
+       "failures": [
+        {
+         "n": "Self-invocation",
+         "r": "Call through the proxy or split beans."
+        },
+        {
+         "n": "Checked exceptions",
+         "r": "Set rollbackFor."
+        },
+        {
+         "n": "Long transactions",
+         "r": "Keep them short."
+        }
+       ]
       },
       "hi": {
        "summary": "Spring transactions proxies se kaam karte hain: self-invocation unhe bypass karta hai, checked exceptions default roop se rollback nahi karte, boundaries service layer par hoti hain aur lambe transactions connections rokte hain. Lazy loading N+1 queries karta hai, isliye jaan-boojhkar fetch kijiye aur query counts maapiye.",
@@ -364,8 +760,32 @@
        "pick": "'Mera @Transactional rollback kyun nahi hua?' debug karne ke liye.",
        "skip": "JPA entities ko seedha APIs se lautana.",
        "story_title": "201 queries wala list page",
-       "story": "Ek list endpoint chaar second leta tha. Mohan ne test mein queries ginin: list ke liye ek aur do sau aur, har row ke liye ek lazy association ke karan. Fetch join ne ise ek query aur 90 millisecond tak pahunchaya. Usne test suite mein query-count assertion jodi taaki galti chupke se wapas na aaye."
-      }
+       "story": "Ek list endpoint chaar second leta tha. Mohan ne test mein queries ginin: list ke liye ek aur do sau aur, har row ke liye ek lazy association ke karan. Fetch join ne ise ek query aur 90 millisecond tak pahunchaya. Usne test suite mein query-count assertion jodi taaki galti chupke se wapas na aaye.",
+       "design": "Spring transactions proxy-aadharit hain, isliye aap kahan se bulate hain maayne rakhta hai. Sauda suvidha aur sookshm bypass ka hai.",
+       "example": "Ek hi class ke doosre @Transactional method ko bulane wala method naye transaction ke bina chalta hai kyunki proxy bypass hota hai.",
+       "question": "Mera @Transactional rollback kyun nahi hua?",
+       "answer": "Shayad checked exception, jo default mein rollback nahi karta, ya self-invocation jisne proxy bypass kiya.",
+       "failures": [
+        {
+         "n": "Self-invocation",
+         "r": "Proxy se bulaiye ya beans todiye."
+        },
+        {
+         "n": "Checked exceptions",
+         "r": "rollbackFor lagaiye."
+        },
+        {
+         "n": "Long transactions",
+         "r": "Unhe chhota rakhiye."
+        }
+       ]
+      },
+      "route": [
+       "Call enters proxy",
+       "Begin transaction",
+       "Run method",
+       "Commit or roll back"
+      ]
      },
      {
       "id": "jv-traps",
@@ -384,7 +804,25 @@
        "pick": "Short interview traps that reveal depth.",
        "skip": "Using mutable objects as map keys.",
        "story_title": "The entry that vanished from the map",
-       "story": "A cache lost entries mysteriously. Kavya found that a key object was mutated after insertion, so its hash changed and lookups missed. Making the key a record fixed it. The bug had survived two code reviews because the code looked fine; only the contract was broken."
+       "story": "A cache lost entries mysteriously. Kavya found that a key object was mutated after insertion, so its hash changed and lookups missed. Making the key a record fixed it. The bug had survived two code reviews because the code looked fine; only the contract was broken.",
+       "design": "Know collection cost models so you choose structures on purpose. The trade-off is knowledge for fewer accidental slowdowns.",
+       "example": "Inserting 100,000 items one by one at the front of an ArrayList shifts up to 5 billion elements in total.",
+       "question": "ArrayList or LinkedList?",
+       "answer": "ArrayList almost always, thanks to cache-friendly memory and fast indexing; LinkedList rarely wins in practice.",
+       "failures": [
+        {
+         "n": "LinkedList by habit",
+         "r": "Prefer ArrayList."
+        },
+        {
+         "n": "HashMap resizing",
+         "r": "Pre-size when known."
+        },
+        {
+         "n": "Mutable keys",
+         "r": "Use immutable keys."
+        }
+       ]
       },
       "hi": {
        "summary": "Collections ka cost model jaaniye: ArrayList bamukabil LinkedList, HashMap resizing, hashCode aur equals ka contract, mutable keys, ConcurrentHashMap semantics aur boxed-type overhead. Immutable carriers ke liye records aur raftaar nahi, saaf-pan ke liye streams use kijiye.",
@@ -398,8 +836,32 @@
        "pick": "Chhote interview traps jo gehrai dikhate hain.",
        "skip": "Mutable objects ko map keys ki tarah use karna.",
        "story_title": "Map se gayab hui entry",
-       "story": "Ek cache ki entries rahasyamay roop se kho jaati thi. Kavya ne paya ki key object insertion ke baad mutate hua, isliye uska hash badla aur lookups chook gaye. Key ko record banane se theek hua. Bug do code reviews se bacha raha kyunki code theek dikhta tha; sirf contract toota tha."
-      }
+       "story": "Ek cache ki entries rahasyamay roop se kho jaati thi. Kavya ne paya ki key object insertion ke baad mutate hua, isliye uska hash badla aur lookups chook gaye. Key ko record banane se theek hua. Bug do code reviews se bacha raha kyunki code theek dikhta tha; sirf contract toota tha.",
+       "design": "Collection laagat models jaaniye taaki structures jaan-boojhkar chunen. Sauda kam anjaane dheemepan ke liye gyaan ka hai.",
+       "example": "ArrayList ke aage 100,000 items ek-ek karke daalna kul milakar 5 arab tak elements khiskata hai.",
+       "question": "ArrayList ya LinkedList?",
+       "answer": "Lagbhag hamesha ArrayList, cache-anukool memory aur tez indexing ke karan; LinkedList vyavhaar mein shayad hi jeete.",
+       "failures": [
+        {
+         "n": "LinkedList by habit",
+         "r": "ArrayList ko tarjeeh dijiye."
+        },
+        {
+         "n": "HashMap resizing",
+         "r": "Pata ho to pehle se size dijiye."
+        },
+        {
+         "n": "Mutable keys",
+         "r": "Immutable keys use kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Spot pattern",
+       "Know the cost",
+       "Choose structure",
+       "Measure"
+      ]
      }
     ]
    },
@@ -426,7 +888,25 @@
        "pick": "Explaining why we use executors and not raw threads.",
        "skip": "Starting a new Thread for every incoming request.",
        "story_title": "One thread per request",
-       "story": "A small service started a thread per request and ran fine in testing. At a thousand concurrent users, memory filled with thread stacks and the machine thrashed. Arjun switched to submitting tasks to a bounded pool and the same hardware held steady. Threads are workers; tasks are the work."
+       "story": "A small service started a thread per request and ran fine in testing. At a thousand concurrent users, memory filled with thread stacks and the machine thrashed. Arjun switched to submitting tasks to a bounded pool and the same hardware held steady. Threads are workers; tasks are the work.",
+       "design": "Threads share memory, which is both power and danger. The trade-off is cheap communication against races.",
+       "example": "Ten threads each incrementing a shared counter 1,000 times can end below 10,000 without protection.",
+       "question": "Process versus thread?",
+       "answer": "A process has isolated memory; threads in a process share it, so they communicate cheaply but need care.",
+       "failures": [
+        {
+         "n": "Shared mutable state",
+         "r": "Share less, or guard it."
+        },
+        {
+         "n": "Thread per task",
+         "r": "Use pools or virtual threads."
+        },
+        {
+         "n": "Confusing task and thread",
+         "r": "A task is work; a thread runs it."
+        }
+       ]
       },
       "hi": {
        "summary": "Process ki apni memory aur resources hoti hain; uske andar ke threads wahi memory baantte hain aur swatantra chalte hain; task kaam ki ikai hai (Runnable ya Callable) jise thread chalata hai. Inhe milane se har task ke liye thread ban jaata hai, jo scale nahi karta.",
@@ -440,11 +920,35 @@
        "pick": "Yeh samjhane ke liye ki executors kyun, kachche threads kyun nahi.",
        "skip": "Har aane wali request ke liye naya Thread shuru karna.",
        "story_title": "Har request ke liye ek thread",
-       "story": "Ek chhoti service har request ke liye thread shuru karti thi aur testing mein theek chali. Hazaar concurrent users par memory thread stacks se bhar gayi aur machine hanfne lagi. Arjun ne tasks ko bounded pool mein bhejna shuru kiya aur wahi hardware sthir raha. Threads karmchari hain; tasks kaam."
+       "story": "Ek chhoti service har request ke liye thread shuru karti thi aur testing mein theek chali. Hazaar concurrent users par memory thread stacks se bhar gayi aur machine hanfne lagi. Arjun ne tasks ko bounded pool mein bhejna shuru kiya aur wahi hardware sthir raha. Threads karmchari hain; tasks kaam.",
+       "design": "Threads memory saajha karte hain, jo shakti aur khatra dono hai. Sauda sasti sanchar aur races ka hai.",
+       "example": "Dus threads har ek saajhe counter ko 1,000 baar badhayein to suraksha ke bina 10,000 se neeche ant ho sakta hai.",
+       "question": "Process ya thread?",
+       "answer": "Process ki memory alag hoti hai; process ke threads use saajha karte hain, isliye sasta sanchar par dhyan zaroori.",
+       "failures": [
+        {
+         "n": "Shared mutable state",
+         "r": "Kam saajha kijiye ya sambhaliye."
+        },
+        {
+         "n": "Thread per task",
+         "r": "Pools ya virtual threads."
+        },
+        {
+         "n": "Confusing task and thread",
+         "r": "Task kaam hai; thread use chalata hai."
+        }
+       ]
       },
       "refs": [
        "https://docs.oracle.com/javase/tutorial/essential/concurrency/procthread.html",
        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Runnable.html"
+      ],
+      "route": [
+       "Process owns memory",
+       "Threads share it",
+       "Tasks describe work",
+       "Scheduler runs them"
       ]
      },
      {
@@ -464,7 +968,25 @@
        "pick": "Choosing between async I/O and a parallel compute pool.",
        "skip": "Adding threads to a CPU-bound job on a two-core machine.",
        "story_title": "Sixteen threads on two cores",
-       "story": "Isha added sixteen threads to speed up an image resize job and it got slower. The machine had two cores, so threads just fought for them. Moving the job to a machine with sixteen cores helped; moving the downloads to async I/O helped even more. Knowing which problem you have picks the tool."
+       "story": "Isha added sixteen threads to speed up an image resize job and it got slower. The machine had two cores, so threads just fought for them. Moving the job to a machine with sixteen cores helped; moving the downloads to async I/O helped even more. Knowing which problem you have picks the tool.",
+       "design": "Concurrency is structure; parallelism is simultaneous execution. The trade-off is design clarity against speed-up limits.",
+       "example": "If 10% of a job is serial, even infinite cores cap speed-up at 10 times.",
+       "question": "Concurrency versus parallelism?",
+       "answer": "Concurrency is dealing with many things at once; parallelism is doing many things at once on multiple cores.",
+       "failures": [
+        {
+         "n": "Parallelism for I/O waits",
+         "r": "Use concurrency for waiting."
+        },
+        {
+         "n": "Concurrency for CPU",
+         "r": "Use parallelism for computation."
+        },
+        {
+         "n": "Amdahl blindness",
+         "r": "Serial parts cap the gain."
+        }
+       ]
       },
       "hi": {
        "summary": "Concurrency program ko aise banana hai ki kai tasks overlapping samay mein aage badhein, ek core par bhi. Parallelism kai tasks ko ek hi kshan multiple cores par sach mein chalana hai. I/O-bound kaam ko concurrency se fayda hota hai; CPU-bound kaam ko parallelism chahiye.",
@@ -478,11 +1000,35 @@
        "pick": "Async I/O aur parallel compute pool ke beech chunne ke liye.",
        "skip": "Do-core machine par CPU-bound job mein threads jodna.",
        "story_title": "Do cores par solah threads",
-       "story": "Isha ne image resize job tez karne ke liye solah threads jode aur woh dheema ho gaya. Machine mein do cores the, isliye threads sirf unke liye ladte rahe. Job ko solah cores wali machine par le jaana madadgar raha; downloads ko async I/O mein le jaana aur bhi. Kaun si samasya hai yeh jaanne se auzaar tay hota hai."
+       "story": "Isha ne image resize job tez karne ke liye solah threads jode aur woh dheema ho gaya. Machine mein do cores the, isliye threads sirf unke liye ladte rahe. Job ko solah cores wali machine par le jaana madadgar raha; downloads ko async I/O mein le jaana aur bhi. Kaun si samasya hai yeh jaanne se auzaar tay hota hai.",
+       "design": "Concurrency dhancha hai; parallelism ek saath nishpadan. Sauda design spashtata aur gati seema ka hai.",
+       "example": "Agar kaam ka 10% kramik hai, to anant cores bhi gati 10 guna par simit karte hain.",
+       "question": "Concurrency ya parallelism?",
+       "answer": "Concurrency ek saath kai cheezein sambhalna hai; parallelism kai cores par ek saath kai cheezein karna.",
+       "failures": [
+        {
+         "n": "Parallelism for I/O waits",
+         "r": "Intezaar ke liye concurrency."
+        },
+        {
+         "n": "Concurrency for CPU",
+         "r": "Ganana ke liye parallelism."
+        },
+        {
+         "n": "Amdahl blindness",
+         "r": "Kramik hisse laabh seemit karte hain."
+        }
+       ]
       },
       "refs": [
        "https://jenkov.com/tutorials/java-concurrency/index.html",
        "https://jenkov.com/tutorials/java-concurrency/concurrency-vs-parallelism.html"
+      ],
+      "route": [
+       "Structure for overlap",
+       "Interleave on one core",
+       "Run in parallel on many",
+       "Combine results"
       ]
      },
      {
@@ -502,7 +1048,25 @@
        "pick": "Diagnosing hangs from thread dumps.",
        "skip": "Treating RUNNABLE as 'using CPU' when it may be waiting on I/O inside native code.",
        "story_title": "Forty BLOCKED threads",
-       "story": "A service froze under load. Karthik read the thread dump: forty threads BLOCKED on one monitor and a single RUNNABLE thread holding it while calling a slow API. Moving the API call outside the synchronized block restored throughput. The state names told the whole story."
+       "story": "A service froze under load. Karthik read the thread dump: forty threads BLOCKED on one monitor and a single RUNNABLE thread holding it while calling a slow API. Moving the API call outside the synchronized block restored throughput. The state names told the whole story.",
+       "design": "Knowing states turns a thread dump into a diagnosis. The trade-off is learning the vocabulary for faster debugging.",
+       "example": "A dump showing 150 of 200 threads BLOCKED on one monitor points to contention, not CPU.",
+       "question": "BLOCKED versus WAITING?",
+       "answer": "BLOCKED waits to enter a synchronized block; WAITING waits for another thread to act, such as notify or join.",
+       "failures": [
+        {
+         "n": "Lost wakeups",
+         "r": "Use conditions and loops."
+        },
+        {
+         "n": "Stuck in BLOCKED",
+         "r": "Look for lock contention."
+        },
+        {
+         "n": "Leaked threads",
+         "r": "Always shut down pools."
+        }
+       ]
       },
       "hi": {
        "summary": "Java thread NEW, RUNNABLE, BLOCKED (monitor ka intezaar), WAITING (anishchit, jaise join ya wait), TIMED_WAITING (sleep ya timeout) aur TERMINATED se guzarta hai. Thread dumps padhne ka matlab in states ko pehchanna aur har ka arth samajhna hai.",
@@ -516,11 +1080,35 @@
        "pick": "Thread dumps se hangs diagnose karne ke liye.",
        "skip": "RUNNABLE ko 'CPU use kar raha' maanna jabki woh native code mein I/O ka intezaar kar sakta hai.",
        "story_title": "Chalis BLOCKED threads",
-       "story": "Ek service load mein jam gayi. Karthik ne thread dump padha: chalis threads ek monitor par BLOCKED aur ek akela RUNNABLE thread use pakde hue dheeme API ko bula raha tha. API call ko synchronized block ke bahar le jaane se throughput lauta. State ke naamon ne poori kahani bata di."
+       "story": "Ek service load mein jam gayi. Karthik ne thread dump padha: chalis threads ek monitor par BLOCKED aur ek akela RUNNABLE thread use pakde hue dheeme API ko bula raha tha. API call ko synchronized block ke bahar le jaane se throughput lauta. State ke naamon ne poori kahani bata di.",
+       "design": "States jaanna thread dump ko nidan banata hai. Sauda tez debugging ke liye shabdavali seekhne ka hai.",
+       "example": "Jis dump mein 200 mein 150 threads ek monitor par BLOCKED hon wo contention batata hai, CPU nahi.",
+       "question": "BLOCKED ya WAITING?",
+       "answer": "BLOCKED synchronized block mein jaane ka intezaar karta hai; WAITING doosre thread ke kuch karne ka, jaise notify ya join.",
+       "failures": [
+        {
+         "n": "Lost wakeups",
+         "r": "Conditions aur loops use kijiye."
+        },
+        {
+         "n": "Stuck in BLOCKED",
+         "r": "Lock contention dhoondhiye."
+        },
+        {
+         "n": "Leaked threads",
+         "r": "Pools hamesha band kijiye."
+        }
+       ]
       },
       "refs": [
        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.State.html",
        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html"
+      ],
+      "route": [
+       "NEW",
+       "RUNNABLE",
+       "BLOCKED or WAITING",
+       "TERMINATED"
       ]
      },
      {
@@ -540,7 +1128,25 @@
        "pick": "Explaining why more threads can mean less throughput.",
        "skip": "Relying on thread priority for correctness.",
        "story_title": "The priority that did nothing",
-       "story": "Ritesh set a thread to maximum priority to make a report job finish first. On the production kernel it made no visible difference, and the job still queued behind others. Fixing the real issue, a pool that was too large, did the trick. Priorities are polite requests to the scheduler."
+       "story": "Ritesh set a thread to maximum priority to make a report job finish first. On the production kernel it made no visible difference, and the job still queued behind others. Fixing the real issue, a pool that was too large, did the trick. Priorities are polite requests to the scheduler.",
+       "design": "The OS scheduler decides, so correctness cannot depend on timing. The trade-off is portability against hand-tuned behaviour.",
+       "example": "With 1,000 CPU-bound threads on 8 cores, most time goes to switching and each thread gets about 1/125 of a core.",
+       "question": "How many threads should a CPU-bound pool have?",
+       "answer": "About the number of cores, perhaps plus one; more adds switching without more throughput.",
+       "failures": [
+        {
+         "n": "Too many threads",
+         "r": "Context switches waste time."
+        },
+        {
+         "n": "Priority reliance",
+         "r": "Do not depend on priorities."
+        },
+        {
+         "n": "Sleep for timing",
+         "r": "Use proper synchronisation."
+        }
+       ]
       },
       "hi": {
        "summary": "Java threads operating-system threads se mape hote hain, aur OS scheduler tay karta hai ki kaun kis core par chalega, time slices ke baad preempt karke. Priorities sirf sanket hain, context switches samay aur cache ki garmi lete hain, aur bahut zyada runnable threads machine ko switching mein hi laga dete hain.",
@@ -554,11 +1160,35 @@
        "pick": "Yeh samjhane ke liye ki zyada threads ka matlab kam throughput kyun ho sakta hai.",
        "skip": "Correctness ke liye thread priority par nirbhar rehna.",
        "story_title": "Priority jisne kuch nahi kiya",
-       "story": "Ritesh ne report job pehle khatam karne ke liye thread ko adhikatam priority di. Production kernel par koi dikhne wala fark nahi hua, aur job doosron ke peeche queue mein rahi. Asli samasya, bahut bada pool, theek karne se kaam hua. Priorities scheduler se vinamra anurodh hain."
+       "story": "Ritesh ne report job pehle khatam karne ke liye thread ko adhikatam priority di. Production kernel par koi dikhne wala fark nahi hua, aur job doosron ke peeche queue mein rahi. Asli samasya, bahut bada pool, theek karne se kaam hua. Priorities scheduler se vinamra anurodh hain.",
+       "design": "OS scheduler tay karta hai, isliye sahi hona timing par nirbhar nahi ho sakta. Sauda portability aur haath se tune vyavahar ka hai.",
+       "example": "8 cores par 1,000 CPU-bound threads mein zyadatar samay badalne mein jaata hai aur har thread ko core ka lagbhag 1/125 milta hai.",
+       "question": "CPU-bound pool mein kitne threads?",
+       "answer": "Lagbhag cores jitne, shayad ek zyada; zyada throughput ke bina badalna jodte hain.",
+       "failures": [
+        {
+         "n": "Too many threads",
+         "r": "Context switches samay barbad karte hain."
+        },
+        {
+         "n": "Priority reliance",
+         "r": "Priorities par nirbhar mat rahiye."
+        },
+        {
+         "n": "Sleep for timing",
+         "r": "Sahi synchronisation use kijiye."
+        }
+       ]
       },
       "refs": [
        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html",
        "https://docs.kernel.org/scheduler/index.html"
+      ],
+      "route": [
+       "Thread becomes runnable",
+       "OS picks it",
+       "Time slice runs",
+       "Preempt or block"
       ]
      },
      {
@@ -578,7 +1208,25 @@
        "pick": "Request-per-thread servers waiting on databases and HTTP calls.",
        "skip": "Unbounded virtual threads in front of a small connection pool.",
        "story_title": "Simple code, big scale",
-       "story": "Neha's team rewrote a reactive service in plain blocking style on virtual threads. The code shrank, stack traces became readable, and throughput matched. They kept a semaphore on the database pool so the database stayed calm. Simplicity returned without losing scale."
+       "story": "Neha's team rewrote a reactive service in plain blocking style on virtual threads. The code shrank, stack traces became readable, and throughput matched. They kept a semaphore on the database pool so the database stayed calm. Simplicity returned without losing scale.",
+       "design": "Virtual threads let blocking code scale like async code. The trade-off is simplicity against care with pinning and limits on downstream resources.",
+       "example": "100,000 virtual threads each blocking for 1 second need little memory, while 100,000 platform threads could exhaust it.",
+       "question": "Do virtual threads replace reactive code?",
+       "answer": "For many I/O-bound services, yes in effect, since simple blocking code now scales; reactive still helps with streaming back-pressure.",
+       "failures": [
+        {
+         "n": "Pinning",
+         "r": "Avoid blocking inside synchronized."
+        },
+        {
+         "n": "Thread-locals heavy use",
+         "r": "Prefer scoped values."
+        },
+        {
+         "n": "Pooling them",
+         "r": "Do not pool; create per task."
+        }
+       ]
       },
       "hi": {
        "summary": "Virtual threads, Java 21 mein final (JEP 444), halke threads hain jinhe JVM kuch carrier threads par schedule karta hai, isliye blocking I/O ab OS thread barbaad nahi karta. Java 21 synchronized blocks ke andar carrier ko pin kar sakta tha; JEP 491 (Java 24) us pinning ko zyadatar hata deta hai. Woh blocking I/O workloads mein madad karte hain, CPU-bound kaam mein nahi.",
@@ -592,13 +1240,37 @@
        "pick": "Database aur HTTP calls ka intezaar karne wale request-per-thread servers ke liye.",
        "skip": "Chhote connection pool ke aage anant virtual threads.",
        "story_title": "Saral code, bada scale",
-       "story": "Neha ki team ne reactive service ko virtual threads par saral blocking shaili mein dobara likha. Code chhota hua, stack traces padhne layak bane, aur throughput barabar raha. Unhone database pool par semaphore rakha taaki database shant rahe. Saralta bina scale khoye lauti."
+       "story": "Neha ki team ne reactive service ko virtual threads par saral blocking shaili mein dobara likha. Code chhota hua, stack traces padhne layak bane, aur throughput barabar raha. Unhone database pool par semaphore rakha taaki database shant rahe. Saralta bina scale khoye lauti.",
+       "design": "Virtual threads blocking code ko async code jaisa scale karne dete hain. Sauda saralta aur pinning aur downstream sansadhanon ki seema ka hai.",
+       "example": "100,000 virtual threads har ek 1 second block hon to thodi memory chahiye, jabki 100,000 platform threads use khatam kar sakte hain.",
+       "question": "Kya virtual threads reactive code ko badalte hain?",
+       "answer": "Kai I/O-bound services ke liye lagbhag haan, kyunki saral blocking code ab scale karta hai; reactive streaming back-pressure mein ab bhi madad karta hai.",
+       "failures": [
+        {
+         "n": "Pinning",
+         "r": "synchronized ke andar blocking se bachiye."
+        },
+        {
+         "n": "Thread-locals heavy use",
+         "r": "Scoped values ko tarjeeh dijiye."
+        },
+        {
+         "n": "Pooling them",
+         "r": "Pool mat kijiye; har task ke liye banaiye."
+        }
+       ]
       },
       "refs": [
        "https://openjdk.org/jeps/444",
        "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html",
        "https://openjdk.org/projects/loom/",
        "https://openjdk.org/jeps/491"
+      ],
+      "route": [
+       "Create virtual thread",
+       "Mount on carrier",
+       "Block releases carrier",
+       "Resume"
       ]
      },
      {
@@ -618,7 +1290,25 @@
        "pick": "Running background work with a clear start and stop.",
        "skip": "Never calling shutdown so the JVM cannot exit.",
        "story_title": "The program that never ended",
-       "story": "A batch job finished its work but the process hung for ever. Vimal found a fixed thread pool that was never shut down; its non-daemon threads kept the JVM alive. One shutdown call in a finally block ended the mystery."
+       "story": "A batch job finished its work but the process hung for ever. Vimal found a fixed thread pool that was never shut down; its non-daemon threads kept the JVM alive. One shutdown call in a finally block ended the mystery.",
+       "design": "ExecutorService separates what to run from how to run it. The trade-off is configuring pools carefully for control.",
+       "example": "An unbounded queue with 1 million waiting tasks of 1 KB uses about 1 GB before anyone notices.",
+       "question": "Why not new Thread per task?",
+       "answer": "Threads are costly to create and unbounded, so pools reuse and cap them and give lifecycle control.",
+       "failures": [
+        {
+         "n": "Unbounded queues",
+         "r": "Use bounded queues."
+        },
+        {
+         "n": "Forgotten shutdown",
+         "r": "Shut down on exit."
+        },
+        {
+         "n": "Swallowed exceptions",
+         "r": "Check Future results."
+        }
+       ]
       },
       "hi": {
        "summary": "ExecutorService tasks bhejne ko unke chalne ke tareeke se alag karta hai. Yeh Futures lautata hai, invokeAll aur invokeAny support karta hai, aur spasht lifecycle rakhta hai: shutdown naya kaam lena rokta hai aur queue ka kaam khatam karne deta hai, shutdownNow interrupt karne ki koshish karta hai. Production ke liye Executors factories ke bajay ThreadPoolExecutor banana behtar hai.",
@@ -632,11 +1322,35 @@
        "pick": "Saaf shuru aur ant ke saath background kaam chalane ke liye.",
        "skip": "Shutdown kabhi na bulana jisse JVM nikal nahi paata.",
        "story_title": "Program jo kabhi khatam nahi hua",
-       "story": "Ek batch job ne kaam khatam kiya par process hamesha ke liye atak gaya. Vimal ko ek fixed thread pool mila jo kabhi shut down nahi hua; uske non-daemon threads JVM ko zinda rakhe the. Finally block mein ek shutdown call ne rahasya khatam kiya."
+       "story": "Ek batch job ne kaam khatam kiya par process hamesha ke liye atak gaya. Vimal ko ek fixed thread pool mila jo kabhi shut down nahi hua; uske non-daemon threads JVM ko zinda rakhe the. Finally block mein ek shutdown call ne rahasya khatam kiya.",
+       "design": "ExecutorService kya chalana hai ko kaise chalana hai se alag karta hai. Sauda niyantran ke liye pools dhyan se configure karne ka hai.",
+       "example": "10 lakh intezaar karte 1 KB tasks wali unbounded queue kisi ke dhyan dene se pehle lagbhag 1 GB leti hai.",
+       "question": "Har task ke liye new Thread kyun nahi?",
+       "answer": "Threads banana mehnga aur anant ho sakta hai, isliye pools unhe dobara use karte, seemit karte aur lifecycle niyantran dete hain.",
+       "failures": [
+        {
+         "n": "Unbounded queues",
+         "r": "Seemit queues use kijiye."
+        },
+        {
+         "n": "Forgotten shutdown",
+         "r": "Nikalte samay shutdown kijiye."
+        },
+        {
+         "n": "Swallowed exceptions",
+         "r": "Future natije jaanchiye."
+        }
+       ]
       },
       "refs": [
        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html",
        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Executors.html"
+      ],
+      "route": [
+       "Submit task",
+       "Queue",
+       "Worker executes",
+       "Future returns"
       ]
      },
      {
@@ -656,7 +1370,25 @@
        "pick": "Sizing pools for a service with a known load.",
        "skip": "A fixed pool with an unbounded queue during a traffic spike.",
        "story_title": "The queue that ate the heap",
-       "story": "During a spike, tasks piled into an unbounded queue until the service ran out of memory. Pooja replaced it with a bounded queue and a CallerRuns policy, so the submitting thread slowed down and the system pushed back. Overload became slow responses, not a crash."
+       "story": "During a spike, tasks piled into an unbounded queue until the service ran out of memory. Pooja replaced it with a bounded queue and a CallerRuns policy, so the submitting thread slowed down and the system pushed back. Overload became slow responses, not a crash.",
+       "design": "Core, max, queue and rejection together define behaviour under load. The trade-off is throughput against latency and memory.",
+       "example": "Threads beyond core only start after the queue is full, so a large queue means max is never reached.",
+       "question": "What happens when the pool and queue are full?",
+       "answer": "The rejection policy applies: abort, caller-runs, discard or custom; caller-runs gives natural back-pressure.",
+       "failures": [
+        {
+         "n": "Task rejected",
+         "r": "Choose a rejection policy deliberately."
+        },
+        {
+         "n": "Latency from queue",
+         "r": "Keep queues short."
+        },
+        {
+         "n": "Mis-sized pool",
+         "r": "Size from measured wait/compute ratio."
+        }
+       ]
       },
       "hi": {
        "summary": "ThreadPoolExecutor core size, maximum size, queue aur rejection policy se tune hota hai. Naye tasks pehle core threads, phir queue bharte hain, aur tabhi maximum tak badhte hain, isliye anant queue ka matlab maximum kabhi nahi aata. Bounded queue aur samajhdar rejection policy back-pressure deti hai.",
@@ -670,11 +1402,35 @@
        "pick": "Gyaat load wali service ke liye pools size karne ke liye.",
        "skip": "Traffic spike ke dauran anant queue wala fixed pool.",
        "story_title": "Queue jisne heap kha liya",
-       "story": "Spike ke dauran tasks anant queue mein jame hote gaye jab tak service ki memory khatam nahi ho gayi. Pooja ne use bounded queue aur CallerRuns policy se badla, isliye bhejne wala thread dheema hua aur system ne peeche dhakela. Overload crash nahi, dheeme jawab bana."
+       "story": "Spike ke dauran tasks anant queue mein jame hote gaye jab tak service ki memory khatam nahi ho gayi. Pooja ne use bounded queue aur CallerRuns policy se badla, isliye bhejne wala thread dheema hua aur system ne peeche dhakela. Overload crash nahi, dheeme jawab bana.",
+       "design": "Core, max, queue aur rejection milkar bhaar mein vyavahar tay karte hain. Sauda throughput aur latency aur memory ka hai.",
+       "example": "Core se zyada threads queue bharne ke baad hi shuru hote hain, isliye badi queue ka matlab max kabhi nahi pahunchta.",
+       "question": "Pool aur queue bhar jaayein to kya hota hai?",
+       "answer": "Rejection niti lagu hoti hai: abort, caller-runs, discard ya custom; caller-runs swabhavik back-pressure deta hai.",
+       "failures": [
+        {
+         "n": "Task rejected",
+         "r": "Rejection niti soch kar chuniye."
+        },
+        {
+         "n": "Latency from queue",
+         "r": "Queues chhoti rakhiye."
+        },
+        {
+         "n": "Mis-sized pool",
+         "r": "Maape wait/compute anupat se size."
+        }
+       ]
       },
       "refs": [
        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html",
        "https://jenkov.com/tutorials/java-concurrency/thread-pools.html"
+      ],
+      "route": [
+       "Core threads fill",
+       "Queue fills",
+       "Grow to max",
+       "Reject"
       ]
      },
      {
@@ -694,7 +1450,25 @@
        "pick": "Calling several services and combining results.",
        "skip": "Calling get immediately after submit, which makes the code synchronous again.",
        "story_title": "Async in name only",
-       "story": "A team used Futures but called get right after each submit, so calls ran one by one. Deepa rewrote it with CompletableFuture, starting three calls together and combining with allOf. Response time fell from 900 to 320 milliseconds."
+       "story": "A team used Futures but called get right after each submit, so calls ran one by one. Deepa rewrote it with CompletableFuture, starting three calls together and combining with allOf. Response time fell from 900 to 320 milliseconds.",
+       "design": "CompletableFuture composes steps without blocking. The trade-off is a callback style that is harder to debug.",
+       "example": "Three independent calls of 100 ms each take 100 ms in parallel, not 300 ms.",
+       "question": "Future versus CompletableFuture?",
+       "answer": "Future can only be polled or blocked on; CompletableFuture lets you chain, combine and handle errors without blocking.",
+       "failures": [
+        {
+         "n": "Blocking get in a pipeline",
+         "r": "Compose instead of blocking."
+        },
+        {
+         "n": "Default pool misuse",
+         "r": "Pass your own executor."
+        },
+        {
+         "n": "Swallowed errors",
+         "r": "Use exceptionally or handle."
+        }
+       ]
       },
       "hi": {
        "summary": "Future ek result ka handle hai jise aap sirf poll ya get se block karke le sakte hain. CompletableFuture haath se complete ho sakta hai, thenApply aur thenCompose se jodiya ja sakta hai, milaya ja sakta hai, callbacks aur timeouts pa sakta hai, aur chune hue executor par chal sakta hai, isliye bina block kiye pipelines banti hain.",
@@ -708,11 +1482,35 @@
        "pick": "Kai services ko bulane aur nateeje milane ke liye.",
        "skip": "Submit ke turant baad get bulana, jisse code phir synchronous ho jaata hai.",
        "story_title": "Sirf naam ka async",
-       "story": "Ek team Futures use karti thi par har submit ke turant baad get bulati, isliye calls ek-ek karke chalte. Deepa ne ise CompletableFuture se likha, teen calls ek saath shuru karke allOf se milaye. Response samay 900 se 320 millisecond ho gaya."
+       "story": "Ek team Futures use karti thi par har submit ke turant baad get bulati, isliye calls ek-ek karke chalte. Deepa ne ise CompletableFuture se likha, teen calls ek saath shuru karke allOf se milaye. Response samay 900 se 320 millisecond ho gaya.",
+       "design": "CompletableFuture bina block kiye charan compose karta hai. Sauda callback shaili ka hai jise debug karna kathin hai.",
+       "example": "Teen swatantra 100 ms ke calls samantar 100 ms lete hain, 300 nahi.",
+       "question": "Future ya CompletableFuture?",
+       "answer": "Future ko sirf poll ya block kar sakte hain; CompletableFuture bina block kiye chain, combine aur error sambhalne deta hai.",
+       "failures": [
+        {
+         "n": "Blocking get in a pipeline",
+         "r": "Block karne ke bajay compose kijiye."
+        },
+        {
+         "n": "Default pool misuse",
+         "r": "Apna executor dijiye."
+        },
+        {
+         "n": "Swallowed errors",
+         "r": "exceptionally ya handle use kijiye."
+        }
+       ]
       },
       "refs": [
        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Future.html",
        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html"
+      ],
+      "route": [
+       "Start async work",
+       "Get a handle",
+       "Compose or wait",
+       "Handle result or error"
       ]
      },
      {
@@ -732,7 +1530,25 @@
        "pick": "Orchestrating dependent and independent async calls.",
        "skip": "Using thenApply where thenCompose is needed and getting CompletableFuture of CompletableFuture.",
        "story_title": "The silent exception",
-       "story": "A pipeline stopped midway with no log. A stage threw an exception and nobody had attached a handler, so the future just completed exceptionally unseen. Gaurav added handle with logging at the end of every pipeline. Failures became visible."
+       "story": "A pipeline stopped midway with no log. A stage threw an exception and nobody had attached a handler, so the future just completed exceptionally unseen. Gaurav added handle with logging at the end of every pipeline. Failures became visible.",
+       "design": "Pick the right combinator so the pipeline stays flat and failures are handled. The trade-off is learning a vocabulary for clean async code.",
+       "example": "thenApply on a function returning a future gives CompletableFuture of CompletableFuture; thenCompose flattens it.",
+       "question": "thenApply versus thenCompose?",
+       "answer": "thenApply maps a value; thenCompose chains another async step and flattens the result.",
+       "failures": [
+        {
+         "n": "Nested futures",
+         "r": "Use thenCompose, not thenApply."
+        },
+        {
+         "n": "Lost exceptions",
+         "r": "Always add a handler."
+        },
+        {
+         "n": "Wrong thread",
+         "r": "Specify executors for slow stages."
+        }
+       ]
       },
       "hi": {
        "summary": "Result badalne ke liye thenApply, doosri async call jodne ke liye thenCompose, do results milane ke liye thenCombine, aur groups ke liye allOf ya anyOf use kijiye. Failures ko exceptionally, handle ya whenComplete se sambhaliye, kyunki ek stage ki exception baad ke stages chhod deti hai. orTimeout ya completeOnTimeout jodiye.",
@@ -746,12 +1562,36 @@
        "pick": "Nirbhar aur swatantra async calls ko orchestrate karne ke liye.",
        "skip": "thenCompose ki jagah thenApply use karke CompletableFuture ka CompletableFuture pana.",
        "story_title": "Chupchap exception",
-       "story": "Ek pipeline beech mein ruk gayi aur koi log nahi. Ek stage ne exception phenki aur kisi ne handler nahi lagaya tha, isliye future bas anjaane mein exceptionally complete hua. Gaurav ne har pipeline ke ant mein logging ke saath handle jodiya. Failures dikhne lage."
+       "story": "Ek pipeline beech mein ruk gayi aur koi log nahi. Ek stage ne exception phenki aur kisi ne handler nahi lagaya tha, isliye future bas anjaane mein exceptionally complete hua. Gaurav ne har pipeline ke ant mein logging ke saath handle jodiya. Failures dikhne lage.",
+       "design": "Sahi combinator chuniye taaki pipeline sapaat rahe aur failures sambhale jaayein. Sauda saaf async code ke liye shabdavali seekhne ka hai.",
+       "example": "Future lautane wale function par thenApply CompletableFuture ka CompletableFuture deta hai; thenCompose use sapaat karta hai.",
+       "question": "thenApply ya thenCompose?",
+       "answer": "thenApply maan ko badalta hai; thenCompose agla async charan jodta aur natija sapaat karta hai.",
+       "failures": [
+        {
+         "n": "Nested futures",
+         "r": "thenApply nahi, thenCompose use kijiye."
+        },
+        {
+         "n": "Lost exceptions",
+         "r": "Hamesha handler jodiye."
+        },
+        {
+         "n": "Wrong thread",
+         "r": "Dheeme charanon ke liye executors batayiye."
+        }
+       ]
       },
       "refs": [
        "https://www.baeldung.com/java-completablefuture",
        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletionStage.html",
        "https://www.baeldung.com/java-exceptions-completablefuture"
+      ],
+      "route": [
+       "thenApply transform",
+       "thenCompose chain",
+       "thenCombine join",
+       "exceptionally recover"
       ]
      },
      {
@@ -771,7 +1611,25 @@
        "pick": "Reviewing shared mutable state in a service.",
        "skip": "Assuming a rare bug is not a bug.",
        "story_title": "The counter that lost 3 per cent",
-       "story": "A visit counter under-reported by three per cent, only on busy days. Harsh found plain count++ on a shared field. An AtomicLong fixed it. The bug had hidden for months because it only shows when threads collide."
+       "story": "A visit counter under-reported by three per cent, only on busy days. Harsh found plain count++ on a shared field. An AtomicLong fixed it. The bug had hidden for months because it only shows when threads collide.",
+       "design": "Races depend on timing, so tests may pass for months. The trade-off is design for safety over hoping.",
+       "example": "A counter incremented 1,000 times by two unsynchronised threads often ends near 1,500 to 1,900, not 2,000.",
+       "question": "What is a race condition?",
+       "answer": "When correctness depends on the timing of threads, typically on shared mutable state, such as lost updates from read-modify-write.",
+       "failures": [
+        {
+         "n": "Check-then-act",
+         "r": "Make it atomic."
+        },
+        {
+         "n": "Unsafe publication",
+         "r": "Use final or safe publication."
+        },
+        {
+         "n": "Hard to reproduce",
+         "r": "Use stress tests and tools."
+        }
+       ]
       },
       "hi": {
        "summary": "Race condition tab hoti hai jab correctness threads ke beech samay par nirbhar karti hai. Aam roop hain check-then-act (agar nahi hai to daalo) aur read-modify-write (count++), jo atomic nahi hain. Theek karne ke liye data ko ek thread tak seemit kijiye, immutable banaiye, atomics ya concurrent collections use kijiye, ya critical section ko lock se surakshit kijiye.",
@@ -785,11 +1643,35 @@
        "pick": "Service mein saajhi mutable state ke review ke liye.",
        "skip": "Yeh maanna ki durlabh bug bug nahi hai.",
        "story_title": "Counter jisne 3 pratishat khoya",
-       "story": "Ek visit counter vyast dinon par hi teen pratishat kam batata tha. Harsh ko saajhe field par saadha count++ mila. AtomicLong ne theek kiya. Bug mahino chhupa raha kyunki woh tabhi dikhta hai jab threads takrate hain."
+       "story": "Ek visit counter vyast dinon par hi teen pratishat kam batata tha. Harsh ko saajhe field par saadha count++ mila. AtomicLong ne theek kiya. Bug mahino chhupa raha kyunki woh tabhi dikhta hai jab threads takrate hain.",
+       "design": "Races timing par nirbhar hain, isliye tests mahinon pass ho sakte hain. Sauda ummeed ke bajay suraksha ke liye design ka hai.",
+       "example": "Do bina sync threads dwara 1,000 baar badhaya counter aksar 2,000 nahi balki lagbhag 1,500 se 1,900 par ant hota hai.",
+       "question": "Race condition kya hai?",
+       "answer": "Jab sahi hona threads ki timing par nirbhar ho, aam taur par saajhe parivartansheel state par, jaise read-modify-write se khoye updates.",
+       "failures": [
+        {
+         "n": "Check-then-act",
+         "r": "Ise atomic banaiye."
+        },
+        {
+         "n": "Unsafe publication",
+         "r": "final ya surakshit prakashan use kijiye."
+        },
+        {
+         "n": "Hard to reproduce",
+         "r": "Stress tests aur tools use kijiye."
+        }
+       ]
       },
       "refs": [
        "https://jenkov.com/tutorials/java-concurrency/race-conditions-and-critical-sections.html",
        "https://docs.oracle.com/javase/tutorial/essential/concurrency/interfere.html"
+      ],
+      "route": [
+       "Two threads read",
+       "Both compute",
+       "Both write",
+       "Update lost"
       ]
      },
      {
@@ -809,7 +1691,25 @@
        "pick": "Protecting small shared state with minimal code.",
        "skip": "Locking on a public object others can also lock on.",
        "story_title": "Locked on the wrong key",
-       "story": "Two methods both used synchronized but on different objects, so they never excluded each other and data corrupted. Mansi made both lock one private final object. Mutual exclusion exists only when everyone uses the same lock."
+       "story": "Two methods both used synchronized but on different objects, so they never excluded each other and data corrupted. Mansi made both lock one private final object. Mutual exclusion exists only when everyone uses the same lock.",
+       "design": "synchronized is simple and safe but coarse. The trade-off is simplicity against contention.",
+       "example": "A 10 ms I/O call inside a lock limits the guarded path to 100 operations per second.",
+       "question": "What does synchronized guarantee?",
+       "answer": "Mutual exclusion and visibility: one thread at a time, and changes made inside are seen by the next thread acquiring the lock.",
+       "failures": [
+        {
+         "n": "Locking too much",
+         "r": "Keep sections short."
+        },
+        {
+         "n": "Locking on public objects",
+         "r": "Use private lock objects."
+        },
+        {
+         "n": "Blocking in a lock",
+         "r": "Never do I/O under a lock."
+        }
+       ]
       },
       "hi": {
        "summary": "Har object ka ek intrinsic lock (monitor) hota hai. synchronized mutual exclusion aur visibility dono deta hai: andar kiye badlav us agle thread ko dikhte hain jo wahi lock leta hai. Locks reentrant hain. Synchronized sections chhote rakhiye aur lock pakde hue anjaana ya blocking code kabhi mat bulaiye.",
@@ -823,11 +1723,35 @@
        "pick": "Kam code se chhoti saajhi state ki raksha ke liye.",
        "skip": "Aise public object par lock karna jis par doosre bhi lock kar sakte hain.",
        "story_title": "Galat chaabi par lock",
-       "story": "Do methods dono synchronized the par alag objects par, isliye woh ek-doosre ko kabhi nahi rokte aur data bigad gaya. Mansi ne dono ko ek private final object par lock karwaya. Mutual exclusion tabhi hai jab sab wahi lock use karein."
+       "story": "Do methods dono synchronized the par alag objects par, isliye woh ek-doosre ko kabhi nahi rokte aur data bigad gaya. Mansi ne dono ko ek private final object par lock karwaya. Mutual exclusion tabhi hai jab sab wahi lock use karein.",
+       "design": "synchronized saral aur surakshit par motha hai. Sauda saralta aur contention ka hai.",
+       "example": "Lock ke andar 10 ms ka I/O call us surakshit raah ko 100 operations per second tak seemit karta hai.",
+       "question": "synchronized kya guarantee karta hai?",
+       "answer": "Parasparik bahishkaran aur drishyata: ek samay ek thread, aur andar kiye badlav agle lock lene wale thread ko dikhte hain.",
+       "failures": [
+        {
+         "n": "Locking too much",
+         "r": "Sections chhote rakhiye."
+        },
+        {
+         "n": "Locking on public objects",
+         "r": "Niji lock objects use kijiye."
+        },
+        {
+         "n": "Blocking in a lock",
+         "r": "Lock ke neeche I/O mat kijiye."
+        }
+       ]
       },
       "refs": [
        "https://docs.oracle.com/javase/tutorial/essential/concurrency/locksync.html",
        "https://jenkov.com/tutorials/java-concurrency/synchronized.html"
+      ],
+      "route": [
+       "Acquire monitor",
+       "Run critical section",
+       "Release",
+       "Others proceed"
       ]
      },
      {
@@ -847,7 +1771,25 @@
        "pick": "Read-heavy caches or code needing timed lock attempts.",
        "skip": "Forgetting unlock on an exception path.",
        "story_title": "The lock that never opened",
-       "story": "An exception thrown inside a locked section skipped the unlock, and every later request hung. Lalit moved unlock into finally. The service has never hung that way again, and the team added a lint rule for it."
+       "story": "An exception thrown inside a locked section skipped the unlock, and every later request hung. Lalit moved unlock into finally. The service has never hung that way again, and the team added a lint rule for it.",
+       "design": "ReentrantLock adds timeouts, interruptibility and conditions. The trade-off is flexibility against more ways to misuse it.",
+       "example": "A tryLock of 200 ms lets a request fail fast instead of waiting indefinitely behind a stuck holder.",
+       "question": "When use ReentrantLock over synchronized?",
+       "answer": "When I need tryLock, timeouts, interruptible waits, fairness or multiple conditions.",
+       "failures": [
+        {
+         "n": "Forgotten unlock",
+         "r": "Always unlock in finally."
+        },
+        {
+         "n": "Deadlocks",
+         "r": "Order lock acquisition."
+        },
+        {
+         "n": "Fairness cost",
+         "r": "Use fair locks only if needed."
+        }
+       ]
       },
       "hi": {
        "summary": "ReentrantLock tryLock timeout ke saath, interruptible waits, fairness aur kai Conditions jodta hai; unlock finally mein karna zaroori hai. ReadWriteLock kai readers ko baantne deta hai jabki writer akela hota hai. StampedLock optimistic reads jodta hai jo koi write na hone par locking chhod dete hain, par reentrant nahi hai aur galat use karna aasan hai.",
@@ -861,12 +1803,36 @@
        "pick": "Read-bhaari caches ya samay-seema wale lock prayas chahiye wale code ke liye.",
        "skip": "Exception raste par unlock bhool jaana.",
        "story_title": "Taala jo kabhi nahi khula",
-       "story": "Locked section ke andar phenki exception ne unlock chhod diya, aur har agli request atak gayi. Lalit ne unlock finally mein rakha. Service us tareeke se kabhi nahi atki, aur team ne uske liye lint rule jodi."
+       "story": "Locked section ke andar phenki exception ne unlock chhod diya, aur har agli request atak gayi. Lalit ne unlock finally mein rakha. Service us tareeke se kabhi nahi atki, aur team ne uske liye lint rule jodi.",
+       "design": "ReentrantLock timeouts, interruptibility aur conditions jodta hai. Sauda lachilapan aur galat use ke zyada tareekon ka hai.",
+       "example": "200 ms ka tryLock request ko atke dharak ke peeche anant intezaar ke bajay jaldi fail hone deta hai.",
+       "question": "synchronized ke bajay ReentrantLock kab?",
+       "answer": "Jab mujhe tryLock, timeouts, interruptible waits, fairness ya kai conditions chahiye.",
+       "failures": [
+        {
+         "n": "Forgotten unlock",
+         "r": "Hamesha finally mein unlock."
+        },
+        {
+         "n": "Deadlocks",
+         "r": "Lock lene ka kram tay kijiye."
+        },
+        {
+         "n": "Fairness cost",
+         "r": "Fair locks sirf zaroorat par."
+        }
+       ]
       },
       "refs": [
        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html",
        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReadWriteLock.html",
        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/StampedLock.html"
+      ],
+      "route": [
+       "tryLock with timeout",
+       "Do work",
+       "Unlock in finally",
+       "Fall back if not acquired"
       ]
      },
      {
@@ -886,7 +1852,25 @@
        "pick": "Signalling a worker to stop.",
        "skip": "Using volatile for a counter.",
        "story_title": "The worker that never stopped",
-       "story": "A background worker looped while a plain boolean flag was true. The main thread set it false but the worker kept running, because it never saw the change. Making the flag volatile fixed it immediately. Visibility is a separate problem from exclusion."
+       "story": "A background worker looped while a plain boolean flag was true. The main thread set it false but the worker kept running, because it never saw the change. Making the flag volatile fixed it immediately. Visibility is a separate problem from exclusion.",
+       "design": "Volatile gives visibility and ordering, not atomicity. The trade-off is cheap safety for single variables only.",
+       "example": "A volatile count incremented by 2 threads 1,000 times each can still end below 2,000.",
+       "question": "Does volatile make count++ safe?",
+       "answer": "No. It is read, add, write, three steps; volatile gives visibility but not atomicity, so use AtomicInteger or a lock.",
+       "failures": [
+        {
+         "n": "Assuming atomic increments",
+         "r": "Use atomics for read-modify-write."
+        },
+        {
+         "n": "Missing volatile on flags",
+         "r": "Mark stop flags volatile."
+        },
+        {
+         "n": "Overuse",
+         "r": "Use locks for multi-field invariants."
+        }
+       ]
       },
       "hi": {
        "summary": "Volatile field guarantee deta hai ki writes doosre threads ko dikhte hain aur uske aar-paar reorder nahi hote, par count++ jaise compound actions ko atomic nahi banata. Yeh flags aur immutable objects ke surakshit publication ke liye sahi hai, counters ke liye galat.",
@@ -900,11 +1884,35 @@
        "pick": "Worker ko rukne ka sanket dene ke liye.",
        "skip": "Counter ke liye volatile use karna.",
        "story_title": "Worker jo kabhi nahi ruka",
-       "story": "Ek background worker tab tak loop karta jab tak saadha boolean flag true tha. Main thread ne use false kiya par worker chalta raha, kyunki use badlav dikha hi nahi. Flag ko volatile banane se turant theek hua. Visibility, exclusion se alag samasya hai."
+       "story": "Ek background worker tab tak loop karta jab tak saadha boolean flag true tha. Main thread ne use false kiya par worker chalta raha, kyunki use badlav dikha hi nahi. Flag ko volatile banane se turant theek hua. Visibility, exclusion se alag samasya hai.",
+       "design": "Volatile drishyata aur kram deta hai, atomicity nahi. Sauda sirf ek chal ke liye sasti suraksha ka hai.",
+       "example": "2 threads dwara 1,000-1,000 baar badhaya volatile count phir bhi 2,000 se neeche ho sakta hai.",
+       "question": "Kya volatile count++ ko surakshit banata hai?",
+       "answer": "Nahi. Yeh read, add, write teen charan hain; volatile drishyata deta hai par atomicity nahi, isliye AtomicInteger ya lock use kijiye.",
+       "failures": [
+        {
+         "n": "Assuming atomic increments",
+         "r": "Read-modify-write ke liye atomics."
+        },
+        {
+         "n": "Missing volatile on flags",
+         "r": "Stop flags ko volatile kijiye."
+        },
+        {
+         "n": "Overuse",
+         "r": "Kai-field niyamon ke liye locks."
+        }
+       ]
       },
       "refs": [
        "https://jenkov.com/tutorials/java-concurrency/volatile.html",
        "https://docs.oracle.com/javase/tutorial/essential/concurrency/memconsist.html"
+      ],
+      "route": [
+       "Writer sets volatile",
+       "Visible to readers",
+       "Ordering preserved",
+       "No atomic compound"
       ]
      },
      {
@@ -924,7 +1932,25 @@
        "pick": "Explaining why code that 'looks right' fails on another machine.",
        "skip": "Publishing an object through a plain field with no synchronisation.",
        "story_title": "Half-built object",
-       "story": "A singleton was published through a plain field and a thread occasionally saw it with fields unset. Rohan made the field volatile, and the problem disappeared. The memory model is the reason: without an ordering rule, another thread may see the reference before the contents."
+       "story": "A singleton was published through a plain field and a thread occasionally saw it with fields unset. Rohan made the field volatile, and the problem disappeared. The memory model is the reason: without an ordering rule, another thread may see the reference before the contents.",
+       "design": "The model defines when writes are visible; without a happens-before edge anything may happen. The trade-off is reasoning discipline for portable correctness.",
+       "example": "A non-volatile stop flag may never be seen by a worker thread, which loops forever though the flag was set.",
+       "question": "What is happens-before?",
+       "answer": "A guarantee that if action A happens-before B, then A's effects are visible to B, created by locks, volatile, thread start and join.",
+       "failures": [
+        {
+         "n": "Data races",
+         "r": "Establish happens-before with locks or volatile."
+        },
+        {
+         "n": "Unsafe publication",
+         "r": "Publish via final fields or safe holders."
+        },
+        {
+         "n": "Relying on timing",
+         "r": "Never rely on sleeps."
+        }
+       ]
       },
       "hi": {
        "summary": "Java Memory Model tay karta hai ki ek thread ke writes doosre ko kab guaranteed dikhte hain. Compilers aur CPUs reorder aur cache kar sakte hain; happens-before sambandh (lock release se acquire, volatile write se read, thread start aur join) woh niyam hai jo actions ko kram deta hai. Iske bina code purana ya asangat data dekh sakta hai.",
@@ -938,11 +1964,35 @@
        "pick": "Yeh samjhane ke liye ki 'sahi dikhta' code doosri machine par fail kyun hota hai.",
        "skip": "Bina synchronisation ke saadhe field se object publish karna.",
        "story_title": "Aadhe bane object",
-       "story": "Ek singleton saadhe field se publish hua aur ek thread kabhi-kabhi use bina set fields ke dekhta. Rohan ne field volatile banaya, aur samasya gayab. Memory model karan hai: kram ke niyam ke bina doosra thread contents se pehle reference dekh sakta hai."
+       "story": "Ek singleton saadhe field se publish hua aur ek thread kabhi-kabhi use bina set fields ke dekhta. Rohan ne field volatile banaya, aur samasya gayab. Memory model karan hai: kram ke niyam ke bina doosra thread contents se pehle reference dekh sakta hai.",
+       "design": "Model batata hai writes kab dikhte hain; happens-before ke bina kuch bhi ho sakta hai. Sauda portable sahi hone ke liye tark anushasan ka hai.",
+       "example": "Non-volatile stop flag worker thread ko kabhi na dikhe, jo flag set hone par bhi hamesha chalta rahe.",
+       "question": "Happens-before kya hai?",
+       "answer": "Garanti ki agar kriya A, B se pehle hoti hai to A ke prabhav B ko dikhte hain, locks, volatile, thread start aur join se banti hai.",
+       "failures": [
+        {
+         "n": "Data races",
+         "r": "Locks ya volatile se happens-before banaiye."
+        },
+        {
+         "n": "Unsafe publication",
+         "r": "final fields ya surakshit dharakon se prakashit kijiye."
+        },
+        {
+         "n": "Relying on timing",
+         "r": "Sleeps par kabhi nirbhar mat rahiye."
+        }
+       ]
       },
       "refs": [
        "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html",
        "https://jenkov.com/tutorials/java-concurrency/java-memory-model.html"
+      ],
+      "route": [
+       "Write",
+       "Happens-before edge",
+       "Read sees write",
+       "Otherwise undefined"
       ]
      },
      {
@@ -962,7 +2012,25 @@
        "pick": "Counters, sequence numbers and lock-free state transitions.",
        "skip": "Trying to keep two related fields consistent with two atomics.",
        "story_title": "Two atomics, one broken invariant",
-       "story": "A class kept a balance and a count in two atomics. Under load a reader sometimes saw the new balance with the old count. Kiran combined them into one immutable object in an AtomicReference. Updates became one atomic step."
+       "story": "A class kept a balance and a count in two atomics. Under load a reader sometimes saw the new balance with the old count. Kiran combined them into one immutable object in an AtomicReference. Updates became one atomic step.",
+       "design": "CAS gives lock-free updates for single variables. The trade-off is retries under contention for no blocking.",
+       "example": "Under heavy contention a CAS loop may retry several times per update; for hot counters LongAdder spreads the load.",
+       "question": "How does AtomicInteger work?",
+       "answer": "It uses compare-and-set in a hardware-supported loop: read, compute, set only if unchanged, otherwise retry.",
+       "failures": [
+        {
+         "n": "ABA problem",
+         "r": "Use versioned references."
+        },
+        {
+         "n": "High contention spin",
+         "r": "Use LongAdder for counters."
+        },
+        {
+         "n": "Multi-variable invariants",
+         "r": "Use locks."
+        }
+       ]
       },
       "hi": {
        "summary": "AtomicInteger aur AtomicReference jaisi atomic classes compare-and-set use karti hain: value padhiye, nayi nikaliye, aur tabhi likhiye jab kuch badla na ho, warna dobara koshish. Woh ek variable ke liye lock-free, atomic updates dete hain, aur VarHandle milte-julte operations dikhata hai. ABA samasya aur bhaari writes mein contention se saavdhan rahiye.",
@@ -976,12 +2044,36 @@
        "pick": "Counters, sequence numbers aur lock-free state transitions ke liye.",
        "skip": "Do sambandhit fields ko do atomics se asangat se bachana.",
        "story_title": "Do atomics, ek tooti invariant",
-       "story": "Ek class ne balance aur count do atomics mein rakhe. Load mein pathak kabhi naya balance purane count ke saath dekhta. Kiran ne unhe AtomicReference mein ek immutable object mein milaya. Updates ek atomic kadam ban gaye."
+       "story": "Ek class ne balance aur count do atomics mein rakhe. Load mein pathak kabhi naya balance purane count ke saath dekhta. Kiran ne unhe AtomicReference mein ek immutable object mein milaya. Updates ek atomic kadam ban gaye.",
+       "design": "CAS ek chal ke liye lock-free updates deta hai. Sauda blocking na hone ke badle contention mein retries ka hai.",
+       "example": "Bhaari contention mein CAS loop har update par kai baar retry kar sakta hai; garam counters ke liye LongAdder bhaar failata hai.",
+       "question": "AtomicInteger kaise kaam karta hai?",
+       "answer": "Wo hardware-samarthit loop mein compare-and-set use karta hai: padho, ganna karo, badla na ho to hi set, warna retry.",
+       "failures": [
+        {
+         "n": "ABA problem",
+         "r": "Version wale references use kijiye."
+        },
+        {
+         "n": "High contention spin",
+         "r": "Counters ke liye LongAdder."
+        },
+        {
+         "n": "Multi-variable invariants",
+         "r": "Locks use kijiye."
+        }
+       ]
       },
       "refs": [
        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/package-summary.html",
        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html",
        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/invoke/VarHandle.html"
+      ],
+      "route": [
+       "Read current",
+       "Compute new",
+       "Compare-and-set",
+       "Retry on failure"
       ]
      },
      {
@@ -1001,7 +2093,25 @@
        "pick": "Request counters and metrics on hot paths.",
        "skip": "Using it to generate unique IDs.",
        "story_title": "The counter that slowed the service",
-       "story": "Profiling showed a request counter as a hotspot, with sixty threads fighting over one AtomicLong. Aditya swapped it for LongAdder and the hotspot vanished from the profile. For metrics, a slightly stale total is a fair price."
+       "story": "Profiling showed a request counter as a hotspot, with sixty threads fighting over one AtomicLong. Aditya swapped it for LongAdder and the hotspot vanished from the profile. For metrics, a slightly stale total is a fair price.",
+       "design": "LongAdder cuts contention by striping updates. The trade-off is slightly costlier reads for far faster writes.",
+       "example": "With 64 threads hammering one counter, LongAdder can be many times faster than AtomicLong.",
+       "question": "LongAdder or AtomicLong?",
+       "answer": "LongAdder for heavily updated metrics counters; AtomicLong when I need exact atomic reads and compare-and-set.",
+       "failures": [
+        {
+         "n": "Needing exact reads",
+         "r": "Use AtomicLong if exactness is vital."
+        },
+        {
+         "n": "Memory",
+         "r": "Cells cost memory."
+        },
+        {
+         "n": "Wrong use",
+         "r": "Only for sums and counters."
+        }
+       ]
       },
       "hi": {
        "summary": "LongAdder kai internal cells rakhta hai aur updates unmein baanta hai, padhne par jodta hai. Bhaari write contention mein yeh AtomicLong se kahin behtar scale karta hai, thode gair-turant sum aur zyada memory ki keemat par. Metrics ke liye use kijiye, un values ke liye nahi jinhe sateek atomic read-modify-write chahiye.",
@@ -1015,11 +2125,35 @@
        "pick": "Hot paths par request counters aur metrics ke liye.",
        "skip": "Unique IDs banane ke liye use karna.",
        "story_title": "Counter jisne service dheemi ki",
-       "story": "Profiling ne request counter ko hotspot dikhaya, saath threads ek AtomicLong par ladte hue. Aditya ne use LongAdder se badla aur hotspot profile se gayab. Metrics ke liye, thoda purana total theek keemat hai."
+       "story": "Profiling ne request counter ko hotspot dikhaya, saath threads ek AtomicLong par ladte hue. Aditya ne use LongAdder se badla aur hotspot profile se gayab. Metrics ke liye, thoda purana total theek keemat hai.",
+       "design": "LongAdder updates ko patti mein baantkar contention ghatata hai. Sauda thode mehnge reads aur kahin tez writes ka hai.",
+       "example": "Ek counter par 64 threads ke hamle mein LongAdder AtomicLong se kai guna tez ho sakta hai.",
+       "question": "LongAdder ya AtomicLong?",
+       "answer": "Bhaari update hone wale metrics counters ke liye LongAdder; jab sateek atomic reads aur compare-and-set chahiye to AtomicLong.",
+       "failures": [
+        {
+         "n": "Needing exact reads",
+         "r": "Sateekta zaroori ho to AtomicLong."
+        },
+        {
+         "n": "Memory",
+         "r": "Cells memory leti hain."
+        },
+        {
+         "n": "Wrong use",
+         "r": "Sirf jod aur counters ke liye."
+        }
+       ]
       },
       "refs": [
        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html",
        "https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/concurrent/atomic/LongAdder.java"
+      ],
+      "route": [
+       "Update a cell",
+       "Spread across cells",
+       "Sum on read",
+       "Approximate snapshot"
       ]
      },
      {
@@ -1039,7 +2173,25 @@
        "pick": "Shared caches and counters by key.",
        "skip": "Doing slow I/O inside computeIfAbsent.",
        "story_title": "The cache that loaded twice",
-       "story": "Two threads both saw a missing key, both computed an expensive value and both stored it. Divya replaced get-then-put with computeIfAbsent so the loading ran once per key. She kept the loader quick to avoid blocking other keys in the same bin."
+       "story": "Two threads both saw a missing key, both computed an expensive value and both stored it. Divya replaced get-then-put with computeIfAbsent so the loading ran once per key. She kept the loader quick to avoid blocking other keys in the same bin.",
+       "design": "It offers thread-safe maps with fine-grained locking and atomic compute methods. The trade-off is weakly consistent views for scalability.",
+       "example": "A get then put on a ConcurrentHashMap can lose updates; compute or merge does it atomically.",
+       "question": "Is get then put thread-safe?",
+       "answer": "No. Each call is safe but the pair is not atomic; use compute, merge or putIfAbsent.",
+       "failures": [
+        {
+         "n": "Check-then-put",
+         "r": "Use putIfAbsent or compute."
+        },
+        {
+         "n": "Null values",
+         "r": "It disallows nulls."
+        },
+        {
+         "n": "Iteration expectations",
+         "r": "Iterators are weakly consistent."
+        }
+       ]
       },
       "hi": {
        "summary": "ConcurrentHashMap kai threads ko bina global lock ke padhne aur update karne deta hai, CAS aur per-bin sookshm locking se. Alag get aur put ke bajay computeIfAbsent, merge aur putIfAbsent jaise atomic methods use kijiye. Iterators weakly consistent hain, aur null keys aur values ki anumati nahi.",
@@ -1053,11 +2205,35 @@
        "pick": "Key ke hisaab se saajhe caches aur counters ke liye.",
        "skip": "computeIfAbsent ke andar dheema I/O karna.",
        "story_title": "Cache jo do baar load hua",
-       "story": "Do threads ne ek hi missing key dekhi, dono ne mehnga value ganit kiya aur dono ne store kiya. Divya ne get-phir-put ko computeIfAbsent se badla taaki loading har key ke liye ek baar chale. Usne loader tez rakha taaki usi bin ki doosri keys block na hon."
+       "story": "Do threads ne ek hi missing key dekhi, dono ne mehnga value ganit kiya aur dono ne store kiya. Divya ne get-phir-put ko computeIfAbsent se badla taaki loading har key ke liye ek baar chale. Usne loader tez rakha taaki usi bin ki doosri keys block na hon.",
+       "design": "Wo sookshm locking aur atomic compute methods ke saath thread-safe maps deta hai. Sauda scalability ke liye kamzor consistent drishya ka hai.",
+       "example": "ConcurrentHashMap par get phir put updates kho sakta hai; compute ya merge ise atomic roop se karta hai.",
+       "question": "Kya get phir put thread-safe hai?",
+       "answer": "Nahi. Har call surakshit hai par jodi atomic nahi; compute, merge ya putIfAbsent use kijiye.",
+       "failures": [
+        {
+         "n": "Check-then-put",
+         "r": "putIfAbsent ya compute use kijiye."
+        },
+        {
+         "n": "Null values",
+         "r": "Wo null nahi leta."
+        },
+        {
+         "n": "Iteration expectations",
+         "r": "Iterators kamzor roop se consistent hain."
+        }
+       ]
       },
       "refs": [
        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html",
        "https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/concurrent/ConcurrentHashMap.java"
+      ],
+      "route": [
+       "Hash key",
+       "Locate bin",
+       "Lock only the bin",
+       "Read lock-free"
       ]
      },
      {
@@ -1077,7 +2253,25 @@
        "pick": "Designing code that takes more than one lock.",
        "skip": "Transferring between two accounts by locking 'from' then 'to'.",
        "story_title": "A to B and B to A",
-       "story": "Two transfers ran at once, A to B and B to A, each locking its source first. They deadlocked and froze the payments service. Sunita ordered locks by account ID, so both took the lower ID first. The circle could no longer form."
+       "story": "Two transfers ran at once, A to B and B to A, each locking its source first. They deadlocked and froze the payments service. Sunita ordered locks by account ID, so both took the lower ID first. The circle could no longer form.",
+       "design": "Break any one of the four deadlock conditions, usually circular wait via lock ordering. The trade-off is discipline for liveness.",
+       "example": "Two transfer calls locking accounts in opposite order can deadlock; always locking the lower account number first removes it.",
+       "question": "How do you prevent deadlock?",
+       "answer": "Acquire locks in a fixed global order, use tryLock with timeouts, hold locks briefly and avoid calling unknown code under a lock.",
+       "failures": [
+        {
+         "n": "Inconsistent lock order",
+         "r": "Acquire locks in one global order."
+        },
+        {
+         "n": "Unbounded waits",
+         "r": "Use tryLock with timeouts."
+        },
+        {
+         "n": "Starvation",
+         "r": "Use fairness or limit hogs."
+        }
+       ]
       },
       "hi": {
        "summary": "Deadlock ko mutual exclusion, hold and wait, no preemption aur chakriya intezaar chahiye. Ise ek global lock order, timeouts wale tryLock ya kam locks se todiye. Starvation tab hai jab thread ki baari kabhi nahi aati, aur livelock tab jab threads ek-doosre par vyast pratikriya dete hain par aage nahi badhte. jstack ya thread dumps use kijiye, jo deadlocks batate hain.",
@@ -1091,12 +2285,36 @@
        "pick": "Ek se zyada lock lene wale code ke design ke liye.",
        "skip": "'From' phir 'to' lock karke do accounts ke beech transfer karna.",
        "story_title": "A se B aur B se A",
-       "story": "Do transfers ek saath chale, A se B aur B se A, har ek ne pehle apna source lock kiya. Woh deadlock ho gaye aur payments service jam gayi. Sunita ne locks account ID ke kram mein kiye, isliye dono ne pehle chhoti ID li. Chakra ab ban nahi sakta tha."
+       "story": "Do transfers ek saath chale, A se B aur B se A, har ek ne pehle apna source lock kiya. Woh deadlock ho gaye aur payments service jam gayi. Sunita ne locks account ID ke kram mein kiye, isliye dono ne pehle chhoti ID li. Chakra ab ban nahi sakta tha.",
+       "design": "Chaar deadlock shartein mein se koi ek todiye, aam taur par lock kram se circular wait. Sauda jeevantata ke liye anushasan ka hai.",
+       "example": "Do transfer calls ulte kram mein accounts lock karein to deadlock ho sakta hai; hamesha chhota account number pehle lock karna ise hata deta hai.",
+       "question": "Deadlock kaise rokte hain?",
+       "answer": "Locks ek tay global kram mein lijiye, timeouts ke saath tryLock, locks kam der rakhiye aur lock ke neeche anjaan code mat bulaiye.",
+       "failures": [
+        {
+         "n": "Inconsistent lock order",
+         "r": "Locks ek global kram mein lijiye."
+        },
+        {
+         "n": "Unbounded waits",
+         "r": "Timeouts ke saath tryLock."
+        },
+        {
+         "n": "Starvation",
+         "r": "Fairness ya bhaari upyogkartaon ko seemit kijiye."
+        }
+       ]
       },
       "refs": [
        "https://docs.oracle.com/javase/tutorial/essential/concurrency/deadlock.html",
        "https://docs.oracle.com/javase/tutorial/essential/concurrency/starvelive.html",
        "https://docs.oracle.com/en/java/javase/21/troubleshoot/"
+      ],
+      "route": [
+       "Hold lock A",
+       "Wait for B",
+       "Other holds B waits A",
+       "Stuck"
       ]
      },
      {
@@ -1116,7 +2334,25 @@
        "pick": "Fan-out calls where all results are needed or any one will do.",
        "skip": "Shipping preview APIs to production without a plan for API changes.",
        "story_title": "The orphaned call",
-       "story": "A request fanned out to three services; when one failed, the other two kept running and billing for nothing. Using a structured scope, the failure cancelled the siblings and the handler returned an error straight away. The team noted the API was still in preview and isolated it behind one wrapper class."
+       "story": "A request fanned out to three services; when one failed, the other two kept running and billing for nothing. Using a structured scope, the failure cancelled the siblings and the handler returned an error straight away. The team noted the API was still in preview and isolated it behind one wrapper class.",
+       "design": "Subtasks live and die with their parent scope, so errors and cancellation propagate cleanly. The trade-off is a newer API against clearer lifetimes.",
+       "example": "If one of three parallel calls fails, the scope cancels the other two instead of letting them run on for 5 more seconds.",
+       "question": "What problem does structured concurrency solve?",
+       "answer": "Orphaned or leaked threads and lost errors, by tying subtask lifetime to a scope with clear cancellation.",
+       "failures": [
+        {
+         "n": "Leaked tasks",
+         "r": "Scope guarantees cleanup."
+        },
+        {
+         "n": "Preview status",
+         "r": "Check the current JDK status."
+        },
+        {
+         "n": "Shared state",
+         "r": "Return results, not mutate."
+        }
+       ]
       },
       "hi": {
        "summary": "Structured concurrency sambandhit subtasks ke group ko saaf scope wali ek ikai maanta hai: woh saath shuru aur khatam hote hain, failures saathi tasks radd karti hain, aur koi thread apne parent se aage leak nahi karta. Yeh Java 21 mein preview feature tha (JEP 453) aur Java 25 mein paanchvein preview ke roop mein ab bhi preview tha (JEP 505). Scoped Values, immutable context baantne ka iska saathi, Java 25 mein final hua (JEP 506).",
@@ -1130,12 +2366,36 @@
        "pick": "Fan-out calls ke liye jahan sab results chahiye ya koi ek chalega.",
        "skip": "API badlavon ki yojna ke bina preview APIs ko production bhejna.",
        "story_title": "Anaath call",
-       "story": "Ek request teen services ko fan-out hui; ek fail hui to baaki do bekaar chalti rahin aur paisa jalati rahin. Structured scope se failure ne saathiyon ko radd kiya aur handler ne turant error lautaya. Team ne dhyan rakha ki API abhi preview mein hai aur use ek wrapper class ke peeche alag rakha."
+       "story": "Ek request teen services ko fan-out hui; ek fail hui to baaki do bekaar chalti rahin aur paisa jalati rahin. Structured scope se failure ne saathiyon ko radd kiya aur handler ne turant error lautaya. Team ne dhyan rakha ki API abhi preview mein hai aur use ek wrapper class ke peeche alag rakha.",
+       "design": "Upkarya apne parent scope ke saath jeete aur marte hain, isliye errors aur radd saaf failte hain. Sauda naye API aur saaf jeevankaal ka hai.",
+       "example": "Agar teen samantar calls mein se ek fail ho, to scope baaki do ko 5 aur second chalne dene ke bajay radd kar deta hai.",
+       "question": "Structured concurrency kaun si samasya sulajhati hai?",
+       "answer": "Anaath ya leak hue threads aur khoye errors, upkarya ka jeevankaal saaf radd ke saath scope se baandhkar.",
+       "failures": [
+        {
+         "n": "Leaked tasks",
+         "r": "Scope safai ki garanti deta hai."
+        },
+        {
+         "n": "Preview status",
+         "r": "Maujooda JDK sthiti dekhiye."
+        },
+        {
+         "n": "Shared state",
+         "r": "Natije lautaiye, badaliye nahi."
+        }
+       ]
       },
       "refs": [
        "https://openjdk.org/jeps/453",
        "https://openjdk.org/jeps/505",
        "https://openjdk.org/jeps/506"
+      ],
+      "route": [
+       "Open scope",
+       "Fork subtasks",
+       "Join all",
+       "Close scope"
       ]
      },
      {
@@ -1155,7 +2415,25 @@
        "pick": "Hardening a Java service before a traffic peak.",
        "skip": "Raising every limit to the maximum 'to be safe'.",
        "story_title": "More connections, slower database",
-       "story": "To fix timeouts, a team raised the connection pool from 20 to 200. The database slowed further because of contention. Sneha returned it to 20, added a bulkhead around the slow reporting calls and a timeout on each query. Latency fell. Bigger limits are not safety."
+       "story": "To fix timeouts, a team raised the connection pool from 20 to 200. The database slowed further because of contention. Sneha returned it to 20, added a bulkhead around the slow reporting calls and a timeout on each query. Latency fell. Bigger limits are not safety.",
+       "design": "Production concurrency is bounded, isolated and observable. The trade-off is configuration for resilience.",
+       "example": "A slow dependency with a shared pool of 50 can take all 50 threads; a separate pool of 10 caps the damage to 10.",
+       "question": "What do you monitor for thread pools?",
+       "answer": "Active threads, queue depth, rejections, task latency and wait time, with alerts on sustained queue growth.",
+       "failures": [
+        {
+         "n": "Unbounded anything",
+         "r": "Bound pools, queues, retries."
+        },
+        {
+         "n": "Shared pool starvation",
+         "r": "Separate pools per dependency."
+        },
+        {
+         "n": "Blind spots",
+         "r": "Expose pool and queue metrics."
+        }
+       ]
       },
       "hi": {
        "summary": "Production mein sab kuch bound kijiye: pool sizes, queues, timeouts aur retries. Dependencies ko bulkheads (Resilience4j) se alag kijiye, database connection pool ko soch-samajhkar size kijiye (HikariCP margdarshan chhote pools ko tarjeeh deta hai), naam wale threads ke saath Spring ke task executors use kijiye, aur queue depth, rejected tasks aur wait time dekhiye. AWS Builders' Library aur Google SRE kitabein aas-paas ki prathayein batati hain.",
@@ -1169,7 +2447,25 @@
        "pick": "Traffic peak se pehle Java service ko mazboot karne ke liye.",
        "skip": "'Surakshit rehne ke liye' har limit adhikatam karna.",
        "story_title": "Zyada connections, dheema database",
-       "story": "Timeouts theek karne ke liye ek team ne connection pool 20 se 200 kiya. Contention ke karan database aur dheema hua. Sneha ne use 20 par lautaya, dheeme reporting calls ke aas-paas bulkhead aur har query par timeout jodi. Latency ghati. Bade limits suraksha nahi hain."
+       "story": "Timeouts theek karne ke liye ek team ne connection pool 20 se 200 kiya. Contention ke karan database aur dheema hua. Sneha ne use 20 par lautaya, dheeme reporting calls ke aas-paas bulkhead aur har query par timeout jodi. Latency ghati. Bade limits suraksha nahi hain.",
+       "design": "Production concurrency seemit, alag-thalag aur drishya hoti hai. Sauda sthirta ke liye configuration ka hai.",
+       "example": "Saajhe 50 ke pool wali dheemi dependency saare 50 threads le sakti hai; alag 10 ka pool nuksaan 10 tak seemit karta hai.",
+       "question": "Thread pools ke liye kya monitor karte hain?",
+       "answer": "Sakriya threads, queue depth, rejections, task latency aur wait samay, lagatar queue badhne par alert ke saath.",
+       "failures": [
+        {
+         "n": "Unbounded anything",
+         "r": "Pools, queues, retries seemit kijiye."
+        },
+        {
+         "n": "Shared pool starvation",
+         "r": "Har dependency ke liye alag pool."
+        },
+        {
+         "n": "Blind spots",
+         "r": "Pool aur queue metrics kholiye."
+        }
+       ]
       },
       "refs": [
        "https://aws.amazon.com/builders-library/",
@@ -1177,6 +2473,12 @@
        "https://docs.spring.io/spring-framework/reference/integration/scheduling.html",
        "https://resilience4j.readme.io/docs/bulkhead",
        "https://github.com/brettwooldridge/HikariCP"
+      ],
+      "route": [
+       "Bound pools and queues",
+       "Timeouts everywhere",
+       "Isolate with bulkheads",
+       "Observe and alert"
       ]
      }
     ]
@@ -1212,7 +2514,25 @@
        "pick": "Answering 'how does the GIL affect your design?'.",
        "skip": "Adding threads to speed up a CPU-heavy loop.",
        "story_title": "Eight threads, same speed",
-       "story": "A team split image processing across eight threads and saw no speedup. Ravi moved the work into a process pool and the job ran six times faster. The threads had been politely taking turns on one microphone. He added a note to the team wiki: threads for waiting, processes for computing."
+       "story": "A team split image processing across eight threads and saw no speedup. Ravi moved the work into a process pool and the job ran six times faster. The threads had been politely taking turns on one microphone. He added a note to the team wiki: threads for waiting, processes for computing.",
+       "design": "The GIL makes threads good for I/O but not for CPU parallelism. The trade-off is simple memory management against multi-core limits.",
+       "example": "Four threads doing pure Python maths on 4 cores run at about one core's speed; four processes can reach about 4 times.",
+       "question": "How do you parallelise CPU work in Python?",
+       "answer": "Processes via multiprocessing or concurrent.futures, native extensions that release the GIL, or a free-threaded build where supported.",
+       "failures": [
+        {
+         "n": "CPU-bound threads",
+         "r": "Use multiprocessing."
+        },
+        {
+         "n": "Assuming thread safety",
+         "r": "Still use locks for compound operations."
+        },
+        {
+         "n": "Version differences",
+         "r": "Check free-threaded build status."
+        }
+       ]
       },
       "hi": {
        "summary": "Standard CPython mein GIL threads ko Python bytecode parallel chalane se rokta hai, isliye CPU-bound kaam ko processes ya woh native extensions chahiye jo GIL chhodte hain, jabki I/O-bound kaam asyncio ya threads se scale hota hai. Free-threaded builds hain; pehle library support jaanchiye.",
@@ -1226,8 +2546,32 @@
        "pick": "'GIL aapke design ko kaise prabhavit karta hai?' ka jawab dene ke liye.",
        "skip": "CPU-bhaari loop ko tez karne ke liye threads jodna.",
        "story_title": "Aath threads, wahi raftaar",
-       "story": "Ek team ne image processing aath threads mein baanti aur koi tezi nahi dekhi. Ravi ne kaam process pool mein le jaaya aur job chhe guna tez chala. Threads ek microphone par vinamrata se baari le rahe the. Usne team wiki mein note jodiya: intezaar ke liye threads, computation ke liye processes."
-      }
+       "story": "Ek team ne image processing aath threads mein baanti aur koi tezi nahi dekhi. Ravi ne kaam process pool mein le jaaya aur job chhe guna tez chala. Threads ek microphone par vinamrata se baari le rahe the. Usne team wiki mein note jodiya: intezaar ke liye threads, computation ke liye processes.",
+       "design": "GIL threads ko I/O ke liye achha par CPU parallelism ke liye nahi banata. Sauda saral memory prabandhan aur multi-core seemaon ka hai.",
+       "example": "4 cores par shuddh Python ganit karne wale chaar threads lagbhag ek core ki raftaar par chalte hain; chaar processes lagbhag 4 guna tak pahunch sakte hain.",
+       "question": "Python mein CPU kaam samantar kaise karte hain?",
+       "answer": "multiprocessing ya concurrent.futures se processes, GIL chhodne wale native extensions, ya jahan samarthit ho free-threaded build.",
+       "failures": [
+        {
+         "n": "CPU-bound threads",
+         "r": "multiprocessing use kijiye."
+        },
+        {
+         "n": "Assuming thread safety",
+         "r": "Mishrit kriyaon ke liye locks phir bhi."
+        },
+        {
+         "n": "Version differences",
+         "r": "Free-threaded build ki sthiti dekhiye."
+        }
+       ]
+      },
+      "route": [
+       "Thread holds GIL",
+       "Bytecode runs",
+       "GIL released on I/O",
+       "Other thread runs"
+      ]
      },
      {
       "id": "py-async",
@@ -1246,7 +2590,25 @@
        "pick": "Reviewing any FastAPI or asyncio service.",
        "skip": "Calling a synchronous SDK directly inside an async endpoint.",
        "story_title": "The health check that timed out",
-       "story": "A service's health check timed out whenever one customer ran a report. Sonal traced it to a synchronous database call inside an async endpoint, freezing the loop for several seconds. Moving it to an executor fixed all other requests at once. One blocked lane had stopped the whole road."
+       "story": "A service's health check timed out whenever one customer ran a report. Sonal traced it to a synchronous database call inside an async endpoint, freezing the loop for several seconds. Moving it to an executor fixed all other requests at once. One blocked lane had stopped the whole road.",
+       "design": "Async scales waiting, not computation. The trade-off is colouring functions async in return for many concurrent I/O tasks.",
+       "example": "One 500 ms blocking call inside an async handler stalls every other request on that loop for 500 ms.",
+       "question": "Why did my async service stall?",
+       "answer": "Likely a blocking call or CPU-heavy work on the event loop; move it to a thread or process pool or use an async library.",
+       "failures": [
+        {
+         "n": "Blocking call in async",
+         "r": "Use async libraries or run_in_executor."
+        },
+        {
+         "n": "Forgotten await",
+         "r": "Await every coroutine."
+        },
+        {
+         "n": "Task leaks",
+         "r": "Use TaskGroup or gather."
+        }
+       ]
       },
       "hi": {
        "summary": "Async function ke andar ek blocking call poore event loop ko rok deti hai. Async clients ya thread-pool executor use kijiye, semaphores se concurrency bound kijiye, har network await par timeout lagaiye, cancellation sambhaliye aur anant tasks banane se bachiye. Event-loop lag ko health metric ki tarah dekhiye.",
@@ -1260,8 +2622,32 @@
        "pick": "Kisi bhi FastAPI ya asyncio service ke review ke liye.",
        "skip": "Async endpoint ke andar synchronous SDK ko seedha bulana.",
        "story_title": "Health check jo timeout hui",
-       "story": "Ek service ki health check tab timeout hoti jab koi customer report chalata. Sonal ne use async endpoint ke andar synchronous database call tak pahunchaya, jo loop ko kai second ke liye jama deti thi. Ise executor mein le jaane se baaki sab requests ek saath theek hui. Ek band lane ne poori sadak rok di thi."
-      }
+       "story": "Ek service ki health check tab timeout hoti jab koi customer report chalata. Sonal ne use async endpoint ke andar synchronous database call tak pahunchaya, jo loop ko kai second ke liye jama deti thi. Ise executor mein le jaane se baaki sab requests ek saath theek hui. Ek band lane ne poori sadak rok di thi.",
+       "design": "Async intezaar ko scale karta hai, ganana ko nahi. Sauda functions ko async rangne ke badle kai ek saath I/O kaamon ka hai.",
+       "example": "Async handler ke andar ek 500 ms ka blocking call us loop ke har doosre request ko 500 ms rok deta hai.",
+       "question": "Mera async service kyun ruka?",
+       "answer": "Shayad event loop par blocking call ya CPU-bhaari kaam; use thread ya process pool mein bhejiye ya async library use kijiye.",
+       "failures": [
+        {
+         "n": "Blocking call in async",
+         "r": "Async libraries ya run_in_executor."
+        },
+        {
+         "n": "Forgotten await",
+         "r": "Har coroutine ko await kijiye."
+        },
+        {
+         "n": "Task leaks",
+         "r": "TaskGroup ya gather use kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Await I/O",
+       "Event loop schedules others",
+       "I/O completes",
+       "Resume"
+      ]
      },
      {
       "id": "py-perf",
@@ -1280,7 +2666,25 @@
        "pick": "Speeding up a slow Python job with evidence.",
        "skip": "Rewriting in another language before profiling.",
        "story_title": "The list that was searched ten million times",
-       "story": "A nightly job ran for three hours and the team debated rewriting it in a faster language. Rajiv profiled it first: ninety per cent of time was a membership test against a list inside a loop. Changing the list to a set cut the job to four minutes. The rewrite meeting was cancelled."
+       "story": "A nightly job ran for three hours and the team debated rewriting it in a faster language. Rajiv profiled it first: ninety per cent of time was a membership test against a list inside a loop. Changing the list to a set cut the job to four minutes. The rewrite meeting was cancelled.",
+       "design": "Measure first, then fix the algorithm, then use native or vectorised code. The trade-off is effort on measurement for real gains.",
+       "example": "Replacing a list membership test with a set turns an O(n) check into O(1), which on 100,000 items can be thousands of times faster.",
+       "question": "A Python service is slow. What do you do?",
+       "answer": "Profile with cProfile or py-spy, fix the hot algorithm or data structure, push heavy loops to vectorised or native code, then re-measure.",
+       "failures": [
+        {
+         "n": "Optimising blindly",
+         "r": "Profile first."
+        },
+        {
+         "n": "Python loops for numbers",
+         "r": "Use vectorised libraries."
+        },
+        {
+         "n": "Premature micro-tuning",
+         "r": "Fix algorithms before details."
+        }
+       ]
       },
       "hi": {
        "summary": "Kuch badalne se pehle cProfile, py-spy ya tracing profiler se profile kijiye. Aam jeet hain sahi data structure, I/O batching, caching, baar-baar serialisation se bachna, NumPy vectorisation aur hot loops ko compiled code mein le jaana. Memory ki samasyayein aksar generators ke bajay bade lists se aati hain.",
@@ -1294,8 +2698,32 @@
        "pick": "Saboot ke saath dheemi Python job ko tez karne ke liye.",
        "skip": "Profile karne se pehle doosri bhasha mein rewrite karna.",
        "story_title": "List jisme das million baar khoja gaya",
-       "story": "Ek raat ka job teen ghante chalta tha aur team use tez bhasha mein rewrite karne par bahas kar rahi thi. Rajiv ne pehle profile kiya: nabbe pratishat samay loop ke andar list mein membership test mein ja raha tha. List ko set mein badalne se job chaar minute ka ho gaya. Rewrite meeting radd ho gayi."
-      }
+       "story": "Ek raat ka job teen ghante chalta tha aur team use tez bhasha mein rewrite karne par bahas kar rahi thi. Rajiv ne pehle profile kiya: nabbe pratishat samay loop ke andar list mein membership test mein ja raha tha. List ko set mein badalne se job chaar minute ka ho gaya. Rewrite meeting radd ho gayi.",
+       "design": "Pehle naapiye, phir algorithm theek kijiye, phir native ya vectorised code. Sauda asli laabh ke liye naapne par mehnat ka hai.",
+       "example": "List membership test ko set se badalna O(n) jaanch ko O(1) banata hai, jo 100,000 items par hazaron guna tez ho sakta hai.",
+       "question": "Python service dheemi hai. Kya karte hain?",
+       "answer": "cProfile ya py-spy se profile, garam algorithm ya data structure theek, bhaari loops vectorised ya native code mein, phir dobara naapna.",
+       "failures": [
+        {
+         "n": "Optimising blindly",
+         "r": "Pehle profile kijiye."
+        },
+        {
+         "n": "Python loops for numbers",
+         "r": "Vectorised libraries use kijiye."
+        },
+        {
+         "n": "Premature micro-tuning",
+         "r": "Vivaran se pehle algorithm theek kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Profile",
+       "Find hotspot",
+       "Change algorithm or structure",
+       "Re-measure"
+      ]
      },
      {
       "id": "py-types",
@@ -1314,7 +2742,25 @@
        "pick": "Making LLM-backed services reliable.",
        "skip": "Trusting model output as already well-formed.",
        "story_title": "The date that was 'next Friday'",
-       "story": "An assistant returned a due date as the text 'next Friday' and a downstream job crashed. Asha defined a Pydantic model with a real date field. When the model returned nonsense, validation failed, the error went back to the model and it corrected itself. Crashes stopped, because the border now checked every traveller."
+       "story": "An assistant returned a due date as the text 'next Friday' and a downstream job crashed. Asha defined a Pydantic model with a real date field. When the model returned nonsense, validation failed, the error went back to the model and it corrected itself. Crashes stopped, because the border now checked every traveller.",
+       "design": "Type hints plus boundary validation give contracts at low cost. The trade-off is annotation effort for earlier bug detection.",
+       "example": "A checker flagging 30 integration mismatches in CI saves finding them in production one at a time.",
+       "question": "Do type hints make Python safe?",
+       "answer": "They document intent and let a checker catch errors early, but are not enforced at runtime, so external input still needs validation.",
+       "failures": [
+        {
+         "n": "Hints as guarantees",
+         "r": "Types are not enforced at runtime."
+        },
+        {
+         "n": "Untyped external data",
+         "r": "Validate with Pydantic at the edge."
+        },
+        {
+         "n": "Too much Any",
+         "r": "Limit Any and tighten over time."
+        }
+       ]
       },
       "hi": {
        "summary": "Type hints CI mein checker ke saath use kijiye aur boundaries par external data ko Pydantic jaise se validate kijiye: requests, config, tool arguments aur model outputs. LLM tool calls ke liye schema model prompt ka contract bhi hai aur validator bhi. Domain logic ko framework imports se mukt rakhiye.",
@@ -1328,8 +2774,32 @@
        "pick": "LLM-backed services ko bharosemand banane ke liye.",
        "skip": "Model output ko pehle se sahi roop mein maan lena.",
        "story_title": "Tareekh jo 'agle Shukrawar' thi",
-       "story": "Ek assistant ne due date 'agle Shukrawar' text ke roop mein lautayi aur downstream job crash ho gayi. Asha ne asli date field wala Pydantic model banaya. Model ne bekar nateeja diya to validation fail hui, error model ko gayi aur usne khud sudhaar liya. Crashes ruk gaye, kyunki seema ab har yatri ko jaanchti thi."
-      }
+       "story": "Ek assistant ne due date 'agle Shukrawar' text ke roop mein lautayi aur downstream job crash ho gayi. Asha ne asli date field wala Pydantic model banaya. Model ne bekar nateeja diya to validation fail hui, error model ko gayi aur usne khud sudhaar liya. Crashes ruk gaye, kyunki seema ab har yatri ko jaanchti thi.",
+       "design": "Type hints aur seema validation kam laagat par anubandh dete hain. Sauda jaldi bug pakadne ke liye annotation mehnat ka hai.",
+       "example": "CI mein 30 integration mismatches batane wala checker unhe production mein ek-ek karke dhoondhne se bachata hai.",
+       "question": "Kya type hints Python ko surakshit banate hain?",
+       "answer": "Wo iraada dastavezit karte aur checker ko jaldi galtiyan pakadne dete hain, par runtime par lagu nahi, isliye bahari input ko validation chahiye.",
+       "failures": [
+        {
+         "n": "Hints as guarantees",
+         "r": "Types runtime par lagu nahi hote."
+        },
+        {
+         "n": "Untyped external data",
+         "r": "Kinare par Pydantic se validate kijiye."
+        },
+        {
+         "n": "Too much Any",
+         "r": "Any seemit kijiye aur samay ke saath kasiye."
+        }
+       ]
+      },
+      "route": [
+       "Annotate",
+       "Check in CI",
+       "Validate at boundary",
+       "Trust inside"
+      ]
      },
      {
       "id": "py-traps",
@@ -1348,7 +2818,25 @@
        "pick": "Quick traps in Python screening rounds.",
        "skip": "Assuming a default list starts empty on each call.",
        "story_title": "Everyone's items in one cart",
-       "story": "A shopping service used `def add(item, cart=[])`. The first customer's items appeared in the next customer's cart. Nitin spent an afternoon chasing a race condition before spotting the default list. One line, `cart=None`, fixed it, and he now asks about mutable defaults in every interview."
+       "story": "A shopping service used `def add(item, cart=[])`. The first customer's items appeared in the next customer's cart. Nitin spent an afternoon chasing a race condition before spotting the default list. One line, `cart=None`, fixed it, and he now asks about mutable defaults in every interview.",
+       "design": "Knowing classic traps prevents subtle bugs. The trade-off is learning the quirks for fewer surprises.",
+       "example": "A function with a default list argument appended to on each call returns growing lists across calls.",
+       "question": "Why is a mutable default argument a bug?",
+       "answer": "It is created once at definition time and shared across calls, so mutations persist; use None and build a new object inside.",
+       "failures": [
+        {
+         "n": "Mutable default args",
+         "r": "Use None and create inside."
+        },
+        {
+         "n": "Late-binding closures",
+         "r": "Bind with default arguments."
+        },
+        {
+         "n": "Bare except",
+         "r": "Catch specific exceptions."
+        }
+       ]
       },
       "hi": {
        "summary": "Mutable default arguments calls ke beech bane rehte hain, loops mein late-binding closures value nahi variable pakadte hain, shallow copies andar ke objects baantte hain, broad exception catches bugs chhupate hain, `is` barabari nahi hai aur band na kiye resources leak karte hain. Services mein requests ke beech saajha global state khatra hai.",
@@ -1362,8 +2850,32 @@
        "pick": "Python screening rounds ke chhote traps ke liye.",
        "skip": "Yeh maanna ki default list har call par khaali shuru hoti hai.",
        "story_title": "Sabke items ek cart mein",
-       "story": "Ek shopping service `def add(item, cart=[])` use karti thi. Pehle customer ke items agle customer ke cart mein dikhe. Nitin ne ek dopahar race condition ke peeche bhaaga phir default list dikhi. Ek line, `cart=None`, ne theek kiya, aur ab woh har interview mein mutable defaults ke baare mein poochhta hai."
-      }
+       "story": "Ek shopping service `def add(item, cart=[])` use karti thi. Pehle customer ke items agle customer ke cart mein dikhe. Nitin ne ek dopahar race condition ke peeche bhaaga phir default list dikhi. Ek line, `cart=None`, ne theek kiya, aur ab woh har interview mein mutable defaults ke baare mein poochhta hai.",
+       "design": "Kalasik gadhon ko jaanna sookshm bugs rokta hai. Sauda kam ashcharya ke liye vichitrataon ko seekhne ka hai.",
+       "example": "Default list argument wala function jisme har call par jodte hain, calls ke aar-paar badhti soochiyan lautata hai.",
+       "question": "Mutable default argument bug kyun hai?",
+       "answer": "Wo definition samay ek baar banta hai aur calls mein saajha hota hai, isliye badlav tike rehte hain; None use kijiye aur andar naya object banaiye.",
+       "failures": [
+        {
+         "n": "Mutable default args",
+         "r": "None use kijiye aur andar banaiye."
+        },
+        {
+         "n": "Late-binding closures",
+         "r": "Default arguments se bandhiye."
+        },
+        {
+         "n": "Bare except",
+         "r": "Vishisht exceptions pakadiye."
+        }
+       ]
+      },
+      "route": [
+       "Spot pattern",
+       "Understand why",
+       "Use safe idiom",
+       "Add a test"
+      ]
      }
     ]
    }
@@ -1398,7 +2910,25 @@
        "pick": "Explaining why Node is good at I/O and risky at CPU.",
        "skip": "Parsing a 50 MB JSON on the request thread.",
        "story_title": "The report that froze the site",
-       "story": "Once a day an admin exported a big report and the whole API stalled for eight seconds. Prakash found a giant JSON stringify blocking the event loop. Moving the export to a worker thread and streaming the output removed the stall. The site never felt the report again."
+       "story": "Once a day an admin exported a big report and the whole API stalled for eight seconds. Prakash found a giant JSON stringify blocking the event loop. Moving the export to a worker thread and streaming the output removed the stall. The site never felt the report again.",
+       "design": "One thread handles many connections because I/O is delegated; CPU work blocks everyone. The trade-off is simple concurrency against careful work placement.",
+       "example": "A 300 ms synchronous loop in a handler delays every other request by up to 300 ms.",
+       "question": "Microtask versus macrotask?",
+       "answer": "Microtasks such as promise callbacks run after the current operation and before the next macrotask such as timers or I/O.",
+       "failures": [
+        {
+         "n": "Blocking the loop",
+         "r": "Offload CPU work to workers."
+        },
+        {
+         "n": "Starving timers",
+         "r": "Avoid endless microtask chains."
+        },
+        {
+         "n": "Unhandled rejections",
+         "r": "Always handle promise errors."
+        }
+       ]
       },
       "hi": {
        "summary": "Node har process mein ek thread par JavaScript chalata hai aur runtime I/O sambhalta hai. Nishpadan kram: synchronous code, phir microtasks (promise callbacks), phir timers aur I/O callbacks. CPU-bhaari kaam jaise bada JSON parsing, encryption ya bhaari regex har doosre request ko bhookha rakhta hai, isliye worker threads ya doosri services use kijiye.",
@@ -1412,8 +2942,32 @@
        "pick": "Yeh samjhane ke liye ki Node I/O mein achha aur CPU mein jokhim bhara kyun hai.",
        "skip": "Request thread par 50 MB JSON parse karna.",
        "story_title": "Report jisne site jama di",
-       "story": "Din mein ek baar admin bada report export karta aur poora API aath second ke liye ruk jaata. Prakash ne event loop ko rokta bada JSON stringify paya. Export ko worker thread mein le jaane aur output stream karne se rukawat hat gayi. Site ko report ab mehsoos nahi hota."
-      }
+       "story": "Din mein ek baar admin bada report export karta aur poora API aath second ke liye ruk jaata. Prakash ne event loop ko rokta bada JSON stringify paya. Export ko worker thread mein le jaane aur output stream karne se rukawat hat gayi. Site ko report ab mehsoos nahi hota.",
+       "design": "Ek thread kai connections sambhalta hai kyunki I/O saunpa jaata hai; CPU kaam sabko rokta hai. Sauda saral concurrency aur kaam ke dhyan se sthaan ka hai.",
+       "example": "Handler mein 300 ms ka synchronous loop har doosre request ko 300 ms tak der se karta hai.",
+       "question": "Microtask ya macrotask?",
+       "answer": "Microtasks jaise promise callbacks maujooda kriya ke baad aur agle macrotask jaise timers ya I/O se pehle chalte hain.",
+       "failures": [
+        {
+         "n": "Blocking the loop",
+         "r": "CPU kaam workers ko saunpiye."
+        },
+        {
+         "n": "Starving timers",
+         "r": "Anant microtask chains se bachiye."
+        },
+        {
+         "n": "Unhandled rejections",
+         "r": "Promise errors hamesha sambhaliye."
+        }
+       ]
+      },
+      "route": [
+       "Run call stack",
+       "Process microtasks",
+       "Run next macrotask",
+       "Poll I/O"
+      ]
      },
      {
       "id": "js-async",
@@ -1432,7 +2986,25 @@
        "pick": "Fan-out calls to several APIs or model providers.",
        "skip": "Firing ten thousand parallel requests at one dependency.",
        "story_title": "The fan-out that took down a partner",
-       "story": "A script fetched details for twenty thousand items with Promise.all and the partner's API started rejecting everyone. Madhavi added a limiter of twenty concurrent calls with retries and timeouts. The job took slightly longer and never failed again. Speed is a limit you set, not a number you maximise."
+       "story": "A script fetched details for twenty thousand items with Promise.all and the partner's API started rejecting everyone. Madhavi added a limiter of twenty concurrent calls with retries and timeouts. The job took slightly longer and never failed again. Speed is a limit you set, not a number you maximise.",
+       "design": "Run independent work in parallel and always handle failure and timeouts. The trade-off is explicit error code for robustness.",
+       "example": "Three independent 200 ms calls awaited one after another take 600 ms; with Promise.all about 200 ms.",
+       "question": "Promise.all versus allSettled?",
+       "answer": "all rejects on the first failure; allSettled waits for all and reports each result, useful when partial success is acceptable.",
+       "failures": [
+        {
+         "n": "Serial awaits",
+         "r": "Use Promise.all for independent calls."
+        },
+        {
+         "n": "Lost errors",
+         "r": "try/catch around awaits."
+        },
+        {
+         "n": "No timeout",
+         "r": "Use AbortController."
+        }
+       ]
       },
       "hi": {
        "summary": "Spasht error handling ke saath async/await ko tarjeeh dijiye. Swatantra calls ke liye Promise.all, aanshik safalta theek ho to allSettled, limiter se concurrency bound kijiye, aur timeouts aur AbortController signals lagaiye taaki chhode gaye requests resources khana band karein. Unhandled rejections zor se sambhaliye.",
@@ -1446,8 +3018,32 @@
        "pick": "Kai APIs ya model providers par fan-out calls ke liye.",
        "skip": "Ek dependency par das hazaar parallel requests daagna.",
        "story_title": "Fan-out jisne partner ko giraya",
-       "story": "Ek script ne bees hazaar items ki jaankari Promise.all se maangi aur partner ka API sabko mana karne laga. Madhavi ne retries aur timeouts ke saath bees concurrent calls ka limiter jodiya. Job thodi lambi chali aur kabhi fail nahi hui. Raftaar ek seema hai jo aap tay karte hain, aisi sankhya nahi jise aap adhikatam karte hain."
-      }
+       "story": "Ek script ne bees hazaar items ki jaankari Promise.all se maangi aur partner ka API sabko mana karne laga. Madhavi ne retries aur timeouts ke saath bees concurrent calls ka limiter jodiya. Job thodi lambi chali aur kabhi fail nahi hui. Raftaar ek seema hai jo aap tay karte hain, aisi sankhya nahi jise aap adhikatam karte hain.",
+       "design": "Swatantra kaam samantar chalaiye aur failure aur timeouts hamesha sambhaliye. Sauda majbooti ke liye spasht error code ka hai.",
+       "example": "Teen swatantra 200 ms calls ek ke baad ek await karne par 600 ms; Promise.all se lagbhag 200 ms.",
+       "question": "Promise.all ya allSettled?",
+       "answer": "all pehli failure par reject hota hai; allSettled sab ka intezaar karta aur har natija batata hai, jab aanshik safalta manya ho to upyogi.",
+       "failures": [
+        {
+         "n": "Serial awaits",
+         "r": "Swatantra calls ke liye Promise.all."
+        },
+        {
+         "n": "Lost errors",
+         "r": "awaits ke aas-paas try/catch."
+        },
+        {
+         "n": "No timeout",
+         "r": "AbortController use kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Start independent calls",
+       "Promise.all",
+       "Handle errors",
+       "Timeout and cancel"
+      ]
      },
      {
       "id": "js-ts",
@@ -1466,7 +3062,25 @@
        "pick": "Designing typed APIs shared by front end and back end.",
        "skip": "Trusting a type annotation for data that came from the network.",
        "story_title": "The type said number, the server sent a string",
-       "story": "A front end typed an API field as number. One day a partner changed it to a string and prices showed as 'NaN'. Abhay added a Zod schema at the boundary and derived the TypeScript type from it. The next bad payload was rejected with a clear error at the edge. The sign finally had a camera."
+       "story": "A front end typed an API field as number. One day a partner changed it to a string and prices showed as 'NaN'. Abhay added a Zod schema at the boundary and derived the TypeScript type from it. The next bad payload was rejected with a clear error at the edge. The sign finally had a camera.",
+       "design": "Types are a design and tooling aid that vanish at runtime. The trade-off is compile-time safety against needing runtime validation too.",
+       "example": "A response typed as User can still arrive with a missing field, and only a runtime check catches it.",
+       "question": "Do TypeScript types protect at runtime?",
+       "answer": "No, they are erased at compilation, so I validate external input with schemas such as Zod.",
+       "failures": [
+        {
+         "n": "Trusting types at the edge",
+         "r": "Validate external data with a schema."
+        },
+        {
+         "n": "any everywhere",
+         "r": "Use unknown and narrow."
+        },
+        {
+         "n": "Type assertions lying",
+         "r": "Avoid unchecked casts."
+        }
+       ]
       },
       "hi": {
        "summary": "Types design ka auzaar hain, runtime guarantee nahi: compilation ke baad woh gayab ho jaate hain. Untrusted input ko boundaries par Zod, Valibot ya JSON Schema se validate kijiye aur types schema se nikaliye. Strict mode, discriminated unions, any ke bajay unknown, aur client aur server ke beech contract types baantiye.",
@@ -1480,8 +3094,32 @@
        "pick": "Front end aur back end ke saajhe typed APIs design karne ke liye.",
        "skip": "Network se aaye data ke liye type annotation par bharosa karna.",
        "story_title": "Type ne number kaha, server ne string bheja",
-       "story": "Ek front end ne API field ko number type kiya. Ek din partner ne use string kar diya aur daam 'NaN' dikhne lage. Abhay ne boundary par Zod schema jodiya aur TypeScript type use se nikaala. Agla bura payload edge par saaf error ke saath radd hua. Sign ko aakhirkar camera mila."
-      }
+       "story": "Ek front end ne API field ko number type kiya. Ek din partner ne use string kar diya aur daam 'NaN' dikhne lage. Abhay ne boundary par Zod schema jodiya aur TypeScript type use se nikaala. Agla bura payload edge par saaf error ke saath radd hua. Sign ko aakhirkar camera mila.",
+       "design": "Types design aur tooling madad hain jo runtime par gayab ho jaate hain. Sauda compile-time suraksha aur runtime validation ki bhi zarurat ka hai.",
+       "example": "User ke roop mein type hua response phir bhi kisi field ke bina aa sakta hai, aur sirf runtime jaanch use pakadti hai.",
+       "question": "Kya TypeScript types runtime par bachate hain?",
+       "answer": "Nahi, wo compile par mita diye jaate hain, isliye main bahari input ko Zod jaise schemas se validate karta hoon.",
+       "failures": [
+        {
+         "n": "Trusting types at the edge",
+         "r": "Bahari data ko schema se validate kijiye."
+        },
+        {
+         "n": "any everywhere",
+         "r": "unknown use kijiye aur sankeerna kijiye."
+        },
+        {
+         "n": "Type assertions lying",
+         "r": "Bina jaanch ke casts se bachiye."
+        }
+       ]
+      },
+      "route": [
+       "Write types",
+       "Compile",
+       "Types erased",
+       "Validate at runtime boundary"
+      ]
      },
      {
       "id": "js-prod",
@@ -1500,7 +3138,25 @@
        "pick": "Hardening a Node service before launch.",
        "skip": "Deploying with floating dependency versions.",
        "story_title": "Half-finished orders at every deploy",
-       "story": "Every deployment left a few orders half-processed because the process was killed mid-request. Zeenat added a SIGTERM handler that stopped accepting new connections, finished in-flight requests and closed the database pool. Deploys became invisible to users. Closing properly is a feature."
+       "story": "Every deployment left a few orders half-processed because the process was killed mid-request. Zeenat added a SIGTERM handler that stopped accepting new connections, finished in-flight requests and closed the database pool. Deploys became invisible to users. Closing properly is a feature.",
+       "design": "Run several processes, shut down gracefully and expose health and metrics. The trade-off is operations work for steady service.",
+       "example": "A deploy that kills in-flight requests at 5,000 per second may drop thousands; draining for 10 seconds avoids most.",
+       "question": "What does graceful shutdown involve?",
+       "answer": "Stop accepting new requests, finish in-flight ones, close connections and exit, within a timeout, on SIGTERM.",
+       "failures": [
+        {
+         "n": "Abrupt kill",
+         "r": "Handle SIGTERM and drain."
+        },
+        {
+         "n": "Single process",
+         "r": "Use all cores."
+        },
+        {
+         "n": "Memory leaks",
+         "r": "Monitor heap and restart policy."
+        }
+       ]
       },
       "hi": {
        "summary": "Sabhi cores ke liye kai processes chalaiye, SIGTERM par graceful shutdown sambhaliye, memory limits lagaiye aur leaks par nazar rakhiye, request IDs ke saath structured logs use kijiye, aur dependencies kam aur audited rakhiye, kyunki npm supply chain asli attack surface hai (lock files, provenance, scoped tokens).",
@@ -1514,8 +3170,32 @@
        "pick": "Launch se pehle Node service ko mazboot karne ke liye.",
        "skip": "Floating dependency versions ke saath deploy karna.",
        "story_title": "Har deploy par adhoore orders",
-       "story": "Har deployment kuch orders adhoore chhod deta tha kyunki process request ke beech maar di jaati thi. Zeenat ne SIGTERM handler jodiya jo naye connections lena band karta, in-flight requests poori karta aur database pool band karta. Deploys users ke liye adrishya ho gaye. Sahi tareeke se band karna ek feature hai."
-      }
+       "story": "Har deployment kuch orders adhoore chhod deta tha kyunki process request ke beech maar di jaati thi. Zeenat ne SIGTERM handler jodiya jo naye connections lena band karta, in-flight requests poori karta aur database pool band karta. Deploys users ke liye adrishya ho gaye. Sahi tareeke se band karna ek feature hai.",
+       "design": "Kai processes chalaiye, narmi se band kijiye aur health aur metrics kholiye. Sauda sthir seva ke liye sanchalan kaam ka hai.",
+       "example": "5,000 per second par chalte requests ko maarne wala deploy hazaron gira sakta hai; 10 second drain karna zyadatar bacha leta hai.",
+       "question": "Graceful shutdown mein kya hota hai?",
+       "answer": "SIGTERM par naye requests lena band, chalte requests poore, connections band aur timeout ke andar nikalna.",
+       "failures": [
+        {
+         "n": "Abrupt kill",
+         "r": "SIGTERM sambhaliye aur drain kijiye."
+        },
+        {
+         "n": "Single process",
+         "r": "Sabhi cores use kijiye."
+        },
+        {
+         "n": "Memory leaks",
+         "r": "Heap monitor kijiye aur restart niti."
+        }
+       ]
+      },
+      "route": [
+       "Cluster processes",
+       "Health checks",
+       "Graceful shutdown",
+       "Observe"
+      ]
      },
      {
       "id": "js-sec",
@@ -1534,7 +3214,25 @@
        "pick": "Reviewing a Node API for common vulnerabilities.",
        "skip": "Fetching any URL a user provides from inside your network.",
        "story_title": "The preview URL that reached the metadata service",
-       "story": "A link-preview feature fetched whatever URL users submitted. A tester submitted an internal address for the cloud metadata service and received temporary credentials. Girish added an allow-list of public hosts and blocked private ranges. The feature kept working for real links and stopped working for attackers."
+       "story": "A link-preview feature fetched whatever URL users submitted. A tester submitted an internal address for the cloud metadata service and received temporary credentials. Girish added an allow-list of public hosts and blocked private ranges. The feature kept working for real links and stopped working for attackers.",
+       "design": "Validate input, parameterise queries, set secure headers and keep dependencies current. The trade-off is routine maintenance for lower exposure.",
+       "example": "A project with 800 transitive dependencies has many places for a vulnerable package; automated audits flag them in minutes.",
+       "question": "How do you secure a Node API?",
+       "answer": "Validate and sanitise input, parameterise queries, use secure headers and strict CORS, rate-limit, manage secrets safely and audit dependencies.",
+       "failures": [
+        {
+         "n": "Injection",
+         "r": "Parameterised queries only."
+        },
+        {
+         "n": "Permissive CORS",
+         "r": "Allow-list origins."
+        },
+        {
+         "n": "Vulnerable packages",
+         "r": "Audit and update dependencies."
+        }
+       ]
       },
       "hi": {
        "summary": "Input validate aur sanitise kijiye, parameterised queries use kijiye, secure headers aur CORS soch-samajhkar lagaiye, prototype pollution aur ReDoS se bachiye, secrets ko bundles se bahar rakhiye, rate-limit kijiye aur user-controlled URLs ko SSRF jokhim maniye.",
@@ -1548,8 +3246,32 @@
        "pick": "Aam kamzoriyon ke liye Node API review karne ke liye.",
        "skip": "User ke diye kisi bhi URL ko apne network ke andar se fetch karna.",
        "story_title": "Preview URL jo metadata service tak pahunchi",
-       "story": "Ek link-preview feature users ke diye har URL ko fetch karta tha. Ek tester ne cloud metadata service ka internal pata diya aur temporary credentials mil gaye. Girish ne public hosts ki allow-list jodi aur private ranges roke. Feature asli links ke liye chalta raha aur hamlavaron ke liye band ho gaya."
-      }
+       "story": "Ek link-preview feature users ke diye har URL ko fetch karta tha. Ek tester ne cloud metadata service ka internal pata diya aur temporary credentials mil gaye. Girish ne public hosts ki allow-list jodi aur private ranges roke. Feature asli links ke liye chalta raha aur hamlavaron ke liye band ho gaya.",
+       "design": "Input validate kijiye, queries parameterise kijiye, surakshit headers lagaiye aur dependencies taaza rakhiye. Sauda kam jokhim ke liye routine rakhrakhav ka hai.",
+       "example": "800 transitive dependencies wale project mein kamzor package ke kai sthaan hain; swachalit audits unhe minuton mein batate hain.",
+       "question": "Node API ko kaise surakshit karte hain?",
+       "answer": "Input validate aur saaf, queries parameterise, surakshit headers aur kadi CORS, rate-limit, secrets surakshit tarah sambhaliye aur dependencies audit kijiye.",
+       "failures": [
+        {
+         "n": "Injection",
+         "r": "Sirf parameterised queries."
+        },
+        {
+         "n": "Permissive CORS",
+         "r": "Origins ki allow-list."
+        },
+        {
+         "n": "Vulnerable packages",
+         "r": "Dependencies audit aur update kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Validate input",
+       "Parameterise queries",
+       "Set headers and CORS",
+       "Update dependencies"
+      ]
      }
     ]
    }

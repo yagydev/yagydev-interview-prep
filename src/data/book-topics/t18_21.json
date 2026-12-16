@@ -28,7 +28,25 @@
        "pick": "Answering 'how do you stop unnecessary re-renders?'.",
        "skip": "Wrapping everything in useMemo without measuring.",
        "story_title": "Memo everywhere, faster nowhere",
-       "story": "A team wrapped every component in memo and every function in useCallback. The app was no faster and the code was harder to read. Rekha opened the Profiler and found one expensive list that re-rendered on every keystroke. Memoising only that list fixed the lag. Measure first; optimise one thing."
+       "story": "A team wrapped every component in memo and every function in useCallback. The app was no faster and the code was harder to read. Rekha opened the Profiler and found one expensive list that re-rendered on every keystroke. Memoising only that list fixed the lag. Measure first; optimise one thing.",
+       "design": "A render is a function call, not a DOM write; React only commits differences. The trade-off is simple mental model against unnecessary renders in big trees.",
+       "example": "A parent re-rendering 200 children on each keystroke is cheap per child but adds up; moving the input state down avoids it.",
+       "question": "Why did my component re-render?",
+       "answer": "Its state or props changed, or its parent re-rendered; I check with the profiler before adding memoisation.",
+       "failures": [
+        {
+         "n": "Re-rendering the world",
+         "r": "Keep state close to where it is used."
+        },
+        {
+         "n": "New object props each render",
+         "r": "Memoise stable references."
+        },
+        {
+         "n": "Premature memo",
+         "r": "Profile before memoising."
+        }
+       ]
       },
       "hi": {
        "summary": "Component tab re-render hota hai jab uski state ya props badalti hain ya parent re-render hota hai. Rendering sasti hai; DOM mein commit karna mehnga hai, aur React use kam karne ke liye diff karta hai. Pehle React Profiler se maapiye. Memoisation lakshit auzaar hai, default nahi, aur React Compiler iska bahut kuch swachalit kar sakta hai.",
@@ -42,8 +60,32 @@
        "pick": "'Anavashyak re-renders kaise rokte hain?' ka jawab dene ke liye.",
        "skip": "Maape bina sab kuch useMemo mein lapet dena.",
        "story_title": "Sab jagah memo, kahin tez nahi",
-       "story": "Ek team ne har component ko memo aur har function ko useCallback mein lapeta. App tez nahi hua aur code padhna kathin ho gaya. Rekha ne Profiler kholkar paya ki ek mehnga list har keystroke par re-render hota tha. Sirf us list ko memoise karne se lag theek hua. Pehle maapiye; ek cheez optimise kijiye."
-      }
+       "story": "Ek team ne har component ko memo aur har function ko useCallback mein lapeta. App tez nahi hua aur code padhna kathin ho gaya. Rekha ne Profiler kholkar paya ki ek mehnga list har keystroke par re-render hota tha. Sirf us list ko memoise karne se lag theek hua. Pehle maapiye; ek cheez optimise kijiye.",
+       "design": "Render function call hai, DOM write nahi; React sirf antar commit karta hai. Sauda saral mansik model aur bade trees mein anavashyak renders ka hai.",
+       "example": "Har keystroke par 200 bachon ko dobara render karne wala parent har bachche ke liye sasta par jodne par bhaari; input state neeche le jaana ise rokta hai.",
+       "question": "Mera component dobara render kyun hua?",
+       "answer": "Uska state ya props badla, ya parent dobara render hua; memoisation jodne se pehle profiler se jaanchta hoon.",
+       "failures": [
+        {
+         "n": "Re-rendering the world",
+         "r": "State ko wahin rakhiye jahan use hota hai."
+        },
+        {
+         "n": "New object props each render",
+         "r": "Sthir references memoise kijiye."
+        },
+        {
+         "n": "Premature memo",
+         "r": "Memoise se pehle profile kijiye."
+        }
+       ]
+      },
+      "route": [
+       "State or props change",
+       "Component function runs",
+       "Virtual DOM diff",
+       "DOM updated"
+      ]
      },
      {
       "id": "re-hooks",
@@ -62,7 +104,25 @@
        "pick": "Fetching data, subscribing, or syncing with browser APIs.",
        "skip": "Using an effect to copy props into state.",
        "story_title": "The search box that showed old results",
-       "story": "A search box sometimes displayed results for the previous query because a slow response arrived late and overwrote a newer one. Sushma added a cleanup that ignored responses from outdated effects. The stale result stopped appearing. A cleanup function is a promise that yesterday's work will not interfere with today's."
+       "story": "A search box sometimes displayed results for the previous query because a slow response arrived late and overwrote a newer one. Sushma added a cleanup that ignored responses from outdated effects. The stale result stopped appearing. A cleanup function is a promise that yesterday's work will not interfere with today's.",
+       "design": "Hooks give state and effects to functions, with rules about order and dependencies. The trade-off is power against subtle dependency bugs.",
+       "example": "An effect missing a dependency can keep using a value from 10 renders ago.",
+       "question": "When should you not use useEffect?",
+       "answer": "For values derivable from props or state, or for responding to user events; effects are for syncing with external systems.",
+       "failures": [
+        {
+         "n": "Stale closures",
+         "r": "List dependencies correctly."
+        },
+        {
+         "n": "Effect for derived data",
+         "r": "Compute during render instead."
+        },
+        {
+         "n": "Missing cleanup",
+         "r": "Return cleanup from effects."
+        }
+       ]
       },
       "hi": {
        "summary": "Hooks function components ko state rakhne, side effects chalane aur references rakhne dete hain. Effects bahar ki duniya se sync karne ke liye hain, props aur state se values nikalne ke liye nahi. Dependency arrays imaandar honi chahiye, aur cleanup functions leaks aur purane responses rokte hain.",
@@ -76,8 +136,32 @@
        "pick": "Data laane, subscribe karne ya browser APIs se sync karne ke liye.",
        "skip": "Props ko state mein copy karne ke liye effect use karna.",
        "story_title": "Search box jisne purane results dikhaye",
-       "story": "Ek search box kabhi-kabhi pichhli query ke results dikhata tha kyunki dheema response der se aakar naye ko overwrite kar deta tha. Sushma ne cleanup jodiya jo purane effects ke responses ko anadekha karta tha. Purana result dikhna band ho gaya. Cleanup function ek vaada hai ki kal ka kaam aaj mein dakhal nahi dega."
-      }
+       "story": "Ek search box kabhi-kabhi pichhli query ke results dikhata tha kyunki dheema response der se aakar naye ko overwrite kar deta tha. Sushma ne cleanup jodiya jo purane effects ke responses ko anadekha karta tha. Purana result dikhna band ho gaya. Cleanup function ek vaada hai ki kal ka kaam aaj mein dakhal nahi dega.",
+       "design": "Hooks functions ko state aur effects dete hain, kram aur dependencies ke niyamon ke saath. Sauda shakti aur sookshm dependency bugs ka hai.",
+       "example": "Dependency chhootne wala effect 10 renders pehle ke maan ko use karta reh sakta hai.",
+       "question": "useEffect kab nahi use karna chahiye?",
+       "answer": "Props ya state se nikalne wale maan ya user events ke jawab ke liye; effects bahari systems ke saath sync ke liye hain.",
+       "failures": [
+        {
+         "n": "Stale closures",
+         "r": "Dependencies sahi likhiye."
+        },
+        {
+         "n": "Effect for derived data",
+         "r": "Render ke dauran ganna kijiye."
+        },
+        {
+         "n": "Missing cleanup",
+         "r": "Effects se cleanup lautaiye."
+        }
+       ]
+      },
+      "route": [
+       "Call hook",
+       "State or effect registered",
+       "Render",
+       "Effect runs after paint"
+      ]
      },
      {
       "id": "re-state",
@@ -96,7 +180,25 @@
        "pick": "Deciding where each piece of state should live.",
        "skip": "Copying API responses into a global store and writing your own cache.",
        "story_title": "The filter that disappeared on refresh",
-       "story": "Users complained that table filters vanished when they refreshed or shared a link. Faizan moved the filter values into the URL and the table data into a query library. Links now reproduced the exact view, and the hand-written cache code was deleted. Putting state in the right place removed a whole category of bugs."
+       "story": "Users complained that table filters vanished when they refreshed or shared a link. Faizan moved the filter values into the URL and the table data into a query library. Links now reproduced the exact view, and the hand-written cache code was deleted. Putting state in the right place removed a whole category of bugs.",
+       "design": "Put state at the lowest common owner and treat server data differently from UI state. The trade-off is placement thought for fewer bugs.",
+       "example": "Moving fetched lists from component state into a query cache removes duplicate requests and manual loading flags across 10 screens.",
+       "question": "Where should state live?",
+       "answer": "As local as possible; lift only when siblings need it, and keep server state in a cache library, not hand-rolled.",
+       "failures": [
+        {
+         "n": "Prop drilling",
+         "r": "Use context or composition."
+        },
+        {
+         "n": "Duplicated server data",
+         "r": "Use a query cache."
+        },
+        {
+         "n": "Global everything",
+         "r": "Keep state local by default."
+        }
+       ]
       },
       "hi": {
        "summary": "Local UI state component mein rakhiye, saajhi state nazdiki common parent ya store mein, server state TanStack Query ya SWR jaisi library mein jo caching, retries aur invalidation karti hai, aur URL state URL mein taaki share ho sake. Server data ko global store mein milana stale data aur boilerplate laata hai.",
@@ -110,8 +212,32 @@
        "pick": "Tay karne ke liye ki har state kahan rahegi.",
        "skip": "API responses ko global store mein copy karke apna cache likhna.",
        "story_title": "Filter jo refresh par gayab ho gaya",
-       "story": "Users ne shikayat ki ki refresh karne ya link share karne par table filters gayab ho jaate hain. Faizan ne filter values URL mein aur table data query library mein rakhe. Links ab thik wahi view dohraate the, aur haath se likha cache code hata diya gaya. State ko sahi jagah rakhne se bugs ki poori shreni khatam ho gayi."
-      }
+       "story": "Users ne shikayat ki ki refresh karne ya link share karne par table filters gayab ho jaate hain. Faizan ne filter values URL mein aur table data query library mein rakhe. Links ab thik wahi view dohraate the, aur haath se likha cache code hata diya gaya. State ko sahi jagah rakhne se bugs ki poori shreni khatam ho gayi.",
+       "design": "State ko sabse niche ke saajhe malik par rakhiye aur server data ko UI state se alag maaniye. Sauda kam bugs ke liye sthaan par vichar ka hai.",
+       "example": "Fetched soochiyon ko component state se query cache mein le jaana 10 screens par dohre requests aur haath ke loading flags hata deta hai.",
+       "question": "State kahan rehna chahiye?",
+       "answer": "Jitna ho sake local; sirf tab uthaiye jab saathiyon ko chahiye, aur server state cache library mein, haath se nahi.",
+       "failures": [
+        {
+         "n": "Prop drilling",
+         "r": "Context ya composition use kijiye."
+        },
+        {
+         "n": "Duplicated server data",
+         "r": "Query cache use kijiye."
+        },
+        {
+         "n": "Global everything",
+         "r": "State ko default mein local rakhiye."
+        }
+       ]
+      },
+      "route": [
+       "Classify state",
+       "Place it",
+       "Share via lifting or context",
+       "Server state via a cache"
+      ]
      },
      {
       "id": "re-strategy",
@@ -130,7 +256,25 @@
        "pick": "Explaining your choice for a marketing site versus a dashboard.",
        "skip": "Picking one strategy for the entire app out of habit.",
        "story_title": "Two pages, two strategies",
-       "story": "A company's marketing pages and logged-in dashboard used the same client-rendered setup, and the marketing pages ranked poorly. Leena rendered marketing pages statically and kept the dashboard client-side. Search traffic rose within weeks while the dashboard stayed as interactive as before. The right tool differs per page."
+       "story": "A company's marketing pages and logged-in dashboard used the same client-rendered setup, and the marketing pages ranked poorly. Leena rendered marketing pages statically and kept the dashboard client-side. Search traffic rose within weeks while the dashboard stayed as interactive as before. The right tool differs per page.",
+       "design": "CSR suits logged-in apps, SSR suits SEO and first paint, SSG suits static content. The trade-off is server cost against first-load speed.",
+       "example": "A static page served from a CDN in 50 ms beats one rendered on demand in 400 ms for the same content.",
+       "question": "CSR or SSR for a marketing site?",
+       "answer": "Static generation or SSR for speed and SEO; CSR only for the authenticated app behind it.",
+       "failures": [
+        {
+         "n": "SEO on CSR only",
+         "r": "Use SSR or SSG for public pages."
+        },
+        {
+         "n": "Slow server render",
+         "r": "Cache and stream."
+        },
+        {
+         "n": "Hydration mismatch",
+         "r": "Keep server and client output equal."
+        }
+       ]
       },
       "hi": {
        "summary": "Client-side rendering authenticated, bahut interactive apps ke liye theek hai. Server rendering aur static generation first paint aur SEO sudharte hain. Server components data fetching aur bhaari dependencies server par rakhte hain aur kam JavaScript bhejte hain, client components sirf wahan jahan interactivity chahiye. Streaming aur suspense page ko kramshah dikhate hain.",
@@ -144,8 +288,32 @@
        "pick": "Marketing site bamukabil dashboard ke liye apna chunav samjhane ke liye.",
        "skip": "Aadat se poore app ke liye ek hi strategy chunna.",
        "story_title": "Do pages, do strategies",
-       "story": "Ek company ke marketing pages aur logged-in dashboard ek hi client-rendered setup par the, aur marketing pages ki ranking kharab thi. Leena ne marketing pages static render kiye aur dashboard client-side rakha. Kuch hafton mein search traffic badha jabki dashboard pehle jaisa interactive raha. Har page ke liye sahi auzaar alag hai."
-      }
+       "story": "Ek company ke marketing pages aur logged-in dashboard ek hi client-rendered setup par the, aur marketing pages ki ranking kharab thi. Leena ne marketing pages static render kiye aur dashboard client-side rakha. Kuch hafton mein search traffic badha jabki dashboard pehle jaisa interactive raha. Har page ke liye sahi auzaar alag hai.",
+       "design": "CSR login wale apps ke liye, SSR SEO aur pehle paint ke liye, SSG sthir content ke liye. Sauda server laagat aur pehle load ki raftaar ka hai.",
+       "example": "CDN se 50 ms mein parosa sthir page us ek se behtar hai jo maang par 400 ms mein render hota hai, usi content ke liye.",
+       "question": "Marketing site ke liye CSR ya SSR?",
+       "answer": "Raftaar aur SEO ke liye static generation ya SSR; CSR sirf peeche ke authenticated app ke liye.",
+       "failures": [
+        {
+         "n": "SEO on CSR only",
+         "r": "Public pages ke liye SSR ya SSG."
+        },
+        {
+         "n": "Slow server render",
+         "r": "Cache aur stream kijiye."
+        },
+        {
+         "n": "Hydration mismatch",
+         "r": "Server aur client output barabar rakhiye."
+        }
+       ]
+      },
+      "route": [
+       "Choose CSR, SSR or SSG",
+       "Render on client or server",
+       "Hydrate",
+       "Interactive"
+      ]
      },
      {
       "id": "re-perf",
@@ -164,7 +332,25 @@
        "pick": "Making a slow page fast with a plan.",
        "skip": "Optimising without a budget, so the bundle quietly grows again.",
        "story_title": "The 3 MB chart library",
-       "story": "A dashboard loaded a charting library on every page although only one page used it. Anil lazy-loaded it for that route and the first load dropped by two seconds. He then added a CI check failing the build if the main bundle grew by more than ten per cent. The fix stayed fixed because it had a guard."
+       "story": "A dashboard loaded a charting library on every page although only one page used it. Anil lazy-loaded it for that route and the first load dropped by two seconds. He then added a CI check failing the build if the main bundle grew by more than ten per cent. The fix stayed fixed because it had a guard.",
+       "design": "Measure first, then reduce work: split code, virtualise, debounce and cache. The trade-off is added complexity for speed.",
+       "example": "Virtualising a list of 10,000 rows so only 30 are in the DOM can cut render time by well over 90%.",
+       "question": "How do you speed up a slow React page?",
+       "answer": "Profile, then split bundles, virtualise long lists, avoid unnecessary renders, debounce and cache data.",
+       "failures": [
+        {
+         "n": "Giant bundle",
+         "r": "Split by route."
+        },
+        {
+         "n": "Rendering 10,000 rows",
+         "r": "Virtualise."
+        },
+        {
+         "n": "Typing lag",
+         "r": "Debounce expensive work."
+        }
+       ]
       },
       "hi": {
        "summary": "Route aur bhaari feature se code split kijiye, lambi lists virtualise kijiye, mehnge inputs debounce kijiye, bhaari computation workers mein le jaaiye, CI mein bundle-size budgets rakhiye aur production mein Core Web Vitals dekhiye. Memoised children ke saath hot paths mein naye object ya function identities se bachiye, aur anavashyak updates se bachne ke liye contexts baantiye.",
@@ -178,8 +364,32 @@
        "pick": "Yojna ke saath dheeme page ko tez karne ke liye.",
        "skip": "Budget ke bina optimise karna, jisse bundle chupke se fir badh jaata hai.",
        "story_title": "3 MB ki chart library",
-       "story": "Ek dashboard har page par charting library load karta tha jabki sirf ek page use karta tha. Anil ne use us route ke liye lazy-load kiya aur pehli load do second ghati. Phir usne CI check jodi jo main bundle das pratishat se zyada badhne par build fail kare. Fix isliye bana raha kyunki uska pehredar tha."
-      }
+       "story": "Ek dashboard har page par charting library load karta tha jabki sirf ek page use karta tha. Anil ne use us route ke liye lazy-load kiya aur pehli load do second ghati. Phir usne CI check jodi jo main bundle das pratishat se zyada badhne par build fail kare. Fix isliye bana raha kyunki uska pehredar tha.",
+       "design": "Pehle naapiye, phir kaam ghatayiye: code todiye, virtualise, debounce aur cache. Sauda raftaar ke liye jodi gayi jatilta ka hai.",
+       "example": "10,000 rows ki soochi ko aise virtualise karna ki sirf 30 DOM mein hon render samay 90% se kahin zyada ghata sakta hai.",
+       "question": "Dheeme React page ko tez kaise karte hain?",
+       "answer": "Profile, phir bundles todna, lambi soochiyan virtualise, anavashyak renders se bachna, debounce aur data cache.",
+       "failures": [
+        {
+         "n": "Giant bundle",
+         "r": "Route se baantiye."
+        },
+        {
+         "n": "Rendering 10,000 rows",
+         "r": "Virtualise kijiye."
+        },
+        {
+         "n": "Typing lag",
+         "r": "Mehnge kaam ko debounce kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Measure",
+       "Split bundle",
+       "Virtualise lists",
+       "Defer and cache"
+      ]
      },
      {
       "id": "re-chat",
@@ -198,7 +408,25 @@
        "pick": "Building a chat UI for an LLM backend.",
        "skip": "Using dangerouslySetInnerHTML on model output.",
        "story_title": "The image that sent the chat history away",
-       "story": "A chat UI rendered markdown from the model, including images. A crafted document made the model output an image link containing the user's chat summary in the URL, and the browser sent it to an attacker's server. Tarun restricted images to an allow-list of domains and sanitised the output. Rendering model text is rendering untrusted input."
+       "story": "A chat UI rendered markdown from the model, including images. A crafted document made the model output an image link containing the user's chat summary in the URL, and the browser sent it to an attacker's server. Tarun restricted images to an allow-list of domains and sanitised the output. Rendering model text is rendering untrusted input.",
+       "design": "Stream and render incrementally with stable keys, and sanitise output. The trade-off is state handling for a responsive feel.",
+       "example": "Appending 30 tokens a second to a 200-message list without memoisation re-renders hundreds of nodes each tick.",
+       "question": "How do you build a streaming chat UI?",
+       "answer": "Consume the stream, append tokens to the active message only, memoise completed ones, sanitise markdown and handle abort and errors.",
+       "failures": [
+        {
+         "n": "Re-rendering whole transcript",
+         "r": "Memoise finished messages."
+        },
+        {
+         "n": "Lost partial output",
+         "r": "Handle disconnects and resume."
+        },
+        {
+         "n": "Unsafe markdown",
+         "r": "Sanitise rendered output."
+        }
+       ]
       },
       "hi": {
        "summary": "Tokens stream kijiye aur har token par poora transcript re-render kiye bina incrementally render kijiye (updates batch kijiye, poore hue messages memoise kijiye). Cancel aur retry sambhaliye, tool calls aur citations ko verify hone layak links ke saath dikhaiye, streaming ke beech adhoori markdown sambhaliye, loading, error aur rate-limit states dikhaiye, aur untrusted model output ko kabhi raw HTML ki tarah render mat kijiye.",
@@ -212,8 +440,32 @@
        "pick": "LLM backend ke liye chat UI banane ke liye.",
        "skip": "Model output par dangerouslySetInnerHTML use karna.",
        "story_title": "Image jisne chat itihas bhej diya",
-       "story": "Ek chat UI model ki markdown render karta tha, images sahit. Ek gadhe hue document ne model se aisa image link banwaya jisme user ka chat saransh URL mein tha, aur browser ne use hamlavar ke server ko bhej diya. Tarun ne images ko domains ki allow-list tak seemit kiya aur output sanitise kiya. Model ka text render karna untrusted input render karna hai."
-      }
+       "story": "Ek chat UI model ki markdown render karta tha, images sahit. Ek gadhe hue document ne model se aisa image link banwaya jisme user ka chat saransh URL mein tha, aur browser ne use hamlavar ke server ko bhej diya. Tarun ne images ko domains ki allow-list tak seemit kiya aur output sanitise kiya. Model ka text render karna untrusted input render karna hai.",
+       "design": "Stable keys ke saath stream aur incremental render kijiye, aur output saaf kijiye. Sauda jawabdeh anubhav ke liye state sambhalne ka hai.",
+       "example": "200-message soochi mein memoisation ke bina 30 tokens per second jodna har tick par sainkdon nodes dobara render karta hai.",
+       "question": "Streaming chat UI kaise banate hain?",
+       "answer": "Stream padhta hoon, sirf sakriya message mein tokens jodta hoon, poore hue memoise, markdown saaf aur abort aur errors sambhalta hoon.",
+       "failures": [
+        {
+         "n": "Re-rendering whole transcript",
+         "r": "Poori hui messages memoise kijiye."
+        },
+        {
+         "n": "Lost partial output",
+         "r": "Disconnect sambhaliye aur dobara shuru kijiye."
+        },
+        {
+         "n": "Unsafe markdown",
+         "r": "Render hue output ko saaf kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Open stream",
+       "Append tokens",
+       "Render incrementally",
+       "Finalise message"
+      ]
      }
     ]
    }
@@ -248,7 +500,25 @@
        "pick": "Organising your pattern vocabulary for an interview.",
        "skip": "Reciting pattern names without a problem each one solves.",
        "story_title": "Which level was the problem on?",
-       "story": "Asked about patterns, Anushka started naming ten from memory. The interviewer interrupted: which level was your last real problem on? She described a slow provider that needed a circuit breaker, a system-level pattern, and a model swap that needed Strategy at code level. The conversation became real. Patterns are answers; start with the question."
+       "story": "Asked about patterns, Anushka started naming ten from memory. The interviewer interrupted: which level was your last real problem on? She described a slow provider that needed a circuit breaker, a system-level pattern, and a model swap that needed Strategy at code level. The conversation became real. Patterns are answers; start with the question.",
+       "design": "Patterns exist at code, architecture and distributed levels, each answering a different problem. The trade-off is vocabulary for shared design language.",
+       "example": "Strategy fixes a class with 5 if-else branches; a circuit breaker fixes a cascade across 5 services, different levels, different tools.",
+       "question": "What are the levels of patterns?",
+       "answer": "Code patterns like Strategy, architectural ones like layering and CQRS, and distributed ones like saga and circuit breaker.",
+       "failures": [
+        {
+         "n": "Pattern for its own sake",
+         "r": "Start from the problem."
+        },
+        {
+         "n": "Over-layering",
+         "r": "Add abstractions on need."
+        },
+        {
+         "n": "Mixing levels",
+         "r": "Name which level you mean."
+        }
+       ]
       },
       "hi": {
        "summary": "Code-level patterns (Strategy, Factory, Adapter, Decorator, Observer, Builder, Template Method) ek service ke andar objects sangathit karte hain. Service-level patterns (gateway, BFF, anti-corruption layer, sidecar, strangler fig) boundaries sangathit karte hain. System-level patterns (CQRS, saga, outbox, circuit breaker, bulkhead, cache-aside, event streaming) data aur failure sangathit karte hain.",
@@ -262,8 +532,32 @@
        "pick": "Interview ke liye apni pattern shabdawali ko vyavasthit karne ke liye.",
        "skip": "Har ek ki samasya batae bina pattern ke naam ratna.",
        "story_title": "Samasya kis star par thi?",
-       "story": "Patterns ke baare mein poochhne par Anushka ne yaad se das naam ginne shuru kiye. Interviewer ne roka: aapki aakhri asli samasya kis star par thi? Usne dheeme provider ka zikr kiya jise circuit breaker chahiye tha, jo system-level pattern hai, aur model badalne ke liye code-level Strategy. Baatcheet asli ho gayi. Patterns jawab hain; sawal se shuru kijiye."
-      }
+       "story": "Patterns ke baare mein poochhne par Anushka ne yaad se das naam ginne shuru kiye. Interviewer ne roka: aapki aakhri asli samasya kis star par thi? Usne dheeme provider ka zikr kiya jise circuit breaker chahiye tha, jo system-level pattern hai, aur model badalne ke liye code-level Strategy. Baatcheet asli ho gayi. Patterns jawab hain; sawal se shuru kijiye.",
+       "design": "Patterns code, architecture aur distributed stariya hote hain, har ek alag samasya ka jawab. Sauda saajhi design bhasha ke liye shabdavali ka hai.",
+       "example": "Strategy 5 if-else branches wali class theek karta hai; circuit breaker 5 services ka cascade theek karta hai, alag star, alag auzaar.",
+       "question": "Patterns ke star kaun se hain?",
+       "answer": "Strategy jaise code patterns, layering aur CQRS jaise architectural, aur saga aur circuit breaker jaise distributed.",
+       "failures": [
+        {
+         "n": "Pattern for its own sake",
+         "r": "Samasya se shuru kijiye."
+        },
+        {
+         "n": "Over-layering",
+         "r": "Zarurat par abstractions jodiye."
+        },
+        {
+         "n": "Mixing levels",
+         "r": "Batayiye kaun sa star hai."
+        }
+       ]
+      },
+      "route": [
+       "Code-level",
+       "Architecture-level",
+       "Distributed-level",
+       "Choose by problem"
+      ]
      },
      {
       "id": "dp-genai",
@@ -282,7 +576,25 @@
        "pick": "Answering 'which patterns did you use in your GenAI platform?'.",
        "skip": "Adding a Strategy hierarchy when a two-case switch would do.",
        "story_title": "Swapping the model in one afternoon",
-       "story": "When a provider raised prices, Bhanu's team needed to switch models. Because calls went through an Adapter behind a Strategy interface, with logging and caching as decorators, the change was a configuration line plus an evaluation run. A competing team with provider calls scattered across the code needed a month. Patterns paid for themselves on the day the plan changed."
+       "story": "When a provider raised prices, Bhanu's team needed to switch models. Because calls went through an Adapter behind a Strategy interface, with logging and caching as decorators, the change was a configuration line plus an evaluation run. A competing team with provider calls scattered across the code needed a month. Patterns paid for themselves on the day the plan changed.",
+       "design": "Strategy, Adapter, Decorator and Pipeline fit a GenAI platform naturally. The trade-off is a few interfaces for easy swapping.",
+       "example": "Swapping a reranker through a Strategy interface is one class and a config change instead of edits across 8 call sites.",
+       "question": "Which patterns appear in a GenAI platform?",
+       "answer": "Strategy for models and retrievers, Adapter for providers, Decorator for logging and caching, Pipeline for steps, Circuit Breaker for resilience.",
+       "failures": [
+        {
+         "n": "Vendor lock-in",
+         "r": "Hide providers behind an interface."
+        },
+        {
+         "n": "Scattered logging",
+         "r": "Use decorators or middleware."
+        },
+        {
+         "n": "Rigid flows",
+         "r": "Compose steps as a pipeline."
+        }
+       ]
       },
       "hi": {
        "summary": "Strategy models, retrievers aur rerankers ko ek interface ke peeche badalta hai. Adapter provider ke antar chhupata hai. Registry ya factory har tenant ke liye sahi client banati hai. Decorators ya middleware model calls ko logging, caching, retries, guardrails aur token accounting se lapette hain. Pipeline guardrail aur enrichment steps kram se chalati hai. State machines agent runs model karti hain.",
@@ -296,8 +608,32 @@
        "pick": "'Aapne apne GenAI platform mein kaun se patterns use kiye?' ka jawab dene ke liye.",
        "skip": "Do-case switch kaafi hone par Strategy hierarchy jodna.",
        "story_title": "Ek dopahar mein model badalna",
-       "story": "Jab ek provider ne daam badhaye, Bhanu ki team ko model badalna tha. Kyunki calls Strategy interface ke peeche Adapter se jaati thi, logging aur caching decorators ki tarah, badlaav ek configuration line aur ek evaluation run tha. Doosri team jiske provider calls code mein bikhri thi use ek mahina laga. Patterns ne us din apna daam vasool kiya jab yojna badli."
-      }
+       "story": "Jab ek provider ne daam badhaye, Bhanu ki team ko model badalna tha. Kyunki calls Strategy interface ke peeche Adapter se jaati thi, logging aur caching decorators ki tarah, badlaav ek configuration line aur ek evaluation run tha. Doosri team jiske provider calls code mein bikhri thi use ek mahina laga. Patterns ne us din apna daam vasool kiya jab yojna badli.",
+       "design": "Strategy, Adapter, Decorator aur Pipeline GenAI platform mein swabhavik baithte hain. Sauda aasan badlav ke liye kuch interfaces ka hai.",
+       "example": "Strategy interface se reranker badalna ek class aur config badlav hai, 8 call sites ke edits ke bajay.",
+       "question": "GenAI platform mein kaun se patterns dikhte hain?",
+       "answer": "Models aur retrievers ke liye Strategy, providers ke liye Adapter, logging aur caching ke liye Decorator, charanon ke liye Pipeline, sthirta ke liye Circuit Breaker.",
+       "failures": [
+        {
+         "n": "Vendor lock-in",
+         "r": "Providers ko interface ke peeche chhupaiye."
+        },
+        {
+         "n": "Scattered logging",
+         "r": "Decorators ya middleware use kijiye."
+        },
+        {
+         "n": "Rigid flows",
+         "r": "Charanon ko pipeline ki tarah jodiye."
+        }
+       ]
+      },
+      "route": [
+       "Strategy for models",
+       "Adapter for providers",
+       "Decorator for cross-cutting",
+       "Pipeline for steps"
+      ]
      },
      {
       "id": "dp-resil",
@@ -316,7 +652,25 @@
        "pick": "Designing for provider outages and reliable events.",
        "skip": "Applying every resilience pattern to every call.",
        "story_title": "One slow vendor, one sinking ship",
-       "story": "A recommendations call to a slow vendor used the same thread pool as checkout, so checkout slowed too. Nikhil gave the vendor its own small pool (bulkhead) and a breaker that returned a default list after repeated timeouts. The next vendor slowdown left checkout untouched."
+       "story": "A recommendations call to a slow vendor used the same thread pool as checkout, so checkout slowed too. Nikhil gave the vendor its own small pool (bulkhead) and a breaker that returned a default list after repeated timeouts. The next vendor slowdown left checkout untouched.",
+       "design": "Circuit breakers, bulkheads and retries stop one failing dependency from taking everything down. The trade-off is tuning for resilience.",
+       "example": "After 50% failures in 10 seconds, a breaker returns instantly for 30 seconds, saving 30 seconds of queued waiting per caller.",
+       "question": "What does a bulkhead do?",
+       "answer": "It isolates resources per dependency so one slow service cannot consume all threads or connections.",
+       "failures": [
+        {
+         "n": "Breaker too sensitive",
+         "r": "Tune thresholds with data."
+        },
+        {
+         "n": "Shared pool",
+         "r": "Use bulkheads."
+        },
+        {
+         "n": "Retry storms",
+         "r": "Backoff with jitter."
+        }
+       ]
       },
       "hi": {
        "summary": "Circuit breakers provider unhealthy hone par jaldi fail karte hain aur sambhalte hain. Bulkheads ek dheemi dependency ko baaki ko bhookha rakhne se rokte hain. Cache-aside dohraye reads serve karta hai. Outbox events ko bharosemand banata hai. Har ek machinery jodta hai, isliye wahan use kijiye jahan rokne wali failure asli ho.",
@@ -330,8 +684,32 @@
        "pick": "Provider outages aur bharosemand events ke liye design karne ke liye.",
        "skip": "Har call par har resilience pattern lagana.",
        "story_title": "Ek dheema vendor, ek dubta jahaz",
-       "story": "Ek dheeme vendor ko recommendations call checkout ke wahi thread pool par thi, isliye checkout bhi dheema hua. Nikhil ne vendor ko apna chhota pool (bulkhead) aur breaker diya jo baar-baar timeouts ke baad default list lautata tha. Agle vendor slowdown ne checkout ko chhua nahi."
-      }
+       "story": "Ek dheeme vendor ko recommendations call checkout ke wahi thread pool par thi, isliye checkout bhi dheema hua. Nikhil ne vendor ko apna chhota pool (bulkhead) aur breaker diya jo baar-baar timeouts ke baad default list lautata tha. Agle vendor slowdown ne checkout ko chhua nahi.",
+       "design": "Circuit breakers, bulkheads aur retries ek kharab dependency ko sab kuch girane se rokte hain. Sauda sthirta ke liye tuning ka hai.",
+       "example": "10 second mein 50% failures ke baad breaker 30 second turant lautata hai, har caller ke 30 second ki queue intezaar bachata hai.",
+       "question": "Bulkhead kya karta hai?",
+       "answer": "Wo har dependency ke liye sansadhan alag karta hai taaki ek dheemi service saare threads ya connections na kha le.",
+       "failures": [
+        {
+         "n": "Breaker too sensitive",
+         "r": "Data se seemayein tune kijiye."
+        },
+        {
+         "n": "Shared pool",
+         "r": "Bulkheads use kijiye."
+        },
+        {
+         "n": "Retry storms",
+         "r": "Jitter ke saath backoff."
+        }
+       ]
+      },
+      "route": [
+       "Detect failures",
+       "Open breaker",
+       "Fail fast or fall back",
+       "Half-open to probe"
+      ]
      },
      {
       "id": "dp-select",
@@ -350,7 +728,25 @@
        "pick": "Reviewing code for over-engineering or missing structure.",
        "skip": "Introducing a pattern because it is on a checklist.",
        "story_title": "Three payment providers, then a Strategy",
-       "story": "A developer wrote a factory and strategy for one payment provider 'in case'. Reviewing, Vandana asked him to delete them. Only when the third provider arrived did the team introduce Strategy, using three real examples to shape the interface. The code was smaller and the interface fit. Abstract after the second or third case."
+       "story": "A developer wrote a factory and strategy for one payment provider 'in case'. Reviewing, Vandana asked him to delete them. Only when the third provider arrived did the team introduce Strategy, using three real examples to shape the interface. The code was smaller and the interface fit. Abstract after the second or third case.",
+       "design": "Start from the symptom: swap implementations, adapt interfaces, add behaviour, isolate failure. The trade-off is a mapping to learn for faster choices.",
+       "example": "A class with 6 payment branches that grows monthly is a Strategy candidate; a stable 2-branch check is not worth the abstraction.",
+       "question": "How do you choose a design pattern?",
+       "answer": "From the problem symptom, for example runtime swapping suggests Strategy, then I weigh the cost of the abstraction against the pain it removes.",
+       "failures": [
+        {
+         "n": "Hammer and nail",
+         "r": "Match pattern to problem, not the reverse."
+        },
+        {
+         "n": "Over-engineering",
+         "r": "Use the simplest fix."
+        },
+        {
+         "n": "No team agreement",
+         "r": "Document why."
+        }
+       ]
       },
       "hi": {
        "summary": "Runtime par implementations badalna: Strategy. Incompatible interfaces: Adapter. Cross-cutting vyavhar: Decorator ya middleware. Jatil construction: Builder. Ek event ke kai consumers: Observer ya pub-sub. Kramit handlers: chain of responsibility. Transitions wala lifecycle: State. Services ke aar-paar consistency: saga aur outbox.",
@@ -364,8 +760,32 @@
        "pick": "Code mein zyada-engineering ya chhooti hui sanrachna ke review ke liye.",
        "skip": "Checklist mein hai isliye pattern laana.",
        "story_title": "Teen payment providers, phir Strategy",
-       "story": "Ek developer ne ek payment provider ke liye 'kabhi kaam aayega' socha factory aur strategy likha. Review mein Vandana ne use hataane ko kaha. Teesra provider aane par hi team ne Strategy laayi, teen asli udaharanon se interface dhalte hue. Code chhota tha aur interface sahi baitha. Doosre ya teesre case ke baad abstract kijiye."
-      }
+       "story": "Ek developer ne ek payment provider ke liye 'kabhi kaam aayega' socha factory aur strategy likha. Review mein Vandana ne use hataane ko kaha. Teesra provider aane par hi team ne Strategy laayi, teen asli udaharanon se interface dhalte hue. Code chhota tha aur interface sahi baitha. Doosre ya teesre case ke baad abstract kijiye.",
+       "design": "Lakshan se shuru kijiye: implementations badlen, interfaces adapt, vyavahar jodiye, failure alag kijiye. Sauda tez chunav ke liye seekhne ka naksha hai.",
+       "example": "6 payment branches wali class jo mahine badhti hai Strategy ki ummeedwar hai; sthir 2-branch jaanch abstraction ke layak nahi.",
+       "question": "Design pattern kaise chunte hain?",
+       "answer": "Samasya ke lakshan se, jaise runtime badalna Strategy sujhata hai, phir abstraction ki laagat ko usse hatne wale dard se tolta hoon.",
+       "failures": [
+        {
+         "n": "Hammer and nail",
+         "r": "Pattern ko samasya se milaiye, ulta nahi."
+        },
+        {
+         "n": "Over-engineering",
+         "r": "Sabse saral upay use kijiye."
+        },
+        {
+         "n": "No team agreement",
+         "r": "Kyun likhiye."
+        }
+       ]
+      },
+      "route": [
+       "Spot the symptom",
+       "Match the pattern",
+       "Check trade-offs",
+       "Apply minimally"
+      ]
      },
      {
       "id": "dp-anti",
@@ -384,7 +804,25 @@
        "pick": "Design reviews and 'what went wrong' discussions.",
        "skip": "Splitting into microservices before the domain boundaries are understood.",
        "story_title": "Forty services, one release train",
-       "story": "A team split an app into forty services, but they all shared a database and had to deploy together every Thursday. Lakshmi called it a distributed monolith: the complexity of microservices with none of the independence. They merged back to six services along real business boundaries. Delivery sped up. A name made the problem discussable."
+       "story": "A team split an app into forty services, but they all shared a database and had to deploy together every Thursday. Lakshmi called it a distributed monolith: the complexity of microservices with none of the independence. They merged back to six services along real business boundaries. Delivery sped up. A name made the problem discussable.",
+       "design": "Naming anti-patterns gives teams a shared way to spot and fix problems. The trade-off is refactor effort for lower long-term cost.",
+       "example": "Ten services sharing one database means one schema change needs 10 teams to coordinate.",
+       "question": "What is a distributed monolith?",
+       "answer": "Services that must be deployed and changed together, giving the cost of distribution without the independence.",
+       "failures": [
+        {
+         "n": "God service",
+         "r": "Split by responsibility."
+        },
+        {
+         "n": "Shared database",
+         "r": "Give each service its own data."
+        },
+        {
+         "n": "Distributed monolith",
+         "r": "Decouple deployments."
+        }
+       ]
       },
       "hi": {
        "summary": "Jaalon ke naam lijiye: God service jo sab kuch rakhti hai, services ke beech shared database, distributed monolith jiski services saath deploy honi padti hain, kai services ke aar-paar chatty synchronous calls, leaky abstractions jo provider vivaran dikhati hain, domain code mein framework lock-in, samay-poorva microservices aur golden hammer.",
@@ -398,8 +836,32 @@
        "pick": "Design reviews aur 'kya galat hua' charchaon ke liye.",
        "skip": "Domain boundaries samjhe bina microservices mein todna.",
        "story_title": "Chalis services, ek release train",
-       "story": "Ek team ne app ko chalis services mein todaa, par sabne ek database baanta aur har Brihaspativar saath deploy karni padti thi. Lakshmi ne ise distributed monolith kaha: microservices ki jatilta par swatantrata kuch nahi. Unhone asli business boundaries par chhe services mein wapas milaya. Delivery tez hui. Ek naam ne samasya ko charcha yogya bana diya."
-      }
+       "story": "Ek team ne app ko chalis services mein todaa, par sabne ek database baanta aur har Brihaspativar saath deploy karni padti thi. Lakshmi ne ise distributed monolith kaha: microservices ki jatilta par swatantrata kuch nahi. Unhone asli business boundaries par chhe services mein wapas milaya. Delivery tez hui. Ek naam ne samasya ko charcha yogya bana diya.",
+       "design": "Anti-patterns ko naam dena teams ko samasyayein pehchanne aur theek karne ka saajha tareeka deta hai. Sauda kam dirghkalik laagat ke liye refactor mehnat ka hai.",
+       "example": "Ek database saajha karne wali dus services ka matlab ek schema badlav ke liye 10 teams ka talmel.",
+       "question": "Distributed monolith kya hai?",
+       "answer": "Aisi services jinhe saath deploy aur badalna padta hai, swatantrata ke bina distribution ki laagat.",
+       "failures": [
+        {
+         "n": "God service",
+         "r": "Zimmedari se todiye."
+        },
+        {
+         "n": "Shared database",
+         "r": "Har service ko apna data dijiye."
+        },
+        {
+         "n": "Distributed monolith",
+         "r": "Deployments alag kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Notice smell",
+       "Name the anti-pattern",
+       "Choose a fix",
+       "Refactor safely"
+      ]
      }
     ]
    }
@@ -434,7 +896,25 @@
        "pick": "Answering 'list vs tuple vs set: when to use each?'.",
        "skip": "Using `x in list` inside a loop over large data.",
        "story_title": "From three hours to four minutes",
-       "story": "A job checked each record against a list of ten million IDs. Replacing the list with a set made the same job run in minutes. Rahul now keeps one sentence on a sticky note: if you ask 'is it in there?' often, use a set."
+       "story": "A job checked each record against a list of ten million IDs. Replacing the list with a set made the same job run in minutes. Rahul now keeps one sentence on a sticky note: if you ask 'is it in there?' often, use a set.",
+       "design": "Choose built-in types by the operations you need: lookup, order, uniqueness. The trade-off is memory and mutability for speed.",
+       "example": "A membership test in a 100,000-item list takes up to 100,000 comparisons; in a set it is about one.",
+       "question": "List versus tuple versus set?",
+       "answer": "List is ordered and mutable, tuple is ordered and immutable, set is unordered unique items with fast membership.",
+       "failures": [
+        {
+         "n": "List as set",
+         "r": "Use set for membership."
+        },
+        {
+         "n": "Mutable keys",
+         "r": "Keys must be hashable."
+        },
+        {
+         "n": "Copy confusion",
+         "r": "Know shallow versus deep copy."
+        }
+       ]
       },
       "hi": {
        "summary": "List ordered aur mutable hai; tuple immutable hai aur uske items hashable hon to hashable bhi; set aam taur par constant-time membership aur uniqueness deta hai; dict constant-time lookup deta hai aur insertion order rakhta hai. Queues ke liye deque, priorities ke liye heapq, boilerplate hatane ke liye Counter aur defaultdict.",
@@ -448,8 +928,32 @@
        "pick": "'List, tuple, set: kab kaun sa?' ka jawab dene ke liye.",
        "skip": "Bade data par loop ke andar `x in list` use karna.",
        "story_title": "Teen ghante se chaar minute",
-       "story": "Ek job har record ko das million IDs ki list se milata tha. List ko set se badalne par wahi job minutes mein chala. Rahul ab ek vaakya sticky note par rakhta hai: agar aap 'kya yeh andar hai?' aksar poochhte hain, to set use kijiye."
-      }
+       "story": "Ek job har record ko das million IDs ki list se milata tha. List ko set se badalne par wahi job minutes mein chala. Rahul ab ek vaakya sticky note par rakhta hai: agar aap 'kya yeh andar hai?' aksar poochhte hain, to set use kijiye.",
+       "design": "Jin kriyaon ki aapko zarurat hai unse built-in types chuniye: lookup, kram, anokhapan. Sauda raftaar ke liye memory aur parivartansheelta ka hai.",
+       "example": "100,000-item list mein membership test 100,000 tulna tak leta hai; set mein lagbhag ek.",
+       "question": "List, tuple ya set?",
+       "answer": "List kramit aur parivartansheel, tuple kramit aur aparivartaniya, set akramit anokhe items tez membership ke saath.",
+       "failures": [
+        {
+         "n": "List as set",
+         "r": "Membership ke liye set."
+        },
+        {
+         "n": "Mutable keys",
+         "r": "Keys hashable honi chahiye."
+        },
+        {
+         "n": "Copy confusion",
+         "r": "Shallow aur deep copy samjhiye."
+        }
+       ]
+      },
+      "route": [
+       "Pick type",
+       "Know mutability",
+       "Know hashing",
+       "Choose by operation"
+      ]
      },
      {
       "id": "pc-iter",
@@ -468,7 +972,25 @@
        "pick": "Processing large files or streams within fixed memory.",
        "skip": "Reading a huge file with read() and splitting it.",
        "story_title": "The log file that ate the server",
-       "story": "A script read a 6 GB log file into memory and the server ran out of RAM. Deepa changed it to iterate line by line with a generator and memory stayed flat at a few megabytes. The logic was identical; only the shape of the loop changed."
+       "story": "A script read a 6 GB log file into memory and the server ran out of RAM. Deepa changed it to iterate line by line with a generator and memory stayed flat at a few megabytes. The logic was identical; only the shape of the loop changed.",
+       "design": "Comprehensions build; generators stream. The trade-off is reuse and indexing against constant memory.",
+       "example": "Summing 100 million numbers with a generator uses a few KB, while building the list needs gigabytes.",
+       "question": "List comprehension or generator expression?",
+       "answer": "A list comprehension when I need the whole list; a generator when I just iterate once and memory matters.",
+       "failures": [
+        {
+         "n": "Huge list in memory",
+         "r": "Use a generator."
+        },
+        {
+         "n": "Unreadable nesting",
+         "r": "Use a loop instead."
+        },
+        {
+         "n": "Consuming twice",
+         "r": "Generators are single-use."
+        }
+       ]
       },
       "hi": {
        "summary": "Comprehensions collections banane ke liye saaf aur tez hain. Generator expressions aur functions ek samay mein ek item process karte hain, jo bade files aur streams ke liye matter karta hai. File ko line-by-line iterate kijiye, composable pipelines ke liye itertools, aur padhne layak loops ke liye enumerate, zip aur unpacking.",
@@ -482,8 +1004,32 @@
        "pick": "Tay memory mein bade files ya streams process karne ke liye.",
        "skip": "Bada file read() se padhkar split karna.",
        "story_title": "Log file jisne server kha liya",
-       "story": "Ek script ne 6 GB log file memory mein padhi aur server ki RAM khatam ho gayi. Deepa ne use generator se line-by-line iterate karne ke liye badla aur memory kuch megabyte par sthir rahi. Logic wahi tha; sirf loop ka aakar badla."
-      }
+       "story": "Ek script ne 6 GB log file memory mein padhi aur server ki RAM khatam ho gayi. Deepa ne use generator se line-by-line iterate karne ke liye badla aur memory kuch megabyte par sthir rahi. Logic wahi tha; sirf loop ka aakar badla.",
+       "design": "Comprehensions banate hain; generators stream karte hain. Sauda dobara use aur indexing aur sthir memory ka hai.",
+       "example": "10 crore sankhyaon ka jod generator se kuch KB leta hai, jabki list banane mein gigabytes lagte hain.",
+       "question": "List comprehension ya generator expression?",
+       "answer": "Poori list chahiye to list comprehension; sirf ek baar iterate karna ho aur memory maayne rakhe to generator.",
+       "failures": [
+        {
+         "n": "Huge list in memory",
+         "r": "Generator use kijiye."
+        },
+        {
+         "n": "Unreadable nesting",
+         "r": "Uski jagah loop use kijiye."
+        },
+        {
+         "n": "Consuming twice",
+         "r": "Generators ek baar ke hain."
+        }
+       ]
+      },
+      "route": [
+       "Choose comprehension or generator",
+       "Build lazily",
+       "Consume",
+       "Free memory"
+      ]
      },
      {
       "id": "pc-err",
@@ -502,7 +1048,25 @@
        "pick": "Designing error handling for a library or service.",
        "skip": "`except Exception: pass`.",
        "story_title": "The silent failure",
-       "story": "A nightly sync wrapped everything in `except Exception: pass`. For weeks it silently skipped records. Isha replaced it with specific exceptions, logged context and an alert on repeated failures. The first alert revealed a long-standing data issue. Silence had looked like success."
+       "story": "A nightly sync wrapped everything in `except Exception: pass`. For weeks it silently skipped records. Isha replaced it with specific exceptions, logged context and an alert on repeated failures. The first alert revealed a long-standing data issue. Silence had looked like success.",
+       "design": "Handle errors where you can act on them and let others propagate. The trade-off is a little more code for debuggable failures.",
+       "example": "A bare except hiding a KeyboardInterrupt can make a script impossible to stop.",
+       "question": "Why is bare except bad?",
+       "answer": "It catches everything including interrupts and real bugs, hiding failures and making debugging hard.",
+       "failures": [
+        {
+         "n": "Bare except",
+         "r": "Catch specific types."
+        },
+        {
+         "n": "Swallowed errors",
+         "r": "Log or re-raise."
+        },
+        {
+         "n": "Error as control flow overuse",
+         "r": "Use it for exceptional cases."
+        }
+       ]
       },
       "hi": {
        "summary": "Vishisht exceptions pakadiye, bare except kabhi nahi. Anapekshit errors ko context ke saath propagate hone dijiye (raise ... from e), cleanup ke liye finally ya context managers, domain exceptions ka chhota hierarchy, aur recover hone wali errors (retry, fallback) ko programming errors se alag kijiye. Service boundaries par exceptions ko ek-se responses mein badliye.",
@@ -516,8 +1080,32 @@
        "pick": "Library ya service ke liye error handling design karne ke liye.",
        "skip": "`except Exception: pass`.",
        "story_title": "Chupchap hui failure",
-       "story": "Ek raat ka sync sab kuch `except Exception: pass` mein lapeta tha. Hafton tak woh chupchap records chhodta raha. Isha ne use vishisht exceptions, logged context aur baar-baar failure par alert se badla. Pehle alert ne purani data samasya dikhayi. Khamoshi safalta jaisi dikhi thi."
-      }
+       "story": "Ek raat ka sync sab kuch `except Exception: pass` mein lapeta tha. Hafton tak woh chupchap records chhodta raha. Isha ne use vishisht exceptions, logged context aur baar-baar failure par alert se badla. Pehle alert ne purani data samasya dikhayi. Khamoshi safalta jaisi dikhi thi.",
+       "design": "Errors wahan sambhaliye jahan aap kuch kar saken aur baaki ko failne dijiye. Sauda debug yogya failures ke liye thoda zyada code ka hai.",
+       "example": "KeyboardInterrupt chhupane wala bare except script ko rokna asambhav bana sakta hai.",
+       "question": "Bare except kharab kyun hai?",
+       "answer": "Wo sab kuch pakadta hai, interrupts aur asli bugs samet, failures chhupata aur debugging kathin banata hai.",
+       "failures": [
+        {
+         "n": "Bare except",
+         "r": "Vishisht types pakadiye."
+        },
+        {
+         "n": "Swallowed errors",
+         "r": "Log kijiye ya dobara raise kijiye."
+        },
+        {
+         "n": "Error as control flow overuse",
+         "r": "Apvaad maamlon ke liye use kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Raise specific error",
+       "Catch where you can handle",
+       "Clean up",
+       "Log with context"
+      ]
      },
      {
       "id": "pc-io",
@@ -536,7 +1124,25 @@
        "pick": "Reading or writing files in services and scripts.",
        "skip": "Relying on the machine's default encoding.",
        "story_title": "Works on my laptop, garbled on the server",
-       "story": "A script that read customer names worked on a laptop but produced garbled characters on the server, whose default encoding was different. Girija added `encoding='utf-8'` and the issue vanished. She now treats default encodings as hidden configuration."
+       "story": "A script that read customer names worked on a laptop but produced garbled characters on the server, whose default encoding was different. Girija added `encoding='utf-8'` and the issue vanished. She now treats default encodings as hidden configuration.",
+       "design": "Explicit encoding, context managers and pathlib prevent classic file bugs. The trade-off is a few extra characters for portability.",
+       "example": "Reading a 5 GB log line by line uses almost no memory, while read() would try to load all 5 GB.",
+       "question": "Why use a with statement for files?",
+       "answer": "It guarantees the file is closed even if an error occurs, avoiding leaks.",
+       "failures": [
+        {
+         "n": "Platform default encoding",
+         "r": "Always pass encoding."
+        },
+        {
+         "n": "Reading huge files whole",
+         "r": "Iterate line by line."
+        },
+        {
+         "n": "String paths",
+         "r": "Use pathlib."
+        }
+       ]
       },
       "hi": {
        "summary": "Text files ke liye hamesha encoding batayiye, paths ke liye pathlib, resources `with` se kholiye, bade data ko load karne ke bajay stream kijiye, aur temporary files aur permissions mein saavdhan rahiye. Haath se parsing ke bajay achhi tarah test ki gayi libraries ko tarjeeh dijiye aur untrusted input validate kijiye.",
@@ -550,8 +1156,32 @@
        "pick": "Services aur scripts mein files padhne ya likhne ke liye.",
        "skip": "Machine ke default encoding par nirbhar rehna.",
        "story_title": "Mere laptop par chalta hai, server par bigda",
-       "story": "Customer names padhne wala script laptop par chalta tha par server par bigde akshar deta tha, jiska default encoding alag tha. Girija ne `encoding='utf-8'` jodiya aur samasya gayab. Woh ab default encodings ko chhupi configuration maanti hai."
-      }
+       "story": "Customer names padhne wala script laptop par chalta tha par server par bigde akshar deta tha, jiska default encoding alag tha. Girija ne `encoding='utf-8'` jodiya aur samasya gayab. Woh ab default encodings ko chhupi configuration maanti hai.",
+       "design": "Spasht encoding, context managers aur pathlib kalasik file bugs rokte hain. Sauda portability ke liye kuch ataarikt akshar ka hai.",
+       "example": "5 GB log line-dar-line padhna lagbhag koi memory nahi leta, jabki read() poora 5 GB load karne ki koshish karta.",
+       "question": "Files ke liye with statement kyun?",
+       "answer": "Wo garanti deta hai ki error aane par bhi file band ho, leaks se bachta hai.",
+       "failures": [
+        {
+         "n": "Platform default encoding",
+         "r": "Hamesha encoding dijiye."
+        },
+        {
+         "n": "Reading huge files whole",
+         "r": "Line-dar-line iterate kijiye."
+        },
+        {
+         "n": "String paths",
+         "r": "pathlib use kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Open with context manager",
+       "Specify encoding",
+       "Read or write",
+       "Auto-close"
+      ]
      },
      {
       "id": "pc-mod",
@@ -570,7 +1200,25 @@
        "pick": "Structuring a small service or library cleanly.",
        "skip": "Importing heavy libraries at module import time in a serverless function.",
        "story_title": "The deploy that took ten seconds to start",
-       "story": "A serverless function took ten seconds on cold start because modules loaded large libraries at import time. Karan moved the heavy imports inside the rarely used functions and cold starts fell to under two seconds. Where code runs at import time is an architectural decision."
+       "story": "A serverless function took ten seconds on cold start because modules loaded large libraries at import time. Karan moved the heavy imports inside the rarely used functions and cold starts fell to under two seconds. Where code runs at import time is an architectural decision.",
+       "design": "Small functions and the standard library solve most problems cleanly. The trade-off is discipline over quick scripts.",
+       "example": "A 200-line function split into five 40-line ones gives five unit-testable pieces instead of one untestable block.",
+       "question": "When should you use keyword-only arguments?",
+       "answer": "When a function has several optional or easily confused parameters, so callers must name them and cannot mix them up.",
+       "failures": [
+        {
+         "n": "Giant functions",
+         "r": "Keep them small."
+        },
+        {
+         "n": "Positional soup",
+         "r": "Use keyword-only arguments."
+        },
+        {
+         "n": "Import cycles",
+         "r": "Layer modules."
+        }
+       ]
       },
       "hi": {
        "summary": "Functions chhote rakhiye jinke input aur output saaf hon, spasht roop ke liye keyword-only arguments aur chhupi global state se bachiye. Modules ko spasht public interfaces se sangathit kijiye, saajha code neeche le jaakar circular imports se bachiye, aur import-time ka kaam minimal rakhiye. collections, itertools, functools, pathlib, json, datetime (timezone-aware), logging aur concurrent.futures jaaniye.",
@@ -584,8 +1232,32 @@
        "pick": "Chhoti service ya library ko saaf tareeke se sangathit karne ke liye.",
        "skip": "Serverless function mein module import ke samay bhaari libraries import karna.",
        "story_title": "Deploy jo shuru hone mein das second leta tha",
-       "story": "Ek serverless function cold start par das second leta tha kyunki modules import ke samay bade libraries load karte the. Karan ne bhaari imports kam use hone wale functions ke andar rakhe aur cold starts do second se kam ho gaye. Code import ke samay kahan chalta hai, yeh architecture ka faisla hai."
-      }
+       "story": "Ek serverless function cold start par das second leta tha kyunki modules import ke samay bade libraries load karte the. Karan ne bhaari imports kam use hone wale functions ke andar rakhe aur cold starts do second se kam ho gaye. Code import ke samay kahan chalta hai, yeh architecture ka faisla hai.",
+       "design": "Chhote functions aur standard library zyadatar samasyayein saaf tarah sulajhate hain. Sauda tez scripts ke bajay anushasan ka hai.",
+       "example": "200-line ka function paanch 40-line mein baantne se ek na-test hone wale block ke bajay paanch unit-test yogya tukde milte hain.",
+       "question": "Keyword-only arguments kab use karein?",
+       "answer": "Jab function ke kai optional ya aasani se uljhne wale parameters hon, taaki callers unhe naam dein aur gadbad na ho.",
+       "failures": [
+        {
+         "n": "Giant functions",
+         "r": "Unhe chhota rakhiye."
+        },
+        {
+         "n": "Positional soup",
+         "r": "Keyword-only arguments use kijiye."
+        },
+        {
+         "n": "Import cycles",
+         "r": "Modules ko parton mein rakhiye."
+        }
+       ]
+      },
+      "route": [
+       "Small function",
+       "Clear inputs and outputs",
+       "Standard library first",
+       "Test"
+      ]
      }
     ]
    }
@@ -620,7 +1292,25 @@
        "pick": "Designing extensible components.",
        "skip": "Deep hierarchies created to share a few lines of code.",
        "story_title": "The mixin that called the wrong super",
-       "story": "A class combined three mixins and a method ran twice. Saurabh printed the MRO and saw the order was not what he assumed. He rewrote it with composition, three small objects held by one class. The code became shorter and the surprise vanished."
+       "story": "A class combined three mixins and a method ran twice. Saurabh printed the MRO and saw the order was not what he assumed. He rewrote it with composition, three small objects held by one class. The code became shorter and the surprise vanished.",
+       "design": "Design around responsibilities and prefer composition to inheritance. The trade-off is more small objects for easier change.",
+       "example": "Replacing a 4-level inheritance chain with 3 composed collaborators makes each part testable with a simple fake.",
+       "question": "Composition or inheritance?",
+       "answer": "Composition by default for flexibility; inheritance only for a true is-a relationship with a stable base.",
+       "failures": [
+        {
+         "n": "Deep inheritance",
+         "r": "Prefer composition."
+        },
+        {
+         "n": "Diamond confusion",
+         "r": "Understand MRO and super()."
+        },
+        {
+         "n": "God class",
+         "r": "Split by responsibility."
+        }
+       ]
       },
       "hi": {
        "summary": "Objects ko zimmedariyon ke gird design kijiye. Gehri inheritance ke bajay composition aur chhote saath kaam karne wale objects ko tarjeeh dijiye. Abstract base classes ya Protocols use kijiye taaki callers vyavhar par nirbhar hon. Python methods MRO (C3 linearisation) se resolve karta hai aur `super()` use follow karta hai. Multiple inheritance mukhya roop se cooperative mixins ke liye surakshit hai.",
@@ -634,8 +1324,32 @@
        "pick": "Vistaar yogya components design karne ke liye.",
        "skip": "Kuch lines baantne ke liye banaye gehre hierarchies.",
        "story_title": "Mixin jisne galat super bulaya",
-       "story": "Ek class ne teen mixins milaye aur ek method do baar chala. Saurabh ne MRO print kiya aur dekha ki kram uski dharna jaisa nahi tha. Usne ise composition se likha, teen chhote objects ek class ke paas. Code chhota hua aur hairaani gayab ho gayi."
-      }
+       "story": "Ek class ne teen mixins milaye aur ek method do baar chala. Saurabh ne MRO print kiya aur dekha ki kram uski dharna jaisa nahi tha. Usne ise composition se likha, teen chhote objects ek class ke paas. Code chhota hua aur hairaani gayab ho gayi.",
+       "design": "Zimmedariyon ke aas-paas design kijiye aur inheritance ke bajay composition chuniye. Sauda aasan badlav ke liye zyada chhote objects ka hai.",
+       "example": "4-star inheritance chain ko 3 composed sahyogiyon se badalna har hisse ko saral fake se test yogya banata hai.",
+       "question": "Composition ya inheritance?",
+       "answer": "Lachilepan ke liye default composition; inheritance sirf sachche is-a rishte aur sthir base ke liye.",
+       "failures": [
+        {
+         "n": "Deep inheritance",
+         "r": "Composition ko tarjeeh dijiye."
+        },
+        {
+         "n": "Diamond confusion",
+         "r": "MRO aur super() samjhiye."
+        },
+        {
+         "n": "God class",
+         "r": "Zimmedari se todiye."
+        }
+       ]
+      },
+      "route": [
+       "Find responsibilities",
+       "Compose objects",
+       "Define interfaces",
+       "Resolve via MRO"
+      ]
      },
      {
       "id": "oo-data",
@@ -654,7 +1368,25 @@
        "pick": "Choosing a container for domain objects versus API payloads.",
        "skip": "Using Pydantic for every tiny internal object in a hot loop.",
        "story_title": "A hot loop that validated itself",
-       "story": "A pricing function created Pydantic models for millions of internal intermediate values and ran slowly. Ujjwal switched internal objects to frozen dataclasses and kept Pydantic only at the API edge. Runtime fell by seventy per cent with identical outputs."
+       "story": "A pricing function created Pydantic models for millions of internal intermediate values and ran slowly. Ujjwal switched internal objects to frozen dataclasses and kept Pydantic only at the API edge. Runtime fell by seventy per cent with identical outputs.",
+       "design": "Plain classes for control, dataclasses for value objects, frozen for safety, Pydantic for validation. The trade-off is power against weight.",
+       "example": "A frozen dataclass can be a dictionary key and is safe to share across 20 callers without defensive copies.",
+       "question": "Dataclass or Pydantic model?",
+       "answer": "Dataclass for internal value objects; Pydantic where I must validate and parse external data.",
+       "failures": [
+        {
+         "n": "Mutable shared state",
+         "r": "Use frozen dataclasses."
+        },
+        {
+         "n": "Unvalidated input",
+         "r": "Use Pydantic at boundaries."
+        },
+        {
+         "n": "Eq and hash mismatch",
+         "r": "Define them together."
+        }
+       ]
       },
       "hi": {
        "summary": "Plain class poora niyantran deti hai; dataclass sankshipt value objects deti hai; frozen dataclasses immutability deti hain; attrs validators aur converters jodta hai; Pydantic external data validate aur coerce karta hai aur schemas banata hai. Andar dataclasses aur edges par Pydantic use kijiye, aur hot paths mein wahi data baar-baar validate karne se bachiye.",
@@ -668,8 +1400,32 @@
        "pick": "Domain objects bamukabil API payloads ke liye container chunne ke liye.",
        "skip": "Hot loop mein har chhote internal object ke liye Pydantic use karna.",
        "story_title": "Hot loop jo khud ko validate karta tha",
-       "story": "Ek pricing function ne karodon internal beech ke values ke liye Pydantic models banaye aur dheema chala. Ujjwal ne internal objects frozen dataclasses mein badle aur Pydantic sirf API edge par rakha. Runtime sattar pratishat ghata aur outputs wahi rahe."
-      }
+       "story": "Ek pricing function ne karodon internal beech ke values ke liye Pydantic models banaye aur dheema chala. Ujjwal ne internal objects frozen dataclasses mein badle aur Pydantic sirf API edge par rakha. Runtime sattar pratishat ghata aur outputs wahi rahe.",
+       "design": "Niyantran ke liye plain classes, value objects ke liye dataclasses, suraksha ke liye frozen, validation ke liye Pydantic. Sauda shakti aur bhaar ka hai.",
+       "example": "Frozen dataclass dictionary key ho sakta hai aur 20 callers ke beech bina rakshatmak copies ke baantna surakshit hai.",
+       "question": "Dataclass ya Pydantic model?",
+       "answer": "Andaruni value objects ke liye dataclass; Pydantic jahan mujhe bahari data validate aur parse karna ho.",
+       "failures": [
+        {
+         "n": "Mutable shared state",
+         "r": "Frozen dataclasses use kijiye."
+        },
+        {
+         "n": "Unvalidated input",
+         "r": "Seemaon par Pydantic."
+        },
+        {
+         "n": "Eq and hash mismatch",
+         "r": "Dono saath define kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Choose class type",
+       "Define fields",
+       "Validate",
+       "Use as value"
+      ]
      },
      {
       "id": "oo-deco",
@@ -688,7 +1444,25 @@
        "pick": "Answering 'explain a decorator by writing one'.",
        "skip": "Forgetting functools.wraps so debugging tools show the wrapper name.",
        "story_title": "The retry decorator that retried everything",
-       "story": "A retry decorator retried on every exception, including validation errors that would never succeed. Smita limited it to temporary errors and added backoff. Costs and noise fell immediately. A decorator is a rule you apply everywhere, so the rule had better be right."
+       "story": "A retry decorator retried on every exception, including validation errors that would never succeed. Smita limited it to temporary errors and added backoff. Costs and noise fell immediately. A decorator is a rule you apply everywhere, so the rule had better be right.",
+       "design": "Decorators add behaviour around a function; context managers guarantee setup and cleanup. The trade-off is indirection for reuse.",
+       "example": "One timing decorator applied to 30 functions replaces 30 copies of timing code.",
+       "question": "Why use functools.wraps?",
+       "answer": "It copies the wrapped function's name and docstring onto the wrapper so debugging and introspection still work.",
+       "failures": [
+        {
+         "n": "Lost metadata",
+         "r": "Use functools.wraps."
+        },
+        {
+         "n": "Order surprises",
+         "r": "Know decorator stacking order."
+        },
+        {
+         "n": "Hidden side effects",
+         "r": "Keep decorators focused."
+        }
+       ]
       },
       "hi": {
        "summary": "Decorator callable ko lapetkar vyavhar jodta hai: metadata bachane ke liye functools.wraps use kijiye aur arguments lene wale decorators mein saavdhan rahiye. Services mein woh aam taur par retry, caching, timing, authorisation aur tracing jodte hain. Context managers resource ownership ko spasht banate hain aur error par bhi cleanup ki guarantee dete hain; contextlib unhe sankshep mein likhne mein madad karta hai.",
@@ -702,8 +1476,32 @@
        "pick": "'Ek decorator likhkar samjhaiye' ka jawab dene ke liye.",
        "skip": "functools.wraps bhool jaana, jisse debugging tools wrapper ka naam dikhate hain.",
        "story_title": "Retry decorator jisne sab kuch retry kiya",
-       "story": "Ek retry decorator har exception par retry karta tha, un validation errors par bhi jo kabhi safal nahi hote. Smita ne use temporary errors tak seemit kiya aur backoff jodiya. Cost aur shor turant ghate. Decorator ek niyam hai jo aap har jagah lagate hain, isliye niyam sahi hona chahiye."
-      }
+       "story": "Ek retry decorator har exception par retry karta tha, un validation errors par bhi jo kabhi safal nahi hote. Smita ne use temporary errors tak seemit kiya aur backoff jodiya. Cost aur shor turant ghate. Decorator ek niyam hai jo aap har jagah lagate hain, isliye niyam sahi hona chahiye.",
+       "design": "Decorators function ke aas-paas vyavahar jodte hain; context managers setup aur cleanup ki garanti dete hain. Sauda dobara use ke liye paroksh ka hai.",
+       "example": "Ek timing decorator 30 functions par lagakar timing code ki 30 copies hat jaati hain.",
+       "question": "functools.wraps kyun?",
+       "answer": "Wo lapete hue function ka naam aur docstring wrapper par copy karta hai taaki debugging aur introspection chalte rahein.",
+       "failures": [
+        {
+         "n": "Lost metadata",
+         "r": "functools.wraps use kijiye."
+        },
+        {
+         "n": "Order surprises",
+         "r": "Decorator stacking kram jaaniye."
+        },
+        {
+         "n": "Hidden side effects",
+         "r": "Decorators ko kendrit rakhiye."
+        }
+       ]
+      },
+      "route": [
+       "Define wrapper",
+       "Preserve metadata",
+       "Run before and after",
+       "Clean up on exit"
+      ]
      },
      {
       "id": "oo-gen",
@@ -722,7 +1520,25 @@
        "pick": "Streaming LLM output or processing large sequences.",
        "skip": "Iterating a generator twice and getting nothing the second time.",
        "story_title": "The empty second report",
-       "story": "A report function returned a generator and two parts of the code iterated it. The second part always saw nothing. Tarun converted it to a list where reuse was needed and kept the generator where it was consumed once. The bug taught him that lazy means single-pass."
+       "story": "A report function returned a generator and two parts of the code iterated it. The second part always saw nothing. Tarun converted it to a list where reuse was needed and kept the generator where it was consumed once. The bug taught him that lazy means single-pass.",
+       "design": "Generators model pipelines and streams in constant memory. The trade-off is single-pass iteration for low memory.",
+       "example": "A three-stage generator pipeline over a 10 GB file keeps only one line in memory at a time.",
+       "question": "Why use generators for data pipelines?",
+       "answer": "They process items lazily one at a time, so memory stays flat and stages compose cleanly.",
+       "failures": [
+        {
+         "n": "Consumed twice",
+         "r": "Re-create the generator."
+        },
+        {
+         "n": "Hidden state",
+         "r": "Keep generators simple."
+        },
+        {
+         "n": "Unclosed resources",
+         "r": "Use try/finally or contexts."
+        }
+       ]
       },
       "hi": {
        "summary": "Generators values lazily banate hain, constant memory rakhte hain aur pipelines aur streaming responses model karte hain. Woh ek-baar ke hain, exceptions consumption ke samay dikhte hain, aur unhe band karne se resources chhutte hain. Async generators wahi vichar models aur APIs se data stream karne tak badhate hain.",
@@ -736,8 +1552,32 @@
        "pick": "LLM output stream karne ya bade sequences process karne ke liye.",
        "skip": "Generator ko do baar iterate karna aur doosri baar kuch nahi milna.",
        "story_title": "Khaali doosri report",
-       "story": "Ek report function ne generator lautaya aur code ke do hisson ne use iterate kiya. Doosre hisse ko hamesha kuch nahi mila. Tarun ne jahan dobara use chahiye wahan use list mein badla aur jahan ek baar consume hota tha wahan generator rakha. Bug ne use sikhaya ki lazy ka matlab single-pass hai."
-      }
+       "story": "Ek report function ne generator lautaya aur code ke do hisson ne use iterate kiya. Doosre hisse ko hamesha kuch nahi mila. Tarun ne jahan dobara use chahiye wahan use list mein badla aur jahan ek baar consume hota tha wahan generator rakha. Bug ne use sikhaya ki lazy ka matlab single-pass hai.",
+       "design": "Generators sthir memory mein pipelines aur streams banate hain. Sauda kam memory ke liye ek-pass iteration ka hai.",
+       "example": "10 GB file par teen-charan generator pipeline ek samay mein sirf ek line memory mein rakhti hai.",
+       "question": "Data pipelines ke liye generators kyun?",
+       "answer": "Wo items ko ek-ek karke alasi tarah sanchalit karte hain, isliye memory sapaat rehti hai aur charan saaf jude rehte hain.",
+       "failures": [
+        {
+         "n": "Consumed twice",
+         "r": "Generator dobara banaiye."
+        },
+        {
+         "n": "Hidden state",
+         "r": "Generators ko saral rakhiye."
+        },
+        {
+         "n": "Unclosed resources",
+         "r": "try/finally ya contexts use kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Define generator",
+       "Yield lazily",
+       "Consume stream",
+       "Stop and close"
+      ]
      },
      {
       "id": "oo-typing",
@@ -756,7 +1596,25 @@
        "pick": "Making large codebases and AI tool schemas safer.",
        "skip": "Typing every local variable while leaving public interfaces loose.",
        "story_title": "The wrong status string",
-       "story": "A function accepted any string as an order status and a typo, 'shiped', passed silently into the database. Vidya changed the parameter to a Literal of valid statuses, and the type checker flagged the typo in the editor. A one-line type removed a whole class of data bugs."
+       "story": "A function accepted any string as an order status and a typo, 'shiped', passed silently into the database. Vidya changed the parameter to a Literal of valid statuses, and the type checker flagged the typo in the editor. A one-line type removed a whole class of data bugs.",
+       "design": "Type hints with a checker document intent and catch integration errors early. The trade-off is annotation effort for fewer runtime surprises.",
+       "example": "A Protocol lets two modules agree on shape without importing each other, cutting a circular dependency.",
+       "question": "What is a Protocol?",
+       "answer": "A structural interface: any object with the right methods fits, without inheriting from a base class.",
+       "failures": [
+        {
+         "n": "Any creep",
+         "r": "Limit Any."
+        },
+        {
+         "n": "Types not in CI",
+         "r": "Run the checker in CI."
+        },
+        {
+         "n": "Runtime trust",
+         "r": "Validate external input."
+        }
+       ]
       },
       "hi": {
        "summary": "Checker ke saath type hints intent document karte hain aur integration errors jaldi pakadte hain. Structural typing ke liye Protocol, reusable containers ke liye generics, structured payloads ke liye TypedDict ya Pydantic, aur closed sets ke liye Literal ya enums use kijiye. Module boundaries par types sateek aur functions ke andar vyavaharik rakhiye.",
@@ -770,8 +1628,32 @@
        "pick": "Bade codebases aur AI tool schemas ko surakshit banane ke liye.",
        "skip": "Har local variable ko type karna jabki public interfaces dhile hon.",
        "story_title": "Galat status string",
-       "story": "Ek function order status ke liye koi bhi string leta tha aur 'shiped' jaisi typo chupchap database mein chali gayi. Vidya ne parameter ko valid statuses ke Literal mein badla, aur type checker ne editor mein typo pakad li. Ek-line type ne data bugs ki poori shreni hata di."
-      }
+       "story": "Ek function order status ke liye koi bhi string leta tha aur 'shiped' jaisi typo chupchap database mein chali gayi. Vidya ne parameter ko valid statuses ke Literal mein badla, aur type checker ne editor mein typo pakad li. Ek-line type ne data bugs ki poori shreni hata di.",
+       "design": "Checker ke saath type hints iraada dastavezit aur integration galtiyan jaldi pakadte hain. Sauda kam runtime ashcharya ke liye annotation mehnat ka hai.",
+       "example": "Protocol do modules ko ek doosre ko import kiye bina shape par sehmat hone deta hai, circular dependency kaat deta hai.",
+       "question": "Protocol kya hai?",
+       "answer": "Sanrachnatmak interface: sahi methods wala koi bhi object baith jaata hai, base class se inherit kiye bina.",
+       "failures": [
+        {
+         "n": "Any creep",
+         "r": "Any seemit kijiye."
+        },
+        {
+         "n": "Types not in CI",
+         "r": "CI mein checker chalaiye."
+        },
+        {
+         "n": "Runtime trust",
+         "r": "Bahari input validate kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Annotate",
+       "Run checker",
+       "Fix mismatches",
+       "Validate at edges"
+      ]
      },
      {
       "id": "oo-async",
@@ -790,7 +1672,25 @@
        "pick": "Answering 'when would you use async Python?'.",
        "skip": "Firing background tasks with no reference so exceptions vanish.",
        "story_title": "The task whose error nobody saw",
-       "story": "An async service created fire-and-forget tasks and exceptions inside them were never reported. Orders silently stopped syncing for hours. Reema moved the work into a task group so a failure cancelled siblings and surfaced loudly. Concurrency without error propagation is just hidden failure."
+       "story": "An async service created fire-and-forget tasks and exceptions inside them were never reported. Orders silently stopped syncing for hours. Reema moved the work into a task group so a failure cancelled siblings and surfaced loudly. Concurrency without error propagation is just hidden failure.",
+       "design": "Async scales waiting, not computation, and needs async-aware tests. The trade-off is a coloured codebase for high concurrency.",
+       "example": "A coroutine that is never awaited silently does nothing, which a test with a real runner catches immediately.",
+       "question": "How do you test async code?",
+       "answer": "With an async-capable runner such as pytest-asyncio, awaiting the code under test and faking slow I/O to keep tests fast and deterministic.",
+       "failures": [
+        {
+         "n": "Blocking calls",
+         "r": "Offload to executors."
+        },
+        {
+         "n": "Unawaited coroutines",
+         "r": "Await or schedule them."
+        },
+        {
+         "n": "Flaky tests",
+         "r": "Control time and use async fixtures."
+        }
+       ]
       },
       "hi": {
        "summary": "Async code intezaar ko scale karta hai, computation ko nahi. Async code mein blocking calls mat milaiye, concurrency bound kijiye, timeouts aur cancellation propagate kijiye aur task groups use kijiye taaki failures kho na jaayein. CPU kaam ke liye processes. Implementation nahi, vyavhar test kijiye, boundaries par fakes, parsers ke liye property-based tests aur kuch end-to-end checks ke saath.",
@@ -804,8 +1704,32 @@
        "pick": "'Async Python kab use karenge?' ka jawab dene ke liye.",
        "skip": "Bina reference ke background tasks chalana jisse exceptions gayab ho jaate hain.",
        "story_title": "Task jiski error kisi ne nahi dekhi",
-       "story": "Ek async service ne fire-and-forget tasks banaye aur unke andar ki exceptions kabhi report nahi hui. Orders ghanton chupchap sync hona band rahe. Reema ne kaam task group mein daala taaki failure saathi tasks ko radd kare aur zor se dikhe. Error propagation ke bina concurrency bas chhupi failure hai."
-      }
+       "story": "Ek async service ne fire-and-forget tasks banaye aur unke andar ki exceptions kabhi report nahi hui. Orders ghanton chupchap sync hona band rahe. Reema ne kaam task group mein daala taaki failure saathi tasks ko radd kare aur zor se dikhe. Error propagation ke bina concurrency bas chhupi failure hai.",
+       "design": "Async intezaar scale karta hai, ganana nahi, aur async-jagruk tests chahiye. Sauda ucch concurrency ke liye rangi hui codebase ka hai.",
+       "example": "Kabhi await na hui coroutine chupchaap kuch nahi karti, jo asli runner wala test turant pakadta hai.",
+       "question": "Async code kaise test karte hain?",
+       "answer": "pytest-asyncio jaise async-saksham runner se, test ke code ko await karke aur dheeme I/O ko fake karke tests tez aur nirdharit rakhta hoon.",
+       "failures": [
+        {
+         "n": "Blocking calls",
+         "r": "Executors ko saunpiye."
+        },
+        {
+         "n": "Unawaited coroutines",
+         "r": "Await ya schedule kijiye."
+        },
+        {
+         "n": "Flaky tests",
+         "r": "Samay niyantrit kijiye aur async fixtures use kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Await I/O",
+       "Loop runs others",
+       "Offload CPU",
+       "Test with async runner"
+      ]
      }
     ]
    }

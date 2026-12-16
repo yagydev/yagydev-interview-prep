@@ -28,7 +28,25 @@
        "pick": "Opening any GenAI system design answer with a clear path.",
        "skip": "Sending every request straight from the client to the model.",
        "story_title": "The straight line that broke at lunchtime",
-       "story": "A team's first version sent every chat message directly to the model API. At 12:30 a campaign email caused a spike, the provider returned rate-limit errors and users saw blank screens. Reema added a gateway with quotas, a queue for long documents, a cache for repeated questions and a fallback to a smaller model. The next campaign passed without a single blank screen. The model never got faster; the path got smarter."
+       "story": "A team's first version sent every chat message directly to the model API. At 12:30 a campaign email caused a spike, the provider returned rate-limit errors and users saw blank screens. Reema added a gateway with quotas, a queue for long documents, a cache for repeated questions and a fallback to a smaller model. The next campaign passed without a single blank screen. The model never got faster; the path got smarter.",
+       "design": "A clear request path gives you places for auth, limits, caching and tracing. The trade-off is more hops against more control.",
+       "example": "Five hops at 20 ms each is 100 ms before the model; knowing that lets you budget a 2-second total.",
+       "question": "Walk me through a GenAI request path.",
+       "answer": "Client, gateway for auth and limits, orchestrator with retrieval and tools, model call with streaming, then guardrails and logging on the way back.",
+       "failures": [
+        {
+         "n": "Single point",
+         "r": "Run gateway redundantly."
+        },
+        {
+         "n": "No timeouts",
+         "r": "Set a timeout on every hop."
+        },
+        {
+         "n": "Opaque latency",
+         "r": "Trace each stage."
+        }
+       ]
       },
       "hi": {
        "summary": "Request is kram mein chalti hai: client (jawab stream karta hai), API gateway (auth, rate limits, quotas), stateless app service (idempotency key), cache (exact aur semantic), lambe ya bursty jobs ke liye queue, LLM gateway (routing, fallback, token quotas), phir models. AWS aur Azure dono ke paas milte-julte services ka set hai.",
@@ -42,8 +60,32 @@
        "pick": "Kisi bhi GenAI system design jawab ko saaf path se shuru karne ke liye.",
        "skip": "Har request ko client se seedha model tak bhejna.",
        "story_title": "Seedhi line jo lunch ke samay tooti",
-       "story": "Ek team ke pehle version ne har chat message seedha model API ko bheja. 12:30 baje ek campaign email se spike aaya, provider ne rate-limit errors diye aur users ko khaali screens dikhi. Reema ne quotas wala gateway, lambe documents ke liye queue, dohraye sawalon ke liye cache aur chhote model ka fallback jodiya. Agla campaign ek bhi khaali screen ke bina nikla. Model tez nahi hua; raasta samajhdar hua."
-      }
+       "story": "Ek team ke pehle version ne har chat message seedha model API ko bheja. 12:30 baje ek campaign email se spike aaya, provider ne rate-limit errors diye aur users ko khaali screens dikhi. Reema ne quotas wala gateway, lambe documents ke liye queue, dohraye sawalon ke liye cache aur chhote model ka fallback jodiya. Agla campaign ek bhi khaali screen ke bina nikla. Model tez nahi hua; raasta samajhdar hua.",
+       "design": "Saaf request path auth, seemayein, caching aur tracing ki jagah deta hai. Sauda zyada hops aur zyada niyantran ka hai.",
+       "example": "Paanch hops 20 ms each par model se pehle 100 ms hain; yeh jaanna 2-second kul ka budget banane deta hai.",
+       "question": "GenAI request path samjhaiye.",
+       "answer": "Client, auth aur seemaon ke liye gateway, retrieval aur tools ke saath orchestrator, streaming ke saath model call, phir wapas aate samay guardrails aur logging.",
+       "failures": [
+        {
+         "n": "Single point",
+         "r": "Gateway ko ek se zyada chalaiye."
+        },
+        {
+         "n": "No timeouts",
+         "r": "Har hop par timeout lagaiye."
+        },
+        {
+         "n": "Opaque latency",
+         "r": "Har charan trace kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Client request",
+       "Gateway auth and limits",
+       "Orchestrator and retrieval",
+       "Model and stream back"
+      ]
      },
      {
       "id": "sd-cache",
@@ -62,7 +104,25 @@
        "pick": "Cutting cost and latency, and answering the classic stale-price question.",
        "skip": "Caching anything where a stale answer causes money or safety problems.",
        "story_title": "The old price at checkout",
-       "story": "A shop updated a price from 999 to 799 but the cached answer kept quoting 999 for an hour. Customers screenshotted it. Kiran's fix had three parts: delete the cache key when the price-changed event arrived, use versioned keys so old values could not be read, and make the checkout page always read the database. Later the same team added a semantic cache for FAQs where staleness was harmless. Cache the harmless, verify the expensive."
+       "story": "A shop updated a price from 999 to 799 but the cached answer kept quoting 999 for an hour. Customers screenshotted it. Kiran's fix had three parts: delete the cache key when the price-changed event arrived, use versioned keys so old values could not be read, and make the checkout page always read the database. Later the same team added a semantic cache for FAQs where staleness was harmless. Cache the harmless, verify the expensive.",
+       "design": "Layered caching saves cost and latency where requests repeat. The trade-off is staleness and leakage risk for savings.",
+       "example": "A 30% hit rate on 100,000 daily calls at a unit cost of 1 saves about 30,000 model calls a day.",
+       "question": "What can go wrong with a semantic cache?",
+       "answer": "A near match can return the wrong answer or leak across users, so I use strict thresholds and key by tenant and permissions.",
+       "failures": [
+        {
+         "n": "Stale answers",
+         "r": "Set TTL and invalidate on source change."
+        },
+        {
+         "n": "Wrong semantic match",
+         "r": "Use a strict similarity threshold."
+        },
+        {
+         "n": "Cross-tenant leak",
+         "r": "Key caches by tenant and permissions."
+        }
+       ]
       },
       "hi": {
        "summary": "Chaar vichar: exact cache (wahi prompt, stored jawab, hash plus version se key), semantic cache (threshold se upar milta-julta sawal), provider prompt caching (sasta, tez lamba prefix) aur invalidation (TTL, event-driven deletes, versioned keys). Daam badalne par database mein likhiye, 'price changed' publish kijiye taaki caches key hatayein, versioned keys use kijiye aur checkout ko source of truth se padhne dijiye.",
@@ -76,8 +136,32 @@
        "pick": "Cost aur latency ghatane aur purane daam ke classic sawal ka jawab dene ke liye.",
        "skip": "Aisi cheez cache karna jahan purana jawab paise ya safety ki samasya banaye.",
        "story_title": "Checkout par purana daam",
-       "story": "Ek dukaan ne daam 999 se 799 kiya par cache kiya hua jawab ek ghante tak 999 batata raha. Customers ne screenshot liye. Kiran ke fix ke teen hisse the: price-changed event aate hi cache key hatao, versioned keys taaki purane values padhe na ja sakein, aur checkout page hamesha database se padhe. Baad mein usi team ne FAQs ke liye semantic cache jodiya jahan purana jawab nuksan nahi karta tha. Nirdosh ko cache kijiye, mehnge ko verify."
-      }
+       "story": "Ek dukaan ne daam 999 se 799 kiya par cache kiya hua jawab ek ghante tak 999 batata raha. Customers ne screenshot liye. Kiran ke fix ke teen hisse the: price-changed event aate hi cache key hatao, versioned keys taaki purane values padhe na ja sakein, aur checkout page hamesha database se padhe. Baad mein usi team ne FAQs ke liye semantic cache jodiya jahan purana jawab nuksan nahi karta tha. Nirdosh ko cache kijiye, mehnge ko verify.",
+       "design": "Parton wali caching wahan laagat aur latency bachati hai jahan requests dohrati hain. Sauda bachat ke liye baasipan aur leak jokhim ka hai.",
+       "example": "100,000 daily calls par 30% hit dar, laagat 1 per call, roz lagbhag 30,000 model calls bachata hai.",
+       "question": "Semantic cache mein kya galat ho sakta hai?",
+       "answer": "Lagbhag mel galat jawab de ya users ke beech leak kar sakta hai, isliye kadi seemayein aur tenant aur anumati se key karta hoon.",
+       "failures": [
+        {
+         "n": "Stale answers",
+         "r": "TTL lagaiye aur srot badalne par invalidate kijiye."
+        },
+        {
+         "n": "Wrong semantic match",
+         "r": "Kadi samanta seema use kijiye."
+        },
+        {
+         "n": "Cross-tenant leak",
+         "r": "Caches ko tenant aur anumatiyon se key kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Exact cache",
+       "Semantic cache",
+       "Prompt cache",
+       "Retrieval cache"
+      ]
      },
      {
       "id": "sd-ratelimit",
@@ -96,7 +180,25 @@
        "pick": "Protecting a shared model quota from one noisy tenant.",
        "skip": "Limiting only by requests when a single request can use huge numbers of tokens.",
        "story_title": "One tenant ate the whole quota",
-       "story": "A B2B platform shared one model quota across customers. One customer ran a script that sent giant documents all night, and everyone else got errors. Shweta introduced per-tenant limits measured in tokens per minute, a burst allowance and clear 429 responses with Retry-After. The noisy customer slowed down while others were unaffected. Fairness became a feature of the architecture, not a favour from the model provider."
+       "story": "A B2B platform shared one model quota across customers. One customer ran a script that sent giant documents all night, and everyone else got errors. Shweta introduced per-tenant limits measured in tokens per minute, a burst allowance and clear 429 responses with Retry-After. The noisy customer slowed down while others were unaffected. Fairness became a feature of the architecture, not a favour from the model provider.",
+       "design": "A token bucket allows bursts while holding the average; a sliding window is smoother. The trade-off is burst tolerance against strictness.",
+       "example": "A bucket of 100 tokens refilling at 10 a second allows a burst of 100 then 10 a second sustained.",
+       "question": "Token bucket or sliding window?",
+       "answer": "Token bucket when short bursts are fine, sliding window when I need smooth strict limits, both with atomic shared counters.",
+       "failures": [
+        {
+         "n": "Per-instance counters",
+         "r": "Use shared Redis counters."
+        },
+        {
+         "n": "Race on counters",
+         "r": "Use atomic operations."
+        },
+        {
+         "n": "Unfair sharing",
+         "r": "Limit per tenant and per user."
+        }
+       ]
       },
       "hi": {
        "summary": "Token bucket (bursts ki anumati) ya sliding window use kijiye, Redis mein atomic updates ke saath, har user, tenant aur API key par key karke. LLM limits requests aur tokens per minute hain. Seema paar hone par Retry-After header ke saath 429 lautaiye.",
@@ -110,8 +212,32 @@
        "pick": "Ek shor machane wale tenant se saajhe model quota ko bachane ke liye.",
        "skip": "Sirf requests par limit lagana jab ek request bahut tokens kharch kar sakti hai.",
        "story_title": "Ek tenant ne poora quota kha liya",
-       "story": "Ek B2B platform ne customers ke beech ek model quota baanta. Ek customer ne raat bhar bade documents bhejne wala script chalaya, aur baaki sabko errors mile. Shweta ne tokens per minute mein naape gaye per-tenant limits, burst allowance aur Retry-After ke saath saaf 429 responses laaye. Shor machane wala customer dheema hua jabki baaki prabhavit nahi hue. Nishpakshta architecture ka feature bani, model provider ka ehsaan nahi."
-      }
+       "story": "Ek B2B platform ne customers ke beech ek model quota baanta. Ek customer ne raat bhar bade documents bhejne wala script chalaya, aur baaki sabko errors mile. Shweta ne tokens per minute mein naape gaye per-tenant limits, burst allowance aur Retry-After ke saath saaf 429 responses laaye. Shor machane wala customer dheema hua jabki baaki prabhavit nahi hue. Nishpakshta architecture ka feature bani, model provider ka ehsaan nahi.",
+       "design": "Token bucket ausat banaye rakhte hue bursts deta hai; sliding window zyada samtal hai. Sauda burst sahan aur kadai ka hai.",
+       "example": "100 tokens ka bucket jo 10 per second bharta hai 100 ka burst phir 10 per second sthayi deta hai.",
+       "question": "Token bucket ya sliding window?",
+       "answer": "Chhote bursts theek hon to token bucket, samtal kadi seema chahiye to sliding window, dono atomic saajhe counters ke saath.",
+       "failures": [
+        {
+         "n": "Per-instance counters",
+         "r": "Saajhe Redis counters use kijiye."
+        },
+        {
+         "n": "Race on counters",
+         "r": "Atomic operations use kijiye."
+        },
+        {
+         "n": "Unfair sharing",
+         "r": "Tenant aur user ke hisaab se seema lagaiye."
+        }
+       ]
+      },
+      "route": [
+       "Identify caller",
+       "Check bucket",
+       "Allow or reject",
+       "Return headers"
+      ]
      },
      {
       "id": "sd-idem",
@@ -130,7 +256,25 @@
        "pick": "Any operation with side effects that clients or queues may retry.",
        "skip": "Retrying payments, emails or writes without a key.",
        "story_title": "Two refunds for one click",
-       "story": "A refund button on a slow network was pressed twice by an impatient agent, and the customer received two refunds. Manoj added an idempotency key generated when the form loaded. The server saved the first result, and the second click simply returned it. Weeks later a queue retried a message after a timeout and the same protection worked again. Slow networks are normal; double effects should not be."
+       "story": "A refund button on a slow network was pressed twice by an impatient agent, and the customer received two refunds. Manoj added an idempotency key generated when the form loaded. The server saved the first result, and the second click simply returned it. Weeks later a queue retried a message after a timeout and the same protection worked again. Slow networks are normal; double effects should not be.",
+       "design": "Idempotency makes retries safe so timeouts do not cause double effects. The trade-off is storing keys and results for correctness.",
+       "example": "A client retrying 3 times a charge with a key produces 1 charge; without it, up to 3.",
+       "question": "How do you make an agent tool call idempotent?",
+       "answer": "Pass a key derived from the run and step, store the result, and return it on repeats so a resumed run does not repeat the effect.",
+       "failures": [
+        {
+         "n": "Key reuse with different body",
+         "r": "Reject mismatched payloads."
+        },
+        {
+         "n": "Race on first call",
+         "r": "Lock on the key."
+        },
+        {
+         "n": "Store growth",
+         "r": "Expire keys after a window."
+        }
+       ]
       },
       "hi": {
        "summary": "Client ek unique key bhejta hai aur server nateeja store karke dohrata hai. Ek hi pal mein do ek-jaisi requests ke liye unique constraint ya conditional write sirf ek ko jeetne deta hai. Message consumers sansadhit message IDs ki table rakhte hain.",
@@ -144,8 +288,32 @@
        "pick": "Aisa koi bhi operation jiske side effects hon aur clients ya queues retry kar sakein.",
        "skip": "Bina key ke payments, emails ya writes retry karna.",
        "story_title": "Ek click par do refund",
-       "story": "Dheemi network par ek besabr agent ne refund button do baar dabaya aur customer ko do refund mile. Manoj ne form load hote hi ek idempotency key banayi. Server ne pehla nateeja save kiya, aur doosra click bas wahi lautata raha. Hafton baad ek queue ne timeout ke baad message retry kiya aur wahi suraksha fir kaam aayi. Dheemi networks saamanya hain; dohra asar nahi hona chahiye."
-      }
+       "story": "Dheemi network par ek besabr agent ne refund button do baar dabaya aur customer ko do refund mile. Manoj ne form load hote hi ek idempotency key banayi. Server ne pehla nateeja save kiya, aur doosra click bas wahi lautata raha. Hafton baad ek queue ne timeout ke baad message retry kiya aur wahi suraksha fir kaam aayi. Dheemi networks saamanya hain; dohra asar nahi hona chahiye.",
+       "design": "Idempotency retries ko surakshit banati hai taaki timeouts dohra asar na dein. Sauda sahi hone ke liye keys aur natije sahejne ka hai.",
+       "example": "Key ke saath 3 baar charge retry karne wala client 1 charge banata hai; bina key ke 3 tak.",
+       "question": "Agent tool call ko idempotent kaise banate hain?",
+       "answer": "Run aur charan se bani key bhejiye, natija sahejiye, aur dohrav par wahi lautaiye taaki dobara shuru run asar na dohraye.",
+       "failures": [
+        {
+         "n": "Key reuse with different body",
+         "r": "Alag body ke saath key dobara use par asweekar kijiye."
+        },
+        {
+         "n": "Race on first call",
+         "r": "Key par lock lagaiye."
+        },
+        {
+         "n": "Store growth",
+         "r": "Ek avadhi baad keys samapt kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Client sends key",
+       "Server checks store",
+       "Execute once",
+       "Replay stored result"
+      ]
      },
      {
       "id": "sd-msg",
@@ -164,7 +332,25 @@
        "pick": "Reliable asynchronous workflows across services.",
        "skip": "Retrying a failing message forever on the main queue.",
        "story_title": "The one message that stopped everything",
-       "story": "Pallavi's order queue froze at midnight. One malformed message crashed the consumer every time it was retried, so ten thousand orders waited behind it. After the incident she added a dead-letter queue after five attempts, an alert on its depth and an outbox so events could never be lost. A week later a bad message appeared again and went quietly to the DLQ while orders kept flowing. One bad letter should never close the post office."
+       "story": "Pallavi's order queue froze at midnight. One malformed message crashed the consumer every time it was retried, so ten thousand orders waited behind it. After the incident she added a dead-letter queue after five attempts, an alert on its depth and an outbox so events could never be lost. A week later a bad message appeared again and went quietly to the DLQ while orders kept flowing. One bad letter should never close the post office.",
+       "design": "Outbox, sagas and dead-letter queues make asynchronous flows reliable. The trade-off is eventual consistency for decoupling.",
+       "example": "If 0.1% of 1 million messages fail, 1,000 go to a dead-letter queue for review instead of blocking the rest.",
+       "question": "What does the outbox pattern solve?",
+       "answer": "It avoids losing events by writing data and the event in one database transaction, then publishing from the table.",
+       "failures": [
+        {
+         "n": "Dual write",
+         "r": "Use outbox, not two separate writes."
+        },
+        {
+         "n": "Duplicate delivery",
+         "r": "Make consumers idempotent."
+        },
+        {
+         "n": "Poison messages",
+         "r": "Use dead-letter queues."
+        }
+       ]
       },
       "hi": {
        "summary": "Outbox (data aur event ek transaction mein), sagas (compensations wale steps), N failures ke baad dead-letter queue, partition key se ordering aur consumer lag par nazar. Poison messages kabhi queue ko rokne nahi chahiye.",
@@ -178,8 +364,32 @@
        "pick": "Services ke aar-paar bharosemand asynchronous workflows ke liye.",
        "skip": "Fail hote message ko mukhya queue par hamesha retry karte rehna.",
        "story_title": "Ek message jisne sab rok diya",
-       "story": "Pallavi ki order queue aadhi raat ko jam gayi. Ek bigda message har retry par consumer ko crash karta tha, isliye das hazaar orders uske peeche intezaar karte rahe. Ghatna ke baad usne paanch koshishon ke baad dead-letter queue, uski depth par alert aur outbox jodi taaki events kabhi kho na sakein. Ek hafte baad bigda message fir aaya aur chupchap DLQ mein gaya jabki orders chalte rahe. Ek kharab chitthi se post office kabhi band nahi hona chahiye."
-      }
+       "story": "Pallavi ki order queue aadhi raat ko jam gayi. Ek bigda message har retry par consumer ko crash karta tha, isliye das hazaar orders uske peeche intezaar karte rahe. Ghatna ke baad usne paanch koshishon ke baad dead-letter queue, uski depth par alert aur outbox jodi taaki events kabhi kho na sakein. Ek hafte baad bigda message fir aaya aur chupchap DLQ mein gaya jabki orders chalte rahe. Ek kharab chitthi se post office kabhi band nahi hona chahiye.",
+       "design": "Outbox, sagas aur dead-letter queues asynchronous flows ko bharosemand banate hain. Sauda decoupling ke liye eventual consistency ka hai.",
+       "example": "Agar 10 lakh sandeshon mein 0.1% fail hon, to 1,000 baaki ko rokne ke bajay review ke liye dead-letter queue mein jaate hain.",
+       "question": "Outbox pattern kya hal karta hai?",
+       "answer": "Wo data aur event ko ek database transaction mein likhkar aur table se publish karke events khone se bachata hai.",
+       "failures": [
+        {
+         "n": "Dual write",
+         "r": "Do alag writes nahi, outbox use kijiye."
+        },
+        {
+         "n": "Duplicate delivery",
+         "r": "Consumers idempotent banaiye."
+        },
+        {
+         "n": "Poison messages",
+         "r": "Dead-letter queues use kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Write with outbox",
+       "Publish event",
+       "Consumer handles",
+       "Compensate on failure"
+      ]
      },
      {
       "id": "sd-resilience",
@@ -198,7 +408,25 @@
        "pick": "Designing for a provider outage or throttling storm.",
        "skip": "Retrying everything instantly, which turns a small outage into a storm.",
        "story_title": "The retry storm",
-       "story": "A provider slowed down for two minutes. Thousands of clients retried immediately and the extra load kept it down for twenty. Rohit's team changed the clients: timeouts of ten seconds, three retries with jitter, a circuit breaker that opened after repeated failures and a fallback to a cached answer. The next slowdown hit and recovered in three minutes. Rushing to help made things worse; waiting politely made them better."
+       "story": "A provider slowed down for two minutes. Thousands of clients retried immediately and the extra load kept it down for twenty. Rohit's team changed the clients: timeouts of ten seconds, three retries with jitter, a circuit breaker that opened after repeated failures and a fallback to a cached answer. The next slowdown hit and recovered in three minutes. Rushing to help made things worse; waiting politely made them better.",
+       "design": "Bound every dependency call and degrade gracefully. The trade-off is complexity for survivability.",
+       "example": "100 clients each retrying 3 times turn 100 requests into 400 during an outage; backoff with jitter spreads them.",
+       "question": "What do you do when the model provider is down?",
+       "answer": "Fail fast with timeouts and a circuit breaker, fall back to another model or a cached or degraded answer, and recover gradually.",
+       "failures": [
+        {
+         "n": "Retry storm",
+         "r": "Add jitter and a retry budget."
+        },
+        {
+         "n": "Cascading failure",
+         "r": "Use bulkheads and breakers."
+        },
+        {
+         "n": "Retrying permanent errors",
+         "r": "Retry only temporary errors."
+        }
+       ]
       },
       "hi": {
        "summary": "Har call par timeout lagaiye. Sirf temporary errors (429, 503, timeouts) ko exponential backoff aur jitter ke saath retry kijiye, 400, 401, 403 ya 404 ko kabhi nahi. Circuit breakers jaldi fail karne ke liye, bulkheads taaki ek dheemi dependency baaki ko bhookha na rakhe, aur fallbacks: chhota model, doosra region, cached jawab ya vinamra sandesh.",
@@ -212,8 +440,32 @@
        "pick": "Provider outage ya throttling toofan ke liye design karne ke liye.",
        "skip": "Sab kuch turant retry karna, jo chhote outage ko toofan bana deta hai.",
        "story_title": "Retry ka toofan",
-       "story": "Ek provider do minute ke liye dheema hua. Hazaaron clients ne turant retry kiya aur extra load ne use bees minute tak neeche rakha. Rohit ki team ne clients badle: das second ke timeouts, jitter ke saath teen retries, baar-baar failures ke baad khulne wala circuit breaker aur cached jawab ka fallback. Agla slowdown aaya aur teen minute mein sambhal gaya. Madad ke liye daudne se halat bigde; vinamrata se rukne se sudhre."
-      }
+       "story": "Ek provider do minute ke liye dheema hua. Hazaaron clients ne turant retry kiya aur extra load ne use bees minute tak neeche rakha. Rohit ki team ne clients badle: das second ke timeouts, jitter ke saath teen retries, baar-baar failures ke baad khulne wala circuit breaker aur cached jawab ka fallback. Agla slowdown aaya aur teen minute mein sambhal gaya. Madad ke liye daudne se halat bigde; vinamrata se rukne se sudhre.",
+       "design": "Har dependency call ko seemit kijiye aur narmi se ghatiye. Sauda jeevit rehne ke liye jatilta ka hai.",
+       "example": "100 clients har ek 3 baar retry karein to outage mein 100 requests 400 ban jaati hain; jitter ke saath backoff unhe faila deta hai.",
+       "question": "Model provider down ho to kya karte hain?",
+       "answer": "Timeouts aur circuit breaker se jaldi fail, doosre model ya cache ya ghatte jawab par fallback, aur dheere recover.",
+       "failures": [
+        {
+         "n": "Retry storm",
+         "r": "Jitter aur retry budget jodiye."
+        },
+        {
+         "n": "Cascading failure",
+         "r": "Bulkheads aur breakers use kijiye."
+        },
+        {
+         "n": "Retrying permanent errors",
+         "r": "Sirf asthayi errors retry kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Timeout",
+       "Retry with backoff",
+       "Circuit breaker",
+       "Fallback"
+      ]
      },
      {
       "id": "sd-scale",
@@ -232,7 +484,25 @@
        "pick": "Capacity planning and answering sizing questions in interviews.",
        "skip": "Sizing for the daily average and missing the peak.",
        "story_title": "The napkin that saved the launch",
-       "story": "Before launch, Sameer was asked how many model slots to reserve. He wrote on a napkin: half a million requests a day is about six a second, five times that at peak, each answer holds a stream for five seconds, so around 150 concurrent streams. The team had planned for 20. They raised the quota, added a queue for overflow and launched calmly. Most of capacity planning is one honest multiplication done before the traffic arrives."
+       "story": "Before launch, Sameer was asked how many model slots to reserve. He wrote on a napkin: half a million requests a day is about six a second, five times that at peak, each answer holds a stream for five seconds, so around 150 concurrent streams. The team had planned for 20. They raised the quota, added a queue for overflow and launched calmly. Most of capacity planning is one honest multiplication done before the traffic arrives.",
+       "design": "Inference scales on queue depth and concurrency, not CPU alone. The trade-off is warm capacity for predictable latency.",
+       "example": "At 50 requests per second with 2-second calls you need about 100 concurrent slots; peak 5 times higher needs 500.",
+       "question": "What signal do you autoscale an LLM service on?",
+       "answer": "Queue depth, concurrency and GPU or KV-cache utilisation, plus tokens per second, rather than CPU alone.",
+       "failures": [
+        {
+         "n": "CPU-only autoscaling",
+         "r": "Scale on queue depth and GPU or KV-cache use."
+        },
+        {
+         "n": "Cold starts",
+         "r": "Keep warm capacity."
+        },
+        {
+         "n": "Unbounded queue",
+         "r": "Bound queues and shed load."
+        }
+       ]
       },
       "hi": {
        "summary": "Inference ko queue depth, concurrency, GPU aur KV-cache use aur tokens per second par scale kijiye, CPU par nahi. Continuous batching, tokens stream, aasan requests chhote models ko, spikes ko queues se samtal aur lambe kaam async jobs ki tarah chalaiye. Udaharan: 5 lakh requests roz lagbhag 6 prati second, peak par 30; 5 second prati jawab par yeh 150 khule streams hain.",
@@ -246,8 +516,32 @@
        "pick": "Capacity planning aur interview ke sizing sawalon ke jawab ke liye.",
        "skip": "Daily ausat se size tay karna aur peak chhod dena.",
        "story_title": "Napkin jisne launch bachaya",
-       "story": "Launch se pehle Sameer se poochha gaya ki kitne model slots reserve karne hain. Usne napkin par likha: aadha million requests roz lagbhag chhe prati second, peak par paanch guna, har jawab paanch second ek stream rokta hai, isliye lagbhag 150 concurrent streams. Team ne 20 ki yojna banayi thi. Unhone quota badhaya, overflow ke liye queue jodi aur shaanti se launch kiya. Capacity planning ka zyadatar hissa traffic aane se pehle ki ek imaandar guna hai."
-      }
+       "story": "Launch se pehle Sameer se poochha gaya ki kitne model slots reserve karne hain. Usne napkin par likha: aadha million requests roz lagbhag chhe prati second, peak par paanch guna, har jawab paanch second ek stream rokta hai, isliye lagbhag 150 concurrent streams. Team ne 20 ki yojna banayi thi. Unhone quota badhaya, overflow ke liye queue jodi aur shaanti se launch kiya. Capacity planning ka zyadatar hissa traffic aane se pehle ki ek imaandar guna hai.",
+       "design": "Inference queue depth aur concurrency par scale hota hai, akele CPU par nahi. Sauda purvanumeya latency ke liye garam kshamta ka hai.",
+       "example": "2-second calls ke saath 50 requests per second par lagbhag 100 ek saath slots chahiye; 5 guna peak ko 500.",
+       "question": "LLM service ko kis signal par autoscale karte hain?",
+       "answer": "Queue depth, concurrency aur GPU ya KV-cache upyog, aur tokens per second, akele CPU nahi.",
+       "failures": [
+        {
+         "n": "CPU-only autoscaling",
+         "r": "Queue depth aur GPU ya KV-cache upyog par scale kijiye."
+        },
+        {
+         "n": "Cold starts",
+         "r": "Garam kshamta rakhiye."
+        },
+        {
+         "n": "Unbounded queue",
+         "r": "Queues seemit kijiye aur bhaar giraiye."
+        }
+       ]
+      },
+      "route": [
+       "Measure load",
+       "Pick scaling signal",
+       "Scale out",
+       "Protect with queues"
+      ]
      }
     ]
    }
@@ -282,7 +576,25 @@
        "pick": "Answering 'what will this cost at our volume?' in minutes.",
        "skip": "Quoting a price from a slide without checking the current rate card.",
        "story_title": "A cost slide with real arithmetic",
-       "story": "Divya was asked for a budget before a steering meeting. Instead of guessing, she wrote one line: 2,000 in, 500 out, times the client's actual prices, times requests per day. The number surprised everyone, and it was believed because the arithmetic was visible. They then chose to cut context before cutting features. A visible formula builds more trust than a confident total."
+       "story": "Divya was asked for a budget before a steering meeting. Instead of guessing, she wrote one line: 2,000 in, 500 out, times the client's actual prices, times requests per day. The number surprised everyone, and it was believed because the arithmetic was visible. They then chose to cut context before cutting features. A visible formula builds more trust than a confident total.",
+       "design": "Cost per request is a formula you can budget and optimise. The trade-off is measuring tokens carefully for control.",
+       "example": "3,000 input at 1 unit per 1,000 plus 500 output at 4 per 1,000 is 3 plus 2, or 5 units per request; 1 million requests is 5 million units.",
+       "question": "How do you estimate the cost of a GenAI feature?",
+       "answer": "Input and output tokens times prices, plus retrieval and tool costs, times expected volume, with a margin for retries.",
+       "failures": [
+        {
+         "n": "Ignoring output price",
+         "r": "Output tokens usually cost more."
+        },
+        {
+         "n": "Missing retries",
+         "r": "Count retried calls."
+        },
+        {
+         "n": "Averages only",
+         "r": "Look at the tail and per-tenant cost."
+        }
+       ]
       },
       "hi": {
        "summary": "Cost per request hai input tokens guna input keemat plus output tokens guna output keemat. Output aam taur par prati token kai guna mehnga hota hai. Agents cost ko steps ki sankhya se guna karte hain aur RAG retrieved chunks input mein jodta hai. Udaharan: 2,000 input aur 500 output tokens, 3 aur 15 dollar prati million par, lagbhag 0.0135 dollar, yaani 1 lakh requests roz lagbhag 40,000 dollar prati mahina. Client ki asli keemat use kijiye.",
@@ -296,8 +608,32 @@
        "pick": "'Hamare volume par yeh kitna padega?' ka jawab minutes mein dene ke liye.",
        "skip": "Slide ka daam bina maujooda rate card jaanche batana.",
        "story_title": "Asli ganit wali cost slide",
-       "story": "Divya se steering meeting se pehle budget maanga gaya. Andaza lagane ke bajay usne ek line likhi: 2,000 in, 500 out, client ki asli keemat se, roz ki requests se guna. Sankhya ne sabko chaunka diya, aur us par vishwas kiya gaya kyunki ganit dikh raha tha. Phir unhone features kaatne se pehle context ghatane ka faisla kiya. Dikhta hua formula aatmvishwas wale total se zyada bharosa banata hai."
-      }
+       "story": "Divya se steering meeting se pehle budget maanga gaya. Andaza lagane ke bajay usne ek line likhi: 2,000 in, 500 out, client ki asli keemat se, roz ki requests se guna. Sankhya ne sabko chaunka diya, aur us par vishwas kiya gaya kyunki ganit dikh raha tha. Phir unhone features kaatne se pehle context ghatane ka faisla kiya. Dikhta hua formula aatmvishwas wale total se zyada bharosa banata hai.",
+       "design": "Laagat per request ek formula hai jise aap budget aur behtar kar sakte hain. Sauda niyantran ke liye tokens dhyan se naapne ka hai.",
+       "example": "3,000 input 1 ikai per 1,000 par jod 500 output 4 per 1,000 par yani 3 jod 2, 5 ikai per request; 10 lakh requests 50 lakh ikai.",
+       "question": "GenAI feature ki laagat ka anumaan kaise lagate hain?",
+       "answer": "Input aur output tokens guna keematein, jod retrieval aur tool laagat, guna anumanit matra, retries ke margin ke saath.",
+       "failures": [
+        {
+         "n": "Ignoring output price",
+         "r": "Output tokens aam taur par zyada mehnge hote hain."
+        },
+        {
+         "n": "Missing retries",
+         "r": "Retry kiye gaye calls ginie."
+        },
+        {
+         "n": "Averages only",
+         "r": "Poonch aur per-tenant laagat dekhiye."
+        }
+       ]
+      },
+      "route": [
+       "Count input tokens",
+       "Count output tokens",
+       "Multiply by prices",
+       "Add retrieval and tools"
+      ]
      },
      {
       "id": "co-levers",
@@ -316,7 +652,25 @@
        "pick": "A cost-reduction review of any live GenAI feature.",
        "skip": "Cutting quality first when cheaper wins exist in caching and routing.",
        "story_title": "The bill that dropped by a third",
-       "story": "A team's monthly bill had doubled. Instead of switching to a weaker model, Kavita ran down the list. The system prompt was long and repeated, so they turned on prompt caching. Easy questions went to a smaller model through a router. A cap stopped one agent from looping. Within a month the bill fell by a third and users noticed no difference. Most savings hid in waste, not in quality."
+       "story": "A team's monthly bill had doubled. Instead of switching to a weaker model, Kavita ran down the list. The system prompt was long and repeated, so they turned on prompt caching. Easy questions went to a smaller model through a router. A cap stopped one agent from looping. Within a month the bill fell by a third and users noticed no difference. Most savings hid in waste, not in quality.",
+       "design": "Many levers exist; pull the biggest first and verify quality. The trade-off is engineering time against savings.",
+       "example": "Routing 60% of traffic to a model one fifth the price cuts cost by about 48% on those calls overall.",
+       "question": "Which cost lever first?",
+       "answer": "The biggest measured driver, often model routing or prompt trimming, then caching, checking evals after each.",
+       "failures": [
+        {
+         "n": "Cutting quality blindly",
+         "r": "Re-run evals after each lever."
+        },
+        {
+         "n": "Cache staleness",
+         "r": "Set TTLs."
+        },
+        {
+         "n": "Over-routing",
+         "r": "Check the router's error rate."
+        }
+       ]
       },
       "hi": {
        "summary": "Das levers: model routing, prompt caching, exact aur semantic caches, chhanta hua context, chhote outputs, batch inference, chhota ya distilled model, sirf steady load ke liye provisioned throughput, agent steps aur retries ki cap, aur content ka hash karke ek baar embed karna.",
@@ -330,8 +684,32 @@
        "pick": "Kisi bhi live GenAI feature ke cost-kam karne ke review ke liye.",
        "skip": "Caching aur routing mein sasti jeet hone par pehle quality kaatna.",
        "story_title": "Bill jo ek tihai ghata",
-       "story": "Ek team ka mahine ka bill doguna ho gaya tha. Kamzor model par jaane ke bajay Kavita ne suchi par kaam kiya. System prompt lamba aur dohraya hua tha, isliye prompt caching on ki. Aasan sawal router se chhote model ko gaye. Ek cap ne ek agent ko loop karne se roka. Ek mahine mein bill ek tihai ghata aur users ko koi antar nahi dikha. Zyadatar bachat bekaar kharch mein chhupi thi, quality mein nahi."
-      }
+       "story": "Ek team ka mahine ka bill doguna ho gaya tha. Kamzor model par jaane ke bajay Kavita ne suchi par kaam kiya. System prompt lamba aur dohraya hua tha, isliye prompt caching on ki. Aasan sawal router se chhote model ko gaye. Ek cap ne ek agent ko loop karne se roka. Ek mahine mein bill ek tihai ghata aur users ko koi antar nahi dikha. Zyadatar bachat bekaar kharch mein chhupi thi, quality mein nahi.",
+       "design": "Kai upay hain; sabse bada pehle kheenchiye aur gunvatta jaanchiye. Sauda engineering samay aur bachat ka hai.",
+       "example": "60% traffic ko paanchve hisse ki keemat ke model par bhejna kul laagat lagbhag 48% ghatata hai.",
+       "question": "Pehle kaun sa laagat upay?",
+       "answer": "Sabse bada maapa gaya karak, aksar model routing ya prompt trimming, phir caching, har ek ke baad evals jaanchkar.",
+       "failures": [
+        {
+         "n": "Cutting quality blindly",
+         "r": "Har upay ke baad evals dobara chalaiye."
+        },
+        {
+         "n": "Cache staleness",
+         "r": "TTL lagaiye."
+        },
+        {
+         "n": "Over-routing",
+         "r": "Router ki galti dar jaanchiye."
+        }
+       ]
+      },
+      "route": [
+       "Route by difficulty",
+       "Cache",
+       "Trim context",
+       "Cap output"
+      ]
      },
      {
       "id": "co-spike",
@@ -350,7 +728,25 @@
        "pick": "Any surprise bill or finance escalation.",
        "skip": "Blaming the model provider before looking at your own retries.",
        "story_title": "The cache hit rate that fell off a cliff",
-       "story": "Cost jumped sixty per cent overnight. Naveen sliced by feature and found one endpoint responsible. Requests were flat, but tokens per request had doubled. A deploy the previous evening had added a timestamp to the start of every prompt, so the cache never matched. Moving the timestamp to the end restored the hit rate. The five questions found it in twenty minutes, where blaming traffic would have taken days."
+       "story": "Cost jumped sixty per cent overnight. Naveen sliced by feature and found one endpoint responsible. Requests were flat, but tokens per request had doubled. A deploy the previous evening had added a timestamp to the start of every prompt, so the cache never matched. Moving the timestamp to the end restored the hit rate. The five questions found it in twenty minutes, where blaming traffic would have taken days.",
+       "design": "Investigate by slicing cost, then separate volume from tokens per request. The trade-off is needing tagged telemetry beforehand.",
+       "example": "If cost doubled but requests rose only 10%, tokens per request nearly doubled, pointing to prompt or context growth.",
+       "question": "Cost doubled overnight. How do you investigate?",
+       "answer": "Slice by tenant, feature and model, compare tokens per request and traffic, check recent deploys, then fix and add an alert.",
+       "failures": [
+        {
+         "n": "Looking only at totals",
+         "r": "Break down by tenant, feature and model."
+        },
+        {
+         "n": "Runaway agent",
+         "r": "Cap steps and spend per run."
+        },
+        {
+         "n": "Prompt growth",
+         "r": "Watch average prompt size over time."
+        }
+       ]
       },
       "hi": {
        "summary": "Cost achanak badhe to: kaun sa hissa (tenant, feature, model, din)? Kya prati request tokens badhe (bade prompts, zyada chunks, lamba itihas)? Kya requests badhin (traffic, retry loops, bots, abuse)? Kya badla (deploy, model ya prompt version, cache hit rate)? Phir theek kijiye aur budgets, alerts aur per-tenant quotas jodiye.",
@@ -364,8 +760,32 @@
        "pick": "Kisi bhi achanak bill ya finance escalation ke liye.",
        "skip": "Apne retries dekhne se pehle model provider ko dosh dena.",
        "story_title": "Cache hit rate jo achanak gir gaya",
-       "story": "Cost raat bhar mein saath pratishat badhi. Naveen ne feature se baanta aur ek endpoint zimmedar mila. Requests sthir the par prati request tokens doguna. Pichhli shaam ke deploy ne har prompt ke shuru mein timestamp jodd diya tha, isliye cache kabhi match nahi hota tha. Timestamp ko ant mein le jaane se hit rate lauta. Paanch sawalon ne bees minute mein dhoondh liya, jabki traffic ko dosh dene mein din lagte."
-      }
+       "story": "Cost raat bhar mein saath pratishat badhi. Naveen ne feature se baanta aur ek endpoint zimmedar mila. Requests sthir the par prati request tokens doguna. Pichhli shaam ke deploy ne har prompt ke shuru mein timestamp jodd diya tha, isliye cache kabhi match nahi hota tha. Timestamp ko ant mein le jaane se hit rate lauta. Paanch sawalon ne bees minute mein dhoondh liya, jabki traffic ko dosh dene mein din lagte.",
+       "design": "Laagat ko tukdon mein todkar jaanchiye, phir matra ko tokens per request se alag kijiye. Sauda pehle se tag ki hui telemetry ki zarurat ka hai.",
+       "example": "Agar laagat doguni hui par requests sirf 10% badhi, to tokens per request lagbhag doguna, prompt ya context badhne ki taraf ishara.",
+       "question": "Raaton-raat laagat doguni ho gayi. Kaise jaanchte hain?",
+       "answer": "Tenant, feature aur model se todta, tokens per request aur traffic ki tulna, haal ke deploys dekhta, phir theek karta aur alert jodta hoon.",
+       "failures": [
+        {
+         "n": "Looking only at totals",
+         "r": "Tenant, feature aur model se todiye."
+        },
+        {
+         "n": "Runaway agent",
+         "r": "Har run ke charan aur kharch seemit kijiye."
+        },
+        {
+         "n": "Prompt growth",
+         "r": "Samay ke saath ausat prompt size dekhiye."
+        }
+       ]
+      },
+      "route": [
+       "Find the slice",
+       "Check tokens per request",
+       "Check traffic",
+       "Fix and add alert"
+      ]
      },
      {
       "id": "co-latency",
@@ -384,7 +804,25 @@
        "pick": "Tuning a slow assistant with a budget per stage.",
        "skip": "Tuning the model while a sequential pipeline of waits is the real cause.",
        "story_title": "Four seconds became one and a half",
-       "story": "An assistant took four seconds before showing anything. Latha drew the budget on a whiteboard and saw that retrieval, a safety check and a tool lookup ran one after another. She ran them in parallel, trimmed the output length and turned on streaming. First token came in under a second and the full answer in three. Users said it felt twice as fast, though the model was unchanged. Speed is partly physics and partly choreography."
+       "story": "An assistant took four seconds before showing anything. Latha drew the budget on a whiteboard and saw that retrieval, a safety check and a tool lookup ran one after another. She ran them in parallel, trimmed the output length and turned on streaming. First token came in under a second and the full answer in three. Users said it felt twice as fast, though the model was unchanged. Speed is partly physics and partly choreography.",
+       "design": "Perceived latency is time to first token; total latency is dominated by output length. The trade-off is brevity and parallelism for speed.",
+       "example": "Streaming shows the first token in 0.8 s though the full 400-token answer takes 12 s at 30 ms a token.",
+       "question": "How do you make a GenAI feature feel fast?",
+       "answer": "Stream tokens, shorten outputs, run independent steps in parallel, cache and trim retrieval.",
+       "failures": [
+        {
+         "n": "Long outputs",
+         "r": "Ask for concise structured output."
+        },
+        {
+         "n": "Serial calls",
+         "r": "Parallelise independent steps."
+        },
+        {
+         "n": "Slow retrieval",
+         "r": "Cache and tune indexes."
+        }
+       ]
       },
       "hi": {
        "summary": "Stream kijiye taaki pehla token ek second ke andar aaye, output tokens kam kijiye (sabse bada lever), chhota ya tez model, prompt caching, retrieval, tools aur guardrail checks parallel, caches, region users ke paas, aur lambe kaam ke liye async jobs. RAG budget: gateway lagbhag 30 ms, rewrite 200, retrieve 150, rerank 200, pehla token 1 second ke andar, poora jawab p95 lagbhag 2.5 se 3 second, streamed.",
@@ -398,8 +836,32 @@
        "pick": "Dheeme assistant ko har stage ke budget se tune karne ke liye.",
        "skip": "Model tune karna jabki intezaar ki sequential pipeline asli karan hai.",
        "story_title": "Chaar second dedh second bane",
-       "story": "Ek assistant kuch dikhane se pehle chaar second leta tha. Latha ne whiteboard par budget banaya aur dekha ki retrieval, safety check aur tool lookup ek ke baad ek chal rahe the. Usne unhe parallel chalaya, output ki lambai ghatayi aur streaming on ki. Pehla token ek second ke andar aaya aur poora jawab teen mein. Users ne kaha ki yeh doguna tez lagta hai, jabki model wahi tha. Raftaar aadhi bhautiki hai aur aadhi choreography."
-      }
+       "story": "Ek assistant kuch dikhane se pehle chaar second leta tha. Latha ne whiteboard par budget banaya aur dekha ki retrieval, safety check aur tool lookup ek ke baad ek chal rahe the. Usne unhe parallel chalaya, output ki lambai ghatayi aur streaming on ki. Pehla token ek second ke andar aaya aur poora jawab teen mein. Users ne kaha ki yeh doguna tez lagta hai, jabki model wahi tha. Raftaar aadhi bhautiki hai aur aadhi choreography.",
+       "design": "Mehsoos latency pehle token ka samay hai; kul latency output lambai se tay hoti hai. Sauda raftaar ke liye sankshiptata aur samantarta ka hai.",
+       "example": "Streaming pehla token 0.8 s mein dikhata hai halanki poora 400-token jawab 30 ms per token par 12 s leta hai.",
+       "question": "GenAI feature ko tez kaise mehsoos karate hain?",
+       "answer": "Tokens stream, outputs chhote, swatantra charan samantar, retrieval cache aur trim.",
+       "failures": [
+        {
+         "n": "Long outputs",
+         "r": "Sankshipt sanrachit output maangiye."
+        },
+        {
+         "n": "Serial calls",
+         "r": "Swatantra charan samantar kijiye."
+        },
+        {
+         "n": "Slow retrieval",
+         "r": "Cache aur indexes tune kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Stream first token",
+       "Cut output tokens",
+       "Parallelise steps",
+       "Trim retrieval"
+      ]
      },
      {
       "id": "co-observe",
@@ -418,7 +880,25 @@
        "pick": "Setting up observability before the first production user.",
        "skip": "Logging raw prompts with customer data and treating logs as harmless.",
        "story_title": "The answer nobody could explain",
-       "story": "A customer complained that the assistant had given different advice from last week. Without traces nobody could say why. After the incident Jaya's team logged model ID, prompt version, retrieved chunk IDs and tokens for each request, with PII masked. The next complaint took ten minutes: a prompt version had changed on Tuesday and a policy chunk had been re-ranked. Observability turned 'we think' into 'we can show'."
+       "story": "A customer complained that the assistant had given different advice from last week. Without traces nobody could say why. After the incident Jaya's team logged model ID, prompt version, retrieved chunk IDs and tokens for each request, with PII masked. The next complaint took ten minutes: a prompt version had changed on Tuesday and a policy chunk had been re-ranked. Observability turned 'we think' into 'we can show'.",
+       "design": "Track speed, cost and quality together so trade-offs are visible. The trade-off is telemetry storage and privacy work.",
+       "example": "An average of 2 s hides a p99 of 14 s that 1 in 100 users feel as failure.",
+       "question": "Which metrics do you track for an LLM service?",
+       "answer": "Time to first token, tokens per second, p50, p95, p99, cost per request, error rate and quality scores, tagged by tenant and model.",
+       "failures": [
+        {
+         "n": "Only averages",
+         "r": "Track p95 and p99."
+        },
+        {
+         "n": "Logging secrets",
+         "r": "Redact sensitive data."
+        },
+        {
+         "n": "No cost tags",
+         "r": "Tag by tenant, feature and model."
+        }
+       ]
       },
       "hi": {
        "summary": "Speed (time to first token, tokens per second, har stage ke p50, p95, p99), cost (dollar per request, tenant aur feature), health (errors, 429s, timeouts, fallback rate), quality (groundedness, thumbs down, escalations) aur efficiency (cache hit rate, steps per task) track kijiye. Trace ID, hashed user aur tenant, model aur prompt version, har step ke tokens, cost aur latency, retrieved chunk IDs aur scores, tool calls aur guardrail decisions log kijiye, PII mask karke.",
@@ -432,8 +912,32 @@
        "pick": "Pehle production user se pehle observability lagane ke liye.",
        "skip": "Customer data wale raw prompts log karna aur logs ko nirdosh maanna.",
        "story_title": "Jawab jo koi samjha nahi paaya",
-       "story": "Ek customer ne shikayat ki ki assistant ne pichhle hafte se alag salah di. Traces ke bina koi nahi bata paaya kyun. Ghatna ke baad Jaya ki team ne har request ke liye model ID, prompt version, retrieved chunk IDs aur tokens log kiye, PII mask karke. Agli shikayat mein das minute lage: Mangalvar ko prompt version badla tha aur ek policy chunk ka rank badal gaya tha. Observability ne 'hamara anumaan hai' ko 'hum dikha sakte hain' mein badal diya."
-      }
+       "story": "Ek customer ne shikayat ki ki assistant ne pichhle hafte se alag salah di. Traces ke bina koi nahi bata paaya kyun. Ghatna ke baad Jaya ki team ne har request ke liye model ID, prompt version, retrieved chunk IDs aur tokens log kiye, PII mask karke. Agli shikayat mein das minute lage: Mangalvar ko prompt version badla tha aur ek policy chunk ka rank badal gaya tha. Observability ne 'hamara anumaan hai' ko 'hum dikha sakte hain' mein badal diya.",
+       "design": "Raftaar, laagat aur gunvatta saath trace kijiye taaki sauda dikhe. Sauda telemetry storage aur gopniyata kaam ka hai.",
+       "example": "2 s ka ausat 14 s ke p99 ko chhupata hai jise 100 mein 1 user failure ki tarah mehsoos karta hai.",
+       "question": "LLM service ke liye kaun se metrics trace karte hain?",
+       "answer": "Pehle token ka samay, tokens per second, p50, p95, p99, laagat per request, error dar aur gunvatta ank, tenant aur model se tag.",
+       "failures": [
+        {
+         "n": "Only averages",
+         "r": "p95 aur p99 trace kijiye."
+        },
+        {
+         "n": "Logging secrets",
+         "r": "Sanvedansheel data chhupaiye."
+        },
+        {
+         "n": "No cost tags",
+         "r": "Tenant, feature aur model se tag kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Instrument",
+       "Collect metrics",
+       "Dashboard",
+       "Review weekly"
+      ]
      },
      {
       "id": "co-alerts",
@@ -452,7 +956,25 @@
        "pick": "Deciding the first alerts for a new LLM feature.",
        "skip": "Alerting on every metric, which trains the team to ignore pages.",
        "story_title": "The alarm that caught the loop",
-       "story": "Kunal's agent started looping on a broken tool at 2 a.m. The agent-steps-per-task alert fired when the average passed fifteen, and the on-call engineer disabled the tool in ten minutes. The cost alert would have fired hours later. He had chosen cost per request and p95 latency first, plus one quality signal, and added a loop alert after a near miss. Few alerts, chosen from real failure modes, beat a wall of graphs."
+       "story": "Kunal's agent started looping on a broken tool at 2 a.m. The agent-steps-per-task alert fired when the average passed fifteen, and the on-call engineer disabled the tool in ten minutes. The cost alert would have fired hours later. He had chosen cost per request and p95 latency first, plus one quality signal, and added a loop alert after a near miss. Few alerts, chosen from real failure modes, beat a wall of graphs.",
+       "design": "Alert on budget, latency and quality drift with clear owners. The trade-off is tuning thresholds to avoid noise.",
+       "example": "An alert at plus 30% day on day catches a 2-times spike within a day instead of at month-end billing.",
+       "question": "What alerts would you set for an LLM app?",
+       "answer": "Daily cost over budget or up 30%, p95 above the SLO, error and refusal rates, and a drop in evaluation scores.",
+       "failures": [
+        {
+         "n": "Alert fatigue",
+         "r": "Alert on symptoms users feel."
+        },
+        {
+         "n": "No owner",
+         "r": "Route alerts to owners with runbooks."
+        },
+        {
+         "n": "Silent drift",
+         "r": "Alert on quality as well as cost."
+        }
+       ]
       },
       "hi": {
        "summary": "Alert lagaiye: daily cost budget se upar ya din-par-din 30 pratishat badhi, p95 SLO se upar, error ya 429 spikes, groundedness ya satisfaction mein girawat, aur agent steps per task cap se upar. Tools: AWS CloudWatch, X-Ray, AgentCore Observability aur Cost Explorer; Azure Monitor, Application Insights aur Cost Management; open vikalp jaise OpenTelemetry, Langfuse, LangSmith, Arize Phoenix aur Datadog.",
@@ -466,8 +988,32 @@
        "pick": "Naye LLM feature ke pehle alerts tay karne ke liye.",
        "skip": "Har metric par alert, jo team ko pages anadekha karna sikhata hai.",
        "story_title": "Alarm jisne loop pakda",
-       "story": "Kunal ka agent raat 2 baje ek toote tool par loop karne laga. Agent-steps-per-task alert tab bajaa jab ausat pandrah se upar gaya, aur on-call engineer ne das minute mein tool band kar diya. Cost alert ghanton baad bajta. Usne pehle cost per request aur p95 latency, saath mein ek quality signal chuna tha, aur ek near miss ke baad loop alert jodiya. Kuch alerts, asli failure modes se chune hue, graphs ki deewar se behtar hain."
-      }
+       "story": "Kunal ka agent raat 2 baje ek toote tool par loop karne laga. Agent-steps-per-task alert tab bajaa jab ausat pandrah se upar gaya, aur on-call engineer ne das minute mein tool band kar diya. Cost alert ghanton baad bajta. Usne pehle cost per request aur p95 latency, saath mein ek quality signal chuna tha, aur ek near miss ke baad loop alert jodiya. Kuch alerts, asli failure modes se chune hue, graphs ki deewar se behtar hain.",
+       "design": "Budget, latency aur gunvatta badlav par saaf malikon ke saath alert kijiye. Sauda shor se bachne ke liye seemayein tune karne ka hai.",
+       "example": "Din-par-din plus 30% par alert 2 guna uchhal ko mahine ke ant ke billing ke bajay ek din mein pakadta hai.",
+       "question": "LLM app ke liye kaun se alerts lagayenge?",
+       "answer": "Roz ki laagat budget se upar ya 30% zyada, p95 SLO se upar, error aur inkaar dar, aur evaluation ank mein girawat.",
+       "failures": [
+        {
+         "n": "Alert fatigue",
+         "r": "Un lakshanon par alert jo users mehsoos karte hain."
+        },
+        {
+         "n": "No owner",
+         "r": "Alerts runbooks ke saath malikon tak bhejiye."
+        },
+        {
+         "n": "Silent drift",
+         "r": "Laagat ke saath gunvatta par bhi alert."
+        }
+       ]
+      },
+      "route": [
+       "Set thresholds",
+       "Alert",
+       "Triage",
+       "Postmortem"
+      ]
      }
     ]
    }
