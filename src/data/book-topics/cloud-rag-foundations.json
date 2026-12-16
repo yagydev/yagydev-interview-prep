@@ -26,7 +26,11 @@
               "pick": "A legacy app needs OS access.",
               "skip": "Idle machines still cost money.",
               "story_title": "Meera’s example",
-              "story": "Meera moves a document converter and tests a fresh VM before switching traffic."
+              "story": "Meera moves a document converter and tests a fresh VM before switching traffic.",
+              "design": "A bank hosts a model with a custom GPU runtime. Compare an EC2 or Azure VM pool with a managed model endpoint. A VM pool gives control over drivers, batching and model placement. The team takes responsibility for image updates, warm capacity and replacing unhealthy workers. Benchmark both options with the same prompt lengths and concurrency.",
+              "example": "At 48 requests per second, one warm replica handles 12 within the latency target. Four replicas leave no reserve. At 80% planned utilization, divide 48 by 9.6 to get five. Keep six if one failure must leave five serving.",
+              "question": "The dashboard shows low CPU, yet first-token latency rises. What would you scale?",
+              "answer": "Separate queue wait from model execution. Inspect GPU memory, batch delay and tokens per second. If queue age grows while replicas are saturated, add warm workers. If one request already misses the target, test a smaller model or shorter context before buying more replicas."
             },
             "hi": {
               "summary": "VM mein team guest OS aur runtime control karti hai.",
@@ -38,8 +42,22 @@
               "pick": "Legacy app ko OS access chahiye.",
               "skip": "Idle machine ka bhi kharcha hai.",
               "story_title": "Meera ki kahaani",
-              "story": "Meera converter shift karke traffic bhejne se pehle nayi VM test karti hai."
-            }
+              "story": "Meera converter shift karke traffic bhejne se pehle nayi VM test karti hai.",
+              "design": "Bank ka model custom GPU runtime maangta hai. EC2 ya Azure VM pool aur managed endpoint ko same prompts aur concurrency pe test karo. VM par driver, batching aur placement control milta hai. Image update, warm capacity aur unhealthy worker replace karna team ki responsibility hai.",
+              "example": "48 requests per second aur 12 per replica se chaar machines full load pe hongi. 80% target par har replica ka budget 9.6 hai. Paanch chahiye. Ek fail ho tab bhi paanch active rakhne hain toh chhe rakho.",
+              "question": "CPU low hai par pehla token late aa raha hai. Kya scale karoge?",
+              "answer": "Queue wait aur model execution alag dekho. GPU memory, batch delay aur tokens per second check karo. Saturated workers ke saath queue badhe toh warm workers jodo. Single request bhi slow hai toh pehle chhota model ya shorter context test karo."
+            },
+            "route": [
+              "Request queue",
+              "Model worker",
+              "GPU inference",
+              "Response"
+            ],
+            "refs": [
+              "https://learn.microsoft.com/en-us/azure/architecture/aws-professional/services",
+              "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+            ]
           },
           {
             "id": "foundation-1",
@@ -56,7 +74,11 @@
               "pick": "You store PDFs or backups.",
               "skip": "Archive retrieval may take time.",
               "story_title": "Meera’s example",
-              "story": "Meera keeps this month’s invoices online and tests restore time before archiving older copies."
+              "story": "Meera keeps this month’s invoices online and tests restore time before archiving older copies.",
+              "design": "Keep the original PDF immutable for the lifetime of a revision. Store its tenant, checksum, source revision and retention class in a manifest. S3 and Blob Storage hold the bytes. A separate store tracks processing status. Use short-lived, narrowly scoped upload access. A storage event triggers validation before extraction.",
+              "example": "One million PDFs averaging 2 MB occupy about 2 TB in decimal units. Two retained versions double that to 4 TB before derivatives. Include read requests, retrieval fees and network transfer when comparing storage tiers.",
+              "question": "A cheaper archive tier makes an active citation unavailable. How do you recover?",
+              "answer": "Keep evidence needed by current answers in an online tier. Restore the archived revision asynchronously, verify its checksum and show a pending status until it is available. Test time to restore against the support commitment before moving the next batch."
             },
             "hi": {
               "summary": "Dono files ko metadata ke saath objects mein rakhte hain.",
@@ -68,8 +90,22 @@
               "pick": "PDF ya backup rakhna hai.",
               "skip": "Archive se file milne mein waqt lag sakta hai.",
               "story_title": "Meera ki kahaani",
-              "story": "Meera current invoices online rakhti hai aur purani copies archive karne se pehle restore time dekhti hai."
-            }
+              "story": "Meera current invoices online rakhti hai aur purani copies archive karne se pehle restore time dekhti hai.",
+              "design": "Har revision ka original PDF unchanged rakho. Manifest mein tenant, checksum, source revision aur retention class rakho. S3 ya Blob bytes rakhega. Processing status alag store mein hoga. Upload access limited time aur ek object tak rakho. Event aane par extraction se pehle validation karo.",
+              "example": "10 lakh PDFs ka average 2 MB hai toh lagbhag 2 TB lagenge. Do versions se 4 TB ho gaye. Parsed files, reads, retrieval fees aur network transfer ka cost alag jodo.",
+              "question": "Archive mein jaane ke baad citation turant nahi khul raha. Kya karoge?",
+              "answer": "Current answers ke evidence ko online tier mein rakho. Purana version background mein restore karke checksum verify karo. Tab tak pending dikhao. Agla batch bhejne se pehle restore time ko support target se compare karo."
+            },
+            "route": [
+              "Signed upload",
+              "Private object",
+              "Version manifest",
+              "Index worker"
+            ],
+            "refs": [
+              "https://learn.microsoft.com/en-us/azure/architecture/aws-professional/services",
+              "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+            ]
           },
           {
             "id": "foundation-2",
@@ -86,7 +122,11 @@
               "pick": "Relational transactions matter.",
               "skip": "SQL dialects and extensions differ.",
               "story_title": "Meera’s example",
-              "story": "A test migration reveals an unsupported extension before Meera schedules cutover."
+              "story": "A test migration reveals an unsupported extension before Meera schedules cutover.",
+              "design": "Use the relational database as the authority for document approval. Save the approved revision and an outbox event in one transaction. Let a worker update the search index. Compare engine features, transaction isolation, backup recovery and connection limits. An RDS PostgreSQL workload maps more directly to Azure Database for PostgreSQL than to Azure SQL.",
+              "example": "Twenty application replicas with pools of 25 can open 500 connections. With a tested budget of 320 and 40 reserved for operations, cap each pool at 14 or introduce a pooler. Retest with the maximum autoscaling count.",
+              "question": "The database committed revision 8, but search still returns revision 7. Can the assistant cite it?",
+              "answer": "Check the active revision before sending evidence to the model. If the old policy has expired, withhold it and report that indexing is pending. Replay the outbox event using a revision key. Monitor the age of the oldest undispatched event."
             },
             "hi": {
               "summary": "Price se pehle database engine ki compatibility dekho.",
@@ -98,8 +138,22 @@
               "pick": "Related records ek transaction mein chahiye.",
               "skip": "SQL syntax aur extensions alag ho sakte hain.",
               "story_title": "Meera ki kahaani",
-              "story": "Test migration mein Meera ko cutover se pehle unsupported extension milti hai."
-            }
+              "story": "Test migration mein Meera ko cutover se pehle unsupported extension milti hai.",
+              "design": "Approval ka source SQL database rakho. Approved revision aur outbox event ek transaction mein save karo. Worker search index update kare. Engine features, isolation, recovery aur connection limits compare karo. RDS PostgreSQL ke liye pehle Azure Database for PostgreSQL evaluate karo.",
+              "example": "20 replicas aur har pool mein 25 connections se 500 ho sakte hain. 320 ke budget mein 40 operations ke liye rakho toh 280 bache. Har replica par 14 ki limit lagao ya pooler lagao. Maximum replicas par phir test karo.",
+              "question": "Database mein revision 8 hai par search mein 7 hai. Kya assistant cite kare?",
+              "answer": "Model ko evidence dene se pehle active revision check karo. Purana rule expire hua toh rok do aur indexing pending batao. Revision key se outbox event replay karo. Sabse purane pending event ki age monitor karo."
+            },
+            "route": [
+              "Approval API",
+              "SQL transaction",
+              "Outbox",
+              "Index update"
+            ],
+            "refs": [
+              "https://learn.microsoft.com/en-us/azure/architecture/aws-professional/services",
+              "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+            ]
           }
         ]
       },
@@ -124,7 +178,11 @@
               "pick": "Services need limited access.",
               "skip": "A broad inherited role can expose other resources.",
               "story_title": "Meera’s example",
-              "story": "Meera’s indexer can read incoming PDFs but cannot remove originals."
+              "story": "Meera’s indexer can read incoming PDFs but cannot remove originals.",
+              "design": "Separate the human reviewer from the workload that calls storage. On AWS map the runtime to an IAM role. On Azure use a managed identity with scoped role assignments. The application must still enforce the reviewer’s tenant and record access. A shared service identity alone cannot distinguish two reviewers.",
+              "example": "Build a six-case matrix with two tenants and three actions per reviewer. A reviewer can read an assigned file, cannot delete it and cannot read the other tenant’s file. Repeat after assignment removal and with a cached answer.",
+              "question": "The search result was cached before access was revoked. Where should the check run?",
+              "answer": "Verify current permission before reusing cached evidence and again when opening the source. Key personalized caches by tenant and permission version. If the permission check is unavailable, withhold restricted data and record the denied action."
             },
             "hi": {
               "summary": "User ki pehchaan aur resource ki permission alag rakho.",
@@ -136,8 +194,22 @@
               "pick": "Service ko limited access chahiye.",
               "skip": "Parent role se extra access mil sakta hai.",
               "story_title": "Meera ki kahaani",
-              "story": "Meera ka indexer PDF padh sakta hai par original delete nahi kar sakta."
-            }
+              "story": "Meera ka indexer PDF padh sakta hai par original delete nahi kar sakta.",
+              "design": "Reviewer aur storage call karne wali service ki identity alag rakho. AWS par runtime IAM role aur Azure par managed identity ke saath scoped role do. App mein reviewer ka tenant aur record access phir check karo. Shared service identity se dono reviewers ka farq nahi pata chalega.",
+              "example": "Do tenants aur teen actions se chhe test banao. Reviewer assigned file padh sake, delete na kar sake aur doosre tenant ki file na dekh sake. Assignment hatane ke baad cached answer ke saath test repeat karo.",
+              "question": "Access hatne se pehle result cache hua tha. Check kahaan lagana hai?",
+              "answer": "Cached evidence reuse karne aur source kholne ke waqt current access dekho. Cache mein tenant aur permission version lagao. Permission service down hai toh private data roko aur denial record karo."
+            },
+            "route": [
+              "Signed-in user",
+              "Application identity",
+              "Policy check",
+              "Allowed rows"
+            ],
+            "refs": [
+              "https://learn.microsoft.com/en-us/azure/architecture/aws-professional/services",
+              "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+            ]
           },
           {
             "id": "foundation-4",
@@ -154,7 +226,11 @@
               "pick": "An internal service needs isolation.",
               "skip": "Overlapping address ranges complicate connectivity.",
               "story_title": "Meera’s example",
-              "story": "Meera fixes private DNS when the app resolves its database to the public address."
+              "story": "Meera fixes private DNS when the app resolves its database to the public address.",
+              "design": "Design the route from the application subnet to storage, search and model endpoints. Compare AWS VPC endpoints and Azure Private Endpoints for the services and regions you need. Check private DNS, routing and outbound controls separately. A private IP still needs authenticated requests and a network policy.",
+              "example": "A request spends 40 ms resolving a name, 80 ms connecting and 700 ms waiting for inference. Total time is 820 ms. Reusing the connection can save setup time, but it cannot meet a 600 ms target while inference takes 700 ms.",
+              "question": "The app works on a developer laptop and times out in a private subnet. How do you isolate the problem?",
+              "answer": "Resolve the service name from the workload environment and compare it to the intended endpoint. Check the route and permitted traffic, then isolate TLS and service authorization. Record the failing layer before changing any access rule."
             },
             "hi": {
               "summary": "Private network tay karta hai traffic kahaan ja sakta hai.",
@@ -166,8 +242,22 @@
               "pick": "Internal service ko alag rakhna hai.",
               "skip": "Same IP range se connection mushkil hota hai.",
               "story_title": "Meera ki kahaani",
-              "story": "Database ka public address mil raha tha. Meera private DNS theek karti hai."
-            }
+              "story": "Database ka public address mil raha tha. Meera private DNS theek karti hai.",
+              "design": "Application subnet se storage, search aur model ka route banao. Required service aur region ke liye VPC endpoints aur Azure Private Endpoints compare karo. DNS, routing aur outbound control alag check karo. Private IP par bhi authentication aur network policy chahiye.",
+              "example": "DNS 40 ms, connection 80 ms aur inference 700 ms mila kar 820 ms hue. Connection reuse se setup bachega par 700 ms inference ke saath 600 ms ka target phir bhi miss hoga.",
+              "question": "Laptop se app chalti hai par private subnet mein timeout hai. Problem kaise dhoondhoge?",
+              "answer": "Workload ke environment se service name resolve karke expected endpoint se milao. Route aur allowed traffic dekho. Phir TLS aur service authorization alag test karo. Rule badalne se pehle failure ki layer identify karo."
+            },
+            "route": [
+              "Private client",
+              "DNS lookup",
+              "Private endpoint",
+              "Model API"
+            ],
+            "refs": [
+              "https://learn.microsoft.com/en-us/azure/architecture/aws-professional/services",
+              "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+            ]
           },
           {
             "id": "foundation-5",
@@ -184,7 +274,11 @@
               "pick": "Work arrives in bursts.",
               "skip": "Long jobs may exceed plan limits.",
               "story_title": "Meera’s example",
-              "story": "Two upload events arrive for one PDF. Meera uses its version to create one job."
+              "story": "Two upload events arrive for one PDF. Meera uses its version to create one job.",
+              "design": "Use Lambda or Azure Functions for short validation, routing and status updates. Hand off long OCR jobs to a durable worker. The queue absorbs bursts, while a concurrency cap protects the OCR provider. Put a stable document revision in every job and treat delivery as potentially repeated.",
+              "example": "If 600 files arrive in one minute and workers finish six per second, 240 remain queued. With no new arrivals, draining takes another 40 seconds. Size the queue retention and alert threshold against maximum acceptable document age.",
+              "question": "The provider accepted a job, then the function timed out. Is it safe to retry?",
+              "answer": "Look up the operation by its stable key. Reuse an existing provider job ID or submit with the same deduplication key when supported. If the outcome cannot be established, reconcile before resubmitting. Send repeatedly invalid inputs to a review queue."
             },
             "hi": {
               "summary": "Event aane par function chhota kaam karta hai.",
@@ -196,8 +290,22 @@
               "pick": "Kaam bursts mein aata hai.",
               "skip": "Lamba kaam plan limit paar kar sakta hai.",
               "story_title": "Meera ki kahaani",
-              "story": "Ek PDF ke do events aaye. Meera version se ek hi job banati hai."
-            }
+              "story": "Ek PDF ke do events aaye. Meera version se ek hi job banati hai.",
+              "design": "Lambda ya Azure Functions par short validation, routing aur status update karo. Lamba OCR durable worker ko do. Queue burst sambhalegi aur concurrency cap OCR provider ko overload se bachayega. Har job mein stable revision rakho aur duplicate event expect karo.",
+              "example": "Ek minute mein 600 files aayi aur worker 6 per second karta hai toh 360 complete aur 240 pending hain. Nayi file na aaye toh 40 second aur lagenge. Queue alert ko maximum allowed delay se jodo.",
+              "question": "Provider ne job le li par function timeout hua. Kya retry safe hai?",
+              "answer": "Stable key se operation dhoondo. Existing provider job ID reuse karo ya supported deduplication key ke saath bhejo. Outcome unknown ho toh pehle reconcile karo. Baar baar invalid input ko review queue mein bhejo."
+            },
+            "route": [
+              "Upload event",
+              "Queue",
+              "Function",
+              "Durable job"
+            ],
+            "refs": [
+              "https://learn.microsoft.com/en-us/azure/architecture/aws-professional/services",
+              "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+            ]
           }
         ]
       }
@@ -230,7 +338,11 @@
               "pick": "Sources change frequently.",
               "skip": "File names can repeat.",
               "story_title": "Meera’s example",
-              "story": "Meera receives two policy.pdf files and uses source IDs to separate them."
+              "story": "Meera receives two policy.pdf files and uses source IDs to separate them.",
+              "design": "Use a stable source ID plus tenant and revision as the ingestion identity. Store a content hash to recognize unchanged bytes. Track permissions separately because a document can change owners without changing text. Advance the connector checkpoint only after the job has been recorded durably.",
+              "example": "An import receives 10,000 events. Of these 1,500 are replays, 500 carry only access changes and 8,000 contain new content. Parse the 8,000 and process the 500 permission updates independently. Compare the ledger with the source after the run.",
+              "question": "Revision 11 arrives after revision 12. How do you prevent a rollback?",
+              "answer": "Use a source-defined ordering or re-read the authoritative version. Publish with a conditional update that rejects older state. Do not assume arrival time is revision order. Record skipped events so reconciliation can explain the difference."
             },
             "hi": {
               "summary": "Har document aur revision ka alag record rakho.",
@@ -242,8 +354,22 @@
               "pick": "Files baar baar badalti hain.",
               "skip": "File naam repeat ho sakta hai.",
               "story_title": "Meera ki kahaani",
-              "story": "Meera ko do policy.pdf mile. Source ID se dono alag hue."
-            }
+              "story": "Meera ko do policy.pdf mile. Source ID se dono alag hue.",
+              "design": "Tenant, source ID aur revision se ingestion identity banao. Same bytes pakadne ke liye hash rakho. Permission alag track karo kyunki owner badal sakta hai bina text badle. Job safely save hone ke baad hi connector checkpoint badhao.",
+              "example": "10,000 events mein 1,500 duplicate, 500 sirf access change aur 8,000 naya content hai. Sirf 8,000 parse karo. 500 permission updates alag lagao. Run ke baad ledger ko source se milao.",
+              "question": "Revision 12 ke baad 11 aa gaya. Rollback kaise rokoge?",
+              "answer": "Source ki version ordering lo ya current version phir padho. Conditional update se purani state reject karo. Arrival time ko version order mat samjho. Skipped events ka record rakho."
+            },
+            "route": [
+              "Source connector",
+              "Revision ledger",
+              "Durable queue",
+              "Parser"
+            ],
+            "refs": [
+              "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
+              "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview"
+            ]
           },
           {
             "id": "foundation-7",
@@ -260,7 +386,11 @@
               "pick": "Documents mix scans and native text.",
               "skip": "OCR can confuse digits.",
               "story_title": "Meera’s example",
-              "story": "Meera catches a missing decimal by checking the scanned fee table."
+              "story": "Meera catches a missing decimal by checking the scanned fee table.",
+              "design": "Classify each page before extraction. Prefer native text when it preserves reading order. For scanned regions retain OCR confidence, page coordinates and table structure. A row must travel with its column headings, units and footnotes. Preserve the original page link so a reviewer can verify a numeric answer.",
+              "example": "A sample has 200 invoice totals and 192 match exactly. Exact-field accuracy is 96%. Inspect the eight mismatches by layout and language. A high average character score can conceal every one of those monetary errors.",
+              "question": "A table extracted correctly but the model reports a monthly value as annual. Where is the defect?",
+              "answer": "Compare the original page, parsed row, indexed chunk and final prompt. If the unit vanished at chunking, repeat the heading with each group of rows. If the model saw the unit, test output validation with a labeled amount and period."
             },
             "hi": {
               "summary": "Readable text nikalo aur layout ki jaankari bachao.",
@@ -272,8 +402,22 @@
               "pick": "Scans aur text dono hain.",
               "skip": "OCR numbers galat padh sakta hai.",
               "story_title": "Meera ki kahaani",
-              "story": "Scan ki fee table dekhkar Meera missing decimal pakadti hai."
-            }
+              "story": "Scan ki fee table dekhkar Meera missing decimal pakadti hai.",
+              "design": "Har page ko pehle classify karo. Reading order sahi ho toh native text lo. Scanned part ka OCR confidence, coordinates aur table structure save karo. Row ke saath column heading, unit aur footnote rakho. Original page ka link bachao.",
+              "example": "200 invoices mein 192 totals exact mile toh field accuracy 96% hai. Baaki 8 ko layout aur language se group karo. Character score achha hone par bhi amount galat ho sakta hai.",
+              "question": "Table sahi nikli par monthly amount ko annual bata diya. Galti kahaan hai?",
+              "answer": "Original page, parsed row, indexed chunk aur prompt milao. Chunking mein unit gaya toh har row group ke saath heading do. Model ko unit mila tha toh amount aur period dono validate karo."
+            },
+            "route": [
+              "PDF pages",
+              "Layout analysis",
+              "Text or OCR",
+              "Evidence spans"
+            ],
+            "refs": [
+              "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
+              "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview"
+            ]
           },
           {
             "id": "foundation-8",
@@ -290,7 +434,11 @@
               "pick": "Documents exceed the useful context window.",
               "skip": "Large overlaps repeat evidence.",
               "story_title": "Meera’s example",
-              "story": "Meera joins a refund rule to its exception so a search returns both."
+              "story": "Meera joins a refund rule to its exception so a search returns both.",
+              "design": "Use headings and paragraph boundaries before splitting by token count. Small child passages often retrieve a specific fact accurately. A parent section can supply the conditions around that fact. Store offsets and document version so the expanded context and citation refer to the same source. Benchmark fixed windows against this approach.",
+              "example": "A 2,000-token section with 400-token windows and 80-token overlap needs six windows. The stride is 320. Five overlaps add 400 repeated tokens, giving 2,400 indexed tokens when the final window is truncated. Measure whether the recall gain earns that extra cost.",
+              "question": "The assistant quotes a refund rule while missing its exception. Would you increase overlap?",
+              "answer": "Locate the exception first. A nearby boundary may benefit from overlap. A separate appendix requires an explicit cross-reference or linked retrieval. Test answer completeness and duplicate context on a set of exception-heavy questions."
             },
             "hi": {
               "summary": "Text ko aise hisson mein baanto jo akele samajh aayein.",
@@ -302,8 +450,22 @@
               "pick": "Document ek prompt mein fit nahi hota.",
               "skip": "Zyada overlap se evidence repeat hota hai.",
               "story_title": "Meera ki kahaani",
-              "story": "Meera refund rule aur exception jodti hai taaki search dono laaye."
-            }
+              "story": "Meera refund rule aur exception jodti hai taaki search dono laaye.",
+              "design": "Token count se pehle heading aur paragraph boundary dekho. Chhote child passage se exact fact dhoondo aur parent se conditions lao. Offset aur version rakho taaki citation usi source ka ho. Fixed windows ke saath compare karo.",
+              "example": "2,000 tokens mein 400 ka window aur 80 overlap ho toh stride 320 aur 6 windows banenge. Paanch overlap se 400 extra tokens, total 2,400. Last window chhoti hai. Dekho recall ka improvement is cost ko justify karta hai kya.",
+              "question": "Refund rule mil gaya par exception chhoot gaya. Overlap badhaoge?",
+              "answer": "Pehle exception ki location dekho. Paas ki boundary hai toh overlap kaam karega. Appendix mein hai toh linked retrieval chahiye. Exception wale sawaalon par completeness aur duplicate context measure karo."
+            },
+            "route": [
+              "Section tree",
+              "Child passages",
+              "Candidate search",
+              "Parent context"
+            ],
+            "refs": [
+              "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
+              "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview"
+            ]
           }
         ]
       },
@@ -328,7 +490,11 @@
               "pick": "Queries use synonyms.",
               "skip": "Mixing incompatible models breaks similarity.",
               "story_title": "Meera’s example",
-              "story": "Meera verifies that delayed payment retrieves overdue invoice guidance."
+              "story": "Meera verifies that delayed payment retrieves overdue invoice guidance.",
+              "design": "Treat preprocessing, embedding model, dimension and similarity metric as one retrieval contract. Use compatible query and document encoders. During a model change build a separate index and run both versions on the same labeled queries. Keep old and new query routes paired with their matching index throughout rollout.",
+              "example": "One million vectors with 1,536 float32 dimensions need about 6.14 GB of raw values. That excludes graph links, metadata, replicas and backup copies. Estimate full memory from a representative shard before selecting a tier.",
+              "question": "Both models return 1,536 dimensions. Can you mix old and new embeddings?",
+              "answer": "Equal length does not guarantee a shared coordinate system. Re-embed documents for the new model unless compatibility is established. Compare recall, latency and cost, then shift traffic with a rollback route to the old encoder and index."
             },
             "hi": {
               "summary": "Embedding passage ko similarity search ke liye numbers mein badalti hai.",
@@ -340,8 +506,22 @@
               "pick": "Query mein similar meaning ke alag shabd hain.",
               "skip": "Incompatible models se similarity galat hogi.",
               "story_title": "Meera ki kahaani",
-              "story": "Meera test karti hai ki delayed payment se overdue invoice guidance mile."
-            }
+              "story": "Meera test karti hai ki delayed payment se overdue invoice guidance mile.",
+              "design": "Preprocessing, model, dimension aur similarity metric ko ek contract maano. Query aur document encoder compatible hon. Model badle toh separate index banao aur same labeled queries dono par chalao. Rollout mein har query encoder ko matching index se jodo.",
+              "example": "10 lakh vectors, 1,536 dimensions aur 4 bytes se lagbhag 6.14 GB raw data banta hai. Graph, metadata, replica aur backup alag hain. Tier choose karne se pehle sample shard ki actual memory dekho.",
+              "question": "Dono models 1,536 dimensions dete hain. Purane aur naye vectors mix kar sakte hain?",
+              "answer": "Length same hai par meaning ka coordinate system alag ho sakta hai. Compatibility prove na ho toh re-embed karo. Recall, time aur cost compare karo. Rollback ke liye purana encoder aur index saath rakho."
+            },
+            "route": [
+              "Normalized text",
+              "Embedding model",
+              "Versioned vectors",
+              "Similarity search"
+            ],
+            "refs": [
+              "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
+              "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview"
+            ]
           },
           {
             "id": "foundation-10",
@@ -358,7 +538,11 @@
               "pick": "Teams share an index.",
               "skip": "Missing permissions must fail closed.",
               "story_title": "Meera’s example",
-              "story": "After a transfer Meera checks that the old branch’s private files disappear."
+              "story": "After a transfer Meera checks that the old branch’s private files disappear.",
+              "design": "Attach tenant and policy metadata to every searchable passage. Resolve user groups from trusted identity at query time. Filter candidates before text reaches a reranker or model and recheck the source when a user follows a citation. A shared index can lower operating cost while stronger tenant separation may justify dedicated indexes.",
+              "example": "Suppose permission changes take four minutes to reach search and answer caches last ten minutes. A cache populated just before propagation may serve stale data for nearly fourteen minutes. Validate current policy on cache reads and invalidate stale entries on change.",
+              "question": "An authorized answer cites a page that later becomes restricted. Is hiding the link sufficient?",
+              "answer": "The answer itself may contain restricted content. Invalidate derived summaries and cached responses using source lineage. Test with a previously authorized user and inspect retrieved text, prompt context and cached output for residual exposure."
             },
             "hi": {
               "summary": "Source permissions ko search filters tak le jao.",
@@ -370,8 +554,22 @@
               "pick": "Kai teams ek index use karti hain.",
               "skip": "Permission missing ho toh access roko.",
               "story_title": "Meera ki kahaani",
-              "story": "Transfer ke baad Meera dekhti hai ki purani branch ki private files nahi dikhti."
-            }
+              "story": "Transfer ke baad Meera dekhti hai ki purani branch ki private files nahi dikhti.",
+              "design": "Har passage par tenant aur policy metadata rakho. Query par trusted identity se user groups lo. Reranker ya model ko text dene se pehle filter karo. Citation kholte waqt phir access check karo. Shared index sasta ho sakta hai, strict isolation ke liye separate index consider karo.",
+              "example": "Permission update search tak 4 minute mein aata hai aur cache 10 minute ka hai. Update se pehle bana cache lagbhag 14 minute purana access de sakta hai. Cache read par current policy dekho aur change par entry hatao.",
+              "question": "Pehle allowed page ab restricted hai. Link chhupana kaafi hai?",
+              "answer": "Answer mein bhi restricted text ho sakta hai. Source lineage se summary aur cached response invalidate karo. Pehle allowed user ke saath retrieved text, prompt aur cache sab check karo."
+            },
+            "route": [
+              "Identity",
+              "Tenant filter",
+              "Authorized candidates",
+              "Prompt"
+            ],
+            "refs": [
+              "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
+              "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview"
+            ]
           },
           {
             "id": "foundation-11",
@@ -388,7 +586,11 @@
               "pick": "Policies get revised.",
               "skip": "Old caches may retain removed answers.",
               "story_title": "Meera’s example",
-              "story": "Meera removes a retired policy from search and invalidates cached answers."
+              "story": "Meera removes a retired policy from search and invalidates cached answers.",
+              "design": "Write the new revision to a staging area while production queries continue using the old one where permitted. Validate chunk counts, permissions and representative citations. Switch the active revision with a conditional update. For deletion, block visibility immediately and remove derived vectors, snippets and cached answers through a tracked cleanup process.",
+              "example": "Version 7 had 120 chunks. Version 8 has 95. Overwriting the first 95 identifiers in place leaves 25 obsolete chunks searchable. Namespace chunks by revision and filter to the active revision before removing the previous set.",
+              "question": "An index rollback would restore a deleted customer document. What takes priority?",
+              "answer": "Apply the current deletion ledger independently of index version. Replay deletions into the restored index and verify absence before reopening traffic. Preserve the cleanup audit trail without retaining the deleted content in diagnostic logs."
             },
             "hi": {
               "summary": "Verified version publish karo aur purane chunks hatao.",
@@ -400,8 +602,22 @@
               "pick": "Policies update hoti hain.",
               "skip": "Cache mein purana answer reh sakta hai.",
               "story_title": "Meera ki kahaani",
-              "story": "Meera retired policy search se hata kar cached answers clear karti hai."
-            }
+              "story": "Meera retired policy search se hata kar cached answers clear karti hai.",
+              "design": "Naya revision staging mein banao. Allowed ho tab tak purana serve karo. Chunk count, permissions aur citations check karke active pointer conditionally badlo. Delete par visibility turant roko aur vectors, snippets aur cache ka cleanup track karo.",
+              "example": "Version 7 mein 120 chunks the aur 8 mein 95. Sirf 95 overwrite kiye toh 25 purane bachenge. Revision ke hisaab se IDs banao aur active revision filter karke purana set hatao.",
+              "question": "Index rollback se deleted customer document wapas aa jayega. Kya karoge?",
+              "answer": "Deletion ledger ko index version se alag rakho. Restored index par deletions replay karo aur traffic kholne se pehle verify karo. Audit rakho par deleted content logs mein mat rakho."
+            },
+            "route": [
+              "Staged revision",
+              "Quality gate",
+              "Active pointer",
+              "Cleanup"
+            ],
+            "refs": [
+              "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
+              "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview"
+            ]
           }
         ]
       }
@@ -434,7 +650,11 @@
               "pick": "Large updates run offline.",
               "skip": "A backlog can leave rules stale.",
               "story_title": "Meera’s example",
-              "story": "Meera publishes a new policy index after verifying citations."
+              "story": "Meera publishes a new policy index after verifying citations.",
+              "design": "Treat ingestion as an asynchronous data pipeline with a freshness target. Separate parsing and embedding worker pools so a slow OCR provider cannot stop text-only files. Persist stage checkpoints and use a stable revision key to replay failed work. Give permission removals a faster path than routine content updates.",
+              "example": "A backlog contains 36,000 pages. New pages arrive at 20 per second while workers process 50 per second. Net drain is 30 per second, so recovery takes 20 minutes. A ten-minute recovery target requires at least 80 pages per second including arrivals.",
+              "question": "OCR is healthy but document freshness is falling. Where would you look?",
+              "answer": "Compare the oldest item age and completion rate at each stage. A downstream embedding quota or stalled publication gate can explain an empty OCR queue. Trace one document revision from arrival to searchable state before scaling workers."
             },
             "hi": {
               "summary": "Sawaal se pehle verified searchable passages taiyaar karo.",
@@ -446,8 +666,22 @@
               "pick": "Bade updates offline chalte hain.",
               "skip": "Backlog se purane rules dikh sakte hain.",
               "story_title": "Meera ki kahaani",
-              "story": "Meera citations check karke naya policy index publish karti hai."
-            }
+              "story": "Meera citations check karke naya policy index publish karti hai.",
+              "design": "Ingestion ko freshness target wali async pipeline banao. Parsing aur embedding workers alag rakho taaki slow OCR se text files na rukein. Har stage ka checkpoint aur revision key save karo. Permission removal ko routine update se pehle process karo.",
+              "example": "36,000 pages pending hain. Har second 20 naye aur 50 process hote hain. Net 30 per second se 20 minute lagenge. 10 minute ke target ke liye incoming mila kar 80 pages per second chahiye.",
+              "question": "OCR healthy hai par documents late publish ho rahe hain. Kya dekhoge?",
+              "answer": "Har stage par oldest item ki age aur completion rate dekho. OCR queue empty ho sakti hai par embedding quota ya publish gate blocked ho. Workers badhane se pehle ek revision ko arrival se search tak trace karo."
+            },
+            "route": [
+              "Source sync",
+              "Queue",
+              "Parse and embed",
+              "Published index"
+            ],
+            "refs": [
+              "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
+              "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview"
+            ]
           },
           {
             "id": "foundation-13",
@@ -464,7 +698,11 @@
               "pick": "Reviewers need interactive answers.",
               "skip": "Weak evidence requires clarification.",
               "story_title": "Meera’s example",
-              "story": "Meera asks which region applies before selecting a policy."
+              "story": "Meera asks which region applies before selecting a policy.",
+              "design": "The query path must return a useful answer within an interactive deadline. Resolve identity, choose a retrieval route and gather evidence in parallel where possible. Remove duplicates, verify policy versions and send a bounded context to the model. When required evidence is missing, ask a targeted question or abstain.",
+              "example": "For a 2,000 ms budget allow 100 ms for identity, 350 for parallel retrieval, 200 for reranking, 1,150 for generation and 200 for delivery. Validate the complete request distribution under load. Adding individual p95 values cannot establish end-to-end p95.",
+              "question": "The reranker times out with 300 ms left. Should you start generation?",
+              "answer": "Compare remaining time with the minimum supported response path. If allowed, show verified source snippets and offer a retry. For a decision requiring full evidence, return an explicit incomplete result. Avoid presenting an unranked guess as a policy answer."
             },
             "hi": {
               "summary": "Har request par evidence laakar jawab banao.",
@@ -476,8 +714,22 @@
               "pick": "Reviewer ko turant jawab chahiye.",
               "skip": "Kam evidence par clarification lo.",
               "story_title": "Meera ki kahaani",
-              "story": "Meera policy chunne se pehle region poochti hai."
-            }
+              "story": "Meera policy chunne se pehle region poochti hai.",
+              "design": "Query path ko deadline ke andar useful answer dena hai. Identity check karo, retrieval route chuno aur independent search parallel chalao. Duplicate hatao, version check karo aur limited context model ko do. Zaroori evidence missing ho toh clarification lo ya jawab roko.",
+              "example": "2,000 ms budget mein identity 100, search 350, reranking 200, generation 1,150 aur delivery 200 rakho. Load par poori request ka p95 measure karo. Stages ke p95 jodne se actual p95 nahi milta.",
+              "question": "Reranker timeout hua aur 300 ms bache. Generation shuru karoge?",
+              "answer": "Bacha time minimum response path se compare karo. Allowed ho toh verified snippets aur retry dikhao. Full evidence wali decision mein incomplete status do. Bina rank ki guess ko policy answer mat banao."
+            },
+            "route": [
+              "User question",
+              "Authorized search",
+              "Rerank",
+              "Grounded answer"
+            ],
+            "refs": [
+              "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
+              "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview"
+            ]
           },
           {
             "id": "foundation-14",
@@ -494,7 +746,11 @@
               "pick": "Multiple teams share the service.",
               "skip": "Stale policy caches delay revocation.",
               "story_title": "Meera’s example",
-              "story": "Meera rolls back a ranking setting without rebuilding documents."
+              "story": "Meera rolls back a ranking setting without rebuilding documents.",
+              "design": "Version prompts, model routes, embedding encoders, index schemas and policy bundles as a compatible release. The control plane validates and publishes a release. The serving path reads an approved snapshot and records its version with each trace. Decide explicitly which configuration may remain cached during an outage and how to handle stale permissions.",
+              "example": "A 5% canary on 20,000 daily requests sees about 1,000 requests. If only 1% are Hindi queries, the canary sees about ten Hindi examples. Use a targeted test set before concluding the change is safe for that language.",
+              "question": "A release improves average quality but applies an outdated access policy. Can you keep it?",
+              "answer": "Stop the rollout and restore a compatible release with current access rules. Treat authorization as a release gate. Compare the exact version bundle in affected traces and rerun negative permission cases before resuming."
             },
             "hi": {
               "summary": "System ke versions, permissions aur rollout rules manage karo.",
@@ -506,8 +762,22 @@
               "pick": "Kai teams service share karti hain.",
               "skip": "Stale cache access removal delay karta hai.",
               "story_title": "Meera ki kahaani",
-              "story": "Meera documents rebuild kiye bina ranking setting rollback karti hai."
-            }
+              "story": "Meera documents rebuild kiye bina ranking setting rollback karti hai.",
+              "design": "Prompt, model route, encoder, index schema aur policy ko compatible release mein version karo. Control plane validate karke publish kare. Serving path approved snapshot use kare aur trace mein version likhe. Outage mein kaunsi config cached chal sakti hai aur stale permissions ka kya hoga pehle decide karo.",
+              "example": "20,000 daily requests ka 5% canary lagbhag 1,000 hai. Hindi traffic 1% hai toh sirf 10 Hindi examples milenge. Language rollout ke liye targeted test set bhi chalao.",
+              "question": "Average quality better hai par access policy purani hai. Release rakhenge?",
+              "answer": "Rollout roko aur current access rules wali compatible release restore karo. Authorization ko mandatory gate rakho. Affected traces ke versions milao aur denied access tests dobara chalao."
+            },
+            "route": [
+              "Version registry",
+              "Offline tests",
+              "Canary release",
+              "Rollback"
+            ],
+            "refs": [
+              "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
+              "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview"
+            ]
           }
         ]
       },
@@ -532,7 +802,11 @@
               "pick": "Queries include IDs and descriptions.",
               "skip": "Raw scores use different scales.",
               "story_title": "Meera’s example",
-              "story": "Meera finds policy A17 by ID and related exceptions by meaning."
+              "story": "Meera finds policy A17 by ID and related exceptions by meaning.",
+              "design": "Keyword search is useful for precise identifiers such as policy A17. Vector search can recover passages using different wording. Run both under equivalent tenant restrictions and merge their ranks. Reciprocal rank fusion gives credit for a high position in either list without requiring comparable raw scores. Keep candidate IDs stable across indexes.",
+              "example": "With illustrative RRF constant 60, a document ranked 1 and 4 scores 1/61 + 1/64 ≈ 0.0320. A document ranked 2 in only one list scores 1/62 ≈ 0.0161. This favors agreement, so evaluate exact-code questions separately.",
+              "question": "A related policy outranks the exact policy number. How do you fix that without hurting broad questions?",
+              "answer": "Detect well-formed policy IDs and use a verified identifier field for that route. Keep semantic retrieval for related context. Compare exact-match accuracy and recall on paraphrases separately before changing global fusion weights."
             },
             "hi": {
               "summary": "Keywords aur meaning ki similarity dono use karo.",
@@ -544,8 +818,22 @@
               "pick": "Query mein IDs aur description hain.",
               "skip": "Raw scores ke scales alag hain.",
               "story_title": "Meera ki kahaani",
-              "story": "Meera ID se A17 aur meaning se exceptions dhoondhti hai."
-            }
+              "story": "Meera ID se A17 aur meaning se exceptions dhoondhti hai.",
+              "design": "Keyword search A17 jaise exact code ke liye achha hai. Vector search alag wording se related passage laata hai. Dono par same tenant filter lagao aur ranks merge karo. Reciprocal rank fusion mein raw score ki jagah rank se weight milta hai. IDs stable rakho.",
+              "example": "Example mein RRF constant 60 hai. Rank 1 aur 4 ka score 1/61 + 1/64 lagbhag 0.0320 hai. Sirf ek list mein rank 2 ka 0.0161 hai. Dono list mein aane ka fayda milta hai, isliye exact code alag test karo.",
+              "question": "Related policy exact number se upar aa gayi. General queries ko bina bigaade kya karoge?",
+              "answer": "Valid policy ID pe field lookup karo. Related context ke liye semantic search rakho. Global weights badalne se pehle exact match accuracy aur paraphrase recall alag compare karo."
+            },
+            "route": [
+              "Question",
+              "Keyword + vector",
+              "Rank fusion",
+              "Candidates"
+            ],
+            "refs": [
+              "https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking",
+              "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide"
+            ]
           },
           {
             "id": "foundation-16",
@@ -562,7 +850,11 @@
               "pick": "Similar documents compete.",
               "skip": "A citation may not support the claim.",
               "story_title": "Meera’s example",
-              "story": "Meera rejects an answer citing a rule for a different region."
+              "story": "Meera rejects an answer citing a rule for a different region.",
+              "design": "A reranker reads a query and candidate together to refine relevance. It can only reorder evidence that retrieval returned. Keep document ID, revision, page and span through scoring. Require the generated claim to point to a specific passage and check whether that passage actually supports the claim, including exceptions.",
+              "example": "Retrieve 40 candidates and rerank the top 20. Send five passages averaging 320 tokens each. That gives about 1,600 evidence tokens before instructions and output. If the gold passage was at rank 26, reranking those 20 cannot rescue it.",
+              "question": "The citation exists and the document is current, but the answer is wrong. What else do you test?",
+              "answer": "Check claim-level support, scope, dates and exceptions. Compare the original evidence with the truncated model input. If the exception disappeared, fix context assembly. If present, test generation and require abstention on unresolved conflicts."
             },
             "hi": {
               "summary": "Passages ko rank karo aur claims ko source se jodo.",
@@ -574,8 +866,22 @@
               "pick": "Documents kaafi similar hain.",
               "skip": "Citation claim ko support na bhi kare.",
               "story_title": "Meera ki kahaani",
-              "story": "Meera doosre region ka citation dekh kar answer reject karti hai."
-            }
+              "story": "Meera doosre region ka citation dekh kar answer reject karti hai.",
+              "design": "Reranker query aur candidate saath padhta hai. Jo passage retrieval mein aaya hi nahi usko reranker wapas nahi la sakta. Document ID, revision, page aur span saath rakho. Har claim ke citation mein supporting text aur exceptions verify karo.",
+              "example": "40 candidates lao aur top 20 rerank karo. 320 tokens ke 5 passages se 1,600 evidence tokens bante hain. Agar sahi passage rank 26 par hai toh top 20 rerank karne se nahi milega.",
+              "question": "Citation hai aur document current hai par answer galat hai. Ab kya test karoge?",
+              "answer": "Claim ka support, scope, date aur exception dekho. Original passage ko model input se compare karo. Exception cut hua toh context assembly fix karo. Input mein tha toh generation check karo aur conflict par answer roko."
+            },
+            "route": [
+              "Top candidates",
+              "Pair scoring",
+              "Evidence spans",
+              "Citation audit"
+            ],
+            "refs": [
+              "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
+              "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview"
+            ]
           },
           {
             "id": "foundation-17",
@@ -592,7 +898,11 @@
               "pick": "You compare two releases.",
               "skip": "An average can hide rare failures.",
               "story_title": "Meera’s example",
-              "story": "Meera sees correct retrieval but wrong amounts and investigates generation."
+              "story": "Meera sees correct retrieval but wrong amounts and investigates generation.",
+              "design": "Record a trace linking the dataset version, query class, retrieved IDs, ranks, selected evidence, model version and latency. Use redacted identifiers for sensitive requests. Evaluate each stage on the same labeled cases. Include unanswered questions, access denials and multilingual examples alongside ordinary successful lookups.",
+              "example": "In 100 questions with one relevant passage each, 85 have that passage in the top five. Recall@5 is 85%. If 68 of those 85 answers are supported, conditional success is 80%. The full set has 68 confirmed supported successes. Investigate the other 15 retrieval misses and 17 downstream failures separately.",
+              "question": "A new model raises answer quality while increasing cost by 40%. How do you decide?",
+              "answer": "Compare cost per verified successful answer for each query class alongside latency and safety gates. Route harder cases to the larger model only when evaluation supports the extra cost. Keep a baseline sample to detect drift after rollout."
             },
             "hi": {
               "summary": "Retrieval aur generation alag measure karo.",
@@ -604,8 +914,22 @@
               "pick": "Do releases compare karne hain.",
               "skip": "Average rare failures chhupa sakta hai.",
               "story_title": "Meera ki kahaani",
-              "story": "Meera ko passage sahi par amount galat mila toh generation check karti hai."
-            }
+              "story": "Meera ko passage sahi par amount galat mila toh generation check karti hai.",
+              "design": "Trace mein dataset version, query type, retrieved IDs, ranks, selected evidence, model version aur latency jodo. Sensitive request ka data redact karo. Same labeled cases par har stage test karo. Missing answers, access denied aur multilingual examples bhi rakho.",
+              "example": "100 sawaalon mein har ek ka ek relevant passage hai. 85 baar top five mein mila toh Recall@5 85% hai. Unmein 68 answers supported hain toh conditional success 80% hai. Total 68 successes hain. 15 retrieval misses aur 17 downstream failures ko alag dekho.",
+              "question": "Naye model se quality badhi aur cost 40% badha. Decision kaise loge?",
+              "answer": "Har query type ka cost per verified success, latency aur safety gates dekho. Extra cost justify ho tab hard cases large model ko do. Rollout ke baad drift check karne ke liye baseline sample rakho."
+            },
+            "route": [
+              "Labeled queries",
+              "Retrieval audit",
+              "Answer review",
+              "Release gate"
+            ],
+            "refs": [
+              "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide",
+              "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview"
+            ]
           }
         ]
       }
