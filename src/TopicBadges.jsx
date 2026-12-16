@@ -3,6 +3,27 @@ import { useLang } from './useLang.js';
 
 // Clickable topic badges for a book chapter. Each opens a dialog with a summary,
 // the best way to understand it, key points, when to pick it, and a short story.
+function Architecture({item,t,hi}) {
+  return <section className="tb-architecture">
+    <h4>{hi?'Architecture ka flow':'Architecture flow'}</h4>
+    <ol style={{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:'26px 28px',padding:0,listStyle:'none'}}>
+      {item.route.map((stage,i)=><li key={stage} style={{position:'relative',gridColumn:[1,2,2,1][i],gridRow:i<2?1:2,background:'var(--panel2)',border:'1px solid var(--line)',borderRadius:10,padding:'10px 12px',lineHeight:1.45,overflowWrap:'anywhere'}}>
+        <b style={{color:'var(--cy)'}}>0{i+1} </b>{stage}
+        {i<3&&<span aria-hidden="true" style={{position:'absolute',color:'var(--cy)',fontSize:18,...[ {right:-23,top:'calc(50% - 13px)'},{bottom:-27,left:'48%'},{left:-23,top:'calc(50% - 13px)'} ][i]}}>{['→','↓','←'][i]}</span>}
+      </li>)}
+    </ol>
+    <h4>{hi?'Design ka faisla aur trade-offs':'Design decision and trade-offs'}</h4>
+    <p>{t.design}</p>
+    <div className="tdlg-card u"><h4>{hi?'Numbers ke saath example':'Worked example · illustrative assumptions'}</h4><p>{t.example}</p></div>
+    <h4>{hi?'Architect interview mein kya bologe?':'Defend your design'}</h4>
+    <p>{t.question}</p>
+    <details style={{border:'1px solid var(--line)',borderRadius:10,padding:14,marginBlock:14}}>
+      <summary style={{cursor:'pointer',color:'var(--cy)',fontWeight:700}}>{hi?'Jawab aur wajah dekho':'Reveal answer and reasoning'}</summary>
+      <p>{t.answer}</p>
+    </details>
+  </section>
+}
+
 export default function TopicBadges({ data }) {
   const [lang, setLang] = useLang(); const hi = lang === 'hi';
   const [open, setOpen] = useState(null); // item id
@@ -18,6 +39,7 @@ export default function TopicBadges({ data }) {
     return () => { document.body.style.overflow = ''; };
   }, [cur]);
 
+  useEffect(() => { if(open && ref.current) ref.current.scrollTop=0; },[open]);
   const close = () => { setOpen(null); opener.current?.focus?.(); };
   const t = cur ? (hi ? cur.hi : cur.en) : null;
   const L = (en, h) => (hi ? h : en);
@@ -54,6 +76,7 @@ export default function TopicBadges({ data }) {
           <h2 id="tdlg-title">{cur.name}</h2>
           <p className="tdlg-tag">{L(cur.tag, cur.tag_hi)}</p>
           <p className="tdlg-sum">{t.summary}</p>
+          {cur.route && t.design && <Architecture key={cur.id} item={cur} t={t} hi={hi}/>}
           <div className="tdlg-card u"><h4>{L('Best way to understand it', 'Samajhne ka sabse achha tareeka')}</h4><p>{t.understand}</p></div>
           <h4>{L('Key points', 'Mukhya baatein')}</h4>
           <ul>{t.points.map(p => <li key={p}>{p}</li>)}</ul>
