@@ -1,0 +1,662 @@
+{
+ "22": {
+  "title": "Topic badges",
+  "title_hi": "Topic badges",
+  "intro": "Tap a badge to open a short explanation, the best way to understand it, and a story.",
+  "intro_hi": "Kisi badge par tap kijiye: chhota explanation, samajhne ka sabse achha tareeka aur ek kahani.",
+  "groups": [
+   {
+    "id": "kf",
+    "title": "Kafka",
+    "title_hi": "Kafka",
+    "color": "or",
+    "items": [
+     {
+      "id": "kf-core",
+      "name": "Core pieces",
+      "tag": "Broker, topic, partition, offset, KRaft",
+      "tag_hi": "Broker, topic, partition, offset, KRaft",
+      "en": {
+       "summary": "A broker is a server and a cluster is several brokers. A topic is a named stream split into partitions: ordered, append-only slices that are the unit of ordering and parallelism. An offset is a message's position inside a partition. KRaft replaced ZooKeeper for cluster metadata, and Kafka 4 runs KRaft only.",
+       "understand": "A topic is a notebook with several columns (partitions). Each column is written top to bottom and never erased, and the line number is the offset.",
+       "points": [
+        "Order is guaranteed only inside one partition.",
+        "Partitions set the maximum parallelism.",
+        "Offsets let consumers resume and replay.",
+        "KRaft removes the separate ZooKeeper cluster."
+       ],
+       "pick": "Explaining Kafka in the first minute of an answer.",
+       "skip": "Assuming a topic as a whole is ordered.",
+       "story_title": "Why the events arrived out of order",
+       "story": "A team saw order events processed out of sequence. Prabhu found that events were sent without a key, so they scattered across partitions. Keying by order ID put each order in one partition and the sequence returned. Order lives inside a partition, nowhere else."
+      },
+      "hi": {
+       "summary": "Broker ek server hai aur cluster kai brokers. Topic naam wali stream hai jo partitions mein bati hoti hai: kramit, sirf-jodne wale tukde jo ordering aur parallelism ki ikai hain. Offset partition ke andar message ki jagah hai. KRaft ne cluster metadata ke liye ZooKeeper ki jagah li, aur Kafka 4 sirf KRaft chalata hai.",
+       "understand": "Topic ek notebook hai jisme kai columns (partitions) hain. Har column upar se neeche likha jaata hai aur kabhi mitaya nahi jaata, aur line number offset hai.",
+       "points": [
+        "Order sirf ek partition ke andar guaranteed hai.",
+        "Partitions adhikatam parallelism tay karte hain.",
+        "Offsets consumers ko resume aur replay karne dete hain.",
+        "KRaft alag ZooKeeper cluster hata deta hai."
+       ],
+       "pick": "Jawab ke pehle minute mein Kafka samjhane ke liye.",
+       "skip": "Yeh maanna ki poora topic kramit hai.",
+       "story_title": "Events beech se kyun aaye",
+       "story": "Ek team ne dekha ki order events kram se bahar process hue. Prabhu ne paya ki events bina key ke bheje gaye, isliye partitions mein bikhar gaye. Order ID se key karne par har order ek partition mein aaya aur kram lauta. Kram partition ke andar rehta hai, aur kahin nahi."
+      }
+     },
+     {
+      "id": "kf-prod",
+      "name": "Producers",
+      "tag": "Keys, acks, idempotence, batching",
+      "tag_hi": "Keys, acks, idempotence, batching",
+      "en": {
+       "summary": "The key decides the partition by hashing, so all events for one entity stay ordered. acks=0 is fire and forget, acks=1 waits for the leader and acks=all waits for all in-sync replicas, the safest. An idempotent producer prevents duplicates on retry. Batching with linger.ms and batch.size and compression such as lz4 or zstd raise throughput.",
+       "understand": "Posting parcels: the pin code decides the sorting bin (key), acks=all is asking the receiver for a signed receipt, and batching is sending many parcels in one truck.",
+       "points": [
+        "Choose the key to keep related events together.",
+        "acks=all with idempotence is the safe default.",
+        "Batching and compression trade a little latency for throughput.",
+        "A hot key can overload one partition."
+       ],
+       "pick": "Choosing producer settings for durability or throughput.",
+       "skip": "Using acks=1 for payment events because it is faster.",
+       "story_title": "The event that vanished with the broker",
+       "story": "A broker crashed right after acknowledging a message as leader but before followers copied it, and the event was lost. Naina switched the producer to acks=all with min in-sync replicas of two. The next broker failure lost nothing. A few milliseconds were the price of sleeping peacefully."
+      },
+      "hi": {
+       "summary": "Key hashing se partition tay karti hai, isliye ek entity ke sab events kramit rehte hain. acks=0 daago aur bhool jaao, acks=1 leader ka intezaar karta hai aur acks=all sabhi in-sync replicas ka, sabse surakshit. Idempotent producer retry par duplicates rokta hai. linger.ms aur batch.size se batching aur lz4 ya zstd jaisi compression throughput badhate hain.",
+       "understand": "Parcel bhejna: pin code sorting bin tay karta hai (key), acks=all receiver se dastakhat wali raseed maangna hai, aur batching kai parcels ek truck mein bhejna hai.",
+       "points": [
+        "Sambandhit events saath rakhne ke liye key chuniye.",
+        "Idempotence ke saath acks=all surakshit default hai.",
+        "Batching aur compression thodi latency dekar throughput lete hain.",
+        "Hot key ek partition par bojh daal sakti hai."
+       ],
+       "pick": "Durability ya throughput ke liye producer settings chunne ke liye.",
+       "skip": "Tez hone ke karan payment events ke liye acks=1 use karna.",
+       "story_title": "Event jo broker ke saath gayab hua",
+       "story": "Ek broker leader ke roop mein message ack karne ke turant baad par followers ke copy karne se pehle crash hua, aur event kho gaya. Naina ne producer ko do min in-sync replicas ke saath acks=all par badla. Agli broker failure mein kuch nahi khoya. Kuch millisecond chain ki neend ki keemat the."
+      }
+     },
+     {
+      "id": "kf-cons",
+      "name": "Consumers and groups",
+      "tag": "Parallelism, lag, rebalancing",
+      "tag_hi": "Parallelism, lag, rebalancing",
+      "en": {
+       "summary": "Each partition is read by exactly one consumer in a group, so parallelism is capped by partition count. Different groups each get every message. Commit offsets after processing for at-least-once. Rebalancing reassigns partitions when consumers join or leave, and the cooperative sticky assignor reduces pauses. Consumer lag is the key health metric.",
+       "understand": "A group of cashiers each owning some counters. Two shops (groups) can both watch the same queue of customers independently, and lag is how many customers are waiting.",
+       "points": [
+        "Max parallelism equals partition count.",
+        "Separate groups get independent copies of the stream.",
+        "Commit after processing; keep consumers idempotent.",
+        "Alert on lag, not only on errors."
+       ],
+       "pick": "Scaling consumers or diagnosing slow processing.",
+       "skip": "Adding twenty consumers to a topic with six partitions.",
+       "story_title": "Twenty workers, six jobs",
+       "story": "A team added more consumers to clear a backlog and nothing improved. The topic had six partitions, so only six consumers were ever busy. Rohit raised the partition count and rebalanced, and the backlog cleared the same afternoon. Capacity is set by partitions before you ever add workers."
+      },
+      "hi": {
+       "summary": "Group mein har partition ko theek ek consumer padhta hai, isliye parallelism partition ginti se seemit hai. Alag groups ko har message milta hai. At-least-once ke liye processing ke baad offsets commit kijiye. Rebalancing consumers ke judne ya jaane par partitions dobara baantta hai, aur cooperative sticky assignor pause kam karta hai. Consumer lag mukhya health metric hai.",
+       "understand": "Cashiers ka group jisme har ek ke kuch counters hain. Do dukaanein (groups) ek hi customers ki line ko swatantra roop se dekh sakti hain, aur lag intezaar karte customers ki ginti hai.",
+       "points": [
+        "Adhikatam parallelism partition ginti ke barabar hai.",
+        "Alag groups ko stream ki swatantra copies milti hain.",
+        "Processing ke baad commit kijiye; consumers idempotent rakhiye.",
+        "Sirf errors par nahi, lag par alert kijiye."
+       ],
+       "pick": "Consumers scale karne ya dheemi processing diagnose karne ke liye.",
+       "skip": "Chhe partitions wale topic mein bees consumers jodna.",
+       "story_title": "Bees karmchari, chhe kaam",
+       "story": "Ek team ne backlog saaf karne ke liye aur consumers jode aur kuch nahi sudhra. Topic mein chhe partitions the, isliye sirf chhe consumers kabhi vyast the. Rohit ne partition ginti badhayi aur rebalance kiya, aur backlog usi dopahar saaf ho gaya. Kshamta karmchari jodne se pehle partitions tay karte hain."
+      }
+     },
+     {
+      "id": "kf-dur",
+      "name": "Replication and delivery semantics",
+      "tag": "ISR, at-least-once, exactly-once",
+      "tag_hi": "ISR, at-least-once, exactly-once",
+      "en": {
+       "summary": "Each partition has a leader and followers; the in-sync replicas (ISR) are the ones caught up. replication.factor=3 with min.insync.replicas=2 and acks=all survives one broker loss without data loss. Delivery can be at-most-once (commit before processing), at-least-once (commit after, may duplicate) or exactly-once (idempotent producer, transactions and read_committed within Kafka; outside Kafka you still need idempotent side effects).",
+       "understand": "Three copies of an important document in three offices: you can lose one office and still have it. Delivery semantics are about whether a letter may be lost, may arrive twice, or must arrive once.",
+       "points": [
+        "Replication factor 3 with min ISR 2 and acks=all.",
+        "At-least-once needs idempotent consumers.",
+        "Exactly-once covers Kafka-to-Kafka flows.",
+        "Disable unclean leader election for durability."
+       ],
+       "pick": "Answering 'do you guarantee exactly-once?' honestly.",
+       "skip": "Promising exactly-once without handling external side effects.",
+       "story_title": "The customer charged twice",
+       "story": "A consumer processed a payment event, charged the card and crashed before committing the offset. On restart the event was delivered again and the card was charged twice. Lata added a payment ID check so a repeated event became a no-op. At-least-once plus idempotence behaves like exactly-once where it counts."
+      },
+      "hi": {
+       "summary": "Har partition ka ek leader aur followers hote hain; in-sync replicas (ISR) woh hain jo saath chal rahe hain. replication.factor=3, min.insync.replicas=2 aur acks=all ek broker ke jaane par bhi data nahi khote. Delivery at-most-once (processing se pehle commit), at-least-once (baad mein commit, duplicate sambhav) ya exactly-once (Kafka ke andar idempotent producer, transactions aur read_committed; bahar bhi idempotent side effects chahiye) ho sakti hai.",
+       "understand": "Mahatvapurn document ki teen copies teen daftaron mein: ek daftar kho jaaye phir bhi document rahega. Delivery semantics is baare mein hain ki chitthi kho sakti hai, do baar aa sakti hai, ya ek hi baar aani chahiye.",
+       "points": [
+        "Replication factor 3, min ISR 2 aur acks=all.",
+        "At-least-once ko idempotent consumers chahiye.",
+        "Exactly-once Kafka-se-Kafka flows ko dhakta hai.",
+        "Durability ke liye unclean leader election band rakhiye."
+       ],
+       "pick": "'Kya aap exactly-once ki guarantee dete hain?' ka imaandar jawab dene ke liye.",
+       "skip": "Bahari side effects sambhale bina exactly-once ka vaada karna.",
+       "story_title": "Customer se do baar charge",
+       "story": "Ek consumer ne payment event process kiya, card charge kiya aur offset commit karne se pehle crash hua. Restart par event dobara aaya aur card do baar charge hua. Lata ne payment ID jaanch jodi taaki dohra event no-op ban jaye. At-least-once plus idempotence wahan exactly-once jaisa chalta hai jahan zaroori hai."
+      }
+     },
+     {
+      "id": "kf-eco",
+      "name": "Retention, compaction and ecosystem",
+      "tag": "Compaction, Schema Registry, Connect",
+      "tag_hi": "Compaction, Schema Registry, Connect",
+      "en": {
+       "summary": "Delete retention keeps data for a time or size; compaction keeps the latest value per key, ideal for current state. Tiered storage moves old segments to object storage. Schema Registry enforces compatible Avro, Protobuf or JSON Schema. Kafka Connect moves data in and out (Debezium for change data capture), Kafka Streams, ksqlDB and Flink process streams, and MirrorMaker 2 replicates across clusters.",
+       "understand": "Compaction is like keeping only the latest address on a contact card instead of every old address. The Schema Registry is the agreed card format so everyone can read it.",
+       "points": [
+        "Compaction fits state like the current customer profile.",
+        "Schema compatibility rules prevent breaking consumers.",
+        "Debezium streams database changes into Kafka.",
+        "Tiered storage cuts cost of long retention."
+       ],
+       "pick": "Designing event contracts and data pipelines.",
+       "skip": "Changing a field type in an event without a compatibility check.",
+       "story_title": "The field that broke five teams",
+       "story": "A producer renamed a field in an event and five downstream consumers failed at once. Mahesh introduced a Schema Registry with backward compatibility; the next breaking change was rejected at publish time with a clear message. Contracts turned a surprise outage into a polite error in a pull request."
+      },
+      "hi": {
+       "summary": "Delete retention data ko samay ya size tak rakhta hai; compaction har key ki naveentam value rakhta hai, maujooda state ke liye aadarsh. Tiered storage purane segments object storage mein bhejta hai. Schema Registry compatible Avro, Protobuf ya JSON Schema lagu karta hai. Kafka Connect data andar-bahar le jaata hai (change data capture ke liye Debezium), Kafka Streams, ksqlDB aur Flink streams process karte hain, aur MirrorMaker 2 clusters ke aar-paar replicate karta hai.",
+       "understand": "Compaction contact card par sirf naya pata rakhne jaisa hai, har purana pata nahi. Schema Registry sahmat card format hai taaki sab ise padh sakein.",
+       "points": [
+        "Compaction maujooda customer profile jaisi state ke liye theek hai.",
+        "Schema compatibility niyam consumers ko tootne se bachate hain.",
+        "Debezium database badlav Kafka mein stream karta hai.",
+        "Tiered storage lambi retention ki cost ghatata hai."
+       ],
+       "pick": "Event contracts aur data pipelines design karne ke liye.",
+       "skip": "Compatibility check ke bina event mein field type badalna.",
+       "story_title": "Field jisne paanch teams tode",
+       "story": "Ek producer ne event ka ek field ka naam badla aur paanch downstream consumers ek saath fail hue. Mahesh ne backward compatibility ke saath Schema Registry laayi; agla todne wala badlaav publish ke samay saaf sandesh ke saath radd hua. Contracts ne achanak outage ko pull request mein vinamra error bana diya."
+      }
+     },
+     {
+      "id": "kf-ops",
+      "name": "Kafka vs queues and operations",
+      "tag": "Choose, size, monitor",
+      "tag_hi": "Chuniye, size kijiye, nigrani kijiye",
+      "en": {
+       "summary": "Kafka is a log that keeps messages and allows replay and many consumer groups; SQS or RabbitMQ are queues where a message is removed when acknowledged, simpler for task queues. Size partitions from expected throughput divided by per-consumer throughput, since adding later breaks key ordering. Use retry and dead-letter topics, and monitor lag, under-replicated partitions and request latency.",
+       "understand": "A queue is a ticket counter where a served ticket disappears. Kafka is a library register where entries stay and many readers can reread from any page.",
+       "points": [
+        "Choose Kafka for streaming, replay and many consumers.",
+        "Choose a queue for simple task distribution.",
+        "Plan partitions up front.",
+        "Retry topic plus dead-letter topic handle poison messages."
+       ],
+       "pick": "Defending Kafka versus a managed queue in a design.",
+       "skip": "Using Kafka for a simple job queue because it is popular.",
+       "story_title": "Replaying a month of events after a model change",
+       "story": "When the embedding model changed, Girish's team reset the embedding group's offsets and reprocessed every uploaded document without asking anyone to upload again. A queue would have forgotten those messages. The log's memory turned a painful migration into a configuration change."
+      },
+      "hi": {
+       "summary": "Kafka aisa log hai jo messages rakhta hai aur replay aur kai consumer groups deta hai; SQS ya RabbitMQ queues hain jahan ack par message hat jaata hai, task queues ke liye saral. Partitions ko anumanit throughput bhaag per-consumer throughput se size kijiye, kyunki baad mein badhane se key ordering tootti hai. Retry aur dead-letter topics use kijiye, aur lag, under-replicated partitions aur request latency par nazar rakhiye.",
+       "understand": "Queue ticket counter hai jahan serve hua ticket gayab ho jaata hai. Kafka library register hai jahan entries rehti hain aur kai pathak kisi bhi page se dobara padh sakte hain.",
+       "points": [
+        "Streaming, replay aur kai consumers ke liye Kafka chuniye.",
+        "Saral task vitran ke liye queue chuniye.",
+        "Partitions pehle se yojit kijiye.",
+        "Retry topic aur dead-letter topic zehreele messages sambhalte hain."
+       ],
+       "pick": "Design mein Kafka bamukabil managed queue ka bachav karne ke liye.",
+       "skip": "Lokpriya hone ke karan saral job queue ke liye Kafka use karna.",
+       "story_title": "Model badlne ke baad ek mahine ke events dobara chalana",
+       "story": "Jab embedding model badla, Girish ki team ne embedding group ke offsets reset kiye aur har uploaded document ko kisi se dobara upload karwaye bina reprocess kiya. Queue un messages ko bhool jaati. Log ki yaadasht ne kasht-bhare migration ko configuration badlaav bana diya."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "23": {
+  "title": "Topic badges",
+  "title_hi": "Topic badges",
+  "intro": "Tap a badge to open a short explanation, the best way to understand it, and a story.",
+  "intro_hi": "Kisi badge par tap kijiye: chhota explanation, samajhne ka sabse achha tareeka aur ek kahani.",
+  "groups": [
+   {
+    "id": "aw",
+    "title": "AWS for GenAI",
+    "title_hi": "GenAI ke liye AWS",
+    "color": "cy",
+    "items": [
+     {
+      "id": "aw-bedrock",
+      "name": "Amazon Bedrock",
+      "tag": "Models, quotas, cost levers",
+      "tag_hi": "Models, quotas, cost levers",
+      "en": {
+       "summary": "Bedrock gives managed access to foundation models such as Claude, Llama, Mistral, Nova, Titan and Cohere for chat, RAG, agents and embeddings without hosting models. Watch per-model quotas (TPM and RPM), request increases early and check regional availability. Cost and capacity levers include provisioned throughput, batch, prompt caching and cross-region inference.",
+       "understand": "A power company that supplies electricity from many plants: you plug in without building a plant, but the supply has limits you must book in advance.",
+       "points": [
+        "Many model families behind one managed API.",
+        "Quotas can block a launch; ask early.",
+        "Provisioned throughput suits steady load but costs when idle.",
+        "Batch and prompt caching cut cost."
+       ],
+       "pick": "Starting a GenAI product on AWS without managing GPUs.",
+       "skip": "Discovering quota limits during launch week.",
+       "story_title": "Throttled on launch day",
+       "story": "A team launched a chat feature and users received throttling errors within an hour because the default quota was tiny. Meena had requested an increase three weeks earlier and had a cross-region profile ready, so the launch held. Her colleagues learned that quota requests have a lead time."
+      },
+      "hi": {
+       "summary": "Bedrock Claude, Llama, Mistral, Nova, Titan aur Cohere jaise foundation models tak managed access deta hai, chat, RAG, agents aur embeddings ke liye, bina models host kiye. Per-model quotas (TPM aur RPM) par nazar rakhiye, badhottari jaldi maangiye aur regional availability jaanchiye. Cost aur kshamta ke levers mein provisioned throughput, batch, prompt caching aur cross-region inference hain.",
+       "understand": "Bijli company jo kai plants se bijli deti hai: aap plant banaye bina plug lagate hain, par supply ki seemayein hain jo pehle se book karni padti hain.",
+       "points": [
+        "Ek managed API ke peeche kai model parivar.",
+        "Quotas launch rok sakte hain; jaldi maangiye.",
+        "Provisioned throughput sthir load ke liye theek hai par khaali rehne par mehnga.",
+        "Batch aur prompt caching cost ghatate hain."
+       ],
+       "pick": "GPUs sambhale bina AWS par GenAI product shuru karne ke liye.",
+       "skip": "Launch hafte mein quota seemayein pata chalna.",
+       "story_title": "Launch ke din throttle",
+       "story": "Ek team ne chat feature launch kiya aur ek ghante mein users ko throttling errors mile kyunki default quota bahut chhota tha. Meena ne teen hafte pehle badhottari maangi thi aur cross-region profile taiyar rakha tha, isliye launch tika. Uske sahkarmiyon ne seekha ki quota requests ka lead time hota hai."
+      }
+     },
+     {
+      "id": "aw-rag",
+      "name": "Managed RAG, guardrails and agents",
+      "tag": "Knowledge Bases, Guardrails, AgentCore",
+      "tag_hi": "Knowledge Bases, Guardrails, AgentCore",
+      "en": {
+       "summary": "Bedrock Knowledge Bases is managed RAG: ingest from S3, chunk, embed, store and retrieve, a fast baseline with less control over chunking and ranking. Guardrails apply content filters, denied topics, PII redaction and contextual grounding checks on any model. Agents and AgentCore give a runtime, memory, gateway, identity and observability for production agents, and AgentCore works with any framework.",
+       "understand": "Knowledge Bases is a ready-made kitchen set, Guardrails the safety inspector, and AgentCore the building with security, storage and gas lines so any chef can cook.",
+       "points": [
+        "Knowledge Bases is the quickest RAG baseline.",
+        "Guardrails need threshold tuning and false-positive tests.",
+        "AgentCore is framework-agnostic.",
+        "Move to custom RAG when you need finer control."
+       ],
+       "pick": "Standing up a RAG or agent prototype quickly on AWS.",
+       "skip": "Turning guardrail thresholds to maximum and blocking legitimate questions.",
+       "story_title": "The guardrail that blocked the doctor",
+       "story": "A health assistant blocked many valid clinical questions after guardrails were set to the strictest level. Pankaj tested a set of real questions, found the false positives and tuned thresholds topic by topic. Safety rose without making the product useless. A guardrail not tested against real questions is a guess."
+      },
+      "hi": {
+       "summary": "Bedrock Knowledge Bases managed RAG hai: S3 se ingest, chunk, embed, store aur retrieve, chunking aur ranking par kam niyantran ke saath tez baseline. Guardrails kisi bhi model par content filters, denied topics, PII redaction aur contextual grounding checks lagate hain. Agents aur AgentCore production agents ke liye runtime, memory, gateway, identity aur observability dete hain, aur AgentCore kisi bhi framework ke saath kaam karta hai.",
+       "understand": "Knowledge Bases taiyar kitchen set hai, Guardrails suraksha inspector, aur AgentCore woh imaarat jisme suraksha, bhandaran aur gas lines hain taaki koi bhi chef pakaye.",
+       "points": [
+        "Knowledge Bases sabse tez RAG baseline hai.",
+        "Guardrails ko threshold tuning aur false-positive tests chahiye.",
+        "AgentCore framework-agnostic hai.",
+        "Aur sookshm niyantran chahiye to custom RAG par jaaiye."
+       ],
+       "pick": "AWS par RAG ya agent prototype jaldi khada karne ke liye.",
+       "skip": "Guardrail thresholds adhikatam kar ke jaayaz sawal rokna.",
+       "story_title": "Guardrail jisne doctor ko roka",
+       "story": "Ek health assistant ne guardrails sabse sakht karne par kai jaayaz clinical sawal roke. Pankaj ne asli sawalon ka set test kiya, false positives dhoondhe aur thresholds topic-dar-topic tune kiye. Safety badhi bina product ko bekaar kiye. Asli sawalon par test na kiya gaya guardrail andaza hai."
+      }
+     },
+     {
+      "id": "aw-compute",
+      "name": "Compute choices",
+      "tag": "Lambda, Fargate, EKS, SageMaker",
+      "tag_hi": "Lambda, Fargate, EKS, SageMaker",
+      "en": {
+       "summary": "Lambda suits event glue and light APIs but has a 15-minute limit, cold starts and concurrency limits. ECS on Fargate runs long-lived APIs, streaming and workers without managing servers. EKS fits many services, GPUs and platform teams but needs operational skill. SageMaker trains, tunes and hosts your own models, with real-time, serverless and async endpoints.",
+       "understand": "Transport options: a taxi for short trips (Lambda), a hired car with a driver (Fargate), your own fleet with a garage (EKS), and a specialised workshop for custom vehicles (SageMaker).",
+       "points": [
+        "Lambda: short, event-driven, spiky work.",
+        "Fargate: simpler long-running containers.",
+        "EKS: scale, ecosystem and GPU control with more ops.",
+        "SageMaker: your own or fine-tuned models."
+       ],
+       "pick": "Picking compute for an LLM API, a batch job or a model host.",
+       "skip": "Running a streaming chat backend on Lambda with long responses.",
+       "story_title": "The function that timed out at fifteen minutes",
+       "story": "A document-processing function sometimes took twenty minutes and Lambda killed it at fifteen. Hari moved the work to a Fargate worker pulling jobs from a queue. Jobs finished reliably and cost was similar. The right compute is chosen from the duration of the work, not habit."
+      },
+      "hi": {
+       "summary": "Lambda event glue aur halke APIs ke liye theek hai par 15 minute ki seema, cold starts aur concurrency limits hain. ECS on Fargate servers sambhale bina lambe chalne wale APIs, streaming aur workers chalata hai. EKS kai services, GPUs aur platform teams ke liye theek hai par operational kaushal chahiye. SageMaker apne models train, tune aur host karta hai, real-time, serverless aur async endpoints ke saath.",
+       "understand": "Parivahan ke vikalp: chhoti yatra ke liye taxi (Lambda), driver ke saath kiraye ki car (Fargate), garage ke saath apna bedaa (EKS), aur custom gaadiyon ke liye visheshagya workshop (SageMaker).",
+       "points": [
+        "Lambda: chhota, event-driven, uchhalne wala kaam.",
+        "Fargate: saral lambe chalne wale containers.",
+        "EKS: zyada ops ke saath scale, ecosystem aur GPU niyantran.",
+        "SageMaker: apne ya fine-tuned models."
+       ],
+       "pick": "LLM API, batch job ya model host ke liye compute chunne ke liye.",
+       "skip": "Lambi responses wala streaming chat backend Lambda par chalana.",
+       "story_title": "Function jo pandrah minute par timeout hui",
+       "story": "Ek document-processing function kabhi-kabhi bees minute leti aur Lambda use pandrah par maar deta. Hari ne kaam queue se jobs khinchne wale Fargate worker par le jaaya. Jobs bharose se poore hue aur cost lagbhag wahi rahi. Sahi compute kaam ki avadhi se chuna jaata hai, aadat se nahi."
+      }
+     },
+     {
+      "id": "aw-data",
+      "name": "Data and messaging",
+      "tag": "S3, SQS, SNS, EventBridge, Step Functions",
+      "tag_hi": "S3, SQS, SNS, EventBridge, Step Functions",
+      "en": {
+       "summary": "S3 stores raw documents and artifacts, with event notifications, lifecycle rules and encryption. SQS buffers work with a visibility timeout longer than processing time and a DLQ. SNS fans out to many subscribers, best paired with SQS for durability. EventBridge routes events with rules, schedules and pipes. Step Functions orchestrates multi-step flows including human approval waits.",
+       "understand": "A postal system: S3 is the warehouse, SQS the sorted trays of letters, SNS the loudspeaker, EventBridge the sorting office with rules and Step Functions the supervisor tracking each parcel's journey.",
+       "points": [
+        "S3 events can trigger SQS or EventBridge.",
+        "Visibility timeout must exceed processing time.",
+        "SNS plus SQS gives fan-out with durability.",
+        "Step Functions handles waits and approvals."
+       ],
+       "pick": "Designing ingestion pipelines and event-driven flows.",
+       "skip": "A visibility timeout shorter than the processing time.",
+       "story_title": "Every document processed twice",
+       "story": "Documents were processed twice because the queue's visibility timeout was thirty seconds while parsing took a minute, so the message reappeared mid-work. Sandeep raised the timeout above the processing time and added an idempotency key. Duplicates stopped. Two small numbers had to agree."
+      },
+      "hi": {
+       "summary": "S3 kachche documents aur artifacts rakhta hai, event notifications, lifecycle rules aur encryption ke saath. SQS visibility timeout (processing se lamba) aur DLQ ke saath kaam ko buffer karta hai. SNS kai subscribers tak fan-out karta hai, durability ke liye SQS ke saath behtar. EventBridge rules, schedules aur pipes se events route karta hai. Step Functions multi-step flows sambhalta hai, insaani approval intezaar sahit.",
+       "understand": "Daak vyavastha: S3 godaam hai, SQS chitthiyon ki sorted tray, SNS loudspeaker, EventBridge niyamon wala sorting office aur Step Functions har parcel ki yatra par nazar rakhne wala supervisor.",
+       "points": [
+        "S3 events SQS ya EventBridge ko trigger kar sakte hain.",
+        "Visibility timeout processing samay se zyada honi chahiye.",
+        "SNS plus SQS durability ke saath fan-out deta hai.",
+        "Step Functions intezaar aur approvals sambhalta hai."
+       ],
+       "pick": "Ingestion pipelines aur event-driven flows design karne ke liye.",
+       "skip": "Processing samay se chhoti visibility timeout.",
+       "story_title": "Har document do baar process hua",
+       "story": "Documents do baar process hue kyunki queue ki visibility timeout tees second thi jabki parsing ek minute leti thi, isliye message kaam ke beech phir dikha. Sandeep ne timeout processing samay se oopar ki aur idempotency key jodi. Duplicates ruk gaye. Do chhote numbers ko mel khana tha."
+      }
+     },
+     {
+      "id": "aw-store",
+      "name": "Databases and search",
+      "tag": "Aurora, OpenSearch, vector choices",
+      "tag_hi": "Aurora, OpenSearch, vector choices",
+      "en": {
+       "summary": "Aurora PostgreSQL gives managed relational data and pgvector embeddings, with HNSW index choice and memory sizing as the watch-outs. OpenSearch gives hybrid BM25 plus vector search at scale but cluster sizing costs money. Pick the store from access pattern: relational plus modest vectors in Aurora, large hybrid search in OpenSearch.",
+       "understand": "A filing cabinet with an index (Aurora) versus a full library search system (OpenSearch): the cabinet is perfect until the collection and search needs outgrow it.",
+       "points": [
+        "pgvector keeps vectors next to relational data.",
+        "HNSW index needs enough memory.",
+        "OpenSearch shines for hybrid search at scale.",
+        "Cluster sizing is a recurring cost."
+       ],
+       "pick": "Selecting where embeddings and documents live.",
+       "skip": "Standing up a large search cluster for a small corpus.",
+       "story_title": "The cluster that was bigger than the data",
+       "story": "A team provisioned a large OpenSearch cluster for fifty thousand documents. Deepak showed that pgvector in their existing Aurora database handled the same load with lower latency and no new system to run. When data grew a hundredfold they moved to OpenSearch with a clear reason. Start small, move when evidence says so."
+      },
+      "hi": {
+       "summary": "Aurora PostgreSQL managed relational data aur pgvector embeddings deta hai, HNSW index chunav aur memory sizing dhyan dene wali baatein hain. OpenSearch scale par hybrid BM25 plus vector search deta hai par cluster sizing mehnga hai. Store access pattern se chuniye: Aurora mein relational aur madhyam vectors, OpenSearch mein bada hybrid search.",
+       "understand": "Index wali filing cabinet (Aurora) bamukabil poora library search system (OpenSearch): cabinet tab tak behtareen hai jab tak sangrah aur khoj ki zaroorat usse bade na ho jaaye.",
+       "points": [
+        "pgvector vectors ko relational data ke paas rakhta hai.",
+        "HNSW index ko kaafi memory chahiye.",
+        "OpenSearch scale par hybrid search mein chamakta hai.",
+        "Cluster sizing doharane wali cost hai."
+       ],
+       "pick": "Embeddings aur documents kahan rahenge yeh chunne ke liye.",
+       "skip": "Chhote corpus ke liye bada search cluster khada karna.",
+       "story_title": "Cluster jo data se bada tha",
+       "story": "Ek team ne pachaas hazaar documents ke liye bada OpenSearch cluster khada kiya. Deepak ne dikhaya ki unke maujooda Aurora database mein pgvector wahi load kam latency par sambhal leta hai aur chalane ko koi naya system nahi. Data sau guna badhne par unhone saaf karan ke saath OpenSearch par kiya. Chhote se shuru kijiye, saboot kahe tab badhiye."
+      }
+     },
+     {
+      "id": "aw-ref",
+      "name": "Reference architecture and security",
+      "tag": "Edge, identity, observability",
+      "tag_hi": "Edge, identity, observability",
+      "en": {
+       "summary": "A typical GenAI stack on AWS puts API Gateway and Cognito at the edge, compute on Fargate or Lambda, Bedrock and a vector store behind, S3 with SQS or EventBridge for ingestion, Step Functions for orchestration, IAM and KMS and Secrets Manager for security, and CloudWatch and X-Ray for observability. Apply least privilege everywhere.",
+       "understand": "A secure office building: reception and ID badges at the door (edge), rooms with locks (IAM and KMS), a safe for keys (Secrets Manager) and cameras everywhere (CloudWatch and X-Ray).",
+       "points": [
+        "Authenticate at the edge with Cognito.",
+        "Each service gets a narrowly scoped IAM role.",
+        "Encrypt with KMS and keep secrets in Secrets Manager.",
+        "Trace requests end to end with X-Ray."
+       ],
+       "pick": "Drawing the whole AWS picture in an interview.",
+       "skip": "Giving every service an admin role to get started quickly.",
+       "story_title": "The admin role that stayed",
+       "story": "To move fast a team gave its ingestion Lambda an admin role, planning to tighten it later. Months on, a vulnerable library let an attacker read unrelated buckets. Ritika rewrote the role to read one bucket and write one queue. Least privilege cost an afternoon at the start or a crisis later."
+      },
+      "hi": {
+       "summary": "AWS par tipical GenAI stack edge par API Gateway aur Cognito, compute Fargate ya Lambda par, peeche Bedrock aur vector store, ingestion ke liye S3 ke saath SQS ya EventBridge, orchestration ke liye Step Functions, suraksha ke liye IAM, KMS aur Secrets Manager, aur observability ke liye CloudWatch aur X-Ray rakhta hai. Har jagah least privilege lagaiye.",
+       "understand": "Surakshit daftar imaarat: darwaze par reception aur ID badges (edge), taale wale kamre (IAM aur KMS), chaabiyon ke liye tijori (Secrets Manager) aur har jagah camera (CloudWatch aur X-Ray).",
+       "points": [
+        "Edge par Cognito se authenticate kijiye.",
+        "Har service ko sankuchit scope wala IAM role dijiye.",
+        "KMS se encrypt kijiye aur secrets Secrets Manager mein rakhiye.",
+        "X-Ray se requests ko shuru se ant tak trace kijiye."
+       ],
+       "pick": "Interview mein poora AWS chitra banane ke liye.",
+       "skip": "Jaldi shuru karne ke liye har service ko admin role dena.",
+       "story_title": "Admin role jo rah gaya",
+       "story": "Tez chalne ke liye ek team ne ingestion Lambda ko admin role diya, baad mein kasne ki yojna ke saath. Mahino baad ek kamzor library ne hamlavar ko bekaar buckets padhne diye. Ritika ne role ko ek bucket padhne aur ek queue likhne tak likha. Least privilege shuru mein ek dopahar kharch karta hai ya baad mein sankat."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "24": {
+  "title": "Topic badges",
+  "title_hi": "Topic badges",
+  "intro": "Tap a badge to open a short explanation, the best way to understand it, and a story.",
+  "intro_hi": "Kisi badge par tap kijiye: chhota explanation, samajhne ka sabse achha tareeka aur ek kahani.",
+  "groups": [
+   {
+    "id": "do",
+    "title": "DevOps",
+    "title_hi": "DevOps",
+    "color": "gr",
+    "items": [
+     {
+      "id": "do-docker",
+      "name": "Docker",
+      "tag": "Images, layers, hardening",
+      "tag_hi": "Images, layers, hardening",
+      "en": {
+       "summary": "An image is a read-only stack of layers built from a Dockerfile; a container is a running instance. Use multi-stage builds, slim or distroless bases, pinned versions, dependency files copied first so layers cache, a non-root user, a .dockerignore, one process per container and configuration from environment variables. Scan images with Trivy or ECR scanning. Compose runs local multi-service setups.",
+       "understand": "A shipping container: the same box, packed once, runs on any ship or truck. Layers are the packing steps, and the lighter and cleaner the box, the safer the voyage.",
+       "points": [
+        "Multi-stage builds ship only the runtime.",
+        "Order layers so dependencies are cached.",
+        "Run as non-root and scan images.",
+        "One process per container; config from the environment."
+       ],
+       "pick": "Containerising any service for repeatable deployment.",
+       "skip": "Shipping build tools and secrets inside the final image.",
+       "story_title": "From 1.4 GB to 90 MB",
+       "story": "A team's image was 1.4 GB and took minutes to pull on each deploy. Aarti moved to a multi-stage build with a slim base and the image dropped to 90 MB, pulling in seconds and exposing far fewer vulnerabilities. Smaller was faster and safer at once."
+      },
+      "hi": {
+       "summary": "Image Dockerfile se bani layers ka read-only dher hai; container uska chalta roop. Multi-stage builds, slim ya distroless bases, pinned versions, pehle dependency files copy karna taaki layers cache hon, non-root user, .dockerignore, ek container mein ek process aur environment variables se configuration use kijiye. Trivy ya ECR scanning se images scan kijiye. Compose local multi-service setups chalata hai.",
+       "understand": "Shipping container: wahi dabba, ek baar pack, kisi bhi jahaz ya truck par chalta hai. Layers packing ke charan hain, aur dabba jitna halka aur saaf, yatra utni surakshit.",
+       "points": [
+        "Multi-stage builds sirf runtime bhejte hain.",
+        "Layers ko aise rakhiye ki dependencies cache hon.",
+        "Non-root chalaiye aur images scan kijiye.",
+        "Ek container mein ek process; config environment se."
+       ],
+       "pick": "Kisi bhi service ko doharaye ja sakne wale deployment ke liye container mein karne ke liye.",
+       "skip": "Antim image mein build tools aur secrets bhejna.",
+       "story_title": "1.4 GB se 90 MB",
+       "story": "Ek team ki image 1.4 GB thi aur har deploy par pull mein minute lagte the. Aarti ne slim base ke saath multi-stage build apnaya aur image 90 MB rah gayi, second mein pull hui aur kam kamzoriyan dikhayi. Chhota ek saath tez aur surakshit tha."
+      }
+     },
+     {
+      "id": "do-k8s",
+      "name": "Kubernetes objects",
+      "tag": "Pods to PodDisruptionBudgets",
+      "tag_hi": "Pods se PodDisruptionBudgets tak",
+      "en": {
+       "summary": "A Pod holds containers sharing network and storage. A Deployment keeps the desired number of pods with rolling updates and rollbacks; a StatefulSet gives stable identity and storage. A Service gives a stable address, Ingress or Gateway API routes HTTP, ConfigMap and Secret carry configuration. HPA, VPA and Karpenter scale, requests and limits guarantee and cap resources, probes check health, and a PodDisruptionBudget keeps a minimum running during maintenance.",
+       "understand": "A restaurant chain manager: how many branches must be open (Deployment), the shop's fixed address (Service), staff health checks (probes) and a rule that at least two counters stay open during repairs (PodDisruptionBudget).",
+       "points": [
+        "Deployments handle rolling updates and rollbacks.",
+        "Readiness probes decide when traffic arrives.",
+        "Requests schedule; limits cap.",
+        "PodDisruptionBudget protects availability during maintenance."
+       ],
+       "pick": "Describing how a service runs and recovers on Kubernetes.",
+       "skip": "Setting CPU limits so tight that the app is throttled.",
+       "story_title": "The slow service with the tiny limit",
+       "story": "An API was slow although the nodes were idle. Vikram noticed CPU throttling: the container limit was far below what the app needed during spikes. Raising the limit and setting sensible requests ended the slowness. The cluster had capacity; the configuration did not let the app use it."
+      },
+      "hi": {
+       "summary": "Pod ek jagah network aur storage baantne wale containers rakhta hai. Deployment rolling updates aur rollbacks ke saath pods ki ichchhit ginti banaye rakhta hai; StatefulSet sthir pehchan aur storage deta hai. Service sthir pata deti hai, Ingress ya Gateway API HTTP route karta hai, ConfigMap aur Secret configuration le jaate hain. HPA, VPA aur Karpenter scale karte hain, requests aur limits resources ki guarantee aur seema dete hain, probes health jaanchte hain, aur PodDisruptionBudget maintenance ke dauran nyunatam chalte rakhta hai.",
+       "understand": "Restaurant chain ka manager: kitni shakhayein khuli rehni chahiye (Deployment), dukaan ka tay pata (Service), staff ki health jaanch (probes) aur marammat ke dauran kam se kam do counters khule rakhne ka niyam (PodDisruptionBudget).",
+       "points": [
+        "Deployments rolling updates aur rollbacks sambhalte hain.",
+        "Readiness probes tay karte hain ki traffic kab aaye.",
+        "Requests schedule karte hain; limits seema lagate hain.",
+        "PodDisruptionBudget maintenance mein availability ki raksha karta hai."
+       ],
+       "pick": "Kubernetes par service kaise chalti aur sambhalti hai yeh batane ke liye.",
+       "skip": "CPU limits itni tang rakhna ki app throttle ho.",
+       "story_title": "Chhoti limit wali dheemi service",
+       "story": "Ek API dheema tha jabki nodes khaali the. Vikram ne CPU throttling dekhi: container limit spikes mein app ki zaroorat se bahut kam thi. Limit badhane aur samajhdar requests lagane se dheemapan khatam hua. Cluster mein kshamta thi; configuration app ko use karne nahi deti thi."
+      }
+     },
+     {
+      "id": "do-gpu",
+      "name": "GPUs and GitOps",
+      "tag": "Node pools, Helm, Argo CD",
+      "tag_hi": "Node pools, Helm, Argo CD",
+      "en": {
+       "summary": "For GPUs use dedicated node pools with the NVIDIA device plugin and taints and tolerations so only GPU workloads land there, with KServe or vLLM for model serving. Helm packages manifests, Kustomize overlays them per environment, and Argo CD or Flux applies Git as the source of truth, which is GitOps.",
+       "understand": "GPU nodes are a VIP lounge with a guest list (taints and tolerations). GitOps is a single master drawing: the building must always match the drawing.",
+       "points": [
+        "Taint GPU nodes so ordinary pods stay away.",
+        "vLLM or KServe serve models efficiently.",
+        "Helm and Kustomize package and tailor manifests.",
+        "Argo CD keeps the cluster equal to Git."
+       ],
+       "pick": "Running model serving and managing many environments.",
+       "skip": "Letting any pod schedule onto expensive GPU nodes.",
+       "story_title": "The logging agent on the GPU node",
+       "story": "Idle GPU nodes were expensive, and Neha found small web pods running on them, blocking model pods from scheduling. She tainted the GPU pool and added tolerations only to model deployments. Costs fell and model pods always found room. Expensive hardware needs a guest list."
+      },
+      "hi": {
+       "summary": "GPUs ke liye NVIDIA device plugin ke saath dedicated node pools aur taints aur tolerations use kijiye taaki sirf GPU workloads wahan jaayein, model serving ke liye KServe ya vLLM ke saath. Helm manifests package karta hai, Kustomize unhe har environment ke liye overlay karta hai, aur Argo CD ya Flux Git ko satya ka srot maanta hai, yahi GitOps hai.",
+       "understand": "GPU nodes VIP lounge hain jahan guest list hai (taints aur tolerations). GitOps ek master naksha hai: imaarat hamesha naksha se mel khani chahiye.",
+       "points": [
+        "GPU nodes taint kijiye taaki aam pods door rahein.",
+        "vLLM ya KServe models kushalta se serve karte hain.",
+        "Helm aur Kustomize manifests package aur anukul karte hain.",
+        "Argo CD cluster ko Git ke barabar rakhta hai."
+       ],
+       "pick": "Model serving chalane aur kai environments sambhalne ke liye.",
+       "skip": "Kisi bhi pod ko mehnge GPU nodes par schedule hone dena.",
+       "story_title": "GPU node par logging agent",
+       "story": "Khaali GPU nodes mehnge the, aur Neha ne unpar chhote web pods chalte paaye, jo model pods ko schedule hone se rok rahe the. Usne GPU pool taint kiya aur tolerations sirf model deployments mein jodi. Cost ghati aur model pods ko hamesha jagah mili. Mehnge hardware ko guest list chahiye."
+      }
+     },
+     {
+      "id": "do-tf",
+      "name": "Terraform",
+      "tag": "State, modules, drift",
+      "tag_hi": "State, modules, drift",
+      "en": {
+       "summary": "Terraform declares infrastructure in HCL; plan shows the diff and apply makes it so. State records what Terraform believes exists and should be stored remotely, for example in S3 with locking and encryption. Modules are reusable, versioned blocks; separate state per environment or domain; import brings existing resources in; drift detection finds manual changes. Add policy checks with OPA, Checkov or tfsec and never edit infrastructure by hand.",
+       "understand": "A building blueprint: you change the blueprint and the builder updates the building. If someone secretly moves a wall by hand, the next inspection (plan) shows the difference.",
+       "points": [
+        "Always review the plan before apply.",
+        "Remote state with locking and encryption.",
+        "Small states per domain limit blast radius.",
+        "Policy checks and no manual edits."
+       ],
+       "pick": "Describing infrastructure as code and safe changes.",
+       "skip": "One giant state file for the whole company.",
+       "story_title": "The console click that Terraform undid",
+       "story": "An engineer changed a security group in the console during an incident. Next day Terraform's plan showed the difference and the pipeline would have reverted the emergency fix. Anjali had the change added to the code first, then applied. The team adopted a rule: fix in a hurry if you must, but record it in code the same day."
+      },
+      "hi": {
+       "summary": "Terraform HCL mein infrastructure ghoshit karta hai; plan diff dikhata hai aur apply use karta hai. State record karti hai ki Terraform kya maanta hai ki maujood hai aur ise door se store karna chahiye, jaise locking aur encryption ke saath S3 mein. Modules reusable, versioned blocks hain; har environment ya domain ke liye alag state; import maujooda resources ko laata hai; drift detection haath se kiye badlav pakadta hai. OPA, Checkov ya tfsec se policy checks jodiye aur infrastructure haath se kabhi mat badaliye.",
+       "understand": "Imaarat ka blueprint: aap blueprint badalte hain aur builder imaarat update karta hai. Agar koi chupke se haath se deewar khiska de, to agla inspection (plan) fark dikhata hai.",
+       "points": [
+        "Apply se pehle plan hamesha dekhiye.",
+        "Locking aur encryption ke saath remote state.",
+        "Domain ke hisaab se chhoti states blast radius seemit karti hain.",
+        "Policy checks aur haath se koi badlav nahi."
+       ],
+       "pick": "Infrastructure as code aur surakshit badlavon ka varnan karne ke liye.",
+       "skip": "Poori company ke liye ek bada state file.",
+       "story_title": "Console click jise Terraform ne ulta kiya",
+       "story": "Ek engineer ne ghatna ke dauran console mein security group badla. Agle din Terraform ke plan ne fark dikhaya aur pipeline aapatkaalin fix ko ulta kar deti. Anjali ne pehle badlaav code mein jodwaya, phir apply kiya. Team ne niyam apnaya: jaldi mein fix karna pade to kijiye, par usi din code mein darj kijiye."
+      }
+     },
+     {
+      "id": "do-cicd",
+      "name": "CI/CD pipeline",
+      "tag": "Gates from commit to production",
+      "tag_hi": "Commit se production tak gates",
+      "en": {
+       "summary": "A pipeline goes commit, lint and unit tests, build image, security scans (SAST, dependencies, image, secrets), integration tests, push to registry, deploy to staging, smoke and e2e tests, approval or automated gates, production. Use GitHub Actions, GitLab CI, Jenkins, Azure DevOps or CodePipeline, and OIDC federation instead of long-lived cloud keys.",
+       "understand": "An airport security line: bags pass several checks in order, and the earlier you catch a problem the cheaper it is to fix.",
+       "points": [
+        "Cheap checks first, expensive checks later.",
+        "Scan code, dependencies, images and secrets.",
+        "Use OIDC rather than stored cloud keys.",
+        "Automated gates plus approval for risky changes."
+       ],
+       "pick": "Designing or critiquing a delivery pipeline.",
+       "skip": "Putting long-lived cloud keys into CI secrets.",
+       "story_title": "The leaked key that no longer existed",
+       "story": "A CI secret containing a cloud key was exposed in a log. Because Mohit's pipeline had switched to OIDC, there was no long-lived key to steal; the short-lived token had already expired. Another team with stored keys spent a week rotating everything. Not having the secret is the best secret management."
+      },
+      "hi": {
+       "summary": "Pipeline chalti hai commit, lint aur unit tests, image build, security scans (SAST, dependencies, image, secrets), integration tests, registry mein push, staging mein deploy, smoke aur e2e tests, approval ya swachalit gates, production. GitHub Actions, GitLab CI, Jenkins, Azure DevOps ya CodePipeline use kijiye, aur lambe samay ki cloud keys ke bajay OIDC federation.",
+       "understand": "Airport suraksha line: bag kai jaanchon se kram mein guzarta hai, aur samasya jitni jaldi pakdi jaye utni sasti theek hoti hai.",
+       "points": [
+        "Sasti jaanchein pehle, mehngi baad mein.",
+        "Code, dependencies, images aur secrets scan kijiye.",
+        "Stored cloud keys ke bajay OIDC use kijiye.",
+        "Jokhim bhare badlavon ke liye swachalit gates aur approval."
+       ],
+       "pick": "Delivery pipeline design ya samiksha ke liye.",
+       "skip": "CI secrets mein lambe samay ki cloud keys rakhna.",
+       "story_title": "Leak hui key jo ab thi hi nahi",
+       "story": "Ek CI secret jisme cloud key thi log mein khul gaya. Kyunki Mohit ki pipeline OIDC par aa chuki thi, churane ko lambi key nahi thi; chhote samay ka token pehle hi expire ho chuka tha. Stored keys wali doosri team ne ek hafta sab kuch rotate karne mein bitaya. Secret ka na hona hi sabse achha secret management hai."
+      }
+     },
+     {
+      "id": "do-release",
+      "name": "Release strategies and GenAI gates",
+      "tag": "Canary, flags, eval gate",
+      "tag_hi": "Canary, flags, eval gate",
+      "en": {
+       "summary": "Rolling replaces gradually; blue-green switches traffic between two environments for instant rollback; canary moves 1 per cent, then 10, then 100 while watching metrics (Argo Rollouts or Flagger); feature flags separate deploy from release. DORA metrics are deployment frequency, lead time, change failure rate and time to restore. For GenAI add an eval gate: prompt or model changes must pass the golden set before merge, prompts are versioned like code and new models are shadow-tested on real traffic.",
+       "understand": "Opening a new restaurant menu: first serve it to a few tables (canary), keep the old menu ready to bring back (rollback), and have a taste test before printing (eval gate).",
+       "points": [
+        "Canary limits the blast radius of a bad release.",
+        "Feature flags allow instant rollback.",
+        "DORA metrics measure delivery health.",
+        "Eval gate blocks quality regressions in prompts and models."
+       ],
+       "pick": "Answering 'how do you deploy a prompt change safely?'.",
+       "skip": "Editing a prompt directly in production.",
+       "story_title": "The one-word prompt edit",
+       "story": "Someone edited a production prompt, replacing one word, and answer quality dropped silently for two days. Rashmi moved prompts into Git with an eval gate on the golden set and a five per cent canary. The next risky change was blocked in a pull request before any customer saw it. Prompts are code and should be treated with the same discipline."
+      },
+      "hi": {
+       "summary": "Rolling dheere-dheere badalta hai; blue-green do environments ke beech traffic badalta hai turant rollback ke liye; canary metrics dekhte hue 1 pratishat, phir 10, phir 100 le jaata hai (Argo Rollouts ya Flagger); feature flags deploy ko release se alag karte hain. DORA metrics hain deployment frequency, lead time, change failure rate aur time to restore. GenAI ke liye eval gate jodiye: prompt ya model badlav merge se pehle golden set paas karein, prompts code ki tarah versioned hon aur naye models asli traffic par shadow-test hon.",
+       "understand": "Naya restaurant menu: pehle kuch tables ko parosiye (canary), purana menu wapas laane ko taiyar rakhiye (rollback), aur chhapne se pehle swaad jaanch kijiye (eval gate).",
+       "points": [
+        "Canary kharab release ka blast radius seemit karta hai.",
+        "Feature flags turant rollback dete hain.",
+        "DORA metrics delivery ki sehat maapte hain.",
+        "Eval gate prompts aur models mein quality girawat rokta hai."
+       ],
+       "pick": "'Prompt badlaav surakshit tareeke se kaise deploy karte hain?' ka jawab dene ke liye.",
+       "skip": "Production mein prompt seedha badalna.",
+       "story_title": "Ek shabd ka prompt badlaav",
+       "story": "Kisi ne production prompt mein ek shabd badla aur do din chupchap jawab ki quality giri. Rashmi ne prompts ko Git mein golden set par eval gate aur paanch pratishat canary ke saath rakha. Agla jokhim bhara badlav kisi customer ke dekhne se pehle pull request mein roka gaya. Prompts code hain aur unhe wahi anushasan chahiye."
+      }
+     }
+    ]
+   }
+  ]
+ }
+}
