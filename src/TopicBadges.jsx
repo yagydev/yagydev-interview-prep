@@ -63,6 +63,8 @@ export default function TopicBadges({ data }) {
           </div>
           <div className="tdlg-story"><h4>📖 {t.story_title}</h4><p>{t.story}</p>
             <small>{L('An illustrative story, not a real client case.', 'Ek kaalpanik kahani hai, asli client case nahi.')}</small></div>
+          {cur.refs && cur.refs.length > 0 && <div className="tdlg-refs"><h4>{L('Sources to read', 'Padhne ke liye sources')}</h4>
+            <ul>{cur.refs.map(u => <li key={u}><a href={u} target="_blank" rel="noopener noreferrer">{u.replace(/^https?:\/\//, '')}</a></li>)}</ul></div>}
           <div className="tdlg-nav">
             <button type="button" className="ghost" disabled={idx <= 0} onClick={() => setOpen(all[idx - 1].id)}>← {idx > 0 ? all[idx - 1].name : ''}</button>
             <span>{idx + 1} / {all.length}</span>

@@ -402,6 +402,784 @@
       }
      }
     ]
+   },
+   {
+    "id": "jc",
+    "title": "Concurrency in depth (J01)",
+    "title_hi": "Concurrency gehrai mein (J01)",
+    "color": "cy",
+    "items": [
+     {
+      "id": "jc-01",
+      "name": "Process, thread, task",
+      "tag": "J01.01 · Three different things",
+      "tag_hi": "J01.01 · Teen alag cheezein",
+      "en": {
+       "summary": "A process owns its own memory and resources; threads inside it share that memory and run independently; a task is a unit of work (a Runnable or Callable) that a thread executes. Mixing these up leads to creating a thread per task, which does not scale.",
+       "understand": "A company (process) with employees (threads) sharing one office, and tickets (tasks) that any employee can pick up. You hire for capacity, not one employee per ticket.",
+       "points": [
+        "Processes isolate memory; threads share it.",
+        "A task is work; a thread is the worker.",
+        "Runnable returns nothing; Callable returns a value and can throw.",
+        "Submit tasks to a pool instead of starting threads by hand."
+       ],
+       "pick": "Explaining why we use executors and not raw threads.",
+       "skip": "Starting a new Thread for every incoming request.",
+       "story_title": "One thread per request",
+       "story": "A small service started a thread per request and ran fine in testing. At a thousand concurrent users, memory filled with thread stacks and the machine thrashed. Arjun switched to submitting tasks to a bounded pool and the same hardware held steady. Threads are workers; tasks are the work."
+      },
+      "hi": {
+       "summary": "Process ki apni memory aur resources hoti hain; uske andar ke threads wahi memory baantte hain aur swatantra chalte hain; task kaam ki ikai hai (Runnable ya Callable) jise thread chalata hai. Inhe milane se har task ke liye thread ban jaata hai, jo scale nahi karta.",
+       "understand": "Company (process) jisme karmchari (threads) ek daftar baantte hain, aur tickets (tasks) jo koi bhi utha sakta hai. Aap kshamta ke liye bharti karte hain, har ticket ke liye ek karmchari nahi.",
+       "points": [
+        "Processes memory alag rakhte hain; threads baantte hain.",
+        "Task kaam hai; thread kaam karne wala.",
+        "Runnable kuch nahi lautata; Callable value lautata hai aur throw kar sakta hai.",
+        "Haath se threads shuru karne ke bajay tasks pool ko dijiye."
+       ],
+       "pick": "Yeh samjhane ke liye ki executors kyun, kachche threads kyun nahi.",
+       "skip": "Har aane wali request ke liye naya Thread shuru karna.",
+       "story_title": "Har request ke liye ek thread",
+       "story": "Ek chhoti service har request ke liye thread shuru karti thi aur testing mein theek chali. Hazaar concurrent users par memory thread stacks se bhar gayi aur machine hanfne lagi. Arjun ne tasks ko bounded pool mein bhejna shuru kiya aur wahi hardware sthir raha. Threads karmchari hain; tasks kaam."
+      },
+      "refs": [
+       "https://docs.oracle.com/javase/tutorial/essential/concurrency/procthread.html",
+       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Runnable.html"
+      ]
+     },
+     {
+      "id": "jc-02",
+      "name": "Concurrency vs parallelism",
+      "tag": "J01.02 · Dealing with many vs doing many",
+      "tag_hi": "J01.02 · Kai sambhalna bamukabil kai karna",
+      "en": {
+       "summary": "Concurrency is structuring a program so several tasks make progress in overlapping time, even on one core. Parallelism is literally executing several tasks at the same instant on multiple cores. I/O-bound work benefits from concurrency; CPU-bound work needs parallelism.",
+       "understand": "One cook juggling several dishes (concurrency) versus several cooks each making one dish (parallelism). The juggler is great while things simmer, but cannot chop faster.",
+       "points": [
+        "Concurrency is about structure; parallelism is about hardware.",
+        "I/O waits make concurrency pay off on a single core.",
+        "CPU-bound loops need more cores to speed up.",
+        "Parallelism does not remove the need for safe sharing."
+       ],
+       "pick": "Choosing between async I/O and a parallel compute pool.",
+       "skip": "Adding threads to a CPU-bound job on a two-core machine.",
+       "story_title": "Sixteen threads on two cores",
+       "story": "Isha added sixteen threads to speed up an image resize job and it got slower. The machine had two cores, so threads just fought for them. Moving the job to a machine with sixteen cores helped; moving the downloads to async I/O helped even more. Knowing which problem you have picks the tool."
+      },
+      "hi": {
+       "summary": "Concurrency program ko aise banana hai ki kai tasks overlapping samay mein aage badhein, ek core par bhi. Parallelism kai tasks ko ek hi kshan multiple cores par sach mein chalana hai. I/O-bound kaam ko concurrency se fayda hota hai; CPU-bound kaam ko parallelism chahiye.",
+       "understand": "Ek rasoiya kai pakwan sambhalta hua (concurrency) bamukabil kai rasoiye jo har ek ek pakwan banate hain (parallelism). Jugglar tab achha hai jab cheezein pakti hain, par kaat tez nahi sakta.",
+       "points": [
+        "Concurrency structure ke baare mein hai; parallelism hardware ke.",
+        "I/O intezaar ek core par bhi concurrency ko faydemand banata hai.",
+        "CPU-bound loops ko tez karne ke liye aur cores chahiye.",
+        "Parallelism surakshit sharing ki zaroorat nahi hatata."
+       ],
+       "pick": "Async I/O aur parallel compute pool ke beech chunne ke liye.",
+       "skip": "Do-core machine par CPU-bound job mein threads jodna.",
+       "story_title": "Do cores par solah threads",
+       "story": "Isha ne image resize job tez karne ke liye solah threads jode aur woh dheema ho gaya. Machine mein do cores the, isliye threads sirf unke liye ladte rahe. Job ko solah cores wali machine par le jaana madadgar raha; downloads ko async I/O mein le jaana aur bhi. Kaun si samasya hai yeh jaanne se auzaar tay hota hai."
+      },
+      "refs": [
+       "https://jenkov.com/tutorials/java-concurrency/index.html",
+       "https://jenkov.com/tutorials/java-concurrency/concurrency-vs-parallelism.html"
+      ]
+     },
+     {
+      "id": "jc-03",
+      "name": "Thread lifecycle",
+      "tag": "J01.03 · NEW to TERMINATED",
+      "tag_hi": "J01.03 · NEW se TERMINATED tak",
+      "en": {
+       "summary": "A Java thread moves through NEW, RUNNABLE, BLOCKED (waiting for a monitor), WAITING (indefinitely, for example join or wait), TIMED_WAITING (sleep or timeout) and TERMINATED. Reading thread dumps means recognising these states and what each implies.",
+       "understand": "A patient's journey: registered, in treatment, waiting for a specialist, waiting for a test result with a time limit, and discharged.",
+       "points": [
+        "BLOCKED means waiting to enter a synchronized block.",
+        "WAITING and TIMED_WAITING mean waiting for another thread or time.",
+        "Many BLOCKED threads on one lock point to contention.",
+        "A thread cannot be restarted after TERMINATED."
+       ],
+       "pick": "Diagnosing hangs from thread dumps.",
+       "skip": "Treating RUNNABLE as 'using CPU' when it may be waiting on I/O inside native code.",
+       "story_title": "Forty BLOCKED threads",
+       "story": "A service froze under load. Karthik read the thread dump: forty threads BLOCKED on one monitor and a single RUNNABLE thread holding it while calling a slow API. Moving the API call outside the synchronized block restored throughput. The state names told the whole story."
+      },
+      "hi": {
+       "summary": "Java thread NEW, RUNNABLE, BLOCKED (monitor ka intezaar), WAITING (anishchit, jaise join ya wait), TIMED_WAITING (sleep ya timeout) aur TERMINATED se guzarta hai. Thread dumps padhne ka matlab in states ko pehchanna aur har ka arth samajhna hai.",
+       "understand": "Mareez ki yatra: panjikrit, ilaaj mein, visheshagya ka intezaar, samay seema ke saath jaanch result ka intezaar, aur discharge.",
+       "points": [
+        "BLOCKED matlab synchronized block mein jaane ka intezaar.",
+        "WAITING aur TIMED_WAITING doosre thread ya samay ka intezaar hain.",
+        "Ek lock par kai BLOCKED threads contention dikhate hain.",
+        "TERMINATED ke baad thread dobara shuru nahi ho sakta."
+       ],
+       "pick": "Thread dumps se hangs diagnose karne ke liye.",
+       "skip": "RUNNABLE ko 'CPU use kar raha' maanna jabki woh native code mein I/O ka intezaar kar sakta hai.",
+       "story_title": "Chalis BLOCKED threads",
+       "story": "Ek service load mein jam gayi. Karthik ne thread dump padha: chalis threads ek monitor par BLOCKED aur ek akela RUNNABLE thread use pakde hue dheeme API ko bula raha tha. API call ko synchronized block ke bahar le jaane se throughput lauta. State ke naamon ne poori kahani bata di."
+      },
+      "refs": [
+       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.State.html",
+       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html"
+      ]
+     },
+     {
+      "id": "jc-04",
+      "name": "OS scheduling",
+      "tag": "J01.04 · Who runs next",
+      "tag_hi": "J01.04 · Agla kaun chalega",
+      "en": {
+       "summary": "Java threads are mapped to operating-system threads, and the OS scheduler decides which runs on which core, preempting them after time slices. Priorities are only hints, context switches cost time and cache warmth, and too many runnable threads make the machine spend its effort switching.",
+       "understand": "A single traffic officer at a busy junction giving each lane a few seconds. More lanes than the officer can handle means everyone waits and the officer spends time just waving.",
+       "points": [
+        "The OS, not the JVM, schedules platform threads.",
+        "Priorities are hints, never guarantees.",
+        "Context switching has a real cost.",
+        "Size pools near the number of cores for CPU-bound work."
+       ],
+       "pick": "Explaining why more threads can mean less throughput.",
+       "skip": "Relying on thread priority for correctness.",
+       "story_title": "The priority that did nothing",
+       "story": "Ritesh set a thread to maximum priority to make a report job finish first. On the production kernel it made no visible difference, and the job still queued behind others. Fixing the real issue, a pool that was too large, did the trick. Priorities are polite requests to the scheduler."
+      },
+      "hi": {
+       "summary": "Java threads operating-system threads se mape hote hain, aur OS scheduler tay karta hai ki kaun kis core par chalega, time slices ke baad preempt karke. Priorities sirf sanket hain, context switches samay aur cache ki garmi lete hain, aur bahut zyada runnable threads machine ko switching mein hi laga dete hain.",
+       "understand": "Vyast chauraahe par ek traffic adhikari har lane ko kuch second deta hai. Adhikari ki kshamta se zyada lanes ka matlab sab intezaar karte hain aur adhikari bas haath hilata rehta hai.",
+       "points": [
+        "Platform threads ko OS schedule karta hai, JVM nahi.",
+        "Priorities sanket hain, guarantee nahi.",
+        "Context switching ki asli keemat hai.",
+        "CPU-bound kaam ke liye pools ko cores ke aas-paas size kijiye."
+       ],
+       "pick": "Yeh samjhane ke liye ki zyada threads ka matlab kam throughput kyun ho sakta hai.",
+       "skip": "Correctness ke liye thread priority par nirbhar rehna.",
+       "story_title": "Priority jisne kuch nahi kiya",
+       "story": "Ritesh ne report job pehle khatam karne ke liye thread ko adhikatam priority di. Production kernel par koi dikhne wala fark nahi hua, aur job doosron ke peeche queue mein rahi. Asli samasya, bahut bada pool, theek karne se kaam hua. Priorities scheduler se vinamra anurodh hain."
+      },
+      "refs": [
+       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html",
+       "https://docs.kernel.org/scheduler/index.html"
+      ]
+     },
+     {
+      "id": "jc-05",
+      "name": "Virtual threads",
+      "tag": "J01.05 · Cheap blocking (JEP 444, 491)",
+      "tag_hi": "J01.05 · Sasta blocking (JEP 444, 491)",
+      "en": {
+       "summary": "Virtual threads, final in Java 21 (JEP 444), are lightweight threads scheduled by the JVM onto a few carrier threads, so blocking I/O no longer wastes an OS thread. Java 21 could pin a carrier inside synchronized blocks; JEP 491 (Java 24) removes most of that pinning. They help blocking I/O workloads, not CPU-bound work.",
+       "understand": "Thousands of cheap waiters sharing a few real legs: when a waiter has to wait at the kitchen counter, someone else uses the legs.",
+       "points": [
+        "Write simple blocking code and still scale to many requests.",
+        "Do not pool virtual threads; create one per task.",
+        "JEP 491 removes most synchronized pinning from Java 24.",
+        "Still bound access to scarce resources such as database connections."
+       ],
+       "pick": "Request-per-thread servers waiting on databases and HTTP calls.",
+       "skip": "Unbounded virtual threads in front of a small connection pool.",
+       "story_title": "Simple code, big scale",
+       "story": "Neha's team rewrote a reactive service in plain blocking style on virtual threads. The code shrank, stack traces became readable, and throughput matched. They kept a semaphore on the database pool so the database stayed calm. Simplicity returned without losing scale."
+      },
+      "hi": {
+       "summary": "Virtual threads, Java 21 mein final (JEP 444), halke threads hain jinhe JVM kuch carrier threads par schedule karta hai, isliye blocking I/O ab OS thread barbaad nahi karta. Java 21 synchronized blocks ke andar carrier ko pin kar sakta tha; JEP 491 (Java 24) us pinning ko zyadatar hata deta hai. Woh blocking I/O workloads mein madad karte hain, CPU-bound kaam mein nahi.",
+       "understand": "Hazaaron sasta waiters jo kuch asli taangein baantte hain: jab ek waiter kitchen counter par intezaar karta hai, koi aur taangein use karta hai.",
+       "points": [
+        "Saral blocking code likhiye aur phir bhi kai requests tak scale kijiye.",
+        "Virtual threads ko pool mat kijiye; har task ke liye ek banaiye.",
+        "JEP 491 Java 24 se zyadatar synchronized pinning hataata hai.",
+        "Database connections jaise durlabh resources par phir bhi seema lagaiye."
+       ],
+       "pick": "Database aur HTTP calls ka intezaar karne wale request-per-thread servers ke liye.",
+       "skip": "Chhote connection pool ke aage anant virtual threads.",
+       "story_title": "Saral code, bada scale",
+       "story": "Neha ki team ne reactive service ko virtual threads par saral blocking shaili mein dobara likha. Code chhota hua, stack traces padhne layak bane, aur throughput barabar raha. Unhone database pool par semaphore rakha taaki database shant rahe. Saralta bina scale khoye lauti."
+      },
+      "refs": [
+       "https://openjdk.org/jeps/444",
+       "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html",
+       "https://openjdk.org/projects/loom/",
+       "https://openjdk.org/jeps/491"
+      ]
+     },
+     {
+      "id": "jc-06",
+      "name": "ExecutorService",
+      "tag": "J01.06 · Submit tasks, manage lifecycle",
+      "tag_hi": "J01.06 · Tasks bhejiye, lifecycle sambhaliye",
+      "en": {
+       "summary": "ExecutorService decouples submitting tasks from how they run. It returns Futures, supports invokeAll and invokeAny, and has an explicit lifecycle: shutdown stops accepting work and lets queued tasks finish, shutdownNow tries to interrupt. Prefer constructing a ThreadPoolExecutor over the Executors factories for production.",
+       "understand": "A restaurant's order counter: customers drop tickets without knowing which cook makes them. Closing time means no new tickets but the pending ones are finished.",
+       "points": [
+        "Always shut down executors you create.",
+        "shutdown drains; shutdownNow interrupts.",
+        "Wait with awaitTermination before exiting.",
+        "Factory defaults can use unbounded queues."
+       ],
+       "pick": "Running background work with a clear start and stop.",
+       "skip": "Never calling shutdown so the JVM cannot exit.",
+       "story_title": "The program that never ended",
+       "story": "A batch job finished its work but the process hung for ever. Vimal found a fixed thread pool that was never shut down; its non-daemon threads kept the JVM alive. One shutdown call in a finally block ended the mystery."
+      },
+      "hi": {
+       "summary": "ExecutorService tasks bhejne ko unke chalne ke tareeke se alag karta hai. Yeh Futures lautata hai, invokeAll aur invokeAny support karta hai, aur spasht lifecycle rakhta hai: shutdown naya kaam lena rokta hai aur queue ka kaam khatam karne deta hai, shutdownNow interrupt karne ki koshish karta hai. Production ke liye Executors factories ke bajay ThreadPoolExecutor banana behtar hai.",
+       "understand": "Restaurant ka order counter: grahak tickets dete hain bina jaane ki kaun sa rasoiya banata hai. Band hone ke samay naye tickets nahi par pending poore hote hain.",
+       "points": [
+        "Jo executors aap banate hain unhe hamesha shut down kijiye.",
+        "shutdown drain karta hai; shutdownNow interrupt karta hai.",
+        "Nikalne se pehle awaitTermination se intezaar kijiye.",
+        "Factory defaults anant queues use kar sakti hain."
+       ],
+       "pick": "Saaf shuru aur ant ke saath background kaam chalane ke liye.",
+       "skip": "Shutdown kabhi na bulana jisse JVM nikal nahi paata.",
+       "story_title": "Program jo kabhi khatam nahi hua",
+       "story": "Ek batch job ne kaam khatam kiya par process hamesha ke liye atak gaya. Vimal ko ek fixed thread pool mila jo kabhi shut down nahi hua; uske non-daemon threads JVM ko zinda rakhe the. Finally block mein ek shutdown call ne rahasya khatam kiya."
+      },
+      "refs": [
+       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html",
+       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Executors.html"
+      ]
+     },
+     {
+      "id": "jc-07",
+      "name": "ThreadPoolExecutor",
+      "tag": "J01.07 · Core, max, queue, rejection",
+      "tag_hi": "J01.07 · Core, max, queue, rejection",
+      "en": {
+       "summary": "A ThreadPoolExecutor is tuned by core size, maximum size, queue and rejection policy. New tasks use core threads first, then fill the queue, and only then grow to the maximum, so an unbounded queue means maximum is never reached. A bounded queue plus a sensible rejection policy gives back-pressure.",
+       "understand": "A bank with a few counters (core), extra counters opened only when the waiting room is full, and a polite 'come back later' sign when even that is full.",
+       "points": [
+        "Order: core threads, then queue, then extra threads.",
+        "Unbounded queues hide overload until memory runs out.",
+        "Pick CallerRuns, Abort or a custom handler on purpose.",
+        "Name your threads and expose pool metrics."
+       ],
+       "pick": "Sizing pools for a service with a known load.",
+       "skip": "A fixed pool with an unbounded queue during a traffic spike.",
+       "story_title": "The queue that ate the heap",
+       "story": "During a spike, tasks piled into an unbounded queue until the service ran out of memory. Pooja replaced it with a bounded queue and a CallerRuns policy, so the submitting thread slowed down and the system pushed back. Overload became slow responses, not a crash."
+      },
+      "hi": {
+       "summary": "ThreadPoolExecutor core size, maximum size, queue aur rejection policy se tune hota hai. Naye tasks pehle core threads, phir queue bharte hain, aur tabhi maximum tak badhte hain, isliye anant queue ka matlab maximum kabhi nahi aata. Bounded queue aur samajhdar rejection policy back-pressure deti hai.",
+       "understand": "Bank jisme kuch counters (core) hain, atirikt counters tabhi khulte hain jab pratiksha kaksh bhar jaye, aur woh bhi bhar jaye to vinamra 'baad mein aaiye' bord.",
+       "points": [
+        "Kram: core threads, phir queue, phir atirikt threads.",
+        "Anant queues memory khatam hone tak overload chhupati hain.",
+        "CallerRuns, Abort ya custom handler jaan-boojhkar chuniye.",
+        "Threads ko naam dijiye aur pool metrics dikhaiye."
+       ],
+       "pick": "Gyaat load wali service ke liye pools size karne ke liye.",
+       "skip": "Traffic spike ke dauran anant queue wala fixed pool.",
+       "story_title": "Queue jisne heap kha liya",
+       "story": "Spike ke dauran tasks anant queue mein jame hote gaye jab tak service ki memory khatam nahi ho gayi. Pooja ne use bounded queue aur CallerRuns policy se badla, isliye bhejne wala thread dheema hua aur system ne peeche dhakela. Overload crash nahi, dheeme jawab bana."
+      },
+      "refs": [
+       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html",
+       "https://jenkov.com/tutorials/java-concurrency/thread-pools.html"
+      ]
+     },
+     {
+      "id": "jc-08",
+      "name": "Future vs CompletableFuture",
+      "tag": "J01.08 · Blocking handle vs composable pipeline",
+      "tag_hi": "J01.08 · Blocking handle bamukabil composable pipeline",
+      "en": {
+       "summary": "Future is a handle to a result you can only poll or block on with get. CompletableFuture can be completed manually, chained with thenApply and thenCompose, combined, given callbacks and timeouts, and run on a chosen executor, so you build pipelines without blocking.",
+       "understand": "A Future is a claim ticket you must stand and wait with. A CompletableFuture is a ticket that also says 'when ready, send it to the next counter and call me if it fails'.",
+       "points": [
+        "Future.get blocks the caller.",
+        "CompletableFuture composes without blocking.",
+        "Always choose the executor for async stages.",
+        "Add timeouts so a stage cannot hang forever."
+       ],
+       "pick": "Calling several services and combining results.",
+       "skip": "Calling get immediately after submit, which makes the code synchronous again.",
+       "story_title": "Async in name only",
+       "story": "A team used Futures but called get right after each submit, so calls ran one by one. Deepa rewrote it with CompletableFuture, starting three calls together and combining with allOf. Response time fell from 900 to 320 milliseconds."
+      },
+      "hi": {
+       "summary": "Future ek result ka handle hai jise aap sirf poll ya get se block karke le sakte hain. CompletableFuture haath se complete ho sakta hai, thenApply aur thenCompose se jodiya ja sakta hai, milaya ja sakta hai, callbacks aur timeouts pa sakta hai, aur chune hue executor par chal sakta hai, isliye bina block kiye pipelines banti hain.",
+       "understand": "Future ek parchi hai jiske saath khade hokar intezaar karna padta hai. CompletableFuture aisi parchi hai jo kehti hai 'taiyar ho to agle counter ko bhejo aur fail ho to mujhe bulao'.",
+       "points": [
+        "Future.get caller ko block karta hai.",
+        "CompletableFuture bina block kiye jodta hai.",
+        "Async stages ke liye executor hamesha chuniye.",
+        "Timeouts jodiye taaki koi stage hamesha ke liye na atke."
+       ],
+       "pick": "Kai services ko bulane aur nateeje milane ke liye.",
+       "skip": "Submit ke turant baad get bulana, jisse code phir synchronous ho jaata hai.",
+       "story_title": "Sirf naam ka async",
+       "story": "Ek team Futures use karti thi par har submit ke turant baad get bulati, isliye calls ek-ek karke chalte. Deepa ne ise CompletableFuture se likha, teen calls ek saath shuru karke allOf se milaye. Response samay 900 se 320 millisecond ho gaya."
+      },
+      "refs": [
+       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Future.html",
+       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html"
+      ]
+     },
+     {
+      "id": "jc-09",
+      "name": "CompletableFuture composition",
+      "tag": "J01.09 · thenCompose, allOf, exceptionally",
+      "tag_hi": "J01.09 · thenCompose, allOf, exceptionally",
+      "en": {
+       "summary": "Use thenApply to transform a result, thenCompose to chain another async call, thenCombine to merge two results, and allOf or anyOf for groups. Handle failures with exceptionally, handle or whenComplete, since an exception in a stage skips later stages. Add orTimeout or completeOnTimeout.",
+       "understand": "A relay race: each runner passes the baton to the next (thenCompose), two runners can finish and merge (thenCombine), and a medic waits at the track if someone falls (exceptionally).",
+       "points": [
+        "thenCompose flattens nested futures; thenApply does not.",
+        "allOf waits for every stage.",
+        "Handle exceptions explicitly in each pipeline.",
+        "Add timeouts to avoid dangling stages."
+       ],
+       "pick": "Orchestrating dependent and independent async calls.",
+       "skip": "Using thenApply where thenCompose is needed and getting CompletableFuture of CompletableFuture.",
+       "story_title": "The silent exception",
+       "story": "A pipeline stopped midway with no log. A stage threw an exception and nobody had attached a handler, so the future just completed exceptionally unseen. Gaurav added handle with logging at the end of every pipeline. Failures became visible."
+      },
+      "hi": {
+       "summary": "Result badalne ke liye thenApply, doosri async call jodne ke liye thenCompose, do results milane ke liye thenCombine, aur groups ke liye allOf ya anyOf use kijiye. Failures ko exceptionally, handle ya whenComplete se sambhaliye, kyunki ek stage ki exception baad ke stages chhod deti hai. orTimeout ya completeOnTimeout jodiye.",
+       "understand": "Relay daud: har daudaak agle ko baton deta hai (thenCompose), do daudaak khatam karke mil sakte hain (thenCombine), aur koi gire to track par medic intezaar karta hai (exceptionally).",
+       "points": [
+        "thenCompose nested futures ko sapaat karta hai; thenApply nahi.",
+        "allOf har stage ka intezaar karta hai.",
+        "Har pipeline mein exceptions spasht roop se sambhaliye.",
+        "Latke stages se bachne ke liye timeouts jodiye."
+       ],
+       "pick": "Nirbhar aur swatantra async calls ko orchestrate karne ke liye.",
+       "skip": "thenCompose ki jagah thenApply use karke CompletableFuture ka CompletableFuture pana.",
+       "story_title": "Chupchap exception",
+       "story": "Ek pipeline beech mein ruk gayi aur koi log nahi. Ek stage ne exception phenki aur kisi ne handler nahi lagaya tha, isliye future bas anjaane mein exceptionally complete hua. Gaurav ne har pipeline ke ant mein logging ke saath handle jodiya. Failures dikhne lage."
+      },
+      "refs": [
+       "https://www.baeldung.com/java-completablefuture",
+       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletionStage.html",
+       "https://www.baeldung.com/java-exceptions-completablefuture"
+      ]
+     },
+     {
+      "id": "jc-10",
+      "name": "Race conditions",
+      "tag": "J01.10 · Check-then-act and read-modify-write",
+      "tag_hi": "J01.10 · Check-then-act aur read-modify-write",
+      "en": {
+       "summary": "A race condition occurs when correctness depends on timing between threads. Typical shapes are check-then-act (if absent, put) and read-modify-write (count++), which are not atomic. Fix by confining data to one thread, making it immutable, using atomics or concurrent collections, or protecting the critical section with a lock.",
+       "understand": "Two clerks updating the same ledger line at once: both read 100, each adds 10, both write 110, and one deposit disappears.",
+       "points": [
+        "count++ is three steps, not one.",
+        "if (!map.containsKey) put is a race; use putIfAbsent.",
+        "Immutability removes whole classes of races.",
+        "Test with stress and tools, not hope."
+       ],
+       "pick": "Reviewing shared mutable state in a service.",
+       "skip": "Assuming a rare bug is not a bug.",
+       "story_title": "The counter that lost 3 per cent",
+       "story": "A visit counter under-reported by three per cent, only on busy days. Harsh found plain count++ on a shared field. An AtomicLong fixed it. The bug had hidden for months because it only shows when threads collide."
+      },
+      "hi": {
+       "summary": "Race condition tab hoti hai jab correctness threads ke beech samay par nirbhar karti hai. Aam roop hain check-then-act (agar nahi hai to daalo) aur read-modify-write (count++), jo atomic nahi hain. Theek karne ke liye data ko ek thread tak seemit kijiye, immutable banaiye, atomics ya concurrent collections use kijiye, ya critical section ko lock se surakshit kijiye.",
+       "understand": "Do clerk ek hi ledger line ek saath update karte hain: dono 100 padhte hain, har ek 10 jodta hai, dono 110 likhte hain, aur ek jama gayab ho jaata hai.",
+       "points": [
+        "count++ teen kadam hai, ek nahi.",
+        "if (!map.containsKey) put race hai; putIfAbsent use kijiye.",
+        "Immutability races ki poori shreniyan hatati hai.",
+        "Ummeed nahi, stress aur tools se test kijiye."
+       ],
+       "pick": "Service mein saajhi mutable state ke review ke liye.",
+       "skip": "Yeh maanna ki durlabh bug bug nahi hai.",
+       "story_title": "Counter jisne 3 pratishat khoya",
+       "story": "Ek visit counter vyast dinon par hi teen pratishat kam batata tha. Harsh ko saajhe field par saadha count++ mila. AtomicLong ne theek kiya. Bug mahino chhupa raha kyunki woh tabhi dikhta hai jab threads takrate hain."
+      },
+      "refs": [
+       "https://jenkov.com/tutorials/java-concurrency/race-conditions-and-critical-sections.html",
+       "https://docs.oracle.com/javase/tutorial/essential/concurrency/interfere.html"
+      ]
+     },
+     {
+      "id": "jc-11",
+      "name": "Intrinsic locks",
+      "tag": "J01.11 · synchronized and monitors",
+      "tag_hi": "J01.11 · synchronized aur monitors",
+      "en": {
+       "summary": "Every object has an intrinsic lock (monitor). synchronized gives mutual exclusion and also visibility: changes made inside are visible to the next thread that takes the same lock. Locks are reentrant. Keep synchronized sections tiny and never call unknown or blocking code while holding one.",
+       "understand": "A single key to a shared bathroom: whoever holds it has the room, others queue, and the room is left tidy for the next person.",
+       "points": [
+        "Same object, same lock; different objects do not exclude each other.",
+        "synchronized also guarantees visibility.",
+        "Never hold a lock while doing I/O.",
+        "Prefer private lock objects over this."
+       ],
+       "pick": "Protecting small shared state with minimal code.",
+       "skip": "Locking on a public object others can also lock on.",
+       "story_title": "Locked on the wrong key",
+       "story": "Two methods both used synchronized but on different objects, so they never excluded each other and data corrupted. Mansi made both lock one private final object. Mutual exclusion exists only when everyone uses the same lock."
+      },
+      "hi": {
+       "summary": "Har object ka ek intrinsic lock (monitor) hota hai. synchronized mutual exclusion aur visibility dono deta hai: andar kiye badlav us agle thread ko dikhte hain jo wahi lock leta hai. Locks reentrant hain. Synchronized sections chhote rakhiye aur lock pakde hue anjaana ya blocking code kabhi mat bulaiye.",
+       "understand": "Saajhe bathroom ki ek chaabi: jiske paas hai uska kamra, baaki line mein, aur kamra agle vyakti ke liye saaf chhoda jaata hai.",
+       "points": [
+        "Wahi object, wahi lock; alag objects ek-doosre ko nahi rokte.",
+        "synchronized visibility ki guarantee bhi deta hai.",
+        "Lock pakde hue I/O kabhi mat kijiye.",
+        "this ke bajay private lock objects ko tarjeeh dijiye."
+       ],
+       "pick": "Kam code se chhoti saajhi state ki raksha ke liye.",
+       "skip": "Aise public object par lock karna jis par doosre bhi lock kar sakte hain.",
+       "story_title": "Galat chaabi par lock",
+       "story": "Do methods dono synchronized the par alag objects par, isliye woh ek-doosre ko kabhi nahi rokte aur data bigad gaya. Mansi ne dono ko ek private final object par lock karwaya. Mutual exclusion tabhi hai jab sab wahi lock use karein."
+      },
+      "refs": [
+       "https://docs.oracle.com/javase/tutorial/essential/concurrency/locksync.html",
+       "https://jenkov.com/tutorials/java-concurrency/synchronized.html"
+      ]
+     },
+     {
+      "id": "jc-12",
+      "name": "Advanced locks",
+      "tag": "J01.12 · ReentrantLock, ReadWriteLock, StampedLock",
+      "tag_hi": "J01.12 · ReentrantLock, ReadWriteLock, StampedLock",
+      "en": {
+       "summary": "ReentrantLock adds tryLock with timeout, interruptible waits, fairness and multiple Conditions; you must unlock in finally. ReadWriteLock lets many readers share while a writer is exclusive. StampedLock adds optimistic reads that skip locking when no write happened, but is not reentrant and is easy to misuse.",
+       "understand": "A library reading room: many people may read together (read lock), but when someone rewrites a page everyone steps out (write lock). An optimistic read is glancing at the page and checking nobody changed it.",
+       "points": [
+        "Always unlock in a finally block.",
+        "tryLock with a timeout avoids infinite waits.",
+        "ReadWriteLock helps only when reads dominate.",
+        "StampedLock is faster but not reentrant."
+       ],
+       "pick": "Read-heavy caches or code needing timed lock attempts.",
+       "skip": "Forgetting unlock on an exception path.",
+       "story_title": "The lock that never opened",
+       "story": "An exception thrown inside a locked section skipped the unlock, and every later request hung. Lalit moved unlock into finally. The service has never hung that way again, and the team added a lint rule for it."
+      },
+      "hi": {
+       "summary": "ReentrantLock tryLock timeout ke saath, interruptible waits, fairness aur kai Conditions jodta hai; unlock finally mein karna zaroori hai. ReadWriteLock kai readers ko baantne deta hai jabki writer akela hota hai. StampedLock optimistic reads jodta hai jo koi write na hone par locking chhod dete hain, par reentrant nahi hai aur galat use karna aasan hai.",
+       "understand": "Library ka paathan kaksh: kai log saath padh sakte hain (read lock), par koi page dobara likhe to sab bahar (write lock). Optimistic read page par nazar daalkar dekhna hai ki kisi ne badla to nahi.",
+       "points": [
+        "Unlock hamesha finally block mein kijiye.",
+        "Timeout wala tryLock anant intezaar se bachata hai.",
+        "ReadWriteLock tabhi madad karta hai jab reads zyada hon.",
+        "StampedLock tez hai par reentrant nahi."
+       ],
+       "pick": "Read-bhaari caches ya samay-seema wale lock prayas chahiye wale code ke liye.",
+       "skip": "Exception raste par unlock bhool jaana.",
+       "story_title": "Taala jo kabhi nahi khula",
+       "story": "Locked section ke andar phenki exception ne unlock chhod diya, aur har agli request atak gayi. Lalit ne unlock finally mein rakha. Service us tareeke se kabhi nahi atki, aur team ne uske liye lint rule jodi."
+      },
+      "refs": [
+       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html",
+       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReadWriteLock.html",
+       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/StampedLock.html"
+      ]
+     },
+     {
+      "id": "jc-13",
+      "name": "Volatile",
+      "tag": "J01.13 · Visibility, not atomicity",
+      "tag_hi": "J01.13 · Visibility, atomicity nahi",
+      "en": {
+       "summary": "A volatile field guarantees that writes are visible to other threads and are not reordered across it, but it does not make compound actions like count++ atomic. It is right for flags and safe publication of immutable objects, and wrong for counters.",
+       "understand": "A notice board everyone can see instantly (visibility), but it does not stop two people from writing over each other's notes at the same moment.",
+       "points": [
+        "Use volatile for stop flags and status fields.",
+        "volatile int count; count++ is still a race.",
+        "It establishes happens-before for that variable.",
+        "Use atomics or locks for read-modify-write."
+       ],
+       "pick": "Signalling a worker to stop.",
+       "skip": "Using volatile for a counter.",
+       "story_title": "The worker that never stopped",
+       "story": "A background worker looped while a plain boolean flag was true. The main thread set it false but the worker kept running, because it never saw the change. Making the flag volatile fixed it immediately. Visibility is a separate problem from exclusion."
+      },
+      "hi": {
+       "summary": "Volatile field guarantee deta hai ki writes doosre threads ko dikhte hain aur uske aar-paar reorder nahi hote, par count++ jaise compound actions ko atomic nahi banata. Yeh flags aur immutable objects ke surakshit publication ke liye sahi hai, counters ke liye galat.",
+       "understand": "Notice board jise sab turant dekhte hain (visibility), par woh do logon ko ek hi samay ek-doosre ke notes par likhne se nahi rokta.",
+       "points": [
+        "Stop flags aur status fields ke liye volatile use kijiye.",
+        "volatile int count; count++ phir bhi race hai.",
+        "Yeh us variable ke liye happens-before sthapit karta hai.",
+        "Read-modify-write ke liye atomics ya locks use kijiye."
+       ],
+       "pick": "Worker ko rukne ka sanket dene ke liye.",
+       "skip": "Counter ke liye volatile use karna.",
+       "story_title": "Worker jo kabhi nahi ruka",
+       "story": "Ek background worker tab tak loop karta jab tak saadha boolean flag true tha. Main thread ne use false kiya par worker chalta raha, kyunki use badlav dikha hi nahi. Flag ko volatile banane se turant theek hua. Visibility, exclusion se alag samasya hai."
+      },
+      "refs": [
+       "https://jenkov.com/tutorials/java-concurrency/volatile.html",
+       "https://docs.oracle.com/javase/tutorial/essential/concurrency/memconsist.html"
+      ]
+     },
+     {
+      "id": "jc-14",
+      "name": "Java Memory Model",
+      "tag": "J01.14 · Happens-before",
+      "tag_hi": "J01.14 · Happens-before",
+      "en": {
+       "summary": "The Java Memory Model defines when one thread's writes are guaranteed visible to another. Compilers and CPUs may reorder and cache; the happens-before relation (lock release to acquire, volatile write to read, thread start and join) is the rule that orders actions. Without it, code can see stale or inconsistent data.",
+       "understand": "A rulebook for when a message left by one clerk is guaranteed to be seen by another. Without a stated handoff, the second clerk may read yesterday's copy.",
+       "points": [
+        "Visibility requires a happens-before edge.",
+        "Locks, volatile, start, join and final fields create edges.",
+        "Reordering is legal unless prevented.",
+        "Safe publication means sharing objects correctly."
+       ],
+       "pick": "Explaining why code that 'looks right' fails on another machine.",
+       "skip": "Publishing an object through a plain field with no synchronisation.",
+       "story_title": "Half-built object",
+       "story": "A singleton was published through a plain field and a thread occasionally saw it with fields unset. Rohan made the field volatile, and the problem disappeared. The memory model is the reason: without an ordering rule, another thread may see the reference before the contents."
+      },
+      "hi": {
+       "summary": "Java Memory Model tay karta hai ki ek thread ke writes doosre ko kab guaranteed dikhte hain. Compilers aur CPUs reorder aur cache kar sakte hain; happens-before sambandh (lock release se acquire, volatile write se read, thread start aur join) woh niyam hai jo actions ko kram deta hai. Iske bina code purana ya asangat data dekh sakta hai.",
+       "understand": "Niyam pustika ki ek clerk ka chhoda sandesh doosre ko kab dikhega, iski guarantee. Spasht handoff ke bina doosra clerk kal ki copy padh sakta hai.",
+       "points": [
+        "Visibility ke liye happens-before edge chahiye.",
+        "Locks, volatile, start, join aur final fields edges banate hain.",
+        "Reordering jaayaz hai jab tak roka na jaye.",
+        "Safe publication ka matlab objects ko sahi tareeke se baantna."
+       ],
+       "pick": "Yeh samjhane ke liye ki 'sahi dikhta' code doosri machine par fail kyun hota hai.",
+       "skip": "Bina synchronisation ke saadhe field se object publish karna.",
+       "story_title": "Aadhe bane object",
+       "story": "Ek singleton saadhe field se publish hua aur ek thread kabhi-kabhi use bina set fields ke dekhta. Rohan ne field volatile banaya, aur samasya gayab. Memory model karan hai: kram ke niyam ke bina doosra thread contents se pehle reference dekh sakta hai."
+      },
+      "refs": [
+       "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html",
+       "https://jenkov.com/tutorials/java-concurrency/java-memory-model.html"
+      ]
+     },
+     {
+      "id": "jc-15",
+      "name": "Atomic classes and CAS",
+      "tag": "J01.15 · Lock-free updates",
+      "tag_hi": "J01.15 · Lock-free updates",
+      "en": {
+       "summary": "Atomic classes such as AtomicInteger and AtomicReference use compare-and-set: read the value, compute the new one, and write only if nothing changed, retrying otherwise. They give lock-free, atomic updates for single variables, and VarHandle exposes similar operations. Beware the ABA problem and contention under heavy writes.",
+       "understand": "Updating a shared whiteboard number: read it, calculate, and write only if nobody changed it meanwhile; otherwise read again.",
+       "points": [
+        "compareAndSet succeeds only if the expected value matches.",
+        "Atomics cover a single variable, not several together.",
+        "Retries grow under heavy contention.",
+        "ABA: the value can change and change back unnoticed."
+       ],
+       "pick": "Counters, sequence numbers and lock-free state transitions.",
+       "skip": "Trying to keep two related fields consistent with two atomics.",
+       "story_title": "Two atomics, one broken invariant",
+       "story": "A class kept a balance and a count in two atomics. Under load a reader sometimes saw the new balance with the old count. Kiran combined them into one immutable object in an AtomicReference. Updates became one atomic step."
+      },
+      "hi": {
+       "summary": "AtomicInteger aur AtomicReference jaisi atomic classes compare-and-set use karti hain: value padhiye, nayi nikaliye, aur tabhi likhiye jab kuch badla na ho, warna dobara koshish. Woh ek variable ke liye lock-free, atomic updates dete hain, aur VarHandle milte-julte operations dikhata hai. ABA samasya aur bhaari writes mein contention se saavdhan rahiye.",
+       "understand": "Saajhe whiteboard ka number badalna: padhiye, ganana kijiye, aur tabhi likhiye jab beech mein kisi ne na badla ho; warna dobara padhiye.",
+       "points": [
+        "compareAndSet tabhi safal hota hai jab apekshit value mel khaye.",
+        "Atomics ek variable ko dhakte hain, kai ek saath nahi.",
+        "Bhaari contention mein retries badhte hain.",
+        "ABA: value badal kar wapas badal sakti hai, bina dikhe."
+       ],
+       "pick": "Counters, sequence numbers aur lock-free state transitions ke liye.",
+       "skip": "Do sambandhit fields ko do atomics se asangat se bachana.",
+       "story_title": "Do atomics, ek tooti invariant",
+       "story": "Ek class ne balance aur count do atomics mein rakhe. Load mein pathak kabhi naya balance purane count ke saath dekhta. Kiran ne unhe AtomicReference mein ek immutable object mein milaya. Updates ek atomic kadam ban gaye."
+      },
+      "refs": [
+       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/package-summary.html",
+       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html",
+       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/invoke/VarHandle.html"
+      ]
+     },
+     {
+      "id": "jc-16",
+      "name": "LongAdder",
+      "tag": "J01.16 · Striped counters for hot paths",
+      "tag_hi": "J01.16 · Hot paths ke liye striped counters",
+      "en": {
+       "summary": "LongAdder keeps several internal cells and spreads updates across them, summing on read. Under heavy write contention it scales far better than AtomicLong, at the cost of a slightly non-instant sum and more memory. Use it for metrics, not for values that need exact, atomic read-modify-write.",
+       "understand": "A single shop till versus a till per cashier whose totals are added at closing time. Many cashiers stop queueing at one drawer.",
+       "points": [
+        "Great for counters updated by many threads.",
+        "sum() is not an atomic snapshot.",
+        "Uses more memory than AtomicLong.",
+        "Do not use it for sequence numbers needing exact values."
+       ],
+       "pick": "Request counters and metrics on hot paths.",
+       "skip": "Using it to generate unique IDs.",
+       "story_title": "The counter that slowed the service",
+       "story": "Profiling showed a request counter as a hotspot, with sixty threads fighting over one AtomicLong. Aditya swapped it for LongAdder and the hotspot vanished from the profile. For metrics, a slightly stale total is a fair price."
+      },
+      "hi": {
+       "summary": "LongAdder kai internal cells rakhta hai aur updates unmein baanta hai, padhne par jodta hai. Bhaari write contention mein yeh AtomicLong se kahin behtar scale karta hai, thode gair-turant sum aur zyada memory ki keemat par. Metrics ke liye use kijiye, un values ke liye nahi jinhe sateek atomic read-modify-write chahiye.",
+       "understand": "Dukaan ka ek gallaa bamukabil har cashier ka gallaa jinke total band hone par jode jaate hain. Kai cashier ek drawer par line nahi lagate.",
+       "points": [
+        "Kai threads dwara update hone wale counters ke liye shandar.",
+        "sum() atomic snapshot nahi hai.",
+        "AtomicLong se zyada memory leta hai.",
+        "Sateek values chahiye wale sequence numbers ke liye use mat kijiye."
+       ],
+       "pick": "Hot paths par request counters aur metrics ke liye.",
+       "skip": "Unique IDs banane ke liye use karna.",
+       "story_title": "Counter jisne service dheemi ki",
+       "story": "Profiling ne request counter ko hotspot dikhaya, saath threads ek AtomicLong par ladte hue. Aditya ne use LongAdder se badla aur hotspot profile se gayab. Metrics ke liye, thoda purana total theek keemat hai."
+      },
+      "refs": [
+       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html",
+       "https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/concurrent/atomic/LongAdder.java"
+      ]
+     },
+     {
+      "id": "jc-17",
+      "name": "ConcurrentHashMap",
+      "tag": "J01.17 · Atomic per-key operations",
+      "tag_hi": "J01.17 · Per-key atomic operations",
+      "en": {
+       "summary": "ConcurrentHashMap allows many threads to read and update without a global lock, using CAS and fine-grained locking per bin. Use its atomic methods such as computeIfAbsent, merge and putIfAbsent instead of separate get and put. Iterators are weakly consistent, and null keys and values are not allowed.",
+       "understand": "A big filing cabinet with a separate lock on each drawer, so people working in different drawers never wait for each other.",
+       "points": [
+        "Use computeIfAbsent and merge for atomic updates.",
+        "A separate get-then-put is still a race.",
+        "Iterators do not throw ConcurrentModificationException.",
+        "Keep computeIfAbsent functions short and side-effect free."
+       ],
+       "pick": "Shared caches and counters by key.",
+       "skip": "Doing slow I/O inside computeIfAbsent.",
+       "story_title": "The cache that loaded twice",
+       "story": "Two threads both saw a missing key, both computed an expensive value and both stored it. Divya replaced get-then-put with computeIfAbsent so the loading ran once per key. She kept the loader quick to avoid blocking other keys in the same bin."
+      },
+      "hi": {
+       "summary": "ConcurrentHashMap kai threads ko bina global lock ke padhne aur update karne deta hai, CAS aur per-bin sookshm locking se. Alag get aur put ke bajay computeIfAbsent, merge aur putIfAbsent jaise atomic methods use kijiye. Iterators weakly consistent hain, aur null keys aur values ki anumati nahi.",
+       "understand": "Badi filing cabinet jisme har drawer par alag lock hai, isliye alag drawers mein kaam karne wale kabhi ek-doosre ka intezaar nahi karte.",
+       "points": [
+        "Atomic updates ke liye computeIfAbsent aur merge use kijiye.",
+        "Alag get-phir-put abhi bhi race hai.",
+        "Iterators ConcurrentModificationException nahi phenkte.",
+        "computeIfAbsent functions chhote aur bina side-effect rakhiye."
+       ],
+       "pick": "Key ke hisaab se saajhe caches aur counters ke liye.",
+       "skip": "computeIfAbsent ke andar dheema I/O karna.",
+       "story_title": "Cache jo do baar load hua",
+       "story": "Do threads ne ek hi missing key dekhi, dono ne mehnga value ganit kiya aur dono ne store kiya. Divya ne get-phir-put ko computeIfAbsent se badla taaki loading har key ke liye ek baar chale. Usne loader tez rakha taaki usi bin ki doosri keys block na hon."
+      },
+      "refs": [
+       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html",
+       "https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/concurrent/ConcurrentHashMap.java"
+      ]
+     },
+     {
+      "id": "jc-18",
+      "name": "Deadlock and starvation",
+      "tag": "J01.18 · Circular waits and unfairness",
+      "tag_hi": "J01.18 · Chakriya intezaar aur anyay",
+      "en": {
+       "summary": "Deadlock needs mutual exclusion, hold and wait, no preemption and a circular wait. Break it with one global lock order, tryLock with timeouts, or fewer locks. Starvation is a thread never getting its turn, and livelock is threads busily reacting to each other without progress. Use jstack or thread dumps, which report deadlocks.",
+       "understand": "Two cars on a narrow bridge each waiting for the other to back up: neither can move. A rule such as 'the car from the north goes first' breaks the circle.",
+       "points": [
+        "Acquire locks in one global order.",
+        "tryLock with a timeout avoids permanent waits.",
+        "Thread dumps list detected deadlocks.",
+        "Starvation and livelock are not deadlock but hurt too."
+       ],
+       "pick": "Designing code that takes more than one lock.",
+       "skip": "Transferring between two accounts by locking 'from' then 'to'.",
+       "story_title": "A to B and B to A",
+       "story": "Two transfers ran at once, A to B and B to A, each locking its source first. They deadlocked and froze the payments service. Sunita ordered locks by account ID, so both took the lower ID first. The circle could no longer form."
+      },
+      "hi": {
+       "summary": "Deadlock ko mutual exclusion, hold and wait, no preemption aur chakriya intezaar chahiye. Ise ek global lock order, timeouts wale tryLock ya kam locks se todiye. Starvation tab hai jab thread ki baari kabhi nahi aati, aur livelock tab jab threads ek-doosre par vyast pratikriya dete hain par aage nahi badhte. jstack ya thread dumps use kijiye, jo deadlocks batate hain.",
+       "understand": "Sankri pul par do gaadiyan ek-doosre ke peeche hatne ka intezaar karti hain: koi nahi hil sakta. 'Uttar se aane wali pehle jayegi' jaisa niyam chakra todta hai.",
+       "points": [
+        "Locks ek global kram mein lijiye.",
+        "Timeout wala tryLock sthayi intezaar se bachata hai.",
+        "Thread dumps pakde gaye deadlocks batate hain.",
+        "Starvation aur livelock deadlock nahi par nuksan karte hain."
+       ],
+       "pick": "Ek se zyada lock lene wale code ke design ke liye.",
+       "skip": "'From' phir 'to' lock karke do accounts ke beech transfer karna.",
+       "story_title": "A se B aur B se A",
+       "story": "Do transfers ek saath chale, A se B aur B se A, har ek ne pehle apna source lock kiya. Woh deadlock ho gaye aur payments service jam gayi. Sunita ne locks account ID ke kram mein kiye, isliye dono ne pehle chhoti ID li. Chakra ab ban nahi sakta tha."
+      },
+      "refs": [
+       "https://docs.oracle.com/javase/tutorial/essential/concurrency/deadlock.html",
+       "https://docs.oracle.com/javase/tutorial/essential/concurrency/starvelive.html",
+       "https://docs.oracle.com/en/java/javase/21/troubleshoot/"
+      ]
+     },
+     {
+      "id": "jc-19",
+      "name": "Structured concurrency",
+      "tag": "J01.19 · JEP 453, 505, 506",
+      "tag_hi": "J01.19 · JEP 453, 505, 506",
+      "en": {
+       "summary": "Structured concurrency treats a group of related subtasks as one unit with a clear scope: they start and end together, failures cancel siblings, and no thread leaks past its parent. It was a preview feature in Java 21 (JEP 453) and was still in preview as the fifth preview in Java 25 (JEP 505). Scoped Values, its companion for sharing immutable context, became final in Java 25 (JEP 506).",
+       "understand": "A group trip with a leader: everyone leaves together, comes back together, and if one person has an emergency the leader calls the whole group back.",
+       "points": [
+        "Subtasks cannot outlive their scope.",
+        "A failing subtask cancels its siblings.",
+        "It builds on virtual threads for cheap forking.",
+        "It is a preview API, so enable preview features deliberately."
+       ],
+       "pick": "Fan-out calls where all results are needed or any one will do.",
+       "skip": "Shipping preview APIs to production without a plan for API changes.",
+       "story_title": "The orphaned call",
+       "story": "A request fanned out to three services; when one failed, the other two kept running and billing for nothing. Using a structured scope, the failure cancelled the siblings and the handler returned an error straight away. The team noted the API was still in preview and isolated it behind one wrapper class."
+      },
+      "hi": {
+       "summary": "Structured concurrency sambandhit subtasks ke group ko saaf scope wali ek ikai maanta hai: woh saath shuru aur khatam hote hain, failures saathi tasks radd karti hain, aur koi thread apne parent se aage leak nahi karta. Yeh Java 21 mein preview feature tha (JEP 453) aur Java 25 mein paanchvein preview ke roop mein ab bhi preview tha (JEP 505). Scoped Values, immutable context baantne ka iska saathi, Java 25 mein final hua (JEP 506).",
+       "understand": "Leader ke saath group yatra: sab saath jaate hain, saath aate hain, aur ek vyakti ko aapatkaal ho to leader poore group ko bula leta hai.",
+       "points": [
+        "Subtasks apne scope se zyada nahi jeete.",
+        "Fail hota subtask apne saathiyon ko radd karta hai.",
+        "Sasti forking ke liye yeh virtual threads par bana hai.",
+        "Yeh preview API hai, isliye preview features jaan-boojhkar chalu kijiye."
+       ],
+       "pick": "Fan-out calls ke liye jahan sab results chahiye ya koi ek chalega.",
+       "skip": "API badlavon ki yojna ke bina preview APIs ko production bhejna.",
+       "story_title": "Anaath call",
+       "story": "Ek request teen services ko fan-out hui; ek fail hui to baaki do bekaar chalti rahin aur paisa jalati rahin. Structured scope se failure ne saathiyon ko radd kiya aur handler ne turant error lautaya. Team ne dhyan rakha ki API abhi preview mein hai aur use ek wrapper class ke peeche alag rakha."
+      },
+      "refs": [
+       "https://openjdk.org/jeps/453",
+       "https://openjdk.org/jeps/505",
+       "https://openjdk.org/jeps/506"
+      ]
+     },
+     {
+      "id": "jc-20",
+      "name": "Production concurrency",
+      "tag": "J01.20 · Limits, isolation, pools",
+      "tag_hi": "J01.20 · Limits, isolation, pools",
+      "en": {
+       "summary": "In production, bound everything: pool sizes, queues, timeouts and retries. Isolate dependencies with bulkheads (Resilience4j), size the database connection pool deliberately (HikariCP guidance favours small pools), use Spring's task executors with named threads, and watch queue depth, rejected tasks and wait time. The AWS Builders' Library and Google SRE books describe the surrounding practices.",
+       "understand": "A restaurant that limits tables, queue length and order time, keeps separate stations so a slow dessert counter does not stop the mains, and watches the kitchen board.",
+       "points": [
+        "Bound pools, queues, timeouts and retries.",
+        "Bulkheads stop one slow dependency starving others.",
+        "Small, well-sized connection pools often outperform large ones.",
+        "Expose pool metrics and alert on queue depth and rejections."
+       ],
+       "pick": "Hardening a Java service before a traffic peak.",
+       "skip": "Raising every limit to the maximum 'to be safe'.",
+       "story_title": "More connections, slower database",
+       "story": "To fix timeouts, a team raised the connection pool from 20 to 200. The database slowed further because of contention. Sneha returned it to 20, added a bulkhead around the slow reporting calls and a timeout on each query. Latency fell. Bigger limits are not safety."
+      },
+      "hi": {
+       "summary": "Production mein sab kuch bound kijiye: pool sizes, queues, timeouts aur retries. Dependencies ko bulkheads (Resilience4j) se alag kijiye, database connection pool ko soch-samajhkar size kijiye (HikariCP margdarshan chhote pools ko tarjeeh deta hai), naam wale threads ke saath Spring ke task executors use kijiye, aur queue depth, rejected tasks aur wait time dekhiye. AWS Builders' Library aur Google SRE kitabein aas-paas ki prathayein batati hain.",
+       "understand": "Restaurant jo tables, queue ki lambai aur order samay seemit karta hai, alag stations rakhta hai taaki dheema dessert counter mains na roke, aur kitchen board par nazar rakhta hai.",
+       "points": [
+        "Pools, queues, timeouts aur retries ko bound kijiye.",
+        "Bulkheads ek dheemi dependency ko doosron ko bhookha rakhne se rokte hain.",
+        "Chhote, sahi size ke connection pools aksar bade pools se behtar chalte hain.",
+        "Pool metrics dikhaiye aur queue depth aur rejections par alert kijiye."
+       ],
+       "pick": "Traffic peak se pehle Java service ko mazboot karne ke liye.",
+       "skip": "'Surakshit rehne ke liye' har limit adhikatam karna.",
+       "story_title": "Zyada connections, dheema database",
+       "story": "Timeouts theek karne ke liye ek team ne connection pool 20 se 200 kiya. Contention ke karan database aur dheema hua. Sneha ne use 20 par lautaya, dheeme reporting calls ke aas-paas bulkhead aur har query par timeout jodi. Latency ghati. Bade limits suraksha nahi hain."
+      },
+      "refs": [
+       "https://aws.amazon.com/builders-library/",
+       "https://sre.google/books/",
+       "https://docs.spring.io/spring-framework/reference/integration/scheduling.html",
+       "https://resilience4j.readme.io/docs/bulkhead",
+       "https://github.com/brettwooldridge/HikariCP"
+      ]
+     }
+    ]
    }
   ]
  },

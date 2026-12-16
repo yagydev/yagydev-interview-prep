@@ -1013,3 +1013,7 @@ section.oneline{max-width:none}
 .tdlg-story{margin-top:14px;padding:14px 16px;border-radius:12px;border:1px dashed var(--c);background:var(--bg)}.tdlg-story h4{margin-top:0;font-size:16px}.tdlg-story p{margin:0 0 6px}.tdlg-story small{color:var(--mute)}
 .tdlg-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:16px;color:var(--mute);font-size:13px}.tdlg-nav .ghost{min-height:44px;max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:600px){.tdlg-two{grid-template-columns:1fr}.tdlg-in{padding:14px 14px 16px}.tdlg h2{font-size:22px}.tdlg-sum{font-size:16px}.tbadges{padding:14px 12px}}
+
+.tdlg-refs{margin-top:14px}
+.tdlg-refs ul{margin:6px 0 0;padding-left:18px;font-size:.85rem}
+.tdlg-refs a{color:inherit;text-decoration:underline;word-break:break-all}
