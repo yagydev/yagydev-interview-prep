@@ -165,8 +165,8 @@ export function BookChapter() {
       <ChapterDeepButton id={c.id} />
       {hs.length > 1 && <nav className="onpage" aria-label="On this page">{hs.map(h => <a key={h} href={'#' + slug(h)}>{h}</a>)}{bx && <a href="#architect-deep-dive">Architect deep dive</a>}</nav>}
       {c.num && bookTopics[c.num] && <TopicBadges data={bookTopics[c.num]} />}
-      <div className={'chapter' + (c.num ? ' has-poster' : '')}>
-        {c.num && <figure className="poster">
+      <div className={'chapter' + (c.num && +c.num <= 42 ? ' has-poster' : '')}>
+        {c.num && +c.num <= 42 && <figure className="poster">
           <a href={POSTER + posterFile(c.num)} target="_blank" rel="noreferrer" title="Open the poster full size">
             <img src={POSTER + posterFile(c.num)} alt={'Poster ' + c.num + ': ' + c.title} loading="lazy" />
           </a>

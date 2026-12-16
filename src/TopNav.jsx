@@ -8,7 +8,7 @@ export const MENU = [
     ['/masterclass', 'MCP Masterclass', 'MCP foundations, lifecycle and capability negotiation, and distributed transactions'],
     ['/masterclass/frontend', 'Frontend and AI masterclass', '24 topics from JavaScript internals to agentic AI frontends, in English and Hinglish'],
     ['/ai-architect', 'AI Architect course', '17 interactive lessons with diagrams and interview answers'],
-    ['/book', 'The Poster Book', '42 chapters, one per cheat sheet poster'],
+    ['/book', 'The Poster Book', '43 chapters: 42 poster chapters plus Python AI orchestration'],
     ['/posters', 'Posters', 'All 42 one-page cheat sheets'],
     ['/paths', 'Learning paths', 'Recommended routes from a concept to practice'],
   ] },

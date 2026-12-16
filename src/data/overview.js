@@ -4,7 +4,7 @@ const O = (more, why, check, hook) => ({ more, why, check: check.split('|'), hoo
 
 export const OVERVIEW = {
   'how-to-use-this-book': O(
-    'The book has 42 chapters, one per poster. Each chapter starts with a one-line summary, then explains the concepts in depth, gives a real example, shows how an architect thinks about it, lists traps, and ends with interview answers you can practise saying out loud. Use the deep-dive panel on the right to compare tools and options for the topic.',
+    'The book has 43 chapters: 42 with a poster each, plus Python AI orchestration. Each chapter starts with a one-line summary, then explains the concepts in depth, gives a real example, shows how an architect thinks about it, lists traps, and ends with interview answers you can practise saying out loud. Use the deep-dive panel on the right to compare tools and options for the topic.',
     'Interviews test whether you can explain a topic simply, choose between options and defend the choice, so every chapter is organised around those three skills.',
     'Can you give the one-line answer first?|Can you name the trade-offs?|Can you back it with a real example?',
     'Read the one line, say the answer, then open the deep dive.'),
