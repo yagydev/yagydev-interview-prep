@@ -1,0 +1,610 @@
+{
+ "25": {
+  "title": "Topic badges",
+  "title_hi": "Topic badges",
+  "intro": "Tap a badge to open a short explanation, the best way to understand it, and a story.",
+  "intro_hi": "Kisi badge par tap kijiye: chhota explanation, samajhne ka sabse achha tareeka aur ek kahani.",
+  "groups": [
+   {
+    "id": "sq",
+    "title": "SQL essentials",
+    "title_hi": "SQL ke zaroori hisse",
+    "color": "cy",
+    "items": [
+     {
+      "id": "sq-order",
+      "name": "Execution order and joins",
+      "tag": "FROM before SELECT; LEFT, anti-join",
+      "tag_hi": "FROM SELECT se pehle; LEFT, anti-join",
+      "en": {
+       "summary": "A query runs FROM and JOIN first, then WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY and LIMIT. That is why a SELECT alias cannot be used in WHERE. INNER JOIN keeps matches only, LEFT JOIN keeps every left row, and LEFT JOIN with a NULL check finds rows with no match. NOT EXISTS is safer than NOT IN when NULLs are present.",
+       "understand": "Think of a kitchen: shopping (FROM), washing (WHERE), cooking (GROUP BY), plating (SELECT). You cannot name a dish on the plate before it exists.",
+       "points": [
+        "WHERE filters rows, HAVING filters groups.",
+        "LEFT JOIN plus IS NULL finds customers with no orders.",
+        "NOT IN returns nothing if the list holds a NULL.",
+        "A self-join links a row to another row of the same table."
+       ],
+       "pick": "Explaining why a query returns the wrong rows or counts.",
+       "skip": "Using NOT IN against a column that can be NULL.",
+       "story_title": "The report that showed zero customers",
+       "story": "Isha wrote a query for customers without orders using NOT IN and got an empty result, though she knew many existed. One order row had a NULL customer ID, which made every comparison unknown. Switching to NOT EXISTS returned the right list. Since then she treats NULL as a guest who never RSVPs."
+      },
+      "hi": {
+       "summary": "Query pehle FROM aur JOIN chalati hai, phir WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY aur LIMIT. Isliye SELECT alias WHERE mein nahi chalta. INNER JOIN sirf match rakhta hai, LEFT JOIN har left row rakhta hai, aur LEFT JOIN ke saath NULL check bina match wali rows deta hai. NULL ho to NOT EXISTS, NOT IN se zyada surakshit hai.",
+       "understand": "Rasoi socho: saaman lana (FROM), dhona (WHERE), pakana (GROUP BY), plate lagana (SELECT). Plate par naam wahi likh sakte ho jo ban chuka ho.",
+       "points": [
+        "WHERE rows chhanta hai, HAVING groups.",
+        "LEFT JOIN aur IS NULL bina order wale customers deta hai.",
+        "List mein NULL ho to NOT IN kuch nahi lautata.",
+        "Self-join ek row ko usi table ki doosri row se jodta hai."
+       ],
+       "pick": "Samjhane ke liye ki query galat rows ya counts kyun deti hai.",
+       "skip": "NULL ho sakne wale column par NOT IN use karna.",
+       "story_title": "Report jo zero customers dikha rahi thi",
+       "story": "Isha ne bina order wale customers ke liye NOT IN wali query likhi aur khali natija mila, jabki use pata tha ki kai hain. Ek order row mein customer ID NULL thi, jisse har tulna anishchit ho gayi. NOT EXISTS se sahi list mili. Tab se wo NULL ko aise mehmaan ki tarah maanti hai jo kabhi RSVP nahi karta."
+      }
+     },
+     {
+      "id": "sq-window",
+      "name": "Window functions",
+      "tag": "ROW_NUMBER, RANK, LAG, running totals",
+      "tag_hi": "ROW_NUMBER, RANK, LAG, running totals",
+      "en": {
+       "summary": "Window functions compute across related rows without collapsing them. ROW_NUMBER gives a unique rank, RANK and DENSE_RANK handle ties, LAG and LEAD read the previous or next row, and SUM OVER ORDER BY makes a running total. PARTITION BY restarts the window per group.",
+       "understand": "A scoreboard that shows each player's own row and also their rank, without merging players into one line like GROUP BY would.",
+       "points": [
+        "Latest order per customer is ROW_NUMBER equals 1.",
+        "DENSE_RANK has no gaps, good for second-highest salary.",
+        "LAG gives day-over-day change.",
+        "A frame like ROWS BETWEEN 6 PRECEDING gives a moving average."
+       ],
+       "pick": "Top N per group, running totals and period comparisons.",
+       "skip": "Using GROUP BY when every row must stay visible.",
+       "story_title": "Ranking sales reps without losing the details",
+       "story": "Dev needed each rep's best deal and their monthly change. GROUP BY threw away the detail he wanted. He used ROW_NUMBER partitioned by rep for the best deal and LAG for the month-over-month change, all in one pass. The dashboard went from two queries to one."
+      },
+      "hi": {
+       "summary": "Window functions sambandhit rows par hisaab lagate hain bina unhe samete. ROW_NUMBER alag rank deta hai, RANK aur DENSE_RANK barabari sambhalte hain, LAG aur LEAD pichli ya agli row padhte hain, aur SUM OVER ORDER BY running total banata hai. PARTITION BY har group ke liye window dobara shuru karta hai.",
+       "understand": "Aisa scoreboard jo har khiladi ki apni row dikhata hai aur rank bhi, GROUP BY ki tarah khiladiyon ko ek line mein mila diye bina.",
+       "points": [
+        "Har customer ka latest order ROW_NUMBER barabar 1 hai.",
+        "DENSE_RANK mein gap nahi, doosri sabse zyada salary ke liye achha.",
+        "LAG din-par-din badlav deta hai.",
+        "ROWS BETWEEN 6 PRECEDING jaisa frame moving average deta hai."
+       ],
+       "pick": "Har group ka top N, running totals aur avadhi tulna ke liye.",
+       "skip": "Jab har row dikhni chahiye tab GROUP BY use karna.",
+       "story_title": "Details khoye bina sales reps ko rank karna",
+       "story": "Dev ko har rep ki sabse achhi deal aur maasik badlav chahiye tha. GROUP BY ne wo detail fenk di. Usne rep ke hisaab se partition kiye ROW_NUMBER se best deal aur LAG se mahine-dar-mahine badlav, sab ek hi pass mein nikaala. Dashboard do queries se ek par aa gaya."
+      }
+     },
+     {
+      "id": "sq-index",
+      "name": "Indexes and execution plans",
+      "tag": "B-tree, covering, EXPLAIN",
+      "tag_hi": "B-tree, covering, EXPLAIN",
+      "en": {
+       "summary": "An index is a sorted structure, usually a B-tree, that lets the database find rows without scanning the table. Composite indexes follow the leftmost-prefix rule, and a covering index answers a query from the index alone. EXPLAIN shows whether the plan uses an index scan or a full table scan, and wrapping a column in a function can stop the index being used.",
+       "understand": "A book's index at the back: you jump to the page instead of reading every page. But an index sorted by surname cannot help you look up by first name.",
+       "points": [
+        "Put equality columns first, then range columns, in a composite index.",
+        "A covering index avoids visiting the table.",
+        "WHERE LOWER(email) = x can skip a plain index on email.",
+        "Every index slows writes and takes space."
+       ],
+       "pick": "A query is slow and reads far more rows than it returns.",
+       "skip": "Indexing every column just in case.",
+       "story_title": "The query that needed one index, not more hardware",
+       "story": "A search page took eight seconds and the team asked for a bigger database. Leela ran EXPLAIN and saw a full scan on a large table. One composite index on the filter columns brought it under fifty milliseconds. The plan was the answer all along."
+      },
+      "hi": {
+       "summary": "Index ek sorted structure hai, aam taur par B-tree, jisse database table scan kiye bina rows dhoondhta hai. Composite index leftmost-prefix niyam maanta hai, aur covering index query ka jawab sirf index se de deta hai. EXPLAIN dikhata hai ki plan index scan use karta hai ya poora table scan, aur column par function lagane se index ruk sakta hai.",
+       "understand": "Kitab ke peeche ka index: aap har page padhne ke bajay seedhe page par jaate ho. Par surname se sorted index pehle naam se dhoondhne mein madad nahi karta.",
+       "points": [
+        "Composite index mein pehle equality columns, phir range columns rakhiye.",
+        "Covering index table tak jaane se bachata hai.",
+        "WHERE LOWER(email) = x email ke saadharan index ko chhod sakta hai.",
+        "Har index writes ko dheema karta hai aur jagah leta hai."
+       ],
+       "pick": "Jab query dheemi ho aur lautane se kahin zyada rows padhe.",
+       "skip": "Bas yunhi har column par index lagana.",
+       "story_title": "Query jise ek index chahiye tha, hardware nahi",
+       "story": "Ek search page aath second leta tha aur team ne bada database maanga. Leela ne EXPLAIN chalaya aur bade table par full scan dekha. Filter columns par ek composite index ne use pachaas millisecond se neeche la diya. Jawab shuru se plan mein tha."
+      }
+     },
+     {
+      "id": "sq-tx",
+      "name": "Transactions and isolation",
+      "tag": "ACID, dirty read, phantom, locking",
+      "tag_hi": "ACID, dirty read, phantom, locking",
+      "en": {
+       "summary": "A transaction groups statements so they succeed or fail together (ACID). Isolation levels trade safety for speed: read committed avoids dirty reads, repeatable read keeps a row steady, and serializable also stops phantom rows. Locks and MVCC decide how readers and writers wait, and deadlocks happen when two transactions wait on each other.",
+       "understand": "A bank transfer: money leaving one account and arriving in another must happen together, and nobody should see the half-way state.",
+       "points": [
+        "Atomic means all or nothing.",
+        "Higher isolation means fewer anomalies but more waiting.",
+        "Update rows in a consistent order to avoid deadlocks.",
+        "Keep transactions short."
+       ],
+       "pick": "Money, stock or any invariant that must stay consistent.",
+       "skip": "Holding a transaction open while calling a slow external API.",
+       "story_title": "Two carts, one last item",
+       "story": "Two customers bought the last pair of shoes at the same instant and both orders went through. Kabir wrapped the stock check and decrement in one transaction with a row lock. The second buyer now waits a moment and then sees sold out. Fair, and no refunds."
+      },
+      "hi": {
+       "summary": "Transaction kai statements ko aise jodta hai ki ya sab safal hon ya sab fail (ACID). Isolation levels suraksha aur raftaar ka sauda hain: read committed dirty reads rokta hai, repeatable read row ko sthir rakhta hai, aur serializable phantom rows bhi rokta hai. Locks aur MVCC tay karte hain ki readers aur writers kaise intezaar karein, aur deadlock tab hota hai jab do transactions ek doosre ka intezaar karein.",
+       "understand": "Bank transfer: ek khate se paisa jaana aur doosre mein aana saath hona chahiye, aur adhoori halat koi na dekhe.",
+       "points": [
+        "Atomic matlab sab ya kuch nahi.",
+        "Zyada isolation matlab kam anomalies par zyada intezaar.",
+        "Deadlock se bachne ke liye rows ek tay kram mein update kijiye.",
+        "Transactions chhote rakhiye."
+       ],
+       "pick": "Paisa, stock ya koi bhi niyam jo sthir rehna chahiye.",
+       "skip": "Dheemi external API bulate samay transaction khula rakhna.",
+       "story_title": "Do carts, ek aakhri item",
+       "story": "Do customers ne ek hi pal mein aakhri jooton ki jodi kharidi aur dono orders ho gaye. Kabir ne stock check aur ghatana ek transaction mein row lock ke saath rakha. Doosra kharidar ab thodi der rukta hai aur phir sold out dekhta hai. Nyay bhi, aur refund bhi nahi."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "26": {
+  "title": "Topic badges",
+  "title_hi": "Topic badges",
+  "intro": "Tap a badge to open a short explanation, the best way to understand it, and a story.",
+  "intro_hi": "Kisi badge par tap kijiye: chhota explanation, samajhne ka sabse achha tareeka aur ek kahani.",
+  "groups": [
+   {
+    "id": "sb",
+    "title": "Spring Boot 3",
+    "title_hi": "Spring Boot 3",
+    "color": "or",
+    "items": [
+     {
+      "id": "sb-auto",
+      "name": "Auto-configuration and starters",
+      "tag": "Starters, conditions, profiles",
+      "tag_hi": "Starters, conditions, profiles",
+      "en": {
+       "summary": "A starter is a single dependency that pulls in a coherent set of libraries. Auto-configuration then creates beans when the right classes are on the classpath and you have not defined your own, using conditional annotations. Profiles and externalised configuration let the same build run in dev, test and production with different settings.",
+       "understand": "A furnished flat: the basics are already fitted, and you only replace the things you want different.",
+       "points": [
+        "Your own bean always wins over the auto-configured one.",
+        "The condition report shows why something was or was not configured.",
+        "Profiles switch settings per environment.",
+        "Keep secrets out of the jar, use environment or a secret store."
+       ],
+       "pick": "Explaining what makes Spring Boot quick to start.",
+       "skip": "Fighting the defaults instead of overriding one bean.",
+       "story_title": "The datasource nobody configured",
+       "story": "Mira's service started with a database connection she never wrote. The condition report showed the auto-configuration had found a driver on the classpath and built a pool. She defined her own datasource with tuned settings and the starter politely stepped aside."
+      },
+      "hi": {
+       "summary": "Starter ek dependency hai jo sangat libraries ka set kheench laati hai. Auto-configuration phir sahi classes classpath mein hone par aur aapke apne bean na hone par beans banati hai, conditional annotations ke zariye. Profiles aur externalised configuration ek hi build ko dev, test aur production mein alag settings ke saath chalne dete hain.",
+       "understand": "Furnished flat: buniyadi cheezein pehle se lagi hain, aur aap sirf wahi badalte ho jo alag chahiye.",
+       "points": [
+        "Aapka apna bean auto-configured bean par hamesha bhari padta hai.",
+        "Condition report dikhati hai ki kuch kyun configure hua ya nahi.",
+        "Profiles har environment ke liye settings badalte hain.",
+        "Secrets jar mein nahi, environment ya secret store mein rakhiye."
+       ],
+       "pick": "Samjhane ke liye ki Spring Boot jaldi kaise shuru hota hai.",
+       "skip": "Ek bean override karne ki jagah defaults se ladna.",
+       "story_title": "Datasource jo kisi ne configure nahi kiya",
+       "story": "Mira ki service ek aise database connection ke saath shuru hui jo usne kabhi nahi likha. Condition report ne dikhaya ki auto-configuration ko classpath mein driver mila aur usne pool bana diya. Usne apna tuned datasource banaya aur starter vinamrata se hat gaya."
+      }
+     },
+     {
+      "id": "sb-web",
+      "name": "Web layer and errors",
+      "tag": "Controllers, validation, ProblemDetail",
+      "tag_hi": "Controllers, validation, ProblemDetail",
+      "en": {
+       "summary": "Controllers map HTTP requests to methods and turn Java objects into JSON. Bean validation checks input at the edge, and a global exception handler converts failures into consistent responses. Spring 6 and Boot 3 support the RFC 9457 ProblemDetail format so every error has the same shape.",
+       "understand": "A reception desk: it checks your form, rejects incomplete ones politely with the same printed slip, and only then passes work inside.",
+       "points": [
+        "Validate at the boundary, not deep in the service.",
+        "One handler gives one error shape for all clients.",
+        "Never leak stack traces in responses.",
+        "Use DTOs so entities are not exposed directly."
+       ],
+       "pick": "Building APIs that many clients consume.",
+       "skip": "Returning raw exception messages from the database.",
+       "story_title": "Seven error formats in one product",
+       "story": "Mobile, web and partner teams each parsed errors differently because every controller returned its own shape. Rohan added one global handler returning ProblemDetail. Client code shrank and support tickets about unclear errors nearly disappeared."
+      },
+      "hi": {
+       "summary": "Controllers HTTP requests ko methods se jodte hain aur Java objects ko JSON mein badalte hain. Bean validation input ko kinare par jaanchta hai, aur global exception handler failures ko ek jaise responses mein badalta hai. Spring 6 aur Boot 3 RFC 9457 ProblemDetail format support karte hain taaki har error ki ek hi shakl ho.",
+       "understand": "Reception desk: wo aapka form jaanchta hai, adhoore ko ek hi chhapi parchi ke saath vinamrata se lauta deta hai, aur tabhi kaam andar bhejta hai.",
+       "points": [
+        "Validation kinare par kijiye, service ke andar nahi.",
+        "Ek handler sabhi clients ko ek hi error shape deta hai.",
+        "Responses mein stack trace kabhi mat dikhaiye.",
+        "DTOs use kijiye taaki entities seedhe na khulein."
+       ],
+       "pick": "Aise APIs banane ke liye jinhe kai clients use karte hain.",
+       "skip": "Database ke kachche exception messages lautana.",
+       "story_title": "Ek product mein saat error formats",
+       "story": "Mobile, web aur partner teams alag tarah se errors padhti thin kyunki har controller apni shakl lautata tha. Rohan ne ek global handler joda jo ProblemDetail lautata hai. Client code chhota ho gaya aur anjaan errors ke support tickets lagbhag khatam ho gaye."
+      }
+     },
+     {
+      "id": "sb-data",
+      "name": "Data access and transactions",
+      "tag": "JPA, N+1, @Transactional",
+      "tag_hi": "JPA, N+1, @Transactional",
+      "en": {
+       "summary": "Spring Data repositories remove boilerplate for queries. The N+1 problem appears when loading a list triggers one extra query per item, fixed with fetch joins or entity graphs. @Transactional wraps a method in a transaction through a proxy, so calls from the same class bypass it and it only rolls back on runtime exceptions by default.",
+       "understand": "A waiter who fetches each dish from the kitchen one trip at a time (N+1) versus one tray with everything (a join).",
+       "points": [
+        "Log SQL in dev to spot N+1 early.",
+        "Self-invocation skips the transactional proxy.",
+        "Checked exceptions do not roll back by default.",
+        "Keep transactions on the service layer, short."
+       ],
+       "pick": "Any service that reads lists of related entities.",
+       "skip": "Calling a @Transactional method from another method in the same class.",
+       "story_title": "The page that fired 801 queries",
+       "story": "An orders page loaded slowly with only 800 rows. Asha turned on SQL logging and saw 801 queries, one for the list and one per order for its items. A single fetch join cut it to one query and the page became instant."
+      },
+      "hi": {
+       "summary": "Spring Data repositories queries ka boilerplate hatate hain. N+1 samasya tab aati hai jab list load karne par har item ke liye ek aur query chalti hai, jise fetch joins ya entity graphs se theek karte hain. @Transactional method ko proxy ke zariye transaction mein lapetta hai, isliye usi class ke andar ki call ise chhod deti hai aur default mein sirf runtime exceptions par rollback hota hai.",
+       "understand": "Waiter jo har dish ke liye rasoi tak alag chakkar lagata hai (N+1) versus ek thali jisme sab kuch hai (join).",
+       "points": [
+        "N+1 jaldi pakadne ke liye dev mein SQL log kijiye.",
+        "Self-invocation transactional proxy ko chhod deti hai.",
+        "Checked exceptions par default mein rollback nahi hota.",
+        "Transactions service layer par aur chhote rakhiye."
+       ],
+       "pick": "Aisi har service ke liye jo sambandhit entities ki lists padhti hai.",
+       "skip": "Usi class ke doosre method se @Transactional method bulana.",
+       "story_title": "Page jisne 801 queries chalayin",
+       "story": "Orders page sirf 800 rows par dheema khulta tha. Asha ne SQL logging chalayi aur 801 queries dekhin, ek list ki aur ek har order ke items ki. Ek fetch join ne use ek query par la diya aur page turant khulne laga."
+      }
+     },
+     {
+      "id": "sb-ops",
+      "name": "Production readiness",
+      "tag": "Actuator, observability, native image",
+      "tag_hi": "Actuator, observability, native image",
+      "en": {
+       "summary": "Actuator exposes health, metrics and info endpoints, and Boot 3 builds on Micrometer for metrics and tracing so one setup feeds Prometheus and OpenTelemetry. Health probes support Kubernetes liveness and readiness. Virtual threads and GraalVM native images are options for density and startup time.",
+       "understand": "A car dashboard: speed, fuel and warning lights tell you what is wrong before the engine stops.",
+       "points": [
+        "Expose only the endpoints you need and secure them.",
+        "Readiness says ready for traffic, liveness says should restart.",
+        "Add trace IDs to logs.",
+        "Native image trades build time for fast start."
+       ],
+       "pick": "Running on Kubernetes with real monitoring.",
+       "skip": "Exposing every actuator endpoint to the internet.",
+       "story_title": "The pod that restarted too early",
+       "story": "A service was killed during startup because the liveness check ran before it finished loading. Sunil separated readiness from liveness and gave startup more time. The restarts stopped, and the team learned that not ready is not the same as broken."
+      },
+      "hi": {
+       "summary": "Actuator health, metrics aur info endpoints deta hai, aur Boot 3 metrics aur tracing ke liye Micrometer par bana hai taaki ek setup Prometheus aur OpenTelemetry dono ko khilaye. Health probes Kubernetes liveness aur readiness ko support karte hain. Virtual threads aur GraalVM native image density aur startup time ke vikalp hain.",
+       "understand": "Car ka dashboard: speed, fuel aur warning lights engine band hone se pehle batate hain ki kya galat hai.",
+       "points": [
+        "Sirf zaroori endpoints kholiye aur surakshit kijiye.",
+        "Readiness batata hai traffic ke liye taiyar, liveness batata hai restart chahiye.",
+        "Logs mein trace IDs jodiye.",
+        "Native image build time dekar tez start deta hai."
+       ],
+       "pick": "Real monitoring ke saath Kubernetes par chalane ke liye.",
+       "skip": "Har actuator endpoint ko internet par kholna.",
+       "story_title": "Pod jo bahut jaldi restart ho gaya",
+       "story": "Ek service startup ke dauran maar di gayi kyunki liveness check uske load hone se pehle chal gaya. Sunil ne readiness ko liveness se alag kiya aur startup ko zyada samay diya. Restarts ruk gaye, aur team ne seekha ki taiyar nahi hona toota hua hona nahi hai."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "27": {
+  "title": "Topic badges",
+  "title_hi": "Topic badges",
+  "intro": "Tap a badge to open a short explanation, the best way to understand it, and a story.",
+  "intro_hi": "Kisi badge par tap kijiye: chhota explanation, samajhne ka sabse achha tareeka aur ek kahani.",
+  "groups": [
+   {
+    "id": "ns",
+    "title": "NestJS",
+    "title_hi": "NestJS",
+    "color": "gr",
+    "items": [
+     {
+      "id": "ns-mod",
+      "name": "Modules and dependency injection",
+      "tag": "Module, provider, injection",
+      "tag_hi": "Module, provider, injection",
+      "en": {
+       "summary": "NestJS organises code into modules, each declaring controllers, providers and what it exports. Providers are classes the container creates and injects through constructors. This makes services easy to swap for mocks in tests and keeps boundaries between features clear.",
+       "understand": "A company with departments: each department lists what it offers to others, and a switchboard connects people so nobody has to find phone numbers themselves.",
+       "points": [
+        "Export only what other modules need.",
+        "Constructor injection makes dependencies visible.",
+        "Providers are singletons by default.",
+        "Avoid circular module imports."
+       ],
+       "pick": "Structuring a growing backend into clear features.",
+       "skip": "One giant module that imports everything.",
+       "story_title": "Swapping the payment service for a fake",
+       "story": "Tara's tests called a real payment gateway and failed whenever the network blinked. Because the service was injected, she provided a fake in the test module and the same controller code ran offline. Tests became fast and calm."
+      },
+      "hi": {
+       "summary": "NestJS code ko modules mein sajata hai, jisme har module controllers, providers aur export ki cheezein batata hai. Providers wo classes hain jinhe container banata hai aur constructors ke zariye inject karta hai. Isse tests mein services ko mocks se badalna aasan hota hai aur features ke beech seemayein saaf rehti hain.",
+       "understand": "Department wali company: har department batata hai ki wo doosron ko kya deta hai, aur switchboard logon ko jodta hai taaki koi khud number na dhoondhe.",
+       "points": [
+        "Sirf wahi export kijiye jo doosre modules ko chahiye.",
+        "Constructor injection dependencies ko dikhata hai.",
+        "Providers default mein singleton hote hain.",
+        "Gol-gol module imports se bachiye."
+       ],
+       "pick": "Badhte backend ko saaf features mein banane ke liye.",
+       "skip": "Ek vishal module jo sab kuch import karta hai.",
+       "story_title": "Payment service ko nakli se badalna",
+       "story": "Tara ke tests asli payment gateway bulate the aur network hilte hi fail ho jaate the. Service inject hui thi, isliye usne test module mein nakli service di aur wahi controller code offline chala. Tests tez aur shaant ho gaye."
+      }
+     },
+     {
+      "id": "ns-pipe",
+      "name": "Request pipeline",
+      "tag": "Guards, pipes, interceptors, filters",
+      "tag_hi": "Guards, pipes, interceptors, filters",
+      "en": {
+       "summary": "A request passes through middleware, guards, interceptors, pipes, the handler, then interceptors and exception filters on the way back. Guards decide access, pipes validate and transform input, interceptors wrap logic such as logging or caching, and filters shape errors.",
+       "understand": "Airport security: ID check (guard), baggage scan (pipe), the gate staff recording who boarded (interceptor), and the help desk for problems (filter).",
+       "points": [
+        "Guards run before pipes.",
+        "ValidationPipe with class-validator rejects bad input early.",
+        "Interceptors can measure time around a handler.",
+        "Filters give one error shape."
+       ],
+       "pick": "Cross-cutting concerns that should not clutter handlers.",
+       "skip": "Putting auth checks inside every handler by hand.",
+       "story_title": "One guard instead of forty if statements",
+       "story": "Vikram's controllers each began with a copy-pasted role check, and one was forgotten, leaving an admin route open. He moved the rule into a guard applied to the module. The gap closed and the controllers became short again."
+      },
+      "hi": {
+       "summary": "Request middleware, guards, interceptors, pipes, handler se guzarti hai, aur wapsi mein interceptors aur exception filters se. Guards access tay karte hain, pipes input jaanchte aur badalte hain, interceptors logging ya caching jaisi logic lapette hain, aur filters errors ka roop dete hain.",
+       "understand": "Airport suraksha: ID jaanch (guard), saaman scan (pipe), gate staff ka yatri darj karna (interceptor), aur samasya ka help desk (filter).",
+       "points": [
+        "Guards pipes se pehle chalte hain.",
+        "class-validator wala ValidationPipe galat input jaldi rokta hai.",
+        "Interceptors handler ke aas-paas samay naap sakte hain.",
+        "Filters ek hi error shape dete hain."
+       ],
+       "pick": "Aise saajhe kaam jo handlers ko ganda na karein.",
+       "skip": "Har handler mein haath se auth jaanch likhna.",
+       "story_title": "Chalis if statements ki jagah ek guard",
+       "story": "Vikram ke controllers har ek copy-paste ki hui role jaanch se shuru hote the, aur ek bhool gayi, jisse admin route khula reh gaya. Usne niyam ek guard mein daala jo module par laga. Gap band hua aur controllers phir chhote ho gaye."
+      }
+     },
+     {
+      "id": "ns-data",
+      "name": "Data, config and async work",
+      "tag": "TypeORM or Prisma, ConfigModule, queues",
+      "tag_hi": "TypeORM ya Prisma, ConfigModule, queues",
+      "en": {
+       "summary": "Nest works with TypeORM, Prisma or Mongoose for data. ConfigModule loads and validates environment variables at startup. Slow work such as emails moves to a queue like BullMQ so the request returns fast, and scheduled jobs and events decouple parts of the app.",
+       "understand": "A restaurant that takes your order and gives a token, instead of making you stand at the stove while your food cooks.",
+       "points": [
+        "Validate config at boot so errors appear immediately.",
+        "Queue anything slow or unreliable.",
+        "Make jobs idempotent because retries happen.",
+        "Use migrations, not auto-sync, in production."
+       ],
+       "pick": "Endpoints that trigger emails, reports or other slow work.",
+       "skip": "Turning on schema auto-sync against a production database.",
+       "story_title": "The signup that waited for the email server",
+       "story": "Signups took six seconds because the request waited to send a welcome email. Zoya queued the email and returned at once. When the mail provider had an outage, signups kept working and the queue simply caught up later."
+      },
+      "hi": {
+       "summary": "Nest data ke liye TypeORM, Prisma ya Mongoose ke saath chalta hai. ConfigModule startup par environment variables load aur validate karta hai. Email jaise dheme kaam BullMQ jaisi queue mein jaate hain taaki request jaldi lautey, aur scheduled jobs aur events app ke hisson ko alag karte hain.",
+       "understand": "Restaurant jo order leta hai aur token deta hai, aap ko chulhe ke paas khada rakhne ke bajay.",
+       "points": [
+        "Config boot par validate kijiye taaki error turant dikhe.",
+        "Jo bhi dheema ya bharosemand nahi use queue mein daaliye.",
+        "Jobs idempotent rakhiye kyunki retries hote hain.",
+        "Production mein auto-sync nahi, migrations use kijiye."
+       ],
+       "pick": "Aise endpoints jo email, reports ya dheeme kaam chalate hain.",
+       "skip": "Production database par schema auto-sync chalu karna.",
+       "story_title": "Signup jo email server ka intezaar karta tha",
+       "story": "Signup chhe second leta tha kyunki request welcome email bhejne ka intezaar karti thi. Zoya ne email queue mein daali aur turant lauta diya. Mail provider band hua to signups chalte rahe aur queue baad mein bas pakad leti rahi."
+      }
+     },
+     {
+      "id": "ns-test",
+      "name": "Testing and microservices",
+      "tag": "Testing module, e2e, transports",
+      "tag_hi": "Testing module, e2e, transports",
+      "en": {
+       "summary": "Nest's testing module builds a small app with real or mocked providers for unit tests, and supertest drives end-to-end tests through HTTP. The same framework supports microservice transports such as Redis, NATS, Kafka and gRPC so a service can speak messages as well as HTTP.",
+       "understand": "A rehearsal stage: you test one scene with stand-ins, and later run the whole play with the real cast.",
+       "points": [
+        "Mock at the provider, not the whole module.",
+        "e2e tests catch wiring mistakes unit tests miss.",
+        "Pick a transport for the guarantees you need.",
+        "Version message contracts like APIs."
+       ],
+       "pick": "A service that must consume events as well as serve HTTP.",
+       "skip": "Splitting into microservices before the module boundaries are clear.",
+       "story_title": "Unit tests green, app broken",
+       "story": "All unit tests passed but the app failed at startup because a provider was never registered. Imran added one end-to-end test that boots the app and hits a route. The next wiring mistake failed in the pipeline instead of in front of a customer."
+      },
+      "hi": {
+       "summary": "Nest ka testing module unit tests ke liye asli ya mock providers ke saath chhota app banata hai, aur supertest HTTP ke zariye end-to-end tests chalata hai. Wahi framework Redis, NATS, Kafka aur gRPC jaise microservice transports ko support karta hai taaki service HTTP ke saath messages bhi bol sake.",
+       "understand": "Rehearsal stage: aap ek drishya stand-ins ke saath test karte ho, aur baad mein poora naatak asli kalakaron ke saath.",
+       "points": [
+        "Mock provider par kijiye, poore module par nahi.",
+        "e2e tests wiring ki galtiyan pakadte hain jo unit tests chhod dete hain.",
+        "Jo guarantees chahiye uske hisaab se transport chuniye.",
+        "Message contracts ko APIs ki tarah version kijiye."
+       ],
+       "pick": "Aisi service jo HTTP ke saath events bhi consume kare.",
+       "skip": "Module seemayein saaf hone se pehle microservices mein todna.",
+       "story_title": "Unit tests hare, app toota",
+       "story": "Sab unit tests pass hue par app startup par fail hua kyunki ek provider register hi nahi tha. Imran ne ek end-to-end test joda jo app boot karke ek route maarta hai. Agli wiring ki galti customer ke saamne nahi, pipeline mein fail hui."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "28": {
+  "title": "Topic badges",
+  "title_hi": "Topic badges",
+  "intro": "Tap a badge to open a short explanation, the best way to understand it, and a story.",
+  "intro_hi": "Kisi badge par tap kijiye: chhota explanation, samajhne ka sabse achha tareeka aur ek kahani.",
+  "groups": [
+   {
+    "id": "fa",
+    "title": "FastAPI",
+    "title_hi": "FastAPI",
+    "color": "pk",
+    "items": [
+     {
+      "id": "fa-core",
+      "name": "Type hints and Pydantic",
+      "tag": "Validation, docs, models",
+      "tag_hi": "Validation, docs, models",
+      "en": {
+       "summary": "FastAPI reads Python type hints to validate input, convert types and generate OpenAPI documentation automatically. Pydantic models describe request and response bodies, so bad data returns a clear 422 error before your code runs.",
+       "understand": "A form with printed boxes: if a field expects a number, the form rejects letters before the clerk ever sees it.",
+       "points": [
+        "Type hints are the single source of truth.",
+        "Separate input and output models.",
+        "Never return password fields in a response model.",
+        "/docs is generated, so it never goes stale."
+       ],
+       "pick": "New Python APIs that need validation and docs for free.",
+       "skip": "Using one model for both create and read.",
+       "story_title": "The password that appeared in a response",
+       "story": "A user endpoint returned the whole database model, including a hashed password. Farah introduced a separate response model with only safe fields. FastAPI filtered the output automatically and the leak could not recur."
+      },
+      "hi": {
+       "summary": "FastAPI Python type hints padhkar input validate karta hai, types badalta hai aur OpenAPI documentation khud banata hai. Pydantic models request aur response bodies batate hain, isliye galat data aapka code chalne se pehle saaf 422 error ke saath lautta hai.",
+       "understand": "Chhape hue dabbon wala form: agar field ko number chahiye to form kalerk ke dekhne se pehle hi akshar lauta deta hai.",
+       "points": [
+        "Type hints ek hi satya ka srot hain.",
+        "Input aur output models alag rakhiye.",
+        "Response model mein password fields kabhi mat lautaiye.",
+        "/docs khud banta hai, isliye purana nahi hota."
+       ],
+       "pick": "Naye Python APIs ke liye jinhe validation aur docs muft chahiye.",
+       "skip": "Create aur read dono ke liye ek hi model use karna.",
+       "story_title": "Password jo response mein dikh gaya",
+       "story": "Ek user endpoint ne poora database model lauta diya, hashed password samet. Farah ne sirf surakshit fields wala alag response model banaya. FastAPI ne output khud chhaan diya aur leak dobara nahi ho sakta tha."
+      }
+     },
+     {
+      "id": "fa-async",
+      "name": "Async and dependency injection",
+      "tag": "async def, Depends, threadpool",
+      "tag_hi": "async def, Depends, threadpool",
+      "en": {
+       "summary": "Routes declared with async def run on the event loop and must not block, while plain def routes run in a threadpool. Depends injects shared things such as database sessions and the current user, and can be overridden in tests.",
+       "understand": "A single waiter serving many tables works only if he never stands still waiting at one table. Blocking calls make him stand still.",
+       "points": [
+        "Use async libraries inside async def.",
+        "A blocking call in async def freezes every request.",
+        "Depends chains build auth and sessions cleanly.",
+        "Override dependencies in tests."
+       ],
+       "pick": "I/O-heavy APIs calling databases and other services.",
+       "skip": "Calling requests or a sync database driver inside async def.",
+       "story_title": "The API that stopped for everyone",
+       "story": "One endpoint called a synchronous library inside an async route, and during a slow upstream the whole service stopped answering. Gaurav changed the route to plain def so it ran in the threadpool, and later moved to an async client. The other endpoints kept flowing."
+      },
+      "hi": {
+       "summary": "async def wale routes event loop par chalte hain aur block nahi karne chahiye, jabki saadharan def routes threadpool mein chalte hain. Depends database sessions aur current user jaisi saajhi cheezein inject karta hai aur tests mein override kiya ja sakta hai.",
+       "understand": "Ek waiter kai tables sambhalta hai tabhi jab wo kisi ek table par ruk kar intezaar na kare. Blocking calls use rok deti hain.",
+       "points": [
+        "async def ke andar async libraries use kijiye.",
+        "async def mein blocking call har request ko jama deti hai.",
+        "Depends ki zanjeer auth aur sessions saaf tarah banati hai.",
+        "Tests mein dependencies override kijiye."
+       ],
+       "pick": "Database aur doosri services bulane wale I/O-bhari APIs ke liye.",
+       "skip": "async def ke andar requests ya sync database driver bulana.",
+       "story_title": "API jo sabke liye ruk gayi",
+       "story": "Ek endpoint ne async route ke andar synchronous library bulayi, aur dheemi upstream ke samay poori service jawab dena band kar gayi. Gaurav ne route ko saadharan def kiya taaki wo threadpool mein chale, aur baad mein async client le aaya. Baaki endpoints chalte rahe."
+      }
+     },
+     {
+      "id": "fa-sec",
+      "name": "Security and middleware",
+      "tag": "OAuth2, JWT, CORS",
+      "tag_hi": "OAuth2, JWT, CORS",
+      "en": {
+       "summary": "FastAPI ships helpers for OAuth2 password and bearer flows and for reading JWTs, but verification, expiry and key management are your job. CORS middleware controls which browser origins may call the API. Rate limiting and input limits are added with middleware or a gateway.",
+       "understand": "A building with a guard at the gate (CORS), an ID check at the lift (token) and a visitor limit per hour (rate limit).",
+       "points": [
+        "Verify signature, expiry and audience on every token.",
+        "Never allow origins with a wildcard and credentials together.",
+        "Keep tokens short-lived.",
+        "Hash passwords with a slow algorithm."
+       ],
+       "pick": "Any API reachable by a browser or by partners.",
+       "skip": "Decoding a JWT without verifying it.",
+       "story_title": "The token that never expired",
+       "story": "A stolen token worked for months because nobody checked expiry. Hira added expiry and audience checks, shortened token life and introduced refresh tokens. A leaked token now becomes useless within minutes."
+      },
+      "hi": {
+       "summary": "FastAPI OAuth2 password aur bearer flows aur JWT padhne ke helpers deta hai, par verification, expiry aur key management aapka kaam hai. CORS middleware tay karta hai ki kaun se browser origins API bula sakte hain. Rate limiting aur input limits middleware ya gateway se jodi jaati hain.",
+       "understand": "Imarat jisme gate par guard (CORS), lift par ID jaanch (token) aur ghante ka visitor seema (rate limit) hai.",
+       "points": [
+        "Har token par signature, expiry aur audience verify kijiye.",
+        "Wildcard origin aur credentials kabhi saath mat dijiye.",
+        "Tokens chhoti umr ke rakhiye.",
+        "Passwords ko dheemi algorithm se hash kijiye."
+       ],
+       "pick": "Browser ya partners dwara pahunchi ja sakne wali har API ke liye.",
+       "skip": "JWT ko verify kiye bina decode karna.",
+       "story_title": "Token jo kabhi expire nahi hua",
+       "story": "Chori hua token mahino chala kyunki kisi ne expiry nahi jaanchi. Hira ne expiry aur audience checks jode, token ki umr chhoti ki aur refresh tokens laye. Leak hua token ab minuton mein bekaar ho jaata hai."
+      }
+     },
+     {
+      "id": "fa-prod",
+      "name": "Deployment and testing",
+      "tag": "Uvicorn, workers, TestClient",
+      "tag_hi": "Uvicorn, workers, TestClient",
+      "en": {
+       "summary": "Production runs an ASGI server such as Uvicorn, usually several worker processes behind a proxy or inside containers. TestClient and dependency overrides make tests quick. Background tasks suit tiny follow-ups, while real jobs belong in a queue such as Celery or a cloud worker.",
+       "understand": "A restaurant opening more counters (workers) at lunch hour, while the long catering orders go to a separate kitchen (queue).",
+       "points": [
+        "One worker per core is a common start.",
+        "Health endpoint for the load balancer.",
+        "BackgroundTasks die with the process, so keep them small.",
+        "Pin dependency versions."
+       ],
+       "pick": "Taking a working API to a steady production setup.",
+       "skip": "Running long jobs in BackgroundTasks.",
+       "story_title": "The report job lost in a restart",
+       "story": "A report generated in a background task disappeared whenever the container restarted for a deploy. Jaya moved it to a queue with retries. Deploys stopped eating reports, and users stopped asking where their file went."
+      },
+      "hi": {
+       "summary": "Production mein Uvicorn jaisa ASGI server chalta hai, aam taur par proxy ke peeche ya containers mein kai worker processes ke saath. TestClient aur dependency overrides tests ko tez banate hain. Background tasks chhote follow-ups ke liye theek hain, asli jobs Celery ya cloud worker jaisi queue mein jaani chahiye.",
+       "understand": "Restaurant lunch ke samay zyada counters (workers) kholta hai, aur lambe catering orders alag rasoi (queue) mein jaate hain.",
+       "points": [
+        "Ek worker per core aam shuruaat hai.",
+        "Load balancer ke liye health endpoint.",
+        "BackgroundTasks process ke saath mar jaate hain, isliye chhote rakhiye.",
+        "Dependency versions pin kijiye."
+       ],
+       "pick": "Chalte API ko sthir production setup tak le jaane ke liye.",
+       "skip": "Lambe jobs BackgroundTasks mein chalana.",
+       "story_title": "Report job jo restart mein kho gayi",
+       "story": "Background task mein ban rahi report har deploy ke restart par gayab ho jaati thi. Jaya ne ise retries wali queue mein daala. Deploys ne reports khana band kiya, aur users ne file kahan gayi poochhna band kiya."
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

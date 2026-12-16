@@ -1,0 +1,458 @@
+{
+ "29": {
+  "title": "Topic badges",
+  "title_hi": "Topic badges",
+  "intro": "Tap a badge to open a short explanation, the best way to understand it, and a story.",
+  "intro_hi": "Kisi badge par tap kijiye: chhota explanation, samajhne ka sabse achha tareeka aur ek kahani.",
+  "groups": [
+   {
+    "id": "rs",
+    "title": "REST API design",
+    "title_hi": "REST API design",
+    "color": "cy",
+    "items": [
+     {
+      "id": "rs-res",
+      "name": "Resources and verbs",
+      "tag": "Nouns, methods, status codes",
+      "tag_hi": "Nouns, methods, status codes",
+      "en": {
+       "summary": "REST models things as resources named by nouns in the URL, such as /orders/42, and uses HTTP methods for actions. GET reads and is safe, PUT replaces and is idempotent, POST creates, PATCH changes part, DELETE removes. Status codes tell the client what happened: 201 created, 204 no content, 400 bad input, 404 missing, 409 conflict.",
+       "understand": "A library: the shelf label is the noun, and the verbs are borrow, return, renew. You do not invent a new door for each action.",
+       "points": [
+        "Use plural nouns and avoid verbs in paths.",
+        "GET must never change state.",
+        "Safe and idempotent methods can be retried.",
+        "Pick the status code that tells the truth."
+       ],
+       "pick": "Designing any public or internal HTTP API.",
+       "skip": "Putting actions in the URL like /getOrderById.",
+       "story_title": "The delete link that a crawler clicked",
+       "story": "An admin page used GET links to delete records, and a search crawler followed them and wiped a table. Meena changed deletion to DELETE behind authentication. A crawler can read a page, but it cannot press a button that needs a key."
+      },
+      "hi": {
+       "summary": "REST cheezon ko resources maanta hai jinke naam URL mein sangya se hote hain, jaise /orders/42, aur kriyaon ke liye HTTP methods use karta hai. GET padhta hai aur surakshit hai, PUT badalta hai aur idempotent hai, POST banata hai, PATCH thoda badalta hai, DELETE hatata hai. Status codes batate hain kya hua: 201 bana, 204 koi content nahi, 400 galat input, 404 nahi mila, 409 takrav.",
+       "understand": "Library: shelf ka label sangya hai, aur kriyayein hain udhaar lena, lautana, naya karna. Har kaam ke liye nayi darwaza nahi banate.",
+       "points": [
+        "Bahuvachan sangya use kijiye aur path mein kriya se bachiye.",
+        "GET kabhi state nahi badalna chahiye.",
+        "Surakshit aur idempotent methods dobara try kiye ja sakte hain.",
+        "Wo status code chuniye jo sach bataye."
+       ],
+       "pick": "Kisi bhi public ya internal HTTP API ko design karne ke liye.",
+       "skip": "URL mein /getOrderById jaisi kriyayein rakhna.",
+       "story_title": "Delete link jise crawler ne daba diya",
+       "story": "Ek admin page records hatane ke liye GET links use karta tha, aur ek search crawler ne unhe follow karke ek table saaf kar diya. Meena ne deletion ko authentication ke peeche DELETE par badla. Crawler page padh sakta hai, par chaabi wala button nahi daba sakta."
+      }
+     },
+     {
+      "id": "rs-ver",
+      "name": "Versioning and evolution",
+      "tag": "Additive change, deprecation",
+      "tag_hi": "Additive change, deprecation",
+      "en": {
+       "summary": "Add fields and endpoints without breaking existing clients, and only create a new version for a breaking change. Versions can live in the path, a header or a media type. Announce deprecation with dates and a Sunset header, and watch usage before removing anything.",
+       "understand": "Renovating a shop while it stays open: you add a new counter, you do not close the old door on customers overnight.",
+       "points": [
+        "Adding an optional field is safe, renaming is not.",
+        "Clients should ignore unknown fields.",
+        "Track which clients call old versions.",
+        "Support at most two versions at a time."
+       ],
+       "pick": "An API with many consumers you do not control.",
+       "skip": "Renaming a field and hoping everyone updates.",
+       "story_title": "The field renamed on a Friday",
+       "story": "A team renamed one response field and three partner apps broke over the weekend. Nikhil restored the old name, added the new one beside it and published a deprecation date. Everyone migrated calmly in the next quarter."
+      },
+      "hi": {
+       "summary": "Mojooda clients ko tode bina fields aur endpoints jodiye, aur nayi version sirf breaking change par banaiye. Version path, header ya media type mein ho sakti hai. Deprecation ko tareekhon aur Sunset header ke saath ghoshit kijiye, aur kuch hatane se pehle upyog dekhiye.",
+       "understand": "Dukaan ko khuli rakhte hue marammat: aap naya counter jodte ho, raaton raat purana darwaza grahakon par band nahi karte.",
+       "points": [
+        "Optional field jodna surakshit hai, naam badalna nahi.",
+        "Clients ko anjaan fields anadekha karne chahiye.",
+        "Dekhiye kaun se clients purani versions bulate hain.",
+        "Ek samay mein adhiktam do versions support kijiye."
+       ],
+       "pick": "Aisi API jiske kai consumers par aapka niyantran nahi.",
+       "skip": "Field ka naam badalkar ummeed karna ki sab update karenge.",
+       "story_title": "Shukrawar ko badla gaya field",
+       "story": "Ek team ne ek response field ka naam badla aur teen partner apps weekend mein toot gaye. Nikhil ne purana naam lauta diya, naya saath mein joda aur deprecation tareekh prakashit ki. Agli timahi mein sabne shaanti se migrate kiya."
+      }
+     },
+     {
+      "id": "rs-page",
+      "name": "Pagination, filtering, idempotency",
+      "tag": "Cursors, Idempotency-Key, ETag",
+      "tag_hi": "Cursors, Idempotency-Key, ETag",
+      "en": {
+       "summary": "Offset pagination is simple but slow and unstable on big or changing data, so cursor pagination is preferred. Filtering and sorting use query parameters. An Idempotency-Key header lets a client safely retry a POST, and ETag with If-Match prevents lost updates.",
+       "understand": "A bookmark in a book: you continue from where you stopped, instead of counting pages from the front each time.",
+       "points": [
+        "Return a next cursor, not a page number.",
+        "Cap the page size.",
+        "Store the idempotency key with the result.",
+        "Reject updates with a stale ETag using 412."
+       ],
+       "pick": "Lists that grow, and payments or orders that clients may retry.",
+       "skip": "Letting clients request unlimited page sizes.",
+       "story_title": "The customer charged twice",
+       "story": "A mobile app retried a payment request after a weak signal and the customer was charged twice. Omar added an Idempotency-Key so the server recognised the repeat and returned the first result. Retries became boring, which is exactly what you want from retries."
+      },
+      "hi": {
+       "summary": "Offset pagination saral hai par bade ya badalte data par dheemi aur asthir hai, isliye cursor pagination behtar hai. Filtering aur sorting query parameters se hoti hai. Idempotency-Key header client ko POST surakshit tarah dobara bhejne deta hai, aur ETag ke saath If-Match lost updates rokta hai.",
+       "understand": "Kitab mein bookmark: aap wahin se aage badhte ho jahan ruke the, har baar shuru se panne nahi ginte.",
+       "points": [
+        "Page number nahi, agla cursor lautaiye.",
+        "Page size par seema lagaiye.",
+        "Idempotency key ko natije ke saath store kijiye.",
+        "Puraane ETag wale updates ko 412 se rokiye."
+       ],
+       "pick": "Badhti lists, aur payments ya orders jo clients dobara bhej sakte hain.",
+       "skip": "Clients ko asimit page size maangne dena.",
+       "story_title": "Customer jisse do baar paisa liya gaya",
+       "story": "Ek mobile app ne kamzor signal ke baad payment request dobara bheji aur customer se do baar paisa liya gaya. Omar ne Idempotency-Key joda taaki server dohrav pehchan kar pehla natija lautaye. Retries ubau ho gaye, aur retries se yahi chahiye."
+      }
+     },
+     {
+      "id": "rs-design",
+      "name": "API design quality",
+      "tag": "Contracts, errors, rate limits",
+      "tag_hi": "Contracts, errors, rate limits",
+      "en": {
+       "summary": "Treat the API as a contract written first, for example in OpenAPI, then generate docs, mocks and clients from it. Return consistent errors in a standard format such as ProblemDetail, apply rate limits with clear headers, and secure every endpoint with authentication and authorisation.",
+       "understand": "A restaurant menu printed before cooking starts: the kitchen, the waiters and the customers all agree on what exists.",
+       "points": [
+        "Design first, code second.",
+        "Contract tests catch drift between spec and code.",
+        "Return a request ID with every error.",
+        "Rate limits protect both you and your clients."
+       ],
+       "pick": "Several teams building against the same API in parallel.",
+       "skip": "Writing the API as a side effect of the code with no spec.",
+       "story_title": "Frontend waiting for the backend",
+       "story": "The frontend team sat idle for two weeks waiting for endpoints. Lata wrote the OpenAPI file first and generated a mock server from it. Both teams built in parallel and met in the middle with almost no surprises."
+      },
+      "hi": {
+       "summary": "API ko aisa anubandh maaniye jo pehle likha jaata hai, jaise OpenAPI mein, phir usse docs, mocks aur clients banaiye. Ek jaise errors standard format jaise ProblemDetail mein lautaiye, saaf headers ke saath rate limits lagaiye, aur har endpoint ko authentication aur authorisation se surakshit kijiye.",
+       "understand": "Khana banne se pehle chhapa menu: rasoi, waiter aur grahak sab sehmat hote hain ki kya milta hai.",
+       "points": [
+        "Pehle design, phir code.",
+        "Contract tests spec aur code ke beech bhatkav pakadte hain.",
+        "Har error ke saath request ID lautaiye.",
+        "Rate limits aapko aur aapke clients dono ko bachate hain."
+       ],
+       "pick": "Kai teams ka ek hi API par samantar kaam karna.",
+       "skip": "Bina spec ke code ke dusprabhav ke roop mein API likhna.",
+       "story_title": "Frontend jo backend ka intezaar karta raha",
+       "story": "Frontend team do hafte khali baithi endpoints ka intezaar karti rahi. Lata ne pehle OpenAPI file likhi aur usse mock server banaya. Dono teams samantar bani aur beech mein lagbhag bina ashcharya ke mili."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "30": {
+  "title": "Topic badges",
+  "title_hi": "Topic badges",
+  "intro": "Tap a badge to open a short explanation, the best way to understand it, and a story.",
+  "intro_hi": "Kisi badge par tap kijiye: chhota explanation, samajhne ka sabse achha tareeka aur ek kahani.",
+  "groups": [
+   {
+    "id": "cq",
+    "title": "CQRS, Saga and Outbox",
+    "title_hi": "CQRS, Saga aur Outbox",
+    "color": "or",
+    "items": [
+     {
+      "id": "cq-cqrs",
+      "name": "CQRS",
+      "tag": "Separate write and read models",
+      "tag_hi": "Write aur read models alag",
+      "en": {
+       "summary": "CQRS splits the model that changes state (commands) from the model that answers questions (queries). The read side can be shaped and stored for fast screens, even in a different database. It adds moving parts and eventual consistency, so use it where reads and writes have really different needs.",
+       "understand": "A restaurant kitchen and the menu board: cooks change things in the kitchen, while customers read a simple board made for reading.",
+       "points": [
+        "Commands change state, queries never do.",
+        "The read model is updated from events.",
+        "Expect a short lag between write and read.",
+        "Start simple, split only when it hurts."
+       ],
+       "pick": "Heavy read traffic with complex screens, or very different scaling for reads and writes.",
+       "skip": "Applying it to a simple CRUD screen.",
+       "story_title": "The dashboard that slowed the checkout",
+       "story": "Sales reports and checkout shared one database, and month-end reports made checkout crawl. Rekha built a separate read model fed by order events. Reports ran freely and checkout stayed fast, at the cost of a few seconds of delay in the numbers."
+      },
+      "hi": {
+       "summary": "CQRS state badalne wale model (commands) ko sawalon ka jawab dene wale model (queries) se alag karta hai. Read side ko tez screens ke liye dhaala aur alag database mein bhi rakha ja sakta hai. Yeh chalte hisse aur eventual consistency badhata hai, isliye wahin use kijiye jahan reads aur writes ki zarooratein sach mein alag hon.",
+       "understand": "Restaurant ki rasoi aur menu board: cook rasoi mein cheezein badalte hain, aur grahak padhne ke liye bana saral board dekhte hain.",
+       "points": [
+        "Commands state badalte hain, queries kabhi nahi.",
+        "Read model events se update hota hai.",
+        "Write aur read ke beech thodi der ki deri maaniye.",
+        "Saral se shuru kijiye, dard hone par hi todiye."
+       ],
+       "pick": "Bhaari read traffic aur jatil screens, ya reads aur writes ka bilkul alag scaling.",
+       "skip": "Saral CRUD screen par ise lagana.",
+       "story_title": "Dashboard jisne checkout dheema kiya",
+       "story": "Sales reports aur checkout ek hi database baantate the, aur mahine ke ant ki reports se checkout rengne laga. Rekha ne order events se bharne wala alag read model banaya. Reports azaadi se chali aur checkout tez raha, aankdon mein kuch second ki deri ke badle."
+      }
+     },
+     {
+      "id": "cq-saga",
+      "name": "Saga",
+      "tag": "Local transactions with compensation",
+      "tag_hi": "Local transactions aur compensation",
+      "en": {
+       "summary": "A saga completes a business process across services as a series of local transactions. If a step fails, earlier steps are undone with compensating actions instead of a distributed rollback. It can be choreographed through events or orchestrated by a coordinator.",
+       "understand": "Booking a trip: if the hotel cancels after you paid for the flight, you cancel the flight and get a refund. Each step has a matching undo.",
+       "points": [
+        "Every step needs a compensation.",
+        "Steps and compensations must be idempotent.",
+        "Orchestration is easier to follow, choreography is looser.",
+        "Persist saga state so it survives crashes."
+       ],
+       "pick": "A business flow spanning services where one big transaction is impossible.",
+       "skip": "Assuming compensation can undo everything, such as a sent email.",
+       "story_title": "Payment taken, stock gone",
+       "story": "An order took payment, but the warehouse had no stock and the order stalled with the money gone. Prakash modelled it as a saga with a refund step on stock failure. Customers now see an apology and an automatic refund instead of a silent hold."
+      },
+      "hi": {
+       "summary": "Saga kai services ke beech ek vyapari prakriya ko local transactions ki shrinkhala ke roop mein poora karta hai. Agar ek charan fail ho, to pehle ke charan distributed rollback ke bajay compensating actions se undo hote hain. Ise events se choreograph ya coordinator se orchestrate kiya ja sakta hai.",
+       "understand": "Yatra booking: hotel pay karne ke baad cancel kare to aap flight cancel karke refund lete ho. Har charan ka ek milta-julta undo hota hai.",
+       "points": [
+        "Har charan ka ek compensation chahiye.",
+        "Charan aur compensations idempotent hone chahiye.",
+        "Orchestration samajhna aasan hai, choreography dheeli judi hai.",
+        "Saga state sahejiye taaki crash mein bachi rahe."
+       ],
+       "pick": "Aisi vyapari prakriya jo services mein faili ho aur ek bada transaction asambhav ho.",
+       "skip": "Maanna ki compensation sab kuch undo kar sakta hai, jaise bheja hua email.",
+       "story_title": "Paisa kata, stock khatam",
+       "story": "Ek order mein paisa kata, par godam mein stock nahi tha aur order paise ke saath atak gaya. Prakash ne ise stock fail hone par refund charan wale saga ke roop mein banaya. Grahak ab chup rukne ke bajay maafi aur apne aap refund dekhte hain."
+      }
+     },
+     {
+      "id": "cq-outbox",
+      "name": "Transactional outbox",
+      "tag": "Write data and event together",
+      "tag_hi": "Data aur event saath likhna",
+      "en": {
+       "summary": "Saving to the database and publishing to a broker are two systems, so one can succeed while the other fails. The outbox pattern writes the event into an outbox table in the same local transaction as the data. A separate relay, such as change data capture, publishes it afterwards, giving at-least-once delivery.",
+       "understand": "Writing the letter in the same diary page as the transaction, then letting a postman collect from the diary, so you never forget to post it.",
+       "points": [
+        "Data and outbox row commit together or not at all.",
+        "Consumers must be idempotent because duplicates can occur.",
+        "CDC avoids polling the table.",
+        "Clean up published rows."
+       ],
+       "pick": "Any service that must change data and announce it reliably.",
+       "skip": "Publishing to the broker inside the database transaction and hoping it works.",
+       "story_title": "The order that nobody heard about",
+       "story": "Orders saved fine, but occasionally the event never reached shipping because the broker was down at that instant. Tanvi added an outbox table written in the same transaction and a relay to publish it. Missing shipments disappeared, and the relay simply retried until the broker came back."
+      },
+      "hi": {
+       "summary": "Database mein save karna aur broker par publish karna do alag system hain, isliye ek safal ho sakta hai aur doosra fail. Outbox pattern event ko data ke saath usi local transaction mein outbox table mein likhta hai. Alag relay, jaise change data capture, use baad mein publish karta hai, jisse at-least-once delivery milti hai.",
+       "understand": "Chitthi usi diary ke panne par likhna jahan len-den likha, aur daakiya diary se utha le, taaki bhejna kabhi na bhoolein.",
+       "points": [
+        "Data aur outbox row saath commit hote hain ya bilkul nahi.",
+        "Consumers idempotent hone chahiye kyunki duplicates ho sakte hain.",
+        "CDC table polling se bachata hai.",
+        "Prakashit rows saaf kijiye."
+       ],
+       "pick": "Aisi har service jise data badalna aur use bharosemand tarah ghoshit karna ho.",
+       "skip": "Database transaction ke andar broker par publish karke ummeed rakhna.",
+       "story_title": "Order jiske baare mein kisi ne nahi suna",
+       "story": "Orders theek se save hue, par kabhi-kabhi event shipping tak nahi pahuncha kyunki us pal broker band tha. Tanvi ne usi transaction mein likhi jaane wali outbox table aur use publish karne wala relay joda. Gum shipments khatam hue, aur relay broker ke lautne tak dobara koshish karta raha."
+      }
+     },
+     {
+      "id": "cq-es",
+      "name": "Event sourcing and idempotent consumers",
+      "tag": "Event log, replay, dedupe",
+      "tag_hi": "Event log, replay, dedupe",
+      "en": {
+       "summary": "Event sourcing stores every change as an immutable event and rebuilds the current state by replaying them, giving a full audit trail. It pairs well with CQRS but is a heavy choice. Whatever you choose, consumers must be idempotent, usually by recording processed message IDs.",
+       "understand": "A bank passbook: balance is not stored by itself, it is the sum of every line ever written.",
+       "points": [
+        "Events are facts in the past tense.",
+        "Snapshots speed up rebuilding.",
+        "Changing event shapes needs careful versioning.",
+        "Dedupe by message ID in the consumer."
+       ],
+       "pick": "Audit-heavy domains such as finance where history is the product.",
+       "skip": "Choosing it for a simple app just because it sounds modern.",
+       "story_title": "Replaying last month to find the bug",
+       "story": "A balance looked wrong and nobody knew why. Because every change was stored as an event, Uday replayed them and found one duplicate deduction on a single day. With a mutable row he would never have seen it."
+      },
+      "hi": {
+       "summary": "Event sourcing har badlav ko ek achal event ke roop mein store karta hai aur unhe dohrakar mojooda state banata hai, jisse poora audit trail milta hai. Yeh CQRS ke saath achha jodta hai par bhari vikalp hai. Jo bhi chuniye, consumers idempotent hone chahiye, aam taur par processed message IDs darj karke.",
+       "understand": "Bank passbook: balance alag se store nahi hota, wo har likhi gayi line ka jod hai.",
+       "points": [
+        "Events beete kaal ke tathya hain.",
+        "Snapshots dobara banane ko tez karte hain.",
+        "Event ki shakl badalne par savdhaan versioning chahiye.",
+        "Consumer mein message ID se dedupe kijiye."
+       ],
+       "pick": "Audit-bhari kshetra jaise finance jahan itihaas hi product hai.",
+       "skip": "Saral app ke liye bas isliye chunna ki yeh aadhunik lagta hai.",
+       "story_title": "Bug dhoondhne ke liye pichla mahina dobara chalana",
+       "story": "Ek balance galat dikha aur kisi ko nahi pata kyun. Har badlav event ke roop mein store tha, isliye Uday ne unhe dohraya aur ek din ek duplicate katauti paayi. Badalne wali row hoti to wo ise kabhi nahi dekhta."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "31": {
+  "title": "Topic badges",
+  "title_hi": "Topic badges",
+  "intro": "Tap a badge to open a short explanation, the best way to understand it, and a story.",
+  "intro_hi": "Kisi badge par tap kijiye: chhota explanation, samajhne ka sabse achha tareeka aur ek kahani.",
+  "groups": [
+   {
+    "id": "oa",
+    "title": "OAuth 2 and JWT",
+    "title_hi": "OAuth 2 aur JWT",
+    "color": "gr",
+    "items": [
+     {
+      "id": "oa-flow",
+      "name": "OAuth 2 roles and flows",
+      "tag": "Authorization code with PKCE",
+      "tag_hi": "Authorization code aur PKCE",
+      "en": {
+       "summary": "OAuth 2 lets an app act for a user without seeing their password. The resource owner approves, the authorization server issues tokens, and the client calls the resource server. The authorization code flow with PKCE is the standard for web, mobile and single-page apps, and client credentials is for service-to-service calls.",
+       "understand": "A hotel key card: the front desk (auth server) checks who you are once, then gives a card that opens only your room for your stay, without handing over the master key.",
+       "points": [
+        "Never use the implicit flow for new apps.",
+        "PKCE protects the code from interception.",
+        "Scopes limit what a token can do.",
+        "Client credentials has no user."
+       ],
+       "pick": "Letting third-party apps or your own frontends access APIs safely.",
+       "skip": "Passing the user's password to the client app.",
+       "story_title": "The app that asked for everything",
+       "story": "A small notes app asked for permission to read and delete all files, and users clicked yes without thinking. Soma redesigned the consent to request only the notes scope. Fewer permissions meant fewer worries if the token ever leaked."
+      },
+      "hi": {
+       "summary": "OAuth 2 ek app ko user ka password dekhe bina unki taraf se kaam karne deta hai. Resource owner anumati deta hai, authorization server tokens jaari karta hai, aur client resource server ko bulata hai. PKCE ke saath authorization code flow web, mobile aur single-page apps ka maanak hai, aur client credentials service-se-service calls ke liye hai.",
+       "understand": "Hotel ka key card: front desk (auth server) ek baar jaanchta hai aap kaun hain, phir aisa card deta hai jo sirf aapke kamre ko aapke thehraav tak kholta hai, master chaabi diye bina.",
+       "points": [
+        "Naye apps ke liye implicit flow kabhi use mat kijiye.",
+        "PKCE code ko beech mein pakde jaane se bachata hai.",
+        "Scopes token ki kshamta seemit karte hain.",
+        "Client credentials mein user nahi hota."
+       ],
+       "pick": "Third-party apps ya apne frontends ko APIs surakshit tarah dene ke liye.",
+       "skip": "User ka password client app ko dena.",
+       "story_title": "App jisne sab kuch maanga",
+       "story": "Ek chhoti notes app ne sab files padhne aur hatane ki anumati maangi, aur users ne bina soche haan daba diya. Soma ne consent ko sirf notes scope maangne wala banaya. Kam anumatiyan matlab token leak hone par kam chinta."
+      }
+     },
+     {
+      "id": "oa-jwt",
+      "name": "JWT structure and validation",
+      "tag": "Header, payload, signature, claims",
+      "tag_hi": "Header, payload, signature, claims",
+      "en": {
+       "summary": "A JWT has three parts: header, payload with claims, and a signature. The signature proves it was not altered, but the payload is only encoded, not secret. A resource server must verify the signature with the right key, the issuer, the audience, expiry and the allowed algorithm every time.",
+       "understand": "A sealed ticket with a stamp: anyone can read what is written on it, but only the stamp proves it is genuine.",
+       "points": [
+        "Never put secrets in a JWT payload.",
+        "Reject alg none and pin the algorithm.",
+        "Check aud and iss, not only the signature.",
+        "Fetch public keys from JWKS and cache them."
+       ],
+       "pick": "Stateless APIs that verify tokens locally.",
+       "skip": "Trusting the token because it decodes without errors.",
+       "story_title": "The token that said it was an admin",
+       "story": "A tester edited the payload of his own token to say role admin and the API believed him because it only decoded the token. Fiza added real signature verification with a pinned algorithm. The edited token was rejected on the spot."
+      },
+      "hi": {
+       "summary": "JWT ke teen hisse hote hain: header, claims wala payload, aur signature. Signature sabit karta hai ki ise badla nahi gaya, par payload sirf encoded hai, gupt nahi. Resource server ko har baar sahi key se signature, issuer, audience, expiry aur anumat algorithm verify karna chahiye.",
+       "understand": "Muhar lagi sealed ticket: jo likha hai wo koi bhi padh sakta hai, par sirf muhar sabit karti hai ki asli hai.",
+       "points": [
+        "JWT payload mein gupt cheezein kabhi mat rakhiye.",
+        "alg none ko rokiye aur algorithm pin kijiye.",
+        "Sirf signature nahi, aud aur iss bhi jaanchiye.",
+        "Public keys JWKS se laiye aur cache kijiye."
+       ],
+       "pick": "Aisi stateless APIs jo tokens local roop se verify karti hain.",
+       "skip": "Token par bharosa karna bas isliye ki wo bina error decode ho gaya.",
+       "story_title": "Token jisne kaha ki wo admin hai",
+       "story": "Ek tester ne apne token ka payload badalkar role admin kar diya aur API ne maan liya kyunki wo sirf token decode karti thi. Fiza ne pinned algorithm ke saath asli signature verification joda. Badla hua token turant thukra diya gaya."
+      }
+     },
+     {
+      "id": "oa-life",
+      "name": "Token lifetime and storage",
+      "tag": "Access, refresh, rotation, revocation",
+      "tag_hi": "Access, refresh, rotation, revocation",
+      "en": {
+       "summary": "Access tokens should be short-lived, and refresh tokens renew them. Refresh token rotation issues a new refresh token each time and detects reuse. A pure JWT cannot be revoked before it expires, so use short lifetimes, a denylist or introspection for sensitive cases. In browsers, prefer HttpOnly secure cookies over localStorage.",
+       "understand": "A day pass and a membership card: the day pass expires quickly, and the card is kept safely to get a new pass.",
+       "points": [
+        "Keep access tokens to minutes.",
+        "Detect refresh token reuse and revoke the family.",
+        "XSS can read localStorage, not HttpOnly cookies.",
+        "Log out must revoke refresh tokens."
+       ],
+       "pick": "Designing sessions that stay safe if a token leaks.",
+       "skip": "Issuing thirty-day access tokens for convenience.",
+       "story_title": "The laptop left in a cafe",
+       "story": "An employee lost a laptop with a thirty-day access token still active. Navin moved to ten-minute access tokens with rotating refresh tokens and a revoke button. The same loss next time cost nothing because the stolen session died almost at once."
+      },
+      "hi": {
+       "summary": "Access tokens ki umr chhoti honi chahiye, aur refresh tokens unhe naya karte hain. Refresh token rotation har baar naya refresh token deta hai aur dobara use pakadta hai. Shuddh JWT expire hone se pehle revoke nahi ho sakta, isliye sanvedansheel maamlon mein chhoti umr, denylist ya introspection use kijiye. Browsers mein localStorage se behtar HttpOnly secure cookies hain.",
+       "understand": "Din ka pass aur membership card: din ka pass jaldi khatam hota hai, aur card surakshit rakha jaata hai naya pass lene ke liye.",
+       "points": [
+        "Access tokens minuton tak rakhiye.",
+        "Refresh token ka dohrav pakadkar poora parivar revoke kijiye.",
+        "XSS localStorage padh sakta hai, HttpOnly cookies nahi.",
+        "Log out ko refresh tokens revoke karne chahiye."
+       ],
+       "pick": "Aise sessions design karne ke liye jo token leak hone par bhi surakshit rahein.",
+       "skip": "Suvidha ke liye tees din ke access tokens dena.",
+       "story_title": "Cafe mein chhoota laptop",
+       "story": "Ek karmchari ka laptop kho gaya jisme tees din ka access token abhi chalu tha. Navin ne das minute ke access tokens, rotating refresh tokens aur revoke button par kiya. Agli baar wahi nuksaan kuch nahi laga kyunki chori hua session lagbhag turant mar gaya."
+      }
+     },
+     {
+      "id": "oa-sec",
+      "name": "Authentication versus authorisation",
+      "tag": "OIDC, scopes, RBAC, common attacks",
+      "tag_hi": "OIDC, scopes, RBAC, common attacks",
+      "en": {
+       "summary": "OAuth 2 is about delegated access, while OpenID Connect adds an ID token to say who the user is. Authorisation decides what they may do, using scopes, roles or policies. Common mistakes are skipping state and redirect URI checks, accepting any audience, and checking permission only in the UI.",
+       "understand": "The ID card shows who you are (authentication), while the access list at each door says where you may go (authorisation).",
+       "points": [
+        "Use OIDC for login, not plain OAuth 2.",
+        "Match redirect URIs exactly.",
+        "Enforce permission on the server for every request.",
+        "Prefer least privilege scopes."
+       ],
+       "pick": "Single sign-on and multi-service systems with different roles.",
+       "skip": "Hiding a button in the UI and calling that security.",
+       "story_title": "The hidden button that still worked",
+       "story": "A delete button was hidden for normal users, but anyone calling the API directly could still delete records. Rani added the permission check in the API itself. The button was cosmetic, and the server rule was the real lock."
+      },
+      "hi": {
+       "summary": "OAuth 2 delegated access ke baare mein hai, jabki OpenID Connect ID token jodta hai jo batata hai user kaun hai. Authorisation tay karta hai ki wo kya kar sakta hai, scopes, roles ya policies se. Aam galtiyan hain state aur redirect URI checks chhodna, koi bhi audience maan lena, aur anumati sirf UI mein jaanchna.",
+       "understand": "ID card batata hai aap kaun hain (authentication), jabki har darwaze ki access list batati hai aap kahan ja sakte hain (authorisation).",
+       "points": [
+        "Login ke liye OIDC use kijiye, saadharan OAuth 2 nahi.",
+        "Redirect URIs ko bilkul milaiye.",
+        "Har request par server par anumati lagu kijiye.",
+        "Sabse kam adhikar wale scopes chuniye."
+       ],
+       "pick": "Single sign-on aur alag roles wale multi-service systems ke liye.",
+       "skip": "UI mein button chhupakar ise suraksha kehna.",
+       "story_title": "Chhupa button jo phir bhi chalta tha",
+       "story": "Ek delete button samanya users se chhupa tha, par API seedhe bulane wala koi bhi ab bhi records hata sakta tha. Rani ne anumati jaanch API mein hi joda. Button dikhawati tha, aur server ka niyam asli tala tha."
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

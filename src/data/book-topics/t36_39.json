@@ -1,0 +1,610 @@
+{
+ "36": {
+  "title": "Topic badges",
+  "title_hi": "Topic badges",
+  "intro": "Tap a badge to open a short explanation, the best way to understand it, and a story.",
+  "intro_hi": "Kisi badge par tap kijiye: chhota explanation, samajhne ka sabse achha tareeka aur ek kahani.",
+  "groups": [
+   {
+    "id": "em",
+    "title": "Embeddings and vector search",
+    "title_hi": "Embeddings aur vector search",
+    "color": "cy",
+    "items": [
+     {
+      "id": "em-emb",
+      "name": "Embeddings",
+      "tag": "Meaning as vectors, similarity",
+      "tag_hi": "Matlab vectors ke roop mein, samanta",
+      "en": {
+       "summary": "An embedding model turns text, images or other data into a list of numbers so that similar meanings land close together. Search then means finding the nearest vectors using cosine similarity or dot product. The embedding model you choose, its dimensions and its language coverage all affect quality.",
+       "understand": "A map where cities with similar climate sit near each other: you find a match by looking at what is close, not by matching names.",
+       "points": [
+        "Use the same embedding model for documents and queries.",
+        "Changing the model means re-embedding everything.",
+        "Higher dimensions cost more storage and time.",
+        "Test on your own data and language."
+       ],
+       "pick": "Finding content by meaning, such as support answers phrased differently.",
+       "skip": "Mixing vectors from two different embedding models in one index.",
+       "story_title": "Refund and money back",
+       "story": "A customer typed money back and the keyword search found nothing, though the policy page said refund. Aditi added embeddings, and the two phrases landed side by side in vector space. The right page came up first, with no synonym list to maintain."
+      },
+      "hi": {
+       "summary": "Embedding model text, images ya doosre data ko sankhyaon ki list mein badalta hai taaki milte-julte arth paas-paas aayein. Search ka matlab hai cosine similarity ya dot product se sabse paas ke vectors dhoondhna. Aap jo embedding model chunte hain, uske dimensions aur bhasha samarthan, sab quality par asar daalte hain.",
+       "understand": "Aisa naksha jahan milti-julti jalvayu wale shehar paas baithte hain: aap naam milakar nahi, paas ki cheezein dekhkar match dhoondhte ho.",
+       "points": [
+        "Documents aur queries ke liye wahi embedding model use kijiye.",
+        "Model badalne ka matlab sab dobara embed karna.",
+        "Zyada dimensions zyada storage aur samay lete hain.",
+        "Apne data aur bhasha par test kijiye."
+       ],
+       "pick": "Arth se content dhoondhne ke liye, jaise alag shabdon mein likhe support jawab.",
+       "skip": "Do alag embedding models ke vectors ek index mein milana.",
+       "story_title": "Refund aur paise wapas",
+       "story": "Ek grahak ne money back likha aur keyword search ko kuch nahi mila, jabki policy page par refund likha tha. Aditi ne embeddings joda, aur dono shabd vector space mein saath-saath aaye. Sahi page sabse upar aaya, bina synonym list sambhale."
+      }
+     },
+     {
+      "id": "em-hyb",
+      "name": "Hybrid search and reranking",
+      "tag": "BM25 plus vectors, RRF, cross-encoder",
+      "tag_hi": "BM25 aur vectors, RRF, cross-encoder",
+      "en": {
+       "summary": "Keyword search such as BM25 is precise for names, codes and rare terms, while vector search captures meaning. Hybrid search runs both and merges the rankings, often with reciprocal rank fusion. A cross-encoder reranker then re-scores the top candidates more accurately, improving the final order.",
+       "understand": "Two scouts: one remembers exact names, one understands the gist. You listen to both, then a senior judge picks the best few.",
+       "points": [
+        "Vectors alone can miss exact product codes.",
+        "Fuse rankings instead of mixing raw scores.",
+        "Rerank only the top 20 to 50 for speed.",
+        "Measure recall at the retrieval step separately."
+       ],
+       "pick": "Enterprise search where users type both exact IDs and vague questions.",
+       "skip": "Relying on vectors only for part numbers and error codes.",
+       "story_title": "The error code that vector search could not find",
+       "story": "Engineers searched for error E4012 and got pages about similar-sounding problems instead of the exact one. Chetan added BM25 and fused the two result lists. The exact page came first, and meaning-based matches followed behind it."
+      },
+      "hi": {
+       "summary": "BM25 jaisi keyword search naam, code aur durlabh shabdon ke liye sateek hai, jabki vector search arth pakadti hai. Hybrid search dono chalati hai aur rankings milati hai, aksar reciprocal rank fusion se. Phir cross-encoder reranker top ummeedwaron ko zyada sahi tareeke se dobara ank deta hai, jisse antim kram behtar hota hai.",
+       "understand": "Do scout: ek ko sateek naam yaad hain, ek saar samajhta hai. Aap dono ki sunte ho, phir varishth nyayadhish sabse achhe kuch chunta hai.",
+       "points": [
+        "Akele vectors sateek product codes chhod sakte hain.",
+        "Kachche ank milane ke bajay rankings milaiye.",
+        "Raftaar ke liye sirf top 20 se 50 ko rerank kijiye.",
+        "Retrieval charan ka recall alag naapiye."
+       ],
+       "pick": "Enterprise search jahan users sateek ID aur dhundhle sawal dono likhte hain.",
+       "skip": "Part numbers aur error codes ke liye sirf vectors par nirbhar rehna.",
+       "story_title": "Error code jo vector search nahi dhoondh paya",
+       "story": "Engineers ne error E4012 dhoondha aur sateek page ke bajay milti-julti samasyaon ke pages mile. Chetan ne BM25 joda aur dono result lists milayi. Sateek page pehle aaya, aur arth-aadharit match uske peeche."
+      }
+     },
+     {
+      "id": "em-chunk",
+      "name": "Chunking and metadata",
+      "tag": "Size, overlap, structure, filters",
+      "tag_hi": "Size, overlap, structure, filters",
+      "en": {
+       "summary": "How you cut documents decides what retrieval can find. Chunks that are too big dilute the match and too small lose context. Split along structure such as headings, keep a little overlap, and store metadata like source, date and access rights so you can filter and cite.",
+       "understand": "Cutting a pizza along the slices, not through the toppings: each piece should be a complete bite.",
+       "points": [
+        "Split on headings and paragraphs first.",
+        "Attach metadata to every chunk.",
+        "Filter by tenant or permission before searching.",
+        "Tune chunk size by testing, not guessing."
+       ],
+       "pick": "Building a knowledge base from manuals, policies and long reports.",
+       "skip": "Fixed 200-character cuts that slice sentences in half.",
+       "story_title": "The answer cut in half",
+       "story": "A policy answer began in one chunk and finished in the next, so the assistant quoted only the first half and got it wrong. Mukta switched to heading-based chunks with a small overlap. Complete rules now arrived together."
+      },
+      "hi": {
+       "summary": "Aap documents kaise katte hain, wahi tay karta hai ki retrieval kya dhoondh sakta hai. Bahut bade chunks match ko patla karte hain aur bahut chhote sandarbh kho dete hain. Headings jaisi sanrachna ke saath todiye, thoda overlap rakhiye, aur source, tareekh aur access adhikar jaisa metadata rakhiye taaki filter aur hawala de sakein.",
+       "understand": "Pizza ko slices ke saath katna, toppings ke beech se nahi: har tukda ek poora kaur hona chahiye.",
+       "points": [
+        "Pehle headings aur paragraphs par todiye.",
+        "Har chunk ke saath metadata lagaiye.",
+        "Search se pehle tenant ya anumati se filter kijiye.",
+        "Chunk size andaze se nahi, testing se tay kijiye."
+       ],
+       "pick": "Manuals, niti aur lambi reports se knowledge base banane ke liye.",
+       "skip": "200 akshar ke fixed tukde jo vakya beech se kaat dete hain.",
+       "story_title": "Beech se kata jawab",
+       "story": "Ek niti ka jawab ek chunk mein shuru hua aur agle mein khatam, isliye assistant ne sirf pehla aadha hissa uddhrit kiya aur galat nikla. Mukta ne heading-aadharit chunks aur chhote overlap par badla. Poore niyam ab saath aaye."
+      }
+     },
+     {
+      "id": "em-vdb",
+      "name": "Vector databases and indexes",
+      "tag": "HNSW, IVF, recall versus speed",
+      "tag_hi": "HNSW, IVF, recall versus speed",
+      "en": {
+       "summary": "Exact nearest-neighbour search is slow at scale, so vector databases use approximate indexes such as HNSW graphs or IVF clusters that trade a little recall for big speed gains. Options include pgvector for existing Postgres, managed services and dedicated engines. Choose by scale, filtering needs, operations effort and cost.",
+       "understand": "A city's postal sorting: you go to the right district first and skip millions of houses, accepting a tiny chance of a miss.",
+       "points": [
+        "Approximate search is usually good enough.",
+        "Check recall against exact search on a sample.",
+        "Metadata filtering performance varies by engine.",
+        "pgvector is often enough for modest scale."
+       ],
+       "pick": "Adding semantic search to an app that already uses Postgres or at very large scale with a dedicated engine.",
+       "skip": "Buying a dedicated vector cluster for ten thousand documents.",
+       "story_title": "The database nobody needed",
+       "story": "A team planned a separate vector system for fifty thousand records. Ravi tried pgvector in the Postgres they already ran and the results were fast enough. They saved a service to operate, a bill and a weekend of setup."
+      },
+      "hi": {
+       "summary": "Sateek nearest-neighbour search bade star par dheemi hai, isliye vector databases HNSW graphs ya IVF clusters jaise anumanit indexes use karte hain jo thoda recall dekar badi raftaar dete hain. Vikalpon mein maujooda Postgres ke liye pgvector, managed services aur samarpit engines hain. Scale, filtering ki zarurat, sanchalan mehnat aur kharche se chuniye.",
+       "understand": "Shehar ki daak chhantai: aap pehle sahi zile mein jaate ho aur lakhon ghar chhod dete ho, kabhi-kabhi chook ka thoda khatra maankar.",
+       "points": [
+        "Anumanit search aksar kaafi hota hai.",
+        "Ek namune par sateek search se recall jaanchiye.",
+        "Metadata filtering ka pradarshan engine par nirbhar hai.",
+        "Saadharan scale ke liye pgvector aksar kaafi hai."
+       ],
+       "pick": "Postgres wale app mein semantic search jodne ya bahut bade scale par samarpit engine ke saath.",
+       "skip": "Das hazaar documents ke liye samarpit vector cluster kharidna.",
+       "story_title": "Database jo kisi ko nahi chahiye tha",
+       "story": "Ek team pachaas hazaar records ke liye alag vector system sochti thi. Ravi ne unke chalte Postgres mein pgvector aazmaya aur natije kaafi tez the. Unhone chalane ke liye ek service, ek bill aur ek weekend ka setup bachaya."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "37": {
+  "title": "Topic badges",
+  "title_hi": "Topic badges",
+  "intro": "Tap a badge to open a short explanation, the best way to understand it, and a story.",
+  "intro_hi": "Kisi badge par tap kijiye: chhota explanation, samajhne ka sabse achha tareeka aur ek kahani.",
+  "groups": [
+   {
+    "id": "ev",
+    "title": "Evaluation in practice",
+    "title_hi": "Evaluation vyavahar mein",
+    "color": "or",
+    "items": [
+     {
+      "id": "ev-why",
+      "name": "Why and what to evaluate",
+      "tag": "Task-level success, not vibes",
+      "tag_hi": "Kaam ke star par safalta, andaza nahi",
+      "en": {
+       "summary": "Evaluation answers whether the system does its job. Define success per task, such as correct answer, faithful to sources, right tool chosen, safe and fast enough. Build a golden set of real, varied examples including hard and failure cases, and version it like code.",
+       "understand": "A school exam: you cannot know if students learned by watching them smile, you need questions with known answers.",
+       "points": [
+        "Start with 30 to 100 real examples.",
+        "Include edge cases and past failures.",
+        "Separate retrieval quality from answer quality.",
+        "Re-run on every prompt or model change."
+       ],
+       "pick": "Before launch and before every change that could alter behaviour.",
+       "skip": "Judging quality from a handful of demo prompts.",
+       "story_title": "Great demo, poor week",
+       "story": "The demo impressed everyone, yet real users hit failures within days. Bharati built a golden set from actual support tickets and found the system failed on a whole category the demo never touched. Fixing that category mattered more than any polishing."
+      },
+      "hi": {
+       "summary": "Evaluation batata hai ki system apna kaam karta hai ya nahi. Har kaam ke liye safalta tay kijiye, jaise sahi jawab, srot ke prati imandaar, sahi tool ka chunav, surakshit aur kaafi tez. Asli, vividh udaharanon ka golden set banaiye jisme kathin aur failure maamle bhi hon, aur ise code ki tarah version kijiye.",
+       "understand": "School ki pariksha: muskurate dekhkar nahi pata chalta ki vidyarthi ne seekha, jaane-pehchane jawab wale sawal chahiye.",
+       "points": [
+        "30 se 100 asli udaharanon se shuru kijiye.",
+        "Edge cases aur pichli failures shamil kijiye.",
+        "Retrieval ki quality ko jawab ki quality se alag rakhiye.",
+        "Har prompt ya model badlav par dobara chalaiye."
+       ],
+       "pick": "Launch se pehle aur har us badlav se pehle jo vyavahar badal sakta hai.",
+       "skip": "Kuch demo prompts se quality ka faisla karna.",
+       "story_title": "Shaandar demo, kharaab hafta",
+       "story": "Demo ne sabko prabhavit kiya, par asli users ko dino mein failures mile. Bharati ne asli support tickets se golden set banaya aur paya ki system ek poori shreni mein fail hota hai jise demo ne chhua tak nahi. Us shreni ko theek karna kisi chamak se zyada zaroori tha."
+      }
+     },
+     {
+      "id": "ev-met",
+      "name": "Metrics for RAG and agents",
+      "tag": "Faithfulness, recall, tool accuracy",
+      "tag_hi": "Faithfulness, recall, tool accuracy",
+      "en": {
+       "summary": "For RAG, measure retrieval recall and precision, answer relevance and faithfulness, meaning the answer is supported by the retrieved text. For agents, measure task completion, correct tool and arguments, number of steps, cost and latency. Track failure modes by category so you know what to fix.",
+       "understand": "A restaurant review with separate marks for food, service and speed, so one bad score points to the right fix.",
+       "points": [
+        "Check retrieval first: no right context means no right answer.",
+        "Faithfulness catches made-up claims.",
+        "Trajectory checks look at the steps, not only the result.",
+        "Report averages and worst cases."
+       ],
+       "pick": "Debugging whether a bad answer came from search or from generation.",
+       "skip": "One overall score that hides where it fails.",
+       "story_title": "Blaming the model for a search problem",
+       "story": "The team kept rewriting prompts because answers were wrong. Farhan measured retrieval recall and found the right passage was not even being fetched. Fixing chunking lifted answers without touching the prompt at all."
+      },
+      "hi": {
+       "summary": "RAG ke liye retrieval recall aur precision, jawab ki prasangikta aur faithfulness naapiye, matlab jawab retrieved text se samarthit ho. Agents ke liye kaam poora hona, sahi tool aur arguments, charanon ki ginti, kharcha aur latency naapiye. Failure ke prakar shreni se dekhiye taaki pata ho kya theek karna hai.",
+       "understand": "Restaurant review jisme khane, seva aur raftaar ke alag ank hote hain, taaki ek kharaab ank sahi sudhaar ki taraf ishara kare.",
+       "points": [
+        "Pehle retrieval dekhiye: sahi sandarbh nahi to sahi jawab nahi.",
+        "Faithfulness gadhe hue daawe pakadti hai.",
+        "Trajectory checks sirf natija nahi, charan dekhte hain.",
+        "Ausat aur sabse kharaab maamle dono bataiye."
+       ],
+       "pick": "Yeh dekhne ke liye ki kharaab jawab search se aaya ya generation se.",
+       "skip": "Ek kul ank jo chhupata hai ki kahan fail hota hai.",
+       "story_title": "Search ki samasya ke liye model ko dosh dena",
+       "story": "Team jawab galat hone par prompts dobara likhti rahi. Farhan ne retrieval recall naapa aur paya ki sahi passage laaya hi nahi ja raha tha. Chunking theek karne se prompt chhue bina jawab sudhar gaye."
+      }
+     },
+     {
+      "id": "ev-judge",
+      "name": "LLM as judge and human review",
+      "tag": "Rubrics, calibration, bias",
+      "tag_hi": "Rubrics, calibration, bias",
+      "en": {
+       "summary": "An LLM judge scores outputs against a clear rubric, which scales far beyond human reading. It has biases, such as favouring longer answers or its own style, so calibrate it against human labels, use pairwise comparisons and spot-check regularly. Humans stay essential for subtle, high-stakes cases.",
+       "understand": "A cricket umpire with a rulebook, double-checked by the third umpire on close calls.",
+       "points": [
+        "Write the rubric with concrete score descriptions.",
+        "Measure judge agreement with humans.",
+        "Swap answer order to cancel position bias.",
+        "Keep a human sample in the loop."
+       ],
+       "pick": "Scoring thousands of outputs where human review alone is too slow.",
+       "skip": "Trusting an uncalibrated judge for a release decision.",
+       "story_title": "The judge that loved long answers",
+       "story": "The judge model kept preferring wordy answers, so the team's prompts drifted toward waffle. Ila compared its scores with human ratings, found the length bias and added a rubric line that rewarded brevity. Scores and human opinion finally agreed."
+      },
+      "hi": {
+       "summary": "LLM judge spasht rubric ke aadhaar par outputs ko ank deta hai, jo insaani padhai se kahin zyada scale hota hai. Isme pakshpat hote hain, jaise lambe jawab ya apni shaili ko pasand karna, isliye ise insaani labels se calibrate kijiye, jode mein tulna kijiye aur niyamit spot-check kijiye. Sookshm, ucch-daav ke maamlon mein insaan zaroori rehte hain.",
+       "understand": "Niyam-pustika wala cricket umpire, jiski kareeb ki calls teesra umpire dobara jaanchta hai.",
+       "points": [
+        "Rubric thos ank-vivaranon ke saath likhiye.",
+        "Judge ki insaanon se sehmati naapiye.",
+        "Sthiti ke pakshpat ko katne ke liye jawab ka kram badaliye.",
+        "Ek insaani namuna chakra mein rakhiye."
+       ],
+       "pick": "Hazaron outputs ko ank dene ke liye jahan akele insaani review bahut dheema hai.",
+       "skip": "Bina calibrate kiye judge par release ka faisla chhodna.",
+       "story_title": "Judge jise lambe jawab pasand the",
+       "story": "Judge model lambe jawab pasand karta raha, isliye team ke prompts bakwaas ki taraf khisakne lage. Ila ne uske ank insaani ratings se milaye, lambai ka pakshpat paya aur sankshiptata ko inaam dene wali rubric line joda. Ank aur insaani raay aakhir mein mel khaye."
+      }
+     },
+     {
+      "id": "ev-ci",
+      "name": "Evals in CI and production",
+      "tag": "Regression gates, online checks",
+      "tag_hi": "Regression gates, online checks",
+      "en": {
+       "summary": "Run the golden set in CI so a prompt, model or retrieval change that lowers quality blocks the merge. In production, sample live traffic, collect user feedback and monitor drift and cost. Feed new failures back into the golden set so the suite grows with the product.",
+       "understand": "A smoke alarm on every floor: it tests continuously and tells you early, instead of you smelling smoke at midnight.",
+       "points": [
+        "Set a pass threshold and fail the build below it.",
+        "Keep CI evals fast with a smaller core set.",
+        "Sample production traces weekly.",
+        "Every incident becomes a new test."
+       ],
+       "pick": "Teams shipping prompt and model changes frequently.",
+       "skip": "Running evals manually once before launch and never again.",
+       "story_title": "The upgrade that was caught before it shipped",
+       "story": "A new model version looked better in a quick test. Karan's CI evaluation showed it broke the structured output format in eight percent of cases, and the merge was blocked. The team adjusted the prompt and shipped a week later, safely."
+      },
+      "hi": {
+       "summary": "Golden set ko CI mein chalaiye taaki jo prompt, model ya retrieval badlav quality ghataye wo merge ko roke. Production mein live traffic ka namuna lijiye, user feedback jutaiye aur drift aur kharche par nazar rakhiye. Naye failures ko golden set mein lautaiye taaki suite product ke saath badhe.",
+       "understand": "Har manzil par smoke alarm: wo lagatar jaanchta hai aur jaldi batata hai, aadhi raat dhuan sungne ke bajay.",
+       "points": [
+        "Pass seema tay kijiye aur uske neeche build fail kijiye.",
+        "Chhote mukhya set se CI evals tez rakhiye.",
+        "Har hafte production traces ka namuna lijiye.",
+        "Har ghatna ek naya test ban jaye."
+       ],
+       "pick": "Aisi teams jo aksar prompt aur model badlav bhejti hain.",
+       "skip": "Evals haath se launch se pehle ek baar chalana aur phir kabhi nahi.",
+       "story_title": "Upgrade jo bhejne se pehle pakda gaya",
+       "story": "Naya model version tez test mein behtar dikha. Karan ke CI evaluation ne dikhaya ki wo aath pratishat maamlon mein structured output format tod deta hai, aur merge rok diya gaya. Team ne prompt badla aur ek hafte baad surakshit bheja."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "38": {
+  "title": "Topic badges",
+  "title_hi": "Topic badges",
+  "intro": "Tap a badge to open a short explanation, the best way to understand it, and a story.",
+  "intro_hi": "Kisi badge par tap kijiye: chhota explanation, samajhne ka sabse achha tareeka aur ek kahani.",
+  "groups": [
+   {
+    "id": "ml",
+    "title": "ML foundations and LoRA",
+    "title_hi": "ML buniyaad aur LoRA",
+    "color": "gr",
+    "items": [
+     {
+      "id": "ml-found",
+      "name": "ML foundations",
+      "tag": "Train, validation, test, overfitting",
+      "tag_hi": "Train, validation, test, overfitting",
+      "en": {
+       "summary": "A model learns patterns from training data and is judged on data it has not seen. Split data into train, validation and test sets. Overfitting means memorising the training set and failing on new data, while underfitting means being too simple. Regularisation, more data and early stopping help.",
+       "understand": "A student who memorises last year's paper scores well on it and badly on a new one. A real learner handles new questions.",
+       "points": [
+        "Never tune on the test set.",
+        "Watch the gap between train and validation scores.",
+        "Leakage, where future info slips in, gives false hope.",
+        "Pick metrics that match the business cost."
+       ],
+       "pick": "Explaining why a model that looks perfect in testing fails in the real world.",
+       "skip": "Reporting accuracy on the same data the model trained on.",
+       "story_title": "Ninety-nine percent, and useless",
+       "story": "A fraud model scored ninety-nine percent accuracy, but fraud was only one percent of cases, so predicting no fraud always scored the same. Manoj switched to precision and recall on the fraud class and saw the real, much lower picture."
+      },
+      "hi": {
+       "summary": "Model training data se pattern seekhta hai aur use aise data par parakhte hain jo usne nahi dekha. Data ko train, validation aur test sets mein baantiye. Overfitting ka matlab training set ratna aur naye data par fail hona, jabki underfitting matlab bahut saral hona. Regularisation, zyada data aur early stopping madad karte hain.",
+       "understand": "Jo vidyarthi pichle saal ka paper ratta hai wo us par achha aur naye par kharaab karta hai. Asli seekhne wala naye sawal sambhalta hai.",
+       "points": [
+        "Test set par kabhi tuning mat kijiye.",
+        "Train aur validation ankon ke beech ka antar dekhiye.",
+        "Leakage, jab bhavishya ki jaankari ghus jaaye, jhoothi ummeed deta hai.",
+        "Vyapar ki laagat se mel khate metrics chuniye."
+       ],
+       "pick": "Samjhane ke liye ki testing mein sahi dikhta model asli duniya mein fail kyun hota hai.",
+       "skip": "Usi data par accuracy batana jis par model train hua.",
+       "story_title": "99 pratishat, aur bekaar",
+       "story": "Ek fraud model ne 99 pratishat accuracy paayi, par fraud sirf ek pratishat maamle the, isliye hamesha fraud nahi kehna bhi wahi ank deta. Manoj ne fraud shreni par precision aur recall dekhe aur asli, kahin kam tasveer dekhi."
+      }
+     },
+     {
+      "id": "ml-ft",
+      "name": "When to fine-tune",
+      "tag": "Prompt, RAG, then fine-tune",
+      "tag_hi": "Prompt, RAG, phir fine-tune",
+      "en": {
+       "summary": "Try prompting first, then retrieval for fresh or private knowledge, and fine-tune only when you need consistent style, format or behaviour, or a smaller model to match a larger one on a narrow task. Fine-tuning teaches behaviour better than it teaches facts, and facts change.",
+       "understand": "Coaching a cricketer's technique takes practice, but updating them on today's pitch report is just a note you hand over.",
+       "points": [
+        "Fine-tune for how to answer, retrieve for what to answer.",
+        "You need good, clean labelled examples.",
+        "Quality of data beats quantity.",
+        "Evaluate against the prompted baseline."
+       ],
+       "pick": "A narrow, high-volume task needing a fixed format at lower cost and latency.",
+       "skip": "Fine-tuning to teach the model a document that changes every week.",
+       "story_title": "The fine-tune that went stale",
+       "story": "A team fine-tuned a model on their price list and two months later it quoted old prices confidently. Sabina moved the prices into retrieval and kept fine-tuning only for the tone. Updates now take minutes, not a training run."
+      },
+      "hi": {
+       "summary": "Pehle prompting aazmaiye, phir taaze ya niji gyaan ke liye retrieval, aur fine-tune tab kijiye jab aapko ek jaisi shaili, format ya vyavahar chahiye, ya chhota model ek sankeerna kaam par bade ke barabar ho. Fine-tuning vyavahar tathyon se behtar sikhata hai, aur tathya badalte rehte hain.",
+       "understand": "Cricketer ki takneek sudhaarna abhyaas maangta hai, par aaj ki pitch report batana bas ek parchi dena hai.",
+       "points": [
+        "Kaise jawab dena hai uske liye fine-tune, kya jawab dena hai uske liye retrieve.",
+        "Achhe, saaf labelled udaharan chahiye.",
+        "Data ki gunvatta matra se behtar hai.",
+        "Prompted baseline ke viruddh evaluate kijiye."
+       ],
+       "pick": "Sankeerna, ucch-matra wala kaam jise kam laagat aur latency par fixed format chahiye.",
+       "skip": "Model ko aisa document sikhane ke liye fine-tune karna jo har hafte badalta hai.",
+       "story_title": "Fine-tune jo purana pad gaya",
+       "story": "Ek team ne apni daam-suchi par model fine-tune kiya aur do mahine baad wo vishwas se purane daam batane laga. Sabina ne daam retrieval mein daale aur fine-tuning sirf lahje ke liye rakhi. Updates ab training run nahi, minuton mein hote hain."
+      }
+     },
+     {
+      "id": "ml-lora",
+      "name": "LoRA and QLoRA",
+      "tag": "Low-rank adapters, small and cheap",
+      "tag_hi": "Low-rank adapters, chhote aur sasta",
+      "en": {
+       "summary": "LoRA freezes the base model and trains small low-rank adapter matrices added to some layers. Only a tiny fraction of parameters change, so memory and cost drop sharply and adapters are small files that can be swapped per task. QLoRA does this on a quantised base model, fitting bigger models on modest GPUs.",
+       "understand": "Putting a removable lens on a camera instead of rebuilding the camera for each kind of photo.",
+       "points": [
+        "Rank and target layers control capacity.",
+        "One base model can serve many adapters.",
+        "QLoRA trades some precision for much less memory.",
+        "Merge adapters for deployment if needed."
+       ],
+       "pick": "Customising an open model for a task or tone with limited GPU budget.",
+       "skip": "Expecting an adapter to add large amounts of new knowledge reliably.",
+       "story_title": "Four customers, one base model",
+       "story": "A company served four clients, each wanting a different writing style. Lalit trained four small adapters on one shared base model and swapped them per request. One GPU did the work that four full copies would have needed."
+      },
+      "hi": {
+       "summary": "LoRA base model ko jama deta hai aur kuch parton mein jude chhote low-rank adapter matrices ko train karta hai. Parameters ka sirf ek chhota hissa badalta hai, isliye memory aur laagat tez ghatti hai aur adapters chhoti files hain jo har kaam ke liye badli ja sakti hain. QLoRA yeh quantised base model par karta hai, jisse bade models saadharan GPUs mein aate hain.",
+       "understand": "Camera par nikalne wala lens lagana, har tarah ke photo ke liye camera dobara banane ke bajay.",
+       "points": [
+        "Rank aur target parten kshamta tay karti hain.",
+        "Ek base model kai adapters ko seva de sakta hai.",
+        "QLoRA thodi sateekta dekar bahut kam memory leta hai.",
+        "Zarurat ho to deployment ke liye adapters ko milaiye."
+       ],
+       "pick": "Seemit GPU budget mein kisi kaam ya lahje ke liye open model ko dhaalne ke liye.",
+       "skip": "Adapter se bhaari naye gyaan ko bharosemand tarah jodne ki ummeed karna.",
+       "story_title": "Chaar grahak, ek base model",
+       "story": "Ek company chaar clients ko seva deti thi, har ek ko alag likhne ki shaili chahiye. Lalit ne ek saajhe base model par chaar chhote adapters train kiye aur har request par badle. Ek GPU ne wo kaam kiya jo chaar poori copies mangti."
+      }
+     },
+     {
+      "id": "ml-data",
+      "name": "Data, evaluation and deployment",
+      "tag": "Dataset quality, regression tests, serving",
+      "tag_hi": "Dataset gunvatta, regression tests, serving",
+      "en": {
+       "summary": "Fine-tuning quality comes mostly from the dataset: clean, diverse, correctly labelled and free of private data. Hold out an evaluation set, compare with the base model and watch for forgetting of general skills. Plan serving, versioning and rollback for the tuned model or adapter.",
+       "understand": "Cooking from good ingredients: no technique rescues spoiled vegetables.",
+       "points": [
+        "Remove duplicates and wrong labels first.",
+        "Hold out data the model never trains on.",
+        "Compare against the untuned model.",
+        "Version datasets alongside models."
+       ],
+       "pick": "Any fine-tuning project where results will go to users.",
+       "skip": "Training on raw logs that contain personal data.",
+       "story_title": "Garbage labels, confident model",
+       "story": "A classifier trained on tickets labelled in a hurry learned the labelling mistakes along with everything else. Nisha cleaned two thousand examples and removed duplicates, and accuracy rose more than any hyperparameter tweak had managed."
+      },
+      "hi": {
+       "summary": "Fine-tuning ki gunvatta zyadatar dataset se aati hai: saaf, vividh, sahi labelled aur niji data se mukt. Evaluation set alag rakhiye, base model se tulna kijiye aur saamanya kaushal bhoolne par nazar rakhiye. Tuned model ya adapter ke liye serving, versioning aur rollback ki yojana banaiye.",
+       "understand": "Achhe saaman se pakana: koi vidhi sadi hui sabzi ko nahi bacha sakti.",
+       "points": [
+        "Pehle duplicates aur galat labels hataiye.",
+        "Wo data alag rakhiye jis par model kabhi train nahi hota.",
+        "Bina tune kiye model se tulna kijiye.",
+        "Datasets ko models ke saath version kijiye."
+       ],
+       "pick": "Aisi har fine-tuning pariyojna jiske natije users tak jayenge.",
+       "skip": "Aise kachche logs par train karna jinme niji data hai.",
+       "story_title": "Kachre ke label, vishwasi model",
+       "story": "Jaldi mein labelled tickets par train hue classifier ne baaki sab ke saath labelling ki galtiyan bhi seekh li. Nisha ne do hazaar udaharan saaf kiye aur duplicates hataye, aur accuracy kisi bhi hyperparameter badlav se zyada badhi."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "39": {
+  "title": "Topic badges",
+  "title_hi": "Topic badges",
+  "intro": "Tap a badge to open a short explanation, the best way to understand it, and a story.",
+  "intro_hi": "Kisi badge par tap kijiye: chhota explanation, samajhne ka sabse achha tareeka aur ek kahani.",
+  "groups": [
+   {
+    "id": "fl",
+    "title": "Agent frameworks landscape",
+    "title_hi": "Agent frameworks ka manzar",
+    "color": "pk",
+    "items": [
+     {
+      "id": "fl-map",
+      "name": "The landscape",
+      "tag": "Libraries, SDKs, platforms",
+      "tag_hi": "Libraries, SDKs, platforms",
+      "en": {
+       "summary": "Agent tooling falls into groups: orchestration libraries such as LangGraph, role-based multi-agent frameworks such as CrewAI, vendor SDKs such as the OpenAI Agents SDK and the Claude Agent SDK, enterprise SDKs such as Semantic Kernel, and cloud platforms such as Bedrock AgentCore. They differ in control, speed to start and lock-in.",
+       "understand": "A hardware shop: some tools are raw parts, some are ready kits, and some are a full workshop you rent. You pick by the job.",
+       "points": [
+        "More control usually means more code.",
+        "Platforms give security and scale, with some lock-in.",
+        "The space changes quickly, so recheck choices.",
+        "Standards like MCP reduce lock-in for tools."
+       ],
+       "pick": "Explaining your selection reasoning in an architecture interview.",
+       "skip": "Choosing by popularity or a conference talk.",
+       "story_title": "Five tools for one job",
+       "story": "A team tried five frameworks on the same task and kept the one that gave the clearest traces and easiest tests, not the one with the most stars. Chitra later said the boring choice saved them from an expensive rewrite."
+      },
+      "hi": {
+       "summary": "Agent tooling kai samuhon mein baanta hai: LangGraph jaise orchestration libraries, CrewAI jaise role-aadharit multi-agent frameworks, OpenAI Agents SDK aur Claude Agent SDK jaise vendor SDKs, Semantic Kernel jaise enterprise SDKs, aur Bedrock AgentCore jaise cloud platforms. Inme niyantran, shuru karne ki raftaar aur lock-in ka antar hai.",
+       "understand": "Hardware ki dukaan: kuch tools kachche purze hain, kuch taiyar kit, aur kuch poori workshop jo aap kiraye par lete ho. Kaam ke hisaab se chuniye.",
+       "points": [
+        "Zyada niyantran aksar zyada code hota hai.",
+        "Platforms suraksha aur scale dete hain, thode lock-in ke saath.",
+        "Kshetra tez badalta hai, isliye vikalp dobara jaanchiye.",
+        "MCP jaise maanak tools ka lock-in ghatate hain."
+       ],
+       "pick": "Architecture interview mein apne chunav ka tark samjhane ke liye.",
+       "skip": "Lokpriyata ya sammelan ke bhashan se chunna.",
+       "story_title": "Ek kaam ke liye paanch tools",
+       "story": "Ek team ne ek hi kaam par paanch frameworks aazmaye aur wo rakha jiske traces sabse saaf aur tests sabse aasan the, sabse zyada stars wala nahi. Chitra ne baad mein kaha ki ubau chunav ne unhe mehnge rewrite se bacha liya."
+      }
+     },
+     {
+      "id": "fl-crit",
+      "name": "Selection criteria",
+      "tag": "Control, observability, state, fit",
+      "tag_hi": "Niyantran, observability, state, fit",
+      "en": {
+       "summary": "Compare frameworks on control over flow, state and persistence, human-in-the-loop support, observability and testing, language and ecosystem fit, model portability, maturity and community, and licence. Weight the criteria by your project, then test with a real task.",
+       "understand": "Buying a car: you compare mileage, space, service network and price, then take a test drive.",
+       "points": [
+        "Write down your top five criteria first.",
+        "Check how state survives a crash.",
+        "Look at how easy it is to trace and test.",
+        "Prototype the hardest step first."
+       ],
+       "pick": "A team picking a framework for a production agent.",
+       "skip": "Scoring features without checking what you actually need.",
+       "story_title": "The scorecard that changed the answer",
+       "story": "A team was leaning towards the most flexible tool until Harsh made a scorecard weighted for their needs. Human approval and resumable state mattered most, and a different framework came out on top. The choice was settled by criteria, not by taste."
+      },
+      "hi": {
+       "summary": "Frameworks ko flow par niyantran, state aur persistence, insaani rukaav ka samarthan, observability aur testing, bhasha aur ecosystem ka mel, model portability, paripakvata aur samuday, aur licence par tauliye. Criteria ko apni pariyojna ke hisaab se wazan dijiye, phir asli kaam se test kijiye.",
+       "understand": "Car kharidna: aap mileage, jagah, service network aur daam tauliye, phir test drive lete hain.",
+       "points": [
+        "Pehle apne top paanch criteria likhiye.",
+        "Dekhiye crash mein state kaise bachta hai.",
+        "Dekhiye trace aur test karna kitna aasan hai.",
+        "Sabse kathin charan ka prototype pehle banaiye."
+       ],
+       "pick": "Production agent ke liye framework chunti team ke liye.",
+       "skip": "Bina jaanche ki aapko asal mein kya chahiye, features ko ank dena.",
+       "story_title": "Scorecard jisne jawab badal diya",
+       "story": "Ek team sabse lachila tool ki taraf jhuk rahi thi jab tak Harsh ne unki zarooraton ke wazan wala scorecard nahi banaya. Insaani manjoori aur dobara shuru hone wala state sabse zaroori nikle, aur doosra framework upar aaya. Chunav pasand se nahi, criteria se tay hua."
+      }
+     },
+     {
+      "id": "fl-lock",
+      "name": "Lock-in and portability",
+      "tag": "Interfaces, MCP, thin wrappers",
+      "tag_hi": "Interfaces, MCP, thin wrappers",
+      "en": {
+       "summary": "Reduce lock-in by keeping prompts, tool definitions and business logic outside the framework, wrapping model calls behind your own interface and exposing tools through open standards such as MCP. Then a framework or model can be replaced without rewriting the product.",
+       "understand": "A universal plug adapter: your devices stay the same whichever country's socket you meet.",
+       "points": [
+        "Keep tool logic as plain functions.",
+        "Own your prompt files and eval sets.",
+        "Isolate framework code at the edges.",
+        "An adapter layer costs little to add early."
+       ],
+       "pick": "A product expected to live longer than any one framework.",
+       "skip": "Sprinkling framework classes through all business code.",
+       "story_title": "The framework that was deprecated",
+       "story": "A vendor retired a framework a team had built deeply into. Waseem's team had kept tools as plain functions and prompts in files, so moving took two weeks. A neighbouring team without that separation needed months."
+      },
+      "hi": {
+       "summary": "Lock-in ghatane ke liye prompts, tool definitions aur vyapar logic framework ke bahar rakhiye, model calls ko apne interface ke peeche lapetiye aur tools ko MCP jaise khule maanakon se pradarshit kijiye. Tab framework ya model product dobara likhe bina badla ja sakta hai.",
+       "understand": "Universal plug adapter: aap kisi bhi desh ke socket par pahunchein, aapke upkaran wahi rehte hain.",
+       "points": [
+        "Tool logic ko saadharan functions rakhiye.",
+        "Apni prompt files aur eval sets ke malik rahiye.",
+        "Framework code ko kinaron par alag rakhiye.",
+        "Adapter parat jaldi jodna sasta padta hai."
+       ],
+       "pick": "Aisa product jo kisi ek framework se zyada jeene wala hai.",
+       "skip": "Poore vyapar code mein framework classes bikher dena.",
+       "story_title": "Framework jo band kar diya gaya",
+       "story": "Ek vendor ne ek framework band kar diya jisme ek team gehri ghusi thi. Waseem ki team ne tools saadharan functions aur prompts files mein rakhe the, isliye badalne mein do hafte lage. Bina us alag-pan ki padosi team ko mahine lage."
+      }
+     },
+     {
+      "id": "fl-start",
+      "name": "Start simple",
+      "tag": "Single agent, tools, then more",
+      "tag_hi": "Ek agent, tools, phir aur",
+      "en": {
+       "summary": "Most problems need a single agent with good tools and clear instructions, or even a fixed workflow. Add more agents or graph complexity only when a single agent fails in measurable ways. Simpler systems are cheaper, faster, easier to debug and easier to evaluate.",
+       "understand": "Start with one good chef before hiring a whole brigade: add cooks only when orders pile up.",
+       "points": [
+        "A workflow beats an agent when the steps are known.",
+        "Add agents to fix a measured failure.",
+        "Each extra agent adds cost and failure modes.",
+        "Re-evaluate after every added piece."
+       ],
+       "pick": "Planning a first agent project.",
+       "skip": "Building a five-agent crew for a task one prompt could do.",
+       "story_title": "Five agents, same answer",
+       "story": "A team built a crew of five agents to draft summaries. Gauri tried one prompt with a checklist and got the same quality at a fifth of the cost and time. The crew was retired, and the team remembered that more boxes on a diagram is not a goal."
+      },
+      "hi": {
+       "summary": "Zyadatar samasyaon ko achhe tools aur saaf nirdeshon wala ek agent, ya fixed workflow bhi chahiye hota hai. Aur agents ya graph ki jatilta tab jodiye jab ek agent maape ja sakne wale tareeke se fail ho. Saral system sasta, tez, debug karne mein aasan aur evaluate karne mein aasan hota hai.",
+       "understand": "Poori brigade rakhne se pehle ek achha chef rakhiye: cook tab badhaiye jab orders jama hone lagein.",
+       "points": [
+        "Jab charan pata hon to workflow agent se behtar hai.",
+        "Maape gaye failure ko theek karne ke liye agents jodiye.",
+        "Har ek ataarikt agent kharcha aur failure ke tareeke badhata hai.",
+        "Har jode gaye hisse ke baad dobara evaluate kijiye."
+       ],
+       "pick": "Pehli agent pariyojna ki yojana banane ke liye.",
+       "skip": "Ek prompt se hone wale kaam ke liye paanch-agent crew banana.",
+       "story_title": "Paanch agents, wahi jawab",
+       "story": "Ek team ne summaries likhne ke liye paanch agents ki crew banayi. Gauri ne checklist wala ek prompt aazmaya aur wahi gunvatta paanchve hisse ke kharche aur samay mein paayi. Crew hata di gayi, aur team ko yaad raha ki diagram mein zyada dibbe koi lakshya nahi."
+      }
+     }
+    ]
+   }
+  ]
+ }
+}
