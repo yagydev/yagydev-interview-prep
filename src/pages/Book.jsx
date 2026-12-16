@@ -7,7 +7,9 @@ import { ARCH_LENS } from '../data/archLens.js';
 import { CHECK_ANS } from '../data/checkAnswers.js';
 import { HotChips, useHot, useMastered } from '../HotTopics.jsx';
 import { HOT } from '../data/hotTopics.js';
-import { book, bookGroups, POSTER, posterFile, useCase, slug } from '../data.js';
+import { book, bookGroups, bookX, POSTER, posterFile, useCase, slug } from '../data.js';
+import Markdown from '../Markdown.jsx';
+import { useLang } from '../useLang.js';
 import { LearningPathsLink, PathwayHint } from './LearningPaths.jsx';
 
 const KEY = 'learned-chapters';
@@ -126,6 +128,7 @@ export function BookChapter() {
   const md = c.md.replace(/^\*\*In one line:\*\*[^\n]*\n*/, '');
   const hs = heads(md); const mins = Math.max(1, Math.round(md.split(/\s+/).length / 200));
   const [learned, toggle] = useLearned(); const isL = learned.includes(c.id);
+  const [lang, setLang] = useLang(); const bx = c.num ? bookX[c.num] : null; const hi = !!bx && lang === 'hi';
   return (
     <div className="wrap two"><BookSide /><main>
       <div className="crumb"><Link to="/book">Book</Link> › {c.num ? 'Chapter ' + c.num : c.title}</div>
@@ -135,9 +138,10 @@ export function BookChapter() {
           <div className="meta">{mins} min read · {hs.length} sections
             <button type="button" className={'learn' + (isL ? ' on' : '')} aria-pressed={isL} onClick={() => toggle(c.id)}>{isL ? '✓ Learned' : 'Mark as learned'}</button></div></div>
       </div>
+      {bx && <div className="chap-lang"><div className="langtog" role="group" aria-label="Language"><button type="button" className={lang === 'en' ? 'on' : ''} aria-pressed={lang === 'en'} onClick={() => setLang('en')}>English</button><button type="button" className={lang === 'hi' ? 'on' : ''} aria-pressed={lang === 'hi'} onClick={() => setLang('hi')}>Hinglish</button></div><a className="deep-jump" href="#architect-deep-dive">{hi ? 'Architect deep dive (Hinglish) ↓' : 'Architect deep dive ↓'}</a></div>}
       {c.id==='5-mcp-model-context-protocol'&&<p><Link to="/masterclass">MCP Masterclass</Link> · <Link to="/masterclass/mcp-01-foundations">01 Foundations</Link> · <Link to="/masterclass/mcp-02-lifecycle">02 Lifecycle and Capability Negotiation</Link></p>}
       {c.summary && <section className="oneline" aria-label="Topic summary">
-        <p className="ol-1"><b>In one line: </b>{c.summary}</p>
+        <p className="ol-1"><b>{hi ? 'Ek line mein: ' : 'In one line: '}</b>{hi && bx.one_hi ? bx.one_hi : c.summary}</p>
         {OVERVIEW[c.id] && <>
           <p className="ol-more"><b>In more detail: </b>{OVERVIEW[c.id].more}</p>
           <div className="ol-grid">
@@ -158,7 +162,7 @@ export function BookChapter() {
       </section>}
       <PathwayHint href={'/book/' + c.id} />
       <ChapterDeepButton id={c.id} />
-      {hs.length > 1 && <nav className="onpage" aria-label="On this page">{hs.map(h => <a key={h} href={'#' + slug(h)}>{h}</a>)}</nav>}
+      {hs.length > 1 && <nav className="onpage" aria-label="On this page">{hs.map(h => <a key={h} href={'#' + slug(h)}>{h}</a>)}{bx && <a href="#architect-deep-dive">Architect deep dive</a>}</nav>}
       <div className={'chapter' + (c.num ? ' has-poster' : '')}>
         {c.num && <figure className="poster">
           <a href={POSTER + posterFile(c.num)} target="_blank" rel="noreferrer" title="Open the poster full size">
@@ -172,6 +176,10 @@ export function BookChapter() {
             <div className="scenario"><b>Where you will see it</b><p>{uc.scenario}</p></div>
           </section>}
           <ChapterBody md={md} />
+          {bx && <section className="deepdive" id="architect-deep-dive" aria-label={hi ? 'Architect deep dive in Hinglish' : 'Architect deep dive'}>
+            <p className="dd-tag">{hi ? 'Hinglish · AI aur Solution Architect level' : 'AI and Solution Architect level'}</p>
+            <Markdown md={hi ? bx.hi : bx.deep} idPrefix="dd-" />
+          </section>}
         </div>
       </div>
       <nav className="pager">

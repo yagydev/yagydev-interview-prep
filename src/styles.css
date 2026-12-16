@@ -983,3 +983,8 @@ section.oneline{max-width:none}
 .pl-steps{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:6px 0 12px;padding:0}
 .pl-steps button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer;font:inherit;font-weight:700}
 .pl-steps .pass button{border-color:var(--gr);color:var(--gr)}.pl-steps .cur button{background:var(--y);color:#161c23;border-color:var(--y)}.pl-steps .badstep button{border-color:var(--pk);color:var(--pk)}
+
+.deepdive{margin:28px 0 8px;padding:18px 20px;border:1px solid var(--y);border-radius:14px;background:var(--panel)}
+.deepdive .dd-tag{margin:0 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--y)}
+.deepdive h3{color:var(--y)}
+.chap-lang{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:8px 0 14px}.chap-lang .langtog{margin:0}.deep-jump{font-size:14px}
