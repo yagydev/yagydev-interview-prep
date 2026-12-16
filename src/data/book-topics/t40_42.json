@@ -28,7 +28,25 @@
        "pick": "Tasks where the next step depends on what the last tool returned.",
        "skip": "A fixed three-step job that a plain script could run.",
        "story_title": "The agent that searched forever",
-       "story": "An agent kept re-running the same search because the answer was not in the data, and it never gave up. Anand added a ten-step limit and an instruction to say not found. The loop ended politely instead of burning the budget."
+       "story": "An agent kept re-running the same search because the answer was not in the data, and it never gave up. Anand added a ten-step limit and an instruction to say not found. The loop ended politely instead of burning the budget.",
+       "design": "ReAct fits tasks where each step depends on the last result. The trade-off is flexibility against unpredictable length and cost.",
+       "example": "A loop capped at 10 steps of 1,000 tokens has a worst case of 10,000 tokens per run, a known bound instead of an open-ended bill.",
+       "question": "When is ReAct the wrong choice?",
+       "answer": "When the steps are known in advance. A fixed workflow is cheaper, faster and easier to test.",
+       "failures": [
+        {
+         "n": "Endless loop",
+         "r": "Cap steps and define done."
+        },
+        {
+         "n": "Unreadable errors",
+         "r": "Return errors the model can act on."
+        },
+        {
+         "n": "Unlogged steps",
+         "r": "Log thought, action and observation."
+        }
+       ]
       },
       "hi": {
        "summary": "ReAct pattern mein agent baari-baari se sochta hai ki kya karna hai, tool bulata hai aur natija dekhta hai, jab tak jawab dene layak na ho. Yeh zyadatar agents ki neev hai. Charan seema lagaiye, tool arguments validate kijiye aur tool errors sambhaliye taaki loop bhaag na jaye.",
@@ -42,8 +60,32 @@
        "pick": "Aise kaam jahan agla charan is par nirbhar hai ki pichle tool ne kya lautaya.",
        "skip": "Teen charan ka tay kaam jo saadharan script chala sakti hai.",
        "story_title": "Agent jo hamesha khojta raha",
-       "story": "Ek agent wahi search dohrata raha kyunki jawab data mein tha hi nahi, aur usne haar nahi maani. Anand ne das charan ki seema aur nahi mila kehne ka nirdesh joda. Loop budget jalane ke bajay vinamrata se khatam hua."
-      }
+       "story": "Ek agent wahi search dohrata raha kyunki jawab data mein tha hi nahi, aur usne haar nahi maani. Anand ne das charan ki seema aur nahi mila kehne ka nirdesh joda. Loop budget jalane ke bajay vinamrata se khatam hua.",
+       "design": "ReAct un kaamon ke liye hai jahan har charan pichle natije par nirbhar hai. Sauda lachilapan aur anishchit lambai aur laagat ka hai.",
+       "example": "1,000 tokens ke 10 charan par seemit loop ka sabse bura maamla 10,000 tokens per run hai, khule bill ke bajay jaani seema.",
+       "question": "ReAct kab galat chunav hai?",
+       "answer": "Jab charan pehle se pata hon. Tay workflow sasta, tez aur test mein aasan hai.",
+       "failures": [
+        {
+         "n": "Endless loop",
+         "r": "Charan seemit kijiye aur done tay kijiye."
+        },
+        {
+         "n": "Unreadable errors",
+         "r": "Aise errors lautaiye jin par model kaam kar sake."
+        },
+        {
+         "n": "Unlogged steps",
+         "r": "Soch, kaam aur observation log kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Reason",
+       "Call tool",
+       "Observe result",
+       "Repeat or answer"
+      ]
      },
      {
       "id": "ap-plan",
@@ -62,7 +104,25 @@
        "pick": "Predictable business processes with a few decision points.",
        "skip": "Letting an agent improvise a process you could draw on one page.",
        "story_title": "The workflow that beat the agent",
-       "story": "An open-ended agent handled invoices inconsistently. Divya replaced it with a chain: extract, validate, route, and only the odd cases went to an agent. Accuracy rose and the cost per invoice fell sharply."
+       "story": "An open-ended agent handled invoices inconsistently. Divya replaced it with a chain: extract, validate, route, and only the odd cases went to an agent. Accuracy rose and the cost per invoice fell sharply.",
+       "design": "Many processes are better as chains, routers and parallel steps than as free agents. The trade-off is less flexibility for much more predictability.",
+       "example": "Routing 70% of invoices through a cheap fixed chain and 30% to an agent can cut average cost by about half compared with an agent for everything.",
+       "question": "Prompt chain, router or agent?",
+       "answer": "Chain when steps are fixed, router when inputs differ in kind, agent when the next step depends on results.",
+       "failures": [
+        {
+         "n": "Brittle plan",
+         "r": "Allow replanning on failure."
+        },
+        {
+         "n": "Over-agentic",
+         "r": "Use a workflow for known steps."
+        },
+        {
+         "n": "Serial slowness",
+         "r": "Run independent steps in parallel."
+        }
+       ]
       },
       "hi": {
        "summary": "Kuch kaam tab behtar hote hain jab pehle plan banaya jaye aur charan-dar-charan chalaya jaye, charan fail hone par dobara plan ke saath. Saral workflow patterns aksar khule agents se behtar hote hain: prompt chaining output aage badhata hai, routing input visheshagya raaste par bhejti hai, aur parallelisation swatantra hisson ko saath chalati hai.",
@@ -76,8 +136,32 @@
        "pick": "Kuch nirnay binduon wali purvanumeya vyapar prakriyaen.",
        "skip": "Aisi prakriya ko agent se gadhwana jise aap ek panne par bana sakte hain.",
        "story_title": "Workflow jisne agent ko haraya",
-       "story": "Ek khula agent invoices ko asangat tareeke se sambhalta tha. Divya ne use ek chain se badla: nikalo, jaancho, raasta chuno, aur sirf anokhe maamle agent ke paas gaye. Accuracy badhi aur har invoice ki laagat tez ghati."
-      }
+       "story": "Ek khula agent invoices ko asangat tareeke se sambhalta tha. Divya ne use ek chain se badla: nikalo, jaancho, raasta chuno, aur sirf anokhe maamle agent ke paas gaye. Accuracy badhi aur har invoice ki laagat tez ghati.",
+       "design": "Kai prakriyaen khule agents se chains, routers aur samantar charanon ke roop mein behtar hain. Sauda kam lachilapan aur kahin zyada purvanumeyata ka hai.",
+       "example": "70% invoices ko sasti tay chain se aur 30% ko agent se bhejne se ausat laagat har cheez ke liye agent ke mukable lagbhag aadhi ho sakti hai.",
+       "question": "Prompt chain, router ya agent?",
+       "answer": "Charan tay hon to chain, inputs prakar mein alag hon to router, agla charan natijon par nirbhar ho to agent.",
+       "failures": [
+        {
+         "n": "Brittle plan",
+         "r": "Failure par dobara plan ki anumati dijiye."
+        },
+        {
+         "n": "Over-agentic",
+         "r": "Jaane-pehchane charanon ke liye workflow use kijiye."
+        },
+        {
+         "n": "Serial slowness",
+         "r": "Swatantra charan samantar chalaiye."
+        }
+       ]
+      },
+      "route": [
+       "Plan",
+       "Execute step",
+       "Check result",
+       "Replan if needed"
+      ]
      },
      {
       "id": "ap-multi",
@@ -96,7 +180,25 @@
        "pick": "Tasks with truly different skills, such as research, coding and review.",
        "skip": "Adding agents to look sophisticated.",
        "story_title": "The reviewer that caught the wrong total",
-       "story": "A report-writing agent produced a table whose total did not add up. Eshan added a second agent whose only job was to check numbers against the source. It caught the error before the report left the building."
+       "story": "A report-writing agent produced a table whose total did not add up. Eshan added a second agent whose only job was to check numbers against the source. It caught the error before the report left the building.",
+       "design": "Specialisation and independent checking can improve quality, but each agent adds cost and coordination risk. The trade-off is quality gain against complexity.",
+       "example": "A reviewer agent that adds 20% to cost but halves numeric errors is worth it when each error is expensive.",
+       "question": "When do multiple agents help?",
+       "answer": "When roles need different tools, permissions or independent checking, such as research plus a reviewer.",
+       "failures": [
+        {
+         "n": "Conflict",
+         "r": "Define precedence between agents."
+        },
+        {
+         "n": "Loops",
+         "r": "Limit handoff depth."
+        },
+        {
+         "n": "Cost",
+         "r": "Count tokens across agents."
+        }
+       ]
       },
       "hi": {
        "summary": "Supervisor agent visheshagyon ko kaam saunpta hai aur natije milata hai, handoff niyantran doosre agent ko deta hai, aur swarm saathiyon ko milkar kaam karne deta hai. Reviewer ya debate setup mein ek agent doosre ki aalochna karta hai. Yeh kharcha aur talmel ka bojh badhate hain, isliye tabhi use kijiye jab visheshagyata ya jaanch saaf madad kare.",
@@ -110,8 +212,32 @@
        "pick": "Sach mein alag kaushal wale kaam, jaise research, coding aur review.",
        "skip": "Parishkrit dikhne ke liye agents jodna.",
        "story_title": "Reviewer jisne galat jod pakda",
-       "story": "Report likhne wale agent ne ek table banayi jiska jod nahi baithta tha. Eshan ne doosra agent joda jiska ekmaatra kaam srot se ankdon ko milana tha. Usne galti report ke bahar jaane se pehle pakad li."
-      }
+       "story": "Report likhne wale agent ne ek table banayi jiska jod nahi baithta tha. Eshan ne doosra agent joda jiska ekmaatra kaam srot se ankdon ko milana tha. Usne galti report ke bahar jaane se pehle pakad li.",
+       "design": "Visheshagyata aur swatantra jaanch gunvatta badha sakti hain, par har agent laagat aur talmel jokhim jodta hai. Sauda gunvatta laabh aur jatilta ka hai.",
+       "example": "Reviewer agent jo laagat 20% badhaye par ankdon ki galtiyan aadhi kare, tab layak hai jab har galti mehngi ho.",
+       "question": "Kai agents kab madad karte hain?",
+       "answer": "Jab roles ko alag tools, anumatiyan ya swatantra jaanch chahiye, jaise research aur reviewer.",
+       "failures": [
+        {
+         "n": "Conflict",
+         "r": "Agents ke beech prathmikta tay kijiye."
+        },
+        {
+         "n": "Loops",
+         "r": "Handoff gehrai seemit kijiye."
+        },
+        {
+         "n": "Cost",
+         "r": "Agents ke aar-paar tokens ginie."
+        }
+       ]
+      },
+      "route": [
+       "Supervisor assigns",
+       "Specialists work",
+       "Results combined",
+       "Reviewer checks"
+      ]
      },
      {
       "id": "ap-mem",
@@ -130,7 +256,25 @@
        "pick": "Assistants that act over days and touch money or customer data.",
        "skip": "Storing everything forever in memory.",
        "story_title": "The booking that waited for a yes",
-       "story": "A travel agent was about to buy a non-refundable ticket on its own. Fatima's design paused for approval and showed the price, dates and the cancellation rules. The traveller spotted a date error and saved the fare."
+       "story": "A travel agent was about to buy a non-refundable ticket on its own. Fatima's design paused for approval and showed the price, dates and the cancellation rules. The traveller spotted a date error and saved the fare.",
+       "design": "Memory personalises, approvals protect. Keep both scoped, visible and time-limited. The trade-off is friction on risky actions for safety.",
+       "example": "Requiring approval for the 2% of actions above a spend limit means a reviewer sees 20 of 1,000 actions a day.",
+       "question": "How do you design human approval for an agent?",
+       "answer": "Pause before risky actions, show exactly what will happen and why, bind approval to that action with an expiry, and log it.",
+       "failures": [
+        {
+         "n": "Hoarding data",
+         "r": "Store only what helps and expire it."
+        },
+        {
+         "n": "Blind approvals",
+         "r": "Show action, reason and risk."
+        },
+        {
+         "n": "No answer",
+         "r": "Time out safely or escalate."
+        }
+       ]
       },
       "hi": {
        "summary": "Short-term memory chalta hua context hai, aur long-term memory saheje hue tathya ya saar hain jo zarurat par nikale jaate hain. Memory ko user tak seemit rakhiye aur jo nahi rehna chahiye use samapt kijiye. Na-ulatne yogya ya mehnge kaamon ke liye insaani manjoori jodiye, saaf sandarbh ke saath taaki reviewer jaldi faisla kare.",
@@ -144,8 +288,32 @@
        "pick": "Aise assistants jo dino tak kaam karte hain aur paise ya grahak data ko chhuate hain.",
        "skip": "Sab kuch hamesha ke liye memory mein rakhna.",
        "story_title": "Booking jisne haan ka intezaar kiya",
-       "story": "Ek travel agent apne aap non-refundable ticket kharidne wala tha. Fatima ke design ne manjoori ke liye rukkar daam, tareekhein aur cancellation niyam dikhaye. Yatri ne tareekh ki galti dekhi aur kiraya bacha liya."
-      }
+       "story": "Ek travel agent apne aap non-refundable ticket kharidne wala tha. Fatima ke design ne manjoori ke liye rukkar daam, tareekhein aur cancellation niyam dikhaye. Yatri ne tareekh ki galti dekhi aur kiraya bacha liya.",
+       "design": "Memory vyaktigat banati hai, manjooriyan bachati hain. Dono ko seemit, drishya aur samay-seemit rakhiye. Sauda suraksha ke liye jokhim bhari kriyaon par rukawat ka hai.",
+       "example": "Kharch seema se upar ki 2% kriyaon ke liye manjoori maangne ka matlab reviewer roz 1,000 mein se 20 dekhta hai.",
+       "question": "Agent ke liye insaani manjoori kaise design karte hain?",
+       "answer": "Jokhim bhari kriyaon se pehle rukiye, dikhaiye theek kya hoga aur kyun, manjoori ko expiry ke saath us kriya se baandhiye, aur log kijiye.",
+       "failures": [
+        {
+         "n": "Hoarding data",
+         "r": "Sirf wahi sahejiye jo madad kare aur samapt kijiye."
+        },
+        {
+         "n": "Blind approvals",
+         "r": "Kriya, karan aur jokhim dikhaiye."
+        },
+        {
+         "n": "No answer",
+         "r": "Surakshit tarah time out ya escalate kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Load scoped memory",
+       "Act on task",
+       "Ask approval if risky",
+       "Save and expire"
+      ]
      }
     ]
    }
@@ -180,7 +348,25 @@
        "pick": "A regulated team that needs private networking, audit and scaling without running servers.",
        "skip": "Choosing it when you must run in another cloud.",
        "story_title": "Tools already living in Lambda",
-       "story": "A company had forty Lambda functions behind internal APIs. Mahesh exposed them through a gateway as agent tools instead of rewriting them. The first agent worked within days and used the same permissions as everything else."
+       "story": "A company had forty Lambda functions behind internal APIs. Mahesh exposed them through a gateway as agent tools instead of rewriting them. The first agent worked within days and used the same permissions as everything else.",
+       "design": "A managed runtime, gateway and identity remove infrastructure work for teams already on AWS. The trade-off is convenience against some platform coupling.",
+       "example": "Wrapping 40 existing Lambda functions through a gateway is far less work than rewriting 40 tools.",
+       "question": "Why use a tool gateway?",
+       "answer": "To expose existing APIs and functions as agent tools with shared authentication, without rewriting them.",
+       "failures": [
+        {
+         "n": "Over-broad IAM",
+         "r": "Scope roles per agent and tool."
+        },
+        {
+         "n": "Quota limits",
+         "r": "Plan quotas and regions early."
+        },
+        {
+         "n": "Lock-in",
+         "r": "Keep tools as plain functions."
+        }
+       ]
       },
       "hi": {
        "summary": "Bedrock managed agents aur Knowledge Bases deta hai, jabki AgentCore kisi bhi framework se bane agents chalane ke building blocks deta hai: surakshit runtime, memory, gateway jo APIs aur Lambda functions ko tools mein badalta hai, agent access ke liye identity, aur observability. Yeh pehle se AWS par maujood teams ke liye bhaata hai.",
@@ -194,8 +380,32 @@
        "pick": "Niyamit team jise bina servers chalaye private networking, audit aur scaling chahiye.",
        "skip": "Ise tab chunna jab doosre cloud mein chalana ho.",
        "story_title": "Lambda mein pehle se maujood tools",
-       "story": "Ek company ke paas andar ki APIs ke peeche chalis Lambda functions the. Mahesh ne unhe dobara likhne ke bajay gateway se agent tools ke roop mein khola. Pehla agent dino mein chala aur baaki sab jaisi hi anumatiyan use ki."
-      }
+       "story": "Ek company ke paas andar ki APIs ke peeche chalis Lambda functions the. Mahesh ne unhe dobara likhne ke bajay gateway se agent tools ke roop mein khola. Pehla agent dino mein chala aur baaki sab jaisi hi anumatiyan use ki.",
+       "design": "Prabandhit runtime, gateway aur identity AWS par pehle se maujood teams ka infrastructure kaam hatate hain. Sauda suvidha aur kuch platform jod ka hai.",
+       "example": "40 maujooda Lambda functions ko gateway se lapetna 40 tools dobara likhne se kahin kam kaam hai.",
+       "question": "Tool gateway kyun?",
+       "answer": "Maujooda APIs aur functions ko saajha authentication ke saath agent tools ke roop mein kholne ke liye, unhe dobara likhe bina.",
+       "failures": [
+        {
+         "n": "Over-broad IAM",
+         "r": "Har agent aur tool ke liye roles seemit kijiye."
+        },
+        {
+         "n": "Quota limits",
+         "r": "Quotas aur kshetra pehle se tay kijiye."
+        },
+        {
+         "n": "Lock-in",
+         "r": "Tools ko saadharan functions rakhiye."
+        }
+       ]
+      },
+      "route": [
+       "Agent code",
+       "AgentCore runtime",
+       "Gateway tools",
+       "IAM and logs"
+      ]
      },
      {
       "id": "cp-az",
@@ -214,7 +424,25 @@
        "pick": "Organisations built on Microsoft identity and data services.",
        "skip": "Hard-coding keys in agent code instead of managed identity.",
        "story_title": "No keys to leak",
-       "story": "A team stored API keys in configuration and one leaked through a log. Gita switched the agent to managed identity so no secret existed to leak. Audit became simpler because access matched people and roles."
+       "story": "A team stored API keys in configuration and one leaked through a log. Gita switched the agent to managed identity so no secret existed to leak. Audit became simpler because access matched people and roles.",
+       "design": "Foundry bundles models, agents, tools and evaluation with enterprise identity. The trade-off is depth in the Microsoft ecosystem against portability.",
+       "example": "Removing 20 stored API keys by using managed identity removes 20 secrets that could leak.",
+       "question": "Why prefer managed identity to keys?",
+       "answer": "There is no secret to leak or rotate, and access follows roles and audits cleanly.",
+       "failures": [
+        {
+         "n": "Keys in config",
+         "r": "Use managed identity."
+        },
+        {
+         "n": "Model availability",
+         "r": "Check models per region."
+        },
+        {
+         "n": "Unsafe output",
+         "r": "Enable content safety filters."
+        }
+       ]
       },
       "hi": {
        "summary": "Azure AI Foundry models, agent service, search aur code execution jaise tools, aur evaluation aur tracing ko ek jagah laata hai, Entra identity, private networking aur content safety ke saath. Yeh Microsoft 365, Azure AI Search aur Semantic Kernel ya Agent Framework ke saath swabhavik jodta hai.",
@@ -228,8 +456,32 @@
        "pick": "Microsoft identity aur data services par bane sangathan.",
        "skip": "Managed identity ke bajay agent code mein chaabiyan likhna.",
        "story_title": "Leak hone ke liye koi chaabi nahi",
-       "story": "Ek team ne API keys configuration mein rakhin aur ek log ke zariye leak ho gayi. Gita ne agent ko managed identity par badla taaki leak hone ke liye koi gupt hi na rahe. Audit saral hua kyunki access logon aur roles se mel khata tha."
-      }
+       "story": "Ek team ne API keys configuration mein rakhin aur ek log ke zariye leak ho gayi. Gita ne agent ko managed identity par badla taaki leak hone ke liye koi gupt hi na rahe. Audit saral hua kyunki access logon aur roles se mel khata tha.",
+       "design": "Foundry models, agents, tools aur evaluation ko enterprise identity ke saath jodta hai. Sauda Microsoft ecosystem mein gehrai aur portability ka hai.",
+       "example": "Managed identity se 20 saheji hui API keys hatane se 20 secrets hat jaate hain jo leak ho sakte the.",
+       "question": "Chaabiyon se managed identity behtar kyun?",
+       "answer": "Leak ya rotate karne ke liye koi secret nahi hota, aur access roles ke saath chalta hai aur saaf audit hota hai.",
+       "failures": [
+        {
+         "n": "Keys in config",
+         "r": "Managed identity use kijiye."
+        },
+        {
+         "n": "Model availability",
+         "r": "Kshetra ke hisaab se models dekhiye."
+        },
+        {
+         "n": "Unsafe output",
+         "r": "Content safety filters chalu kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Foundry project",
+       "Agent service",
+       "Tools and search",
+       "Entra identity"
+      ]
      },
      {
       "id": "cp-gcp",
@@ -248,7 +500,25 @@
        "pick": "Systems where agents from different teams or vendors must cooperate.",
        "skip": "Mixing up A2A and MCP in an answer.",
        "story_title": "Two departments, two agent systems",
-       "story": "Finance and logistics each built their own agents on different stacks. Rohit exposed them with agent cards so one could ask the other for data. They cooperated without a shared codebase or a rewrite."
+       "story": "Finance and logistics each built their own agents on different stacks. Rohit exposed them with agent cards so one could ask the other for data. They cooperated without a shared codebase or a rewrite.",
+       "design": "ADK builds agents and Vertex hosts them, while A2A lets agents from different vendors cooperate. The trade-off is open interoperability against an external trust boundary.",
+       "example": "Two departments with separate stacks can cooperate via 2 agent cards instead of building a custom integration of 2 times 2 adapters.",
+       "question": "A2A versus MCP in one sentence?",
+       "answer": "MCP connects an agent to tools and data, while A2A connects an agent to other agents.",
+       "failures": [
+        {
+         "n": "Confusing protocols",
+         "r": "Use MCP for tools, A2A for agents."
+        },
+        {
+         "n": "Cross-vendor trust",
+         "r": "Secure calls like any API."
+        },
+        {
+         "n": "Unclear skills",
+         "r": "Describe skills in the agent card."
+        }
+       ]
       },
       "hi": {
        "summary": "Google ka Agent Development Kit code mein multi-agent systems banata hai, aur Vertex AI Agent Engine unhe host karta hai. Google ne Agent2Agent protocol bhi pesh kiya taaki alag vendors ke agents ek doosre ko dhoondh aur baat kar sakein. Yeh Google Cloud par teams aur khule agent-se-agent maanak chahne walon ke liye hai.",
@@ -262,8 +532,32 @@
        "pick": "Aise system jahan alag teams ya vendors ke agents ko sahyog karna ho.",
        "skip": "Jawab mein A2A aur MCP ko gadmad karna.",
        "story_title": "Do vibhag, do agent systems",
-       "story": "Finance aur logistics ne alag stacks par apne agents banaye. Rohit ne unhe agent cards se khola taaki ek doosre se data maang sake. Unhone bina saajhe codebase ya rewrite ke sahyog kiya."
-      }
+       "story": "Finance aur logistics ne alag stacks par apne agents banaye. Rohit ne unhe agent cards se khola taaki ek doosre se data maang sake. Unhone bina saajhe codebase ya rewrite ke sahyog kiya.",
+       "design": "ADK agents banata hai aur Vertex unhe host karta hai, jabki A2A alag vendors ke agents ko sahyog karne deta hai. Sauda khuli interoperability aur bahari bharose ki seema ka hai.",
+       "example": "Alag stacks wale do vibhag 2 agent cards se sahyog kar sakte hain, 2 guna 2 adapters ke custom integration ke bajay.",
+       "question": "Ek vakya mein A2A aur MCP?",
+       "answer": "MCP agent ko tools aur data se jodta hai, jabki A2A agent ko doosre agents se.",
+       "failures": [
+        {
+         "n": "Confusing protocols",
+         "r": "Tools ke liye MCP, agents ke liye A2A."
+        },
+        {
+         "n": "Cross-vendor trust",
+         "r": "Calls ko kisi bhi API ki tarah surakshit kijiye."
+        },
+        {
+         "n": "Unclear skills",
+         "r": "Agent card mein skills likhiye."
+        }
+       ]
+      },
+      "route": [
+       "Build with ADK",
+       "Host on Agent Engine",
+       "Publish agent card",
+       "Call via A2A"
+      ]
      },
      {
       "id": "cp-oth",
@@ -282,7 +576,25 @@
        "pick": "Matching a tool to the team's skills and the task.",
        "skip": "Putting a low-code prototype straight into production unchanged.",
        "story_title": "The prototype that became production",
-       "story": "An operations analyst built a helpful flow in a low-code tool and it spread to the whole team. Lavanya's engineers reviewed access, added logging and moved the heavy steps to code. The idea survived, with proper guard rails around it."
+       "story": "An operations analyst built a helpful flow in a low-code tool and it spread to the whole team. Lavanya's engineers reviewed access, added logging and moved the heavy steps to code. The idea survived, with proper guard rails around it.",
+       "design": "Low-code is quick for internal flows, data frameworks suit retrieval-heavy agents and role crews are easy to explain. The trade-off is speed against control.",
+       "example": "A flow that takes 1 day in low-code and 2 weeks in code is a good prototype, but 5,000 daily runs may justify the 2 weeks for control.",
+       "question": "When would you move a low-code flow to code?",
+       "answer": "When volume, security, testing or complex branching outgrow the tool, I move the heavy steps to code and keep the rest.",
+       "failures": [
+        {
+         "n": "Prototype in production",
+         "r": "Add auth, logging and review first."
+        },
+        {
+         "n": "Poor fit",
+         "r": "Match the tool to team skills."
+        },
+        {
+         "n": "Hidden logic",
+         "r": "Keep core logic testable in code."
+        }
+       ]
       },
       "hi": {
        "summary": "CrewAI role-aadharit crews aur tasks sajata hai. LlamaIndex data aur retrieval agents ke liye majboot hai. Claude Agent SDK wahi agent loop, tools aur context sambhalna deta hai jo Claude Code ko chalata hai. Dify aur n8n jaise low-code tools gair-engineers ko flows jaldi jodne dete hain. Har ek lachilepan, niyantran aur raftaar ka alag sauda karta hai.",
@@ -296,8 +608,32 @@
        "pick": "Tool ko team ke kaushal aur kaam se milane ke liye.",
        "skip": "Low-code prototype ko bina badle seedhe production mein daalna.",
        "story_title": "Prototype jo production ban gaya",
-       "story": "Ek operations analyst ne low-code tool mein madadgar flow banaya aur wo poori team mein phail gaya. Lavanya ke engineers ne access dekha, logging jodi aur bhaari charan code mein le gaye. Vichaar bacha, aur uske aas-paas sahi suraksha-rail lagi."
-      }
+       "story": "Ek operations analyst ne low-code tool mein madadgar flow banaya aur wo poori team mein phail gaya. Lavanya ke engineers ne access dekha, logging jodi aur bhaari charan code mein le gaye. Vichaar bacha, aur uske aas-paas sahi suraksha-rail lagi.",
+       "design": "Low-code internal flows ke liye tez hai, data frameworks retrieval-bhare agents ke liye theek hain aur role crews samjhana aasan hai. Sauda raftaar aur niyantran ka hai.",
+       "example": "Jo flow low-code mein 1 din aur code mein 2 hafte leta hai wo achha prototype hai, par roz 5,000 runs 2 hafte ko niyantran ke liye nyayochit thehra sakte hain.",
+       "question": "Low-code flow ko code mein kab le jaayenge?",
+       "answer": "Jab matra, security, testing ya jatil branching tool se bade ho jayein, bhaari charan code mein le jata hoon aur baaki rakhta hoon.",
+       "failures": [
+        {
+         "n": "Prototype in production",
+         "r": "Pehle auth, logging aur review jodiye."
+        },
+        {
+         "n": "Poor fit",
+         "r": "Tool ko team ke kaushal se milaiye."
+        },
+        {
+         "n": "Hidden logic",
+         "r": "Mukhya logic ko code mein test yogya rakhiye."
+        }
+       ]
+      },
+      "route": [
+       "Match tool to task",
+       "Prototype",
+       "Add production controls",
+       "Move heavy steps to code"
+      ]
      }
     ]
    }
@@ -332,7 +668,25 @@
        "pick": "Long-running agents that touch real systems.",
        "skip": "Blindly retrying an action that sends an email or moves money.",
        "story_title": "Three confirmation emails",
-       "story": "A tool call timed out after actually succeeding, the agent retried and the customer received three confirmations. Bhavna added idempotency keys to the tool so repeats were recognised. Retries became safe and customers got exactly one email."
+       "story": "A tool call timed out after actually succeeding, the agent retried and the customer received three confirmations. Bhavna added idempotency keys to the tool so repeats were recognised. Retries became safe and customers got exactly one email.",
+       "design": "Assume calls fail and bound the damage: timeouts, safe retries, budgets and resumable state. The trade-off is extra engineering for graceful failure.",
+       "example": "With 3 retries and 100 clients, a provider outage multiplies load to 400 requests; backoff with jitter spreads them over time so recovery is not blocked.",
+       "question": "How do you make an agent run resumable?",
+       "answer": "Checkpoint state after each step and make tool actions idempotent, so a resumed run does not repeat side effects.",
+       "failures": [
+        {
+         "n": "Duplicate effects",
+         "r": "Use idempotency keys on tools."
+        },
+        {
+         "n": "Retry storms",
+         "r": "Back off with jitter."
+        },
+        {
+         "n": "Runaway spend",
+         "r": "Cap tokens and steps per run."
+        }
+       ]
       },
       "hi": {
        "summary": "Agents aise models aur tools bulate hain jo fail hote hain, isliye har call ko timeout dijiye, sirf surakshit hone par backoff ke saath retry kijiye, aur tool kaam idempotent banaiye. Har run ke liye charan, tokens aur paise ki seema lagaiye, aur state checkpoint kijiye taaki crash hua run shuru se nahi, wahin se chale.",
@@ -346,8 +700,32 @@
        "pick": "Lambe chalne wale agents jo asli systems ko chhuate hain.",
        "skip": "Email bhejne ya paise hilane wale kaam ko andhadhundh retry karna.",
        "story_title": "Teen confirmation emails",
-       "story": "Ek tool call asal mein safal hokar bhi time out hui, agent ne retry kiya aur grahak ko teen confirmation mile. Bhavna ne tool mein idempotency keys joda taaki dohrav pehchane jayein. Retries surakshit ho gaye aur grahak ko theek ek email mila."
-      }
+       "story": "Ek tool call asal mein safal hokar bhi time out hui, agent ne retry kiya aur grahak ko teen confirmation mile. Bhavna ne tool mein idempotency keys joda taaki dohrav pehchane jayein. Retries surakshit ho gaye aur grahak ko theek ek email mila.",
+       "design": "Maaniye ki calls fail hongi aur nuksaan seemit kijiye: timeouts, surakshit retries, budgets aur dobara shuru hone wala state. Sauda narm failure ke liye ataarikt engineering ka hai.",
+       "example": "3 retries aur 100 clients ke saath provider outage load ko 400 requests tak badhata hai; jitter ke saath backoff unhe samay mein faila deta hai taaki recovery na ruke.",
+       "question": "Agent run ko dobara shuru hone layak kaise banate hain?",
+       "answer": "Har charan ke baad state checkpoint kijiye aur tool kriyayein idempotent rakhiye, taaki dobara shuru run dusprabhav na dohraye.",
+       "failures": [
+        {
+         "n": "Duplicate effects",
+         "r": "Tools par idempotency keys use kijiye."
+        },
+        {
+         "n": "Retry storms",
+         "r": "Jitter ke saath backoff kijiye."
+        },
+        {
+         "n": "Runaway spend",
+         "r": "Har run ke tokens aur charan seemit kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Set limits",
+       "Call with timeout",
+       "Retry safely",
+       "Checkpoint and resume"
+      ]
      },
      {
       "id": "pr-obs",
@@ -366,7 +744,25 @@
        "pick": "Any agent with real users and a monthly bill.",
        "skip": "Looking only at average cost and ignoring the expensive tail.",
        "story_title": "One user, forty percent of the bill",
-       "story": "The monthly bill jumped and nobody knew why. Traces showed one automated client calling the agent in a loop. Ajay added per-user budgets and an alert, and the next spike was caught in an hour."
+       "story": "The monthly bill jumped and nobody knew why. Traces showed one automated client calling the agent in a loop. Ajay added per-user budgets and an alert, and the next spike was caught in an hour.",
+       "design": "Trace and cost metrics make a probabilistic system manageable. The trade-off is storage and privacy work for visibility.",
+       "example": "If one automated client causes 40% of spend, a per-user view finds it in minutes; the average hides it.",
+       "question": "Which metric best captures agent cost?",
+       "answer": "Cost per successful task, because it combines spend and quality, with the tail tracked separately.",
+       "failures": [
+        {
+         "n": "Hidden tail cost",
+         "r": "Watch cost per successful task and the tail."
+        },
+        {
+         "n": "Sensitive logs",
+         "r": "Redact personal data."
+        },
+        {
+         "n": "No ownership",
+         "r": "Tag traces by user and version."
+        }
+       ]
       },
       "hi": {
        "summary": "Har run ko shuru se ant tak trace kijiye, model calls, tool calls, latency, tokens aur natije ke saath. Safalta dar, har kaam ki laagat aur p95 latency dekhiye, aur uchhal par alert kijiye. Traces ko prompt versions se jodiye aur failures ko evaluation set mein daaliye.",
@@ -380,8 +776,32 @@
        "pick": "Asli users aur maasik bill wale har agent ke liye.",
        "skip": "Sirf ausat kharcha dekhna aur mehngi poonch ko anadekha karna.",
        "story_title": "Ek user, bill ka chalis pratishat",
-       "story": "Maasik bill uchhal gaya aur kisi ko karan nahi pata tha. Traces ne dikhaya ki ek swachalit client agent ko loop mein bula raha tha. Ajay ne per-user budgets aur alert joda, aur agla uchhal ek ghante mein pakda gaya."
-      }
+       "story": "Maasik bill uchhal gaya aur kisi ko karan nahi pata tha. Traces ne dikhaya ki ek swachalit client agent ko loop mein bula raha tha. Ajay ne per-user budgets aur alert joda, aur agla uchhal ek ghante mein pakda gaya.",
+       "design": "Trace aur laagat metrics sambhavit system ko sambhalne yogya banate hain. Sauda drishyata ke liye storage aur gopniyata kaam ka hai.",
+       "example": "Agar ek swachalit client 40% kharch karta hai, per-user drishya use minuton mein dhoondh leta hai; ausat use chhupa deta hai.",
+       "question": "Agent ki laagat sabse achhi tarah kaun sa metric dikhata hai?",
+       "answer": "Safal kaam ki laagat, kyunki wo kharch aur gunvatta milata hai, poonch alag trace ke saath.",
+       "failures": [
+        {
+         "n": "Hidden tail cost",
+         "r": "Safal kaam ki laagat aur poonch par nazar rakhiye."
+        },
+        {
+         "n": "Sensitive logs",
+         "r": "Niji data chhupaiye."
+        },
+        {
+         "n": "No ownership",
+         "r": "Traces par user aur version tag kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Trace run",
+       "Measure cost",
+       "Alert on spikes",
+       "Review and improve"
+      ]
      },
      {
       "id": "pr-sec",
@@ -400,7 +820,25 @@
        "pick": "Agents that read external content or take actions for users.",
        "skip": "Giving the agent one powerful service account for everything.",
        "story_title": "The web page with hidden orders",
-       "story": "A research agent read a web page that contained hidden text telling it to send files to a stranger. Because the agent had no file-sending tool and web content was treated as data, nothing happened. Pranav kept that restriction on purpose."
+       "story": "A research agent read a web page that contained hidden text telling it to send files to a stranger. Because the agent had no file-sending tool and web content was treated as data, nothing happened. Pranav kept that restriction on purpose.",
+       "design": "Least privilege, sandboxing and audit contain mistakes and attacks. The trade-off is more permission design for a smaller blast radius.",
+       "example": "A shared service account with access to 100% of data means one bug exposes everything; per-user scopes limit exposure to that user's share.",
+       "question": "How do you secure an agent that browses the web?",
+       "answer": "Treat page content as untrusted data, give the agent no tools that can leak secrets, restrict network egress and require approval for sensitive actions.",
+       "failures": [
+        {
+         "n": "Master key",
+         "r": "Use per-user scoped credentials."
+        },
+        {
+         "n": "Injected content",
+         "r": "Treat external content as data."
+        },
+        {
+         "n": "Unsafe code execution",
+         "r": "Sandbox and restrict egress."
+        }
+       ]
       },
       "hi": {
        "summary": "Agents ko sabse kam adhikar dijiye, har tool aur user ke liye seemit credentials ke saath, master chaabi kabhi nahi. Retrieved content aur tool outputs ko anbharosemand maaniye kyunki unme injected nirdesh ho sakte hain. Secrets ko prompts se door rakhiye, code execution ko sandbox kijiye, audit ke liye kaam log kijiye aur vinashkari charanon ke liye manjoori maangiye.",
@@ -414,8 +852,32 @@
        "pick": "Aise agents jo bahari content padhte hain ya users ke liye kaam karte hain.",
        "skip": "Agent ko sab kuch ke liye ek shaktishali service account dena.",
        "story_title": "Web page jisme chhupe hukm the",
-       "story": "Ek research agent ne ek web page padha jisme chhupa text tha jo use anjaan ko files bhejne ko kehta tha. Agent ke paas file bhejne ka tool nahi tha aur web content data maana gaya, isliye kuch nahi hua. Pranav ne wo pratibandh jaanboojhkar rakha."
-      }
+       "story": "Ek research agent ne ek web page padha jisme chhupa text tha jo use anjaan ko files bhejne ko kehta tha. Agent ke paas file bhejne ka tool nahi tha aur web content data maana gaya, isliye kuch nahi hua. Pranav ne wo pratibandh jaanboojhkar rakha.",
+       "design": "Sabse kam adhikar, sandboxing aur audit galtiyon aur hamlon ko seemit rakhte hain. Sauda chhote prabhav kshetra ke liye zyada anumati design ka hai.",
+       "example": "100% data ka access wala saajha service account ka matlab ek bug sab kuch khol deta hai; per-user scopes us user ke hisse tak exposure seemit karte hain.",
+       "question": "Web browse karne wale agent ko kaise surakshit karte hain?",
+       "answer": "Page content ko anbharosemand data maaniye, agent ko aise tools mat dijiye jo secrets leak kar sakein, network egress seemit kijiye aur sanvedansheel kriyaon ke liye manjoori maangiye.",
+       "failures": [
+        {
+         "n": "Master key",
+         "r": "Per-user seemit credentials use kijiye."
+        },
+        {
+         "n": "Injected content",
+         "r": "Bahari content ko data maaniye."
+        },
+        {
+         "n": "Unsafe code execution",
+         "r": "Sandbox aur egress seemit kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Identify caller",
+       "Scope credentials",
+       "Sandbox actions",
+       "Audit"
+      ]
      },
      {
       "id": "pr-ship",
@@ -434,7 +896,25 @@
        "pick": "Any change to the prompt, tools or model in a live system.",
        "skip": "Editing the production prompt directly on a Friday evening.",
        "story_title": "The canary that saved the weekend",
-       "story": "A prompt change looked fine in tests but confused one customer segment. Because Sameer released to five percent first, the complaints appeared within an hour and the rollback was one click. The other ninety-five percent never noticed."
+       "story": "A prompt change looked fine in tests but confused one customer segment. Because Sameer released to five percent first, the complaints appeared within an hour and the rollback was one click. The other ninety-five percent never noticed.",
+       "design": "Treat prompts and models like code: version, test, canary, roll back. The trade-off is slower rollout for far fewer incidents.",
+       "example": "Releasing to 5% first means a bad change affects 5 of every 100 users for an hour instead of all 100.",
+       "question": "How do you release a prompt change safely?",
+       "answer": "Version it, run the evaluation set, canary to a small share, compare metrics with baseline, then widen or roll back.",
+       "failures": [
+        {
+         "n": "Big-bang release",
+         "r": "Release to a small percentage first."
+        },
+        {
+         "n": "No rollback",
+         "r": "Keep rollback to minutes."
+        },
+        {
+         "n": "Repeat incidents",
+         "r": "Write runbooks and review without blame."
+        }
+       ]
       },
       "hi": {
        "summary": "Prompts, tools aur models ko saath version kijiye. Badlav dheere-dheere canaries ya shadow runs se laaiye, evaluation set se tulna kijiye aur tez rollback rakhiye. Aam failures ke liye runbooks likhiye, aur ghatnaon, kharche aur gunvatta ki niyamit samiksha kijiye taaki system sudharta rahe.",
@@ -448,8 +928,32 @@
        "pick": "Live system mein prompt, tools ya model ka koi bhi badlav.",
        "skip": "Shukrawar shaam ko production prompt seedha badalna.",
        "story_title": "Canary jisne weekend bachaya",
-       "story": "Ek prompt badlav tests mein theek dikha par ek grahak varg ko uljha gaya. Sameer ne pehle paanch pratishat ko release kiya tha, isliye shikayatein ek ghante mein aayin aur rollback ek click tha. Baaki panchanve pratishat ko pata bhi nahi chala."
-      }
+       "story": "Ek prompt badlav tests mein theek dikha par ek grahak varg ko uljha gaya. Sameer ne pehle paanch pratishat ko release kiya tha, isliye shikayatein ek ghante mein aayin aur rollback ek click tha. Baaki panchanve pratishat ko pata bhi nahi chala.",
+       "design": "Prompts aur models ko code ki tarah maaniye: version, test, canary, rollback. Sauda dheeme rollout aur kahin kam ghatnaon ka hai.",
+       "example": "Pehle 5% ko release karne ka matlab kharab badlav har 100 mein 5 users ko ek ghante prabhavit karta hai, sab 100 ko nahi.",
+       "question": "Prompt badlav surakshit tarah kaise release karte hain?",
+       "answer": "Use version kijiye, evaluation set chalaiye, chhote hisse par canary, baseline se metrics tulna, phir badhaiye ya rollback.",
+       "failures": [
+        {
+         "n": "Big-bang release",
+         "r": "Pehle chhote pratishat ko release kijiye."
+        },
+        {
+         "n": "No rollback",
+         "r": "Rollback ko minuton mein rakhiye."
+        },
+        {
+         "n": "Repeat incidents",
+         "r": "Runbooks likhiye aur dosh dikhaye bina samiksha kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Version prompt and model",
+       "Test with evals",
+       "Canary release",
+       "Roll back or widen"
+      ]
      }
     ]
    }

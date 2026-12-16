@@ -28,7 +28,25 @@
        "pick": "Explaining why a query returns the wrong rows or counts.",
        "skip": "Using NOT IN against a column that can be NULL.",
        "story_title": "The report that showed zero customers",
-       "story": "Isha wrote a query for customers without orders using NOT IN and got an empty result, though she knew many existed. One order row had a NULL customer ID, which made every comparison unknown. Switching to NOT EXISTS returned the right list. Since then she treats NULL as a guest who never RSVPs."
+       "story": "Isha wrote a query for customers without orders using NOT IN and got an empty result, though she knew many existed. One order row had a NULL customer ID, which made every comparison unknown. Switching to NOT EXISTS returned the right list. Since then she treats NULL as a guest who never RSVPs.",
+       "design": "The logical order explains most surprising results: rows are filtered by WHERE before grouping, and groups are filtered by HAVING after. Choose the join type by the question you are asking. The trade-off is that clear logic sometimes needs an extra CTE, in return for queries a colleague can read.",
+       "example": "1,000 customers and 5,000 orders: an INNER JOIN returns only customers who ordered. If 120 never ordered, a LEFT JOIN with the order ID IS NULL returns exactly those 120. NOT IN would return 0 if one order has a NULL customer.",
+       "question": "Why does WHERE total > 100 fail when total is a SELECT alias?",
+       "answer": "Because WHERE runs before SELECT, so the alias does not exist yet. I repeat the expression, or wrap the query in a CTE and filter outside it. For aggregates I use HAVING.",
+       "failures": [
+        {
+         "n": "NOT IN with NULLs",
+         "r": "Use NOT EXISTS or filter NULLs out of the subquery."
+        },
+        {
+         "n": "Alias used in WHERE",
+         "r": "Repeat the expression or wrap the query in a subquery or CTE."
+        },
+        {
+         "n": "Join multiplies rows",
+         "r": "Check join keys are unique, or aggregate before joining."
+        }
+       ]
       },
       "hi": {
        "summary": "Query pehle FROM aur JOIN chalati hai, phir WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY aur LIMIT. Isliye SELECT alias WHERE mein nahi chalta. INNER JOIN sirf match rakhta hai, LEFT JOIN har left row rakhta hai, aur LEFT JOIN ke saath NULL check bina match wali rows deta hai. NULL ho to NOT EXISTS, NOT IN se zyada surakshit hai.",
@@ -42,8 +60,32 @@
        "pick": "Samjhane ke liye ki query galat rows ya counts kyun deti hai.",
        "skip": "NULL ho sakne wale column par NOT IN use karna.",
        "story_title": "Report jo zero customers dikha rahi thi",
-       "story": "Isha ne bina order wale customers ke liye NOT IN wali query likhi aur khali natija mila, jabki use pata tha ki kai hain. Ek order row mein customer ID NULL thi, jisse har tulna anishchit ho gayi. NOT EXISTS se sahi list mili. Tab se wo NULL ko aise mehmaan ki tarah maanti hai jo kabhi RSVP nahi karta."
-      }
+       "story": "Isha ne bina order wale customers ke liye NOT IN wali query likhi aur khali natija mila, jabki use pata tha ki kai hain. Ek order row mein customer ID NULL thi, jisse har tulna anishchit ho gayi. NOT EXISTS se sahi list mili. Tab se wo NULL ko aise mehmaan ki tarah maanti hai jo kabhi RSVP nahi karta.",
+       "design": "Logical kram zyadatar chaunkane wale natijon ko samjhata hai: rows grouping se pehle WHERE se aur groups baad mein HAVING se chhante jaate hain. Join ka prakar apne sawal se chuniye. Sauda yeh hai ki saaf logic ke liye kabhi ek ataarikt CTE, badle mein aisi query jo saathi padh sake.",
+       "example": "1,000 customers aur 5,000 orders: INNER JOIN sirf order dene wale customers deta hai. Agar 120 ne kabhi order nahi diya, to LEFT JOIN aur order ID IS NULL theek wahi 120 deta hai. Ek order mein customer NULL ho to NOT IN 0 lautata hai.",
+       "question": "SELECT alias hone par WHERE total > 100 kyun fail hota hai?",
+       "answer": "Kyunki WHERE SELECT se pehle chalta hai, isliye alias abhi hai hi nahi. Main expression dohrata hoon, ya query ko CTE mein lapetkar bahar filter karta hoon. Aggregates ke liye HAVING use karta hoon.",
+       "failures": [
+        {
+         "n": "NOT IN with NULLs",
+         "r": "NOT EXISTS use kijiye ya subquery se NULL hataiye."
+        },
+        {
+         "n": "Alias used in WHERE",
+         "r": "Expression dohraiye ya query ko subquery ya CTE mein lapetiye."
+        },
+        {
+         "n": "Join multiplies rows",
+         "r": "Dekhiye join keys alag hain, ya join se pehle aggregate kijiye."
+        }
+       ]
+      },
+      "route": [
+       "FROM and JOIN",
+       "WHERE and GROUP BY",
+       "HAVING and SELECT",
+       "ORDER BY and LIMIT"
+      ]
      },
      {
       "id": "sq-window",
@@ -62,7 +104,25 @@
        "pick": "Top N per group, running totals and period comparisons.",
        "skip": "Using GROUP BY when every row must stay visible.",
        "story_title": "Ranking sales reps without losing the details",
-       "story": "Dev needed each rep's best deal and their monthly change. GROUP BY threw away the detail he wanted. He used ROW_NUMBER partitioned by rep for the best deal and LAG for the month-over-month change, all in one pass. The dashboard went from two queries to one."
+       "story": "Dev needed each rep's best deal and their monthly change. GROUP BY threw away the detail he wanted. He used ROW_NUMBER partitioned by rep for the best deal and LAG for the month-over-month change, all in one pass. The dashboard went from two queries to one.",
+       "design": "Window functions keep every row while adding a computed column, which GROUP BY cannot do. Use ROW_NUMBER for one row per group and DENSE_RANK to keep ties. The trade-off is sorting cost on large partitions in return for single-pass analytics.",
+       "example": "For 10 reps with 100 deals each, ROW_NUMBER partitioned by rep and ordered by value descending, filtered to 1, returns 10 rows: each rep's best deal. LAG over month gives each month's change without a self-join.",
+       "question": "How do you get the second-highest salary including ties?",
+       "answer": "DENSE_RANK over salary descending and keep rank 2, since DENSE_RANK has no gaps after ties. ROW_NUMBER would skip a tied value and RANK would leave a gap.",
+       "failures": [
+        {
+         "n": "Ties break unpredictably",
+         "r": "Add a unique tie-breaker column to ORDER BY."
+        },
+        {
+         "n": "Window in WHERE",
+         "r": "Windows are computed after WHERE, so filter in an outer query or CTE."
+        },
+        {
+         "n": "Huge partitions",
+         "r": "Index the partition and order columns and limit the data first."
+        }
+       ]
       },
       "hi": {
        "summary": "Window functions sambandhit rows par hisaab lagate hain bina unhe samete. ROW_NUMBER alag rank deta hai, RANK aur DENSE_RANK barabari sambhalte hain, LAG aur LEAD pichli ya agli row padhte hain, aur SUM OVER ORDER BY running total banata hai. PARTITION BY har group ke liye window dobara shuru karta hai.",
@@ -76,8 +136,32 @@
        "pick": "Har group ka top N, running totals aur avadhi tulna ke liye.",
        "skip": "Jab har row dikhni chahiye tab GROUP BY use karna.",
        "story_title": "Details khoye bina sales reps ko rank karna",
-       "story": "Dev ko har rep ki sabse achhi deal aur maasik badlav chahiye tha. GROUP BY ne wo detail fenk di. Usne rep ke hisaab se partition kiye ROW_NUMBER se best deal aur LAG se mahine-dar-mahine badlav, sab ek hi pass mein nikaala. Dashboard do queries se ek par aa gaya."
-      }
+       "story": "Dev ko har rep ki sabse achhi deal aur maasik badlav chahiye tha. GROUP BY ne wo detail fenk di. Usne rep ke hisaab se partition kiye ROW_NUMBER se best deal aur LAG se mahine-dar-mahine badlav, sab ek hi pass mein nikaala. Dashboard do queries se ek par aa gaya.",
+       "design": "Window functions har row rakhte hue ek ganit column jodte hain, jo GROUP BY nahi kar sakta. Har group ki ek row ke liye ROW_NUMBER aur barabari rakhne ke liye DENSE_RANK use kijiye. Sauda yeh hai ki bade partitions par sorting laagat, badle mein ek pass mein vishleshan.",
+       "example": "10 reps ke 100-100 deals par, rep se partition aur value ghatte kram mein ROW_NUMBER, 1 par filter, 10 rows deta hai: har rep ki sabse achhi deal. Mahine par LAG bina self-join ke har mahine ka badlav deta hai.",
+       "question": "Barabari samet doosri sabse zyada salary kaise nikaalte hain?",
+       "answer": "Salary ghatte kram par DENSE_RANK aur rank 2 rakhta hoon, kyunki DENSE_RANK barabari ke baad gap nahi chhodta. ROW_NUMBER barabar maan chhod deta aur RANK gap chhodta.",
+       "failures": [
+        {
+         "n": "Ties break unpredictably",
+         "r": "ORDER BY mein alag tie-breaker column jodiye."
+        },
+        {
+         "n": "Window in WHERE",
+         "r": "Windows WHERE ke baad chalte hain, isliye bahar ki query ya CTE mein filter kijiye."
+        },
+        {
+         "n": "Huge partitions",
+         "r": "Partition aur order columns par index lagaiye aur pehle data seemit kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Partition rows",
+       "Order inside window",
+       "Compute rank or lag",
+       "Filter on result"
+      ]
      },
      {
       "id": "sq-index",
@@ -96,7 +180,25 @@
        "pick": "A query is slow and reads far more rows than it returns.",
        "skip": "Indexing every column just in case.",
        "story_title": "The query that needed one index, not more hardware",
-       "story": "A search page took eight seconds and the team asked for a bigger database. Leela ran EXPLAIN and saw a full scan on a large table. One composite index on the filter columns brought it under fifty milliseconds. The plan was the answer all along."
+       "story": "A search page took eight seconds and the team asked for a bigger database. Leela ran EXPLAIN and saw a full scan on a large table. One composite index on the filter columns brought it under fifty milliseconds. The plan was the answer all along.",
+       "design": "An index trades write speed and storage for read speed. Match composite index order to the query and use covering indexes for hot queries. EXPLAIN shows the real plan, so check it rather than guess.",
+       "example": "A table of 10 million rows scanned fully reads all 10 million. A B-tree lookup of about 4 levels reads a handful of pages, so a 3-second query can fall to a few milliseconds. If 5 indexes exist, each insert updates 6 structures.",
+       "question": "A query is slow. What is your first step?",
+       "answer": "Run EXPLAIN ANALYZE to see rows scanned versus returned and the access path. Then check filters for functions on columns, missing or badly ordered indexes, and stale statistics, and fix the biggest cost first.",
+       "failures": [
+        {
+         "n": "Function on indexed column",
+         "r": "Index the expression or rewrite the filter to be sargable."
+        },
+        {
+         "n": "Wrong column order",
+         "r": "Put equality columns first and range columns last in a composite index."
+        },
+        {
+         "n": "Too many indexes",
+         "r": "Drop unused indexes, since each one slows every write."
+        }
+       ]
       },
       "hi": {
        "summary": "Index ek sorted structure hai, aam taur par B-tree, jisse database table scan kiye bina rows dhoondhta hai. Composite index leftmost-prefix niyam maanta hai, aur covering index query ka jawab sirf index se de deta hai. EXPLAIN dikhata hai ki plan index scan use karta hai ya poora table scan, aur column par function lagane se index ruk sakta hai.",
@@ -110,8 +212,32 @@
        "pick": "Jab query dheemi ho aur lautane se kahin zyada rows padhe.",
        "skip": "Bas yunhi har column par index lagana.",
        "story_title": "Query jise ek index chahiye tha, hardware nahi",
-       "story": "Ek search page aath second leta tha aur team ne bada database maanga. Leela ne EXPLAIN chalaya aur bade table par full scan dekha. Filter columns par ek composite index ne use pachaas millisecond se neeche la diya. Jawab shuru se plan mein tha."
-      }
+       "story": "Ek search page aath second leta tha aur team ne bada database maanga. Leela ne EXPLAIN chalaya aur bade table par full scan dekha. Filter columns par ek composite index ne use pachaas millisecond se neeche la diya. Jawab shuru se plan mein tha.",
+       "design": "Index write raftaar aur jagah dekar read raftaar deta hai. Composite index kram ko query se milaiye aur tez queries ke liye covering indexes use kijiye. EXPLAIN asli plan dikhata hai, isliye andaza nahi, use dekhiye.",
+       "example": "10 million rows ka table poora scan karne par sab 10 million padhta hai. Lagbhag 4 star ka B-tree lookup kuch pages padhta hai, isliye 3 second ki query kuch millisecond ho sakti hai. 5 indexes hon to har insert 6 structures update karta hai.",
+       "question": "Query dheemi hai. Pehla kadam kya hai?",
+       "answer": "EXPLAIN ANALYZE chalakar dekhta hoon ki kitni rows scan hui aur kitni lauti aur access raasta kya hai. Phir filters mein columns par functions, gum ya galat kram ke indexes aur purane statistics dekhta hoon, aur sabse bada kharcha pehle theek karta hoon.",
+       "failures": [
+        {
+         "n": "Function on indexed column",
+         "r": "Expression par index lagaiye ya filter ko sargable likhiye."
+        },
+        {
+         "n": "Wrong column order",
+         "r": "Composite index mein equality columns pehle aur range columns baad mein rakhiye."
+        },
+        {
+         "n": "Too many indexes",
+         "r": "Anupyogi indexes hataiye, kyunki har ek har write dheema karta hai."
+        }
+       ]
+      },
+      "route": [
+       "Query arrives",
+       "Planner picks a path",
+       "Index or table scan",
+       "Rows returned"
+      ]
      },
      {
       "id": "sq-tx",
@@ -130,7 +256,25 @@
        "pick": "Money, stock or any invariant that must stay consistent.",
        "skip": "Holding a transaction open while calling a slow external API.",
        "story_title": "Two carts, one last item",
-       "story": "Two customers bought the last pair of shoes at the same instant and both orders went through. Kabir wrapped the stock check and decrement in one transaction with a row lock. The second buyer now waits a moment and then sees sold out. Fair, and no refunds."
+       "story": "Two customers bought the last pair of shoes at the same instant and both orders went through. Kabir wrapped the stock check and decrement in one transaction with a row lock. The second buyer now waits a moment and then sees sold out. Fair, and no refunds.",
+       "design": "Higher isolation removes more anomalies but adds waiting and conflicts. Pick the lowest level that protects your invariant, and use locks or version columns for the critical rows. The trade-off is correctness against throughput.",
+       "example": "Two buyers read stock 1 and both subtract 1: without protection stock ends at 0 with two sales. With SELECT FOR UPDATE the second waits, then reads 0 and fails cleanly. If each transaction holds a lock for 50 ms, that row handles about 20 sales a second.",
+       "question": "What is a phantom read and which level stops it?",
+       "answer": "A phantom is when a repeated query returns new rows inserted by another transaction. Serializable prevents it, and some databases stop it at repeatable read with snapshot rules. I confirm the behaviour of the specific engine.",
+       "failures": [
+        {
+         "n": "Deadlock",
+         "r": "Update rows in a consistent order and keep transactions short; retry on deadlock errors."
+        },
+        {
+         "n": "Lost update",
+         "r": "Use row locks, optimistic version checks or higher isolation."
+        },
+        {
+         "n": "Long transaction",
+         "r": "Never wait on slow external calls inside a transaction."
+        }
+       ]
       },
       "hi": {
        "summary": "Transaction kai statements ko aise jodta hai ki ya sab safal hon ya sab fail (ACID). Isolation levels suraksha aur raftaar ka sauda hain: read committed dirty reads rokta hai, repeatable read row ko sthir rakhta hai, aur serializable phantom rows bhi rokta hai. Locks aur MVCC tay karte hain ki readers aur writers kaise intezaar karein, aur deadlock tab hota hai jab do transactions ek doosre ka intezaar karein.",
@@ -144,8 +288,32 @@
        "pick": "Paisa, stock ya koi bhi niyam jo sthir rehna chahiye.",
        "skip": "Dheemi external API bulate samay transaction khula rakhna.",
        "story_title": "Do carts, ek aakhri item",
-       "story": "Do customers ne ek hi pal mein aakhri jooton ki jodi kharidi aur dono orders ho gaye. Kabir ne stock check aur ghatana ek transaction mein row lock ke saath rakha. Doosra kharidar ab thodi der rukta hai aur phir sold out dekhta hai. Nyay bhi, aur refund bhi nahi."
-      }
+       "story": "Do customers ne ek hi pal mein aakhri jooton ki jodi kharidi aur dono orders ho gaye. Kabir ne stock check aur ghatana ek transaction mein row lock ke saath rakha. Doosra kharidar ab thodi der rukta hai aur phir sold out dekhta hai. Nyay bhi, aur refund bhi nahi.",
+       "design": "Ucch isolation zyada anomalies hatata hai par intezaar aur takrav badhata hai. Apne niyam ko bachane wala sabse kam star chuniye, aur zaroori rows ke liye locks ya version columns use kijiye. Sauda sahi hone aur throughput ka hai.",
+       "example": "Do kharidar stock 1 padhte hain aur dono 1 ghatate hain: suraksha ke bina stock 0 par do bikri. SELECT FOR UPDATE se doosra rukta hai, phir 0 padhta hai aur saaf tarah fail hota hai. Har transaction 50 ms lock rakhe to wo row lagbhag 20 bikri per second sambhalti hai.",
+       "question": "Phantom read kya hai aur kaun sa star use rokta hai?",
+       "answer": "Phantom wo hai jab dohrayi query doosre transaction ke daale naye rows lautati hai. Serializable ise rokta hai, aur kuch databases snapshot niyamon se repeatable read par bhi rokte hain. Main us engine ka vyavahar jaanchta hoon.",
+       "failures": [
+        {
+         "n": "Deadlock",
+         "r": "Rows ek tay kram mein update kijiye aur transactions chhote rakhiye; deadlock error par retry kijiye."
+        },
+        {
+         "n": "Lost update",
+         "r": "Row locks, optimistic version checks ya ucch isolation use kijiye."
+        },
+        {
+         "n": "Long transaction",
+         "r": "Transaction ke andar dheemi bahari calls ka intezaar kabhi mat kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Begin transaction",
+       "Read and lock rows",
+       "Change data",
+       "Commit or roll back"
+      ]
      }
     ]
    }
@@ -180,7 +348,25 @@
        "pick": "Explaining what makes Spring Boot quick to start.",
        "skip": "Fighting the defaults instead of overriding one bean.",
        "story_title": "The datasource nobody configured",
-       "story": "Mira's service started with a database connection she never wrote. The condition report showed the auto-configuration had found a driver on the classpath and built a pool. She defined her own datasource with tuned settings and the starter politely stepped aside."
+       "story": "Mira's service started with a database connection she never wrote. The condition report showed the auto-configuration had found a driver on the classpath and built a pool. She defined her own datasource with tuned settings and the starter politely stepped aside.",
+       "design": "Auto-configuration is conditional: it backs off when you define your own bean. Prefer overriding one bean to disabling a whole starter. The trade-off is fast setup against some hidden behaviour you must learn to inspect.",
+       "example": "A service with 12 starters may create 200 beans at startup. Removing 3 unused starters can cut startup from 9 s to 6 s, and on 20 pods that is 60 s less rolling-deploy time per wave.",
+       "question": "Why did a datasource appear that you never configured?",
+       "answer": "A driver was on the classpath and the conditional auto-configuration built a pool. I check the conditions report, and either configure it properly or exclude the auto-configuration.",
+       "failures": [
+        {
+         "n": "Unexpected bean",
+         "r": "Use the conditions report to see why it was configured, then exclude or override it."
+        },
+        {
+         "n": "Secrets in the jar",
+         "r": "Load secrets from the environment or a secret store, per profile."
+        },
+        {
+         "n": "Slow startup",
+         "r": "Remove unused starters and consider lazy init or native image."
+        }
+       ]
       },
       "hi": {
        "summary": "Starter ek dependency hai jo sangat libraries ka set kheench laati hai. Auto-configuration phir sahi classes classpath mein hone par aur aapke apne bean na hone par beans banati hai, conditional annotations ke zariye. Profiles aur externalised configuration ek hi build ko dev, test aur production mein alag settings ke saath chalne dete hain.",
@@ -194,8 +380,32 @@
        "pick": "Samjhane ke liye ki Spring Boot jaldi kaise shuru hota hai.",
        "skip": "Ek bean override karne ki jagah defaults se ladna.",
        "story_title": "Datasource jo kisi ne configure nahi kiya",
-       "story": "Mira ki service ek aise database connection ke saath shuru hui jo usne kabhi nahi likha. Condition report ne dikhaya ki auto-configuration ko classpath mein driver mila aur usne pool bana diya. Usne apna tuned datasource banaya aur starter vinamrata se hat gaya."
-      }
+       "story": "Mira ki service ek aise database connection ke saath shuru hui jo usne kabhi nahi likha. Condition report ne dikhaya ki auto-configuration ko classpath mein driver mila aur usne pool bana diya. Usne apna tuned datasource banaya aur starter vinamrata se hat gaya.",
+       "design": "Auto-configuration conditional hai: aap apna bean banayein to wo hat jaati hai. Poora starter band karne ke bajay ek bean override kijiye. Sauda tez setup aur kuch chhupe vyavahar ka hai jise jaanchna seekhna padta hai.",
+       "example": "12 starters wali service startup par 200 beans bana sakti hai. 3 anupyogi starters hatane se startup 9 s se 6 s ho sakta hai, aur 20 pods par yeh har wave mein 60 s kam rolling-deploy samay hai.",
+       "question": "Aisa datasource kyun aaya jo aapne configure nahi kiya?",
+       "answer": "Classpath mein driver tha aur conditional auto-configuration ne pool bana diya. Main conditions report dekhta hoon, aur ya use theek se configure karta hoon ya auto-configuration exclude karta hoon.",
+       "failures": [
+        {
+         "n": "Unexpected bean",
+         "r": "Conditions report se dekhiye kyun configure hua, phir exclude ya override kijiye."
+        },
+        {
+         "n": "Secrets in the jar",
+         "r": "Secrets environment ya secret store se, profile ke hisaab se load kijiye."
+        },
+        {
+         "n": "Slow startup",
+         "r": "Anupyogi starters hataiye aur lazy init ya native image sochiye."
+        }
+       ]
+      },
+      "route": [
+       "Classpath scanned",
+       "Conditions evaluated",
+       "Beans created",
+       "Your beans override"
+      ]
      },
      {
       "id": "sb-web",
@@ -214,7 +424,25 @@
        "pick": "Building APIs that many clients consume.",
        "skip": "Returning raw exception messages from the database.",
        "story_title": "Seven error formats in one product",
-       "story": "Mobile, web and partner teams each parsed errors differently because every controller returned its own shape. Rohan added one global handler returning ProblemDetail. Client code shrank and support tickets about unclear errors nearly disappeared."
+       "story": "Mobile, web and partner teams each parsed errors differently because every controller returned its own shape. Rohan added one global handler returning ProblemDetail. Client code shrank and support tickets about unclear errors nearly disappeared.",
+       "design": "Keep controllers thin: map, validate, delegate. A global handler gives one error shape. The trade-off is extra DTO classes in return for stable contracts.",
+       "example": "With 7 error formats across 7 controllers, each client has 7 parsers. One ProblemDetail format leaves 1, and tickets about unclear errors typically fall as clients stop guessing.",
+       "question": "Where do you validate input in a Spring service?",
+       "answer": "At the edge with bean validation on the request DTO, and again for business rules in the service. The global handler turns violations into one consistent error response.",
+       "failures": [
+        {
+         "n": "Leaky errors",
+         "r": "Return a ProblemDetail with a safe message and log the stack trace server-side."
+        },
+        {
+         "n": "Entity exposed",
+         "r": "Map to DTOs so internal fields never reach clients."
+        },
+        {
+         "n": "Missing validation",
+         "r": "Validate with annotations at the controller and again for business rules."
+        }
+       ]
       },
       "hi": {
        "summary": "Controllers HTTP requests ko methods se jodte hain aur Java objects ko JSON mein badalte hain. Bean validation input ko kinare par jaanchta hai, aur global exception handler failures ko ek jaise responses mein badalta hai. Spring 6 aur Boot 3 RFC 9457 ProblemDetail format support karte hain taaki har error ki ek hi shakl ho.",
@@ -228,8 +456,32 @@
        "pick": "Aise APIs banane ke liye jinhe kai clients use karte hain.",
        "skip": "Database ke kachche exception messages lautana.",
        "story_title": "Ek product mein saat error formats",
-       "story": "Mobile, web aur partner teams alag tarah se errors padhti thin kyunki har controller apni shakl lautata tha. Rohan ne ek global handler joda jo ProblemDetail lautata hai. Client code chhota ho gaya aur anjaan errors ke support tickets lagbhag khatam ho gaye."
-      }
+       "story": "Mobile, web aur partner teams alag tarah se errors padhti thin kyunki har controller apni shakl lautata tha. Rohan ne ek global handler joda jo ProblemDetail lautata hai. Client code chhota ho gaya aur anjaan errors ke support tickets lagbhag khatam ho gaye.",
+       "design": "Controllers patle rakhiye: map, validate, delegate. Global handler ek error shape deta hai. Sauda ataarikt DTO classes ka hai, badle mein sthir anubandh.",
+       "example": "7 controllers mein 7 error formats hon to har client ke 7 parsers hote hain. Ek ProblemDetail format 1 chhodta hai, aur anjaan errors ke tickets aksar ghatte hain kyunki clients andaza lagana band karte hain.",
+       "question": "Spring service mein input kahan validate karte hain?",
+       "answer": "Kinare par request DTO par bean validation se, aur business niyamon ke liye service mein dobara. Global handler ulanghan ko ek jaise error response mein badalta hai.",
+       "failures": [
+        {
+         "n": "Leaky errors",
+         "r": "Surakshit sandesh ke saath ProblemDetail lautaiye aur stack trace server par log kijiye."
+        },
+        {
+         "n": "Entity exposed",
+         "r": "DTOs mein map kijiye taaki andar ke fields clients tak na jayein."
+        },
+        {
+         "n": "Missing validation",
+         "r": "Controller par annotations se validate kijiye aur business niyamon ke liye dobara."
+        }
+       ]
+      },
+      "route": [
+       "Request mapped",
+       "Input validated",
+       "Service called",
+       "Response or problem detail"
+      ]
      },
      {
       "id": "sb-data",
@@ -248,7 +500,25 @@
        "pick": "Any service that reads lists of related entities.",
        "skip": "Calling a @Transactional method from another method in the same class.",
        "story_title": "The page that fired 801 queries",
-       "story": "An orders page loaded slowly with only 800 rows. Asha turned on SQL logging and saw 801 queries, one for the list and one per order for its items. A single fetch join cut it to one query and the page became instant."
+       "story": "An orders page loaded slowly with only 800 rows. Asha turned on SQL logging and saw 801 queries, one for the list and one per order for its items. A single fetch join cut it to one query and the page became instant.",
+       "design": "@Transactional works through a proxy, so boundaries, propagation and exception types matter. Keep transactions on the service layer and short. The trade-off is convenient declarative transactions against hidden proxy behaviour.",
+       "example": "800 orders each with items: lazy loading costs 1 plus 800 queries. At 2 ms each that is 1.6 s. A fetch join costs 1 query of maybe 30 ms.",
+       "question": "A @Transactional method did not roll back. Why?",
+       "answer": "Common causes are a checked exception without rollbackFor, a call from the same class that bypasses the proxy, or a private method. I check the call path and exception type.",
+       "failures": [
+        {
+         "n": "N+1 queries",
+         "r": "Use fetch joins or entity graphs and log SQL to catch it early."
+        },
+        {
+         "n": "Self-invocation",
+         "r": "Call the transactional method through another bean so the proxy applies."
+        },
+        {
+         "n": "No rollback on checked exception",
+         "r": "Declare rollbackFor or use runtime exceptions."
+        }
+       ]
       },
       "hi": {
        "summary": "Spring Data repositories queries ka boilerplate hatate hain. N+1 samasya tab aati hai jab list load karne par har item ke liye ek aur query chalti hai, jise fetch joins ya entity graphs se theek karte hain. @Transactional method ko proxy ke zariye transaction mein lapetta hai, isliye usi class ke andar ki call ise chhod deti hai aur default mein sirf runtime exceptions par rollback hota hai.",
@@ -262,8 +532,32 @@
        "pick": "Aisi har service ke liye jo sambandhit entities ki lists padhti hai.",
        "skip": "Usi class ke doosre method se @Transactional method bulana.",
        "story_title": "Page jisne 801 queries chalayin",
-       "story": "Orders page sirf 800 rows par dheema khulta tha. Asha ne SQL logging chalayi aur 801 queries dekhin, ek list ki aur ek har order ke items ki. Ek fetch join ne use ek query par la diya aur page turant khulne laga."
-      }
+       "story": "Orders page sirf 800 rows par dheema khulta tha. Asha ne SQL logging chalayi aur 801 queries dekhin, ek list ki aur ek har order ke items ki. Ek fetch join ne use ek query par la diya aur page turant khulne laga.",
+       "design": "@Transactional proxy ke zariye chalta hai, isliye seemayein, propagation aur exception types maayne rakhte hain. Transactions service layer par aur chhote rakhiye. Sauda sugam declarative transactions aur chhupe proxy vyavahar ka hai.",
+       "example": "800 orders aur unke items: lazy loading 1 jod 800 queries leti hai. 2 ms each par yeh 1.6 s hai. Fetch join 1 query hai, shayad 30 ms.",
+       "question": "Ek @Transactional method rollback nahi hua. Kyun?",
+       "answer": "Aam karan hain bina rollbackFor ke checked exception, usi class se call jo proxy chhod deti hai, ya private method. Main call raasta aur exception type dekhta hoon.",
+       "failures": [
+        {
+         "n": "N+1 queries",
+         "r": "Fetch joins ya entity graphs use kijiye aur jaldi pakadne ke liye SQL log kijiye."
+        },
+        {
+         "n": "Self-invocation",
+         "r": "Transactional method ko doosre bean se bulaiye taaki proxy lagu ho."
+        },
+        {
+         "n": "No rollback on checked exception",
+         "r": "rollbackFor batayiye ya runtime exceptions use kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Repository call",
+       "Proxy opens transaction",
+       "Query runs",
+       "Commit or rollback"
+      ]
      },
      {
       "id": "sb-ops",
@@ -282,7 +576,25 @@
        "pick": "Running on Kubernetes with real monitoring.",
        "skip": "Exposing every actuator endpoint to the internet.",
        "story_title": "The pod that restarted too early",
-       "story": "A service was killed during startup because the liveness check ran before it finished loading. Sunil separated readiness from liveness and gave startup more time. The restarts stopped, and the team learned that not ready is not the same as broken."
+       "story": "A service was killed during startup because the liveness check ran before it finished loading. Sunil separated readiness from liveness and gave startup more time. The restarts stopped, and the team learned that not ready is not the same as broken.",
+       "design": "Actuator and Micrometer give one instrumentation that feeds many backends. Readiness gates traffic, liveness triggers a restart. The trade-off is some runtime overhead in return for visibility.",
+       "example": "If a service needs 40 s to warm up and liveness checks start at 10 s with 3 failures allowed, it is killed at about 30 s and never starts. A startup probe allowing 60 s fixes the loop.",
+       "question": "Difference between liveness and readiness?",
+       "answer": "Liveness asks whether the process is stuck and should restart. Readiness asks whether it can take traffic now. A service can be alive but not ready, for example while warming caches.",
+       "failures": [
+        {
+         "n": "Exposed endpoints",
+         "r": "Expose only needed actuator endpoints and secure them."
+        },
+        {
+         "n": "Premature restarts",
+         "r": "Separate liveness from readiness and allow a startup probe."
+        },
+        {
+         "n": "Missing correlation",
+         "r": "Propagate trace IDs and add them to logs."
+        }
+       ]
       },
       "hi": {
        "summary": "Actuator health, metrics aur info endpoints deta hai, aur Boot 3 metrics aur tracing ke liye Micrometer par bana hai taaki ek setup Prometheus aur OpenTelemetry dono ko khilaye. Health probes Kubernetes liveness aur readiness ko support karte hain. Virtual threads aur GraalVM native image density aur startup time ke vikalp hain.",
@@ -296,8 +608,32 @@
        "pick": "Real monitoring ke saath Kubernetes par chalane ke liye.",
        "skip": "Har actuator endpoint ko internet par kholna.",
        "story_title": "Pod jo bahut jaldi restart ho gaya",
-       "story": "Ek service startup ke dauran maar di gayi kyunki liveness check uske load hone se pehle chal gaya. Sunil ne readiness ko liveness se alag kiya aur startup ko zyada samay diya. Restarts ruk gaye, aur team ne seekha ki taiyar nahi hona toota hua hona nahi hai."
-      }
+       "story": "Ek service startup ke dauran maar di gayi kyunki liveness check uske load hone se pehle chal gaya. Sunil ne readiness ko liveness se alag kiya aur startup ko zyada samay diya. Restarts ruk gaye, aur team ne seekha ki taiyar nahi hona toota hua hona nahi hai.",
+       "design": "Actuator aur Micrometer ek instrumentation dete hain jo kai backends ko khilati hai. Readiness traffic rokti hai, liveness restart chalati hai. Sauda thoda runtime overhead aur drishyata ka hai.",
+       "example": "Service ko garm hone mein 40 s lagte hain aur liveness checks 10 s par shuru hokar 3 failures sehte hain, to wo lagbhag 30 s par maar di jaati hai aur kabhi shuru nahi hoti. 60 s dene wala startup probe is loop ko theek karta hai.",
+       "question": "Liveness aur readiness mein antar?",
+       "answer": "Liveness poochti hai ki process atka hai aur restart chahiye. Readiness poochti hai ki abhi traffic le sakta hai ya nahi. Service zinda par taiyar nahi ho sakti, jaise cache garm karte samay.",
+       "failures": [
+        {
+         "n": "Exposed endpoints",
+         "r": "Sirf zaroori actuator endpoints kholiye aur surakshit kijiye."
+        },
+        {
+         "n": "Premature restarts",
+         "r": "Liveness ko readiness se alag kijiye aur startup probe dijiye."
+        },
+        {
+         "n": "Missing correlation",
+         "r": "Trace IDs aage badhaiye aur logs mein jodiye."
+        }
+       ]
+      },
+      "route": [
+       "Health probes",
+       "Metrics and traces",
+       "Alerts fire",
+       "Deploy or roll back"
+      ]
      }
     ]
    }
@@ -332,7 +668,25 @@
        "pick": "Structuring a growing backend into clear features.",
        "skip": "One giant module that imports everything.",
        "story_title": "Swapping the payment service for a fake",
-       "story": "Tara's tests called a real payment gateway and failed whenever the network blinked. Because the service was injected, she provided a fake in the test module and the same controller code ran offline. Tests became fast and calm."
+       "story": "Tara's tests called a real payment gateway and failed whenever the network blinked. Because the service was injected, she provided a fake in the test module and the same controller code ran offline. Tests became fast and calm.",
+       "design": "Modules are boundaries: export only what others need. Constructor injection makes dependencies visible and replaceable. The trade-off is some ceremony in return for testability.",
+       "example": "An app with 30 providers in one module becomes hard to reason about. Split into 6 modules of 5, and each team owns a surface of 1 to 2 exports instead of 30.",
+       "question": "How do you test a service that calls a payment API?",
+       "answer": "I build a testing module and provide a fake or mock of the payment provider in place of the real one, so the service runs without a network.",
+       "failures": [
+        {
+         "n": "Circular dependency",
+         "r": "Refactor shared code into a third module or use forwardRef sparingly."
+        },
+        {
+         "n": "Provider not exported",
+         "r": "Export it from its module and import that module where needed."
+        },
+        {
+         "n": "God module",
+         "r": "Split by feature with clear public surfaces."
+        }
+       ]
       },
       "hi": {
        "summary": "NestJS code ko modules mein sajata hai, jisme har module controllers, providers aur export ki cheezein batata hai. Providers wo classes hain jinhe container banata hai aur constructors ke zariye inject karta hai. Isse tests mein services ko mocks se badalna aasan hota hai aur features ke beech seemayein saaf rehti hain.",
@@ -346,8 +700,32 @@
        "pick": "Badhte backend ko saaf features mein banane ke liye.",
        "skip": "Ek vishal module jo sab kuch import karta hai.",
        "story_title": "Payment service ko nakli se badalna",
-       "story": "Tara ke tests asli payment gateway bulate the aur network hilte hi fail ho jaate the. Service inject hui thi, isliye usne test module mein nakli service di aur wahi controller code offline chala. Tests tez aur shaant ho gaye."
-      }
+       "story": "Tara ke tests asli payment gateway bulate the aur network hilte hi fail ho jaate the. Service inject hui thi, isliye usne test module mein nakli service di aur wahi controller code offline chala. Tests tez aur shaant ho gaye.",
+       "design": "Modules seemayein hain: sirf wahi export kijiye jo doosron ko chahiye. Constructor injection dependencies ko dikhata aur badalne layak banata hai. Sauda thodi aupcharikta aur testability ka hai.",
+       "example": "Ek module mein 30 providers wala app samajhna kathin hota hai. 6 modules mein 5-5 baantiye, aur har team 30 ki jagah 1 se 2 exports ki seema sambhalti hai.",
+       "question": "Payment API bulane wali service ko kaise test karte hain?",
+       "answer": "Main testing module banakar asli ki jagah payment provider ka nakli ya mock deta hoon, taaki service bina network ke chale.",
+       "failures": [
+        {
+         "n": "Circular dependency",
+         "r": "Saajha code teesre module mein le jaiye ya forwardRef kam use kijiye."
+        },
+        {
+         "n": "Provider not exported",
+         "r": "Use apne module se export kijiye aur jahan chahiye wo module import kijiye."
+        },
+        {
+         "n": "God module",
+         "r": "Feature se baantiye, saaf saarvajanik seema ke saath."
+        }
+       ]
+      },
+      "route": [
+       "Module declared",
+       "Providers registered",
+       "Container injects",
+       "Controller handles request"
+      ]
      },
      {
       "id": "ns-pipe",
@@ -366,7 +744,25 @@
        "pick": "Cross-cutting concerns that should not clutter handlers.",
        "skip": "Putting auth checks inside every handler by hand.",
        "story_title": "One guard instead of forty if statements",
-       "story": "Vikram's controllers each began with a copy-pasted role check, and one was forgotten, leaving an admin route open. He moved the rule into a guard applied to the module. The gap closed and the controllers became short again."
+       "story": "Vikram's controllers each began with a copy-pasted role check, and one was forgotten, leaving an admin route open. He moved the rule into a guard applied to the module. The gap closed and the controllers became short again.",
+       "design": "Each stage has one job: guards authorise, pipes validate, interceptors wrap, filters format errors. Applying them globally prevents gaps. The trade-off is a longer pipeline in return for consistent behaviour.",
+       "example": "With 40 handlers each hand-checking roles, one forgotten check exposes a route. One guard at module level covers all 40, so the number of places to forget drops from 40 to 1.",
+       "question": "What runs first, a guard or a pipe?",
+       "answer": "Guards run before pipes. Authorisation happens first, then input is validated and transformed, then the handler runs.",
+       "failures": [
+        {
+         "n": "Unprotected route",
+         "r": "Apply a global or module guard so new routes are protected by default."
+        },
+        {
+         "n": "Unvalidated input",
+         "r": "Enable a global ValidationPipe with whitelist."
+        },
+        {
+         "n": "Inconsistent errors",
+         "r": "Use one exception filter for the response shape."
+        }
+       ]
       },
       "hi": {
        "summary": "Request middleware, guards, interceptors, pipes, handler se guzarti hai, aur wapsi mein interceptors aur exception filters se. Guards access tay karte hain, pipes input jaanchte aur badalte hain, interceptors logging ya caching jaisi logic lapette hain, aur filters errors ka roop dete hain.",
@@ -380,8 +776,32 @@
        "pick": "Aise saajhe kaam jo handlers ko ganda na karein.",
        "skip": "Har handler mein haath se auth jaanch likhna.",
        "story_title": "Chalis if statements ki jagah ek guard",
-       "story": "Vikram ke controllers har ek copy-paste ki hui role jaanch se shuru hote the, aur ek bhool gayi, jisse admin route khula reh gaya. Usne niyam ek guard mein daala jo module par laga. Gap band hua aur controllers phir chhote ho gaye."
-      }
+       "story": "Vikram ke controllers har ek copy-paste ki hui role jaanch se shuru hote the, aur ek bhool gayi, jisse admin route khula reh gaya. Usne niyam ek guard mein daala jo module par laga. Gap band hua aur controllers phir chhote ho gaye.",
+       "design": "Har charan ka ek kaam hai: guards authorise, pipes validate, interceptors lapette, filters error roop dete hain. Unhe global lagana gap rokta hai. Sauda lambi pipeline aur ek jaise vyavahar ka hai.",
+       "example": "40 handlers mein haath se role jaanch hon to ek bhooli jaanch route khol deti hai. Module star ka ek guard sab 40 dhakta hai, isliye bhoolne ki jagahein 40 se 1 hoti hain.",
+       "question": "Pehle kya chalta hai, guard ya pipe?",
+       "answer": "Guards pipes se pehle chalte hain. Pehle authorisation, phir input validate aur transform, phir handler.",
+       "failures": [
+        {
+         "n": "Unprotected route",
+         "r": "Global ya module guard lagaiye taaki naye routes default se surakshit hon."
+        },
+        {
+         "n": "Unvalidated input",
+         "r": "Whitelist ke saath global ValidationPipe chalu kijiye."
+        },
+        {
+         "n": "Inconsistent errors",
+         "r": "Response shape ke liye ek exception filter use kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Middleware",
+       "Guard",
+       "Pipe and handler",
+       "Interceptor and filter"
+      ]
      },
      {
       "id": "ns-data",
@@ -400,7 +820,25 @@
        "pick": "Endpoints that trigger emails, reports or other slow work.",
        "skip": "Turning on schema auto-sync against a production database.",
        "story_title": "The signup that waited for the email server",
-       "story": "Signups took six seconds because the request waited to send a welcome email. Zoya queued the email and returned at once. When the mail provider had an outage, signups kept working and the queue simply caught up later."
+       "story": "Signups took six seconds because the request waited to send a welcome email. Zoya queued the email and returned at once. When the mail provider had an outage, signups kept working and the queue simply caught up later.",
+       "design": "Queue anything slow or unreliable and return quickly. Validate configuration at startup so mistakes fail fast. The trade-off is eventual completion and extra infrastructure in return for responsiveness.",
+       "example": "A signup that waits 6 s for email blocks a worker for 6 s. Queued, the request returns in 150 ms, so one worker serves about 40 times more signups per minute.",
+       "question": "Why queue the welcome email?",
+       "answer": "So the user is not blocked by a slow external service and a mail outage does not break signup. The queue retries later, and the job is idempotent.",
+       "failures": [
+        {
+         "n": "Duplicate job",
+         "r": "Make jobs idempotent and use job IDs."
+        },
+        {
+         "n": "Bad config at runtime",
+         "r": "Validate environment variables at boot."
+        },
+        {
+         "n": "Schema drift",
+         "r": "Use migrations, not auto-sync, in production."
+        }
+       ]
       },
       "hi": {
        "summary": "Nest data ke liye TypeORM, Prisma ya Mongoose ke saath chalta hai. ConfigModule startup par environment variables load aur validate karta hai. Email jaise dheme kaam BullMQ jaisi queue mein jaate hain taaki request jaldi lautey, aur scheduled jobs aur events app ke hisson ko alag karte hain.",
@@ -414,8 +852,32 @@
        "pick": "Aise endpoints jo email, reports ya dheeme kaam chalate hain.",
        "skip": "Production database par schema auto-sync chalu karna.",
        "story_title": "Signup jo email server ka intezaar karta tha",
-       "story": "Signup chhe second leta tha kyunki request welcome email bhejne ka intezaar karti thi. Zoya ne email queue mein daali aur turant lauta diya. Mail provider band hua to signups chalte rahe aur queue baad mein bas pakad leti rahi."
-      }
+       "story": "Signup chhe second leta tha kyunki request welcome email bhejne ka intezaar karti thi. Zoya ne email queue mein daali aur turant lauta diya. Mail provider band hua to signups chalte rahe aur queue baad mein bas pakad leti rahi.",
+       "design": "Jo bhi dheema ya anbharosemand hai use queue kijiye aur jaldi lautiye. Configuration startup par validate kijiye taaki galtiyan jaldi pakdi jayein. Sauda der se poorn hone aur ataarikt infrastructure ka hai, badle mein tez pratikriya.",
+       "example": "Email ke liye 6 s rukne wala signup worker ko 6 s rokta hai. Queue karne par request 150 ms mein lautti hai, isliye ek worker lagbhag 40 guna zyada signups per minute sambhalta hai.",
+       "question": "Welcome email ko queue kyun karte hain?",
+       "answer": "Taaki user dheemi bahari service se na rukey aur mail outage signup na today. Queue baad mein retry karti hai, aur job idempotent hai.",
+       "failures": [
+        {
+         "n": "Duplicate job",
+         "r": "Jobs idempotent rakhiye aur job IDs use kijiye."
+        },
+        {
+         "n": "Bad config at runtime",
+         "r": "Environment variables boot par validate kijiye."
+        },
+        {
+         "n": "Schema drift",
+         "r": "Production mein auto-sync nahi, migrations use kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Request accepted",
+       "Job queued",
+       "Worker processes",
+       "Status or event"
+      ]
      },
      {
       "id": "ns-test",
@@ -434,7 +896,25 @@
        "pick": "A service that must consume events as well as serve HTTP.",
        "skip": "Splitting into microservices before the module boundaries are clear.",
        "story_title": "Unit tests green, app broken",
-       "story": "All unit tests passed but the app failed at startup because a provider was never registered. Imran added one end-to-end test that boots the app and hits a route. The next wiring mistake failed in the pipeline instead of in front of a customer."
+       "story": "All unit tests passed but the app failed at startup because a provider was never registered. Imran added one end-to-end test that boots the app and hits a route. The next wiring mistake failed in the pipeline instead of in front of a customer.",
+       "design": "Mock at the provider boundary and keep a few e2e tests for wiring. Pick a transport by the delivery guarantee you need. The trade-off is test maintenance against fewer production surprises.",
+       "example": "200 unit tests in 5 s all pass, but a missing provider crashes startup. One e2e test taking 3 s catches that class of bug, for 60% more test time but zero such outages.",
+       "question": "When do unit tests miss bugs that e2e tests catch?",
+       "answer": "When the bug is in the wiring: a provider not registered, a guard not applied or a module not imported. Unit tests mock those away, while an e2e test runs the real composition.",
+       "failures": [
+        {
+         "n": "Wiring bug",
+         "r": "Add one e2e test that boots the app and hits a route."
+        },
+        {
+         "n": "Flaky tests",
+         "r": "Isolate state and avoid real network and time."
+        },
+        {
+         "n": "Contract drift",
+         "r": "Version message contracts and test them."
+        }
+       ]
       },
       "hi": {
        "summary": "Nest ka testing module unit tests ke liye asli ya mock providers ke saath chhota app banata hai, aur supertest HTTP ke zariye end-to-end tests chalata hai. Wahi framework Redis, NATS, Kafka aur gRPC jaise microservice transports ko support karta hai taaki service HTTP ke saath messages bhi bol sake.",
@@ -448,8 +928,32 @@
        "pick": "Aisi service jo HTTP ke saath events bhi consume kare.",
        "skip": "Module seemayein saaf hone se pehle microservices mein todna.",
        "story_title": "Unit tests hare, app toota",
-       "story": "Sab unit tests pass hue par app startup par fail hua kyunki ek provider register hi nahi tha. Imran ne ek end-to-end test joda jo app boot karke ek route maarta hai. Agli wiring ki galti customer ke saamne nahi, pipeline mein fail hui."
-      }
+       "story": "Sab unit tests pass hue par app startup par fail hua kyunki ek provider register hi nahi tha. Imran ne ek end-to-end test joda jo app boot karke ek route maarta hai. Agli wiring ki galti customer ke saamne nahi, pipeline mein fail hui.",
+       "design": "Provider seema par mock kijiye aur wiring ke liye kuch e2e tests rakhiye. Transport ko chahi gayi delivery guarantee se chuniye. Sauda tests ke rakh-rakhaav aur kam production ashcharya ka hai.",
+       "example": "5 s mein 200 unit tests pass hote hain par gum provider startup crash karta hai. 3 s ka ek e2e test us tarah ka bug pakadta hai, 60% zyada test samay par aise outage shunya.",
+       "question": "Unit tests kab wo bugs chhodte hain jo e2e tests pakadte hain?",
+       "answer": "Jab bug wiring mein ho: provider register nahi, guard lagu nahi ya module import nahi. Unit tests unhe mock kar dete hain, jabki e2e test asli sanrachna chalata hai.",
+       "failures": [
+        {
+         "n": "Wiring bug",
+         "r": "Ek e2e test jodiye jo app boot karke ek route maarta hai."
+        },
+        {
+         "n": "Flaky tests",
+         "r": "State alag rakhiye aur asli network aur samay se bachiye."
+        },
+        {
+         "n": "Contract drift",
+         "r": "Message contracts ko version aur test kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Build testing module",
+       "Mock providers",
+       "Call route",
+       "Assert result"
+      ]
      }
     ]
    }
@@ -484,7 +988,25 @@
        "pick": "New Python APIs that need validation and docs for free.",
        "skip": "Using one model for both create and read.",
        "story_title": "The password that appeared in a response",
-       "story": "A user endpoint returned the whole database model, including a hashed password. Farah introduced a separate response model with only safe fields. FastAPI filtered the output automatically and the leak could not recur."
+       "story": "A user endpoint returned the whole database model, including a hashed password. Farah introduced a separate response model with only safe fields. FastAPI filtered the output automatically and the leak could not recur.",
+       "design": "Type hints drive validation, serialisation and docs from one source. Separate input and output models. The trade-off is more model classes in return for safe, self-documenting APIs.",
+       "example": "A user model with 12 fields where 3 are sensitive: a response model listing the other 9 guarantees the 3 never leave, even if a developer adds a field to the database model later.",
+       "question": "Why separate request and response models?",
+       "answer": "They have different rules: requests accept a password, responses must never return it. Separate models stop accidental exposure and let each evolve independently.",
+       "failures": [
+        {
+         "n": "Leaked fields",
+         "r": "Use a separate response model with only safe fields."
+        },
+        {
+         "n": "Coercion surprises",
+         "r": "Use strict types where exactness matters."
+        },
+        {
+         "n": "Stale docs",
+         "r": "Docs come from code, so keep the type hints accurate."
+        }
+       ]
       },
       "hi": {
        "summary": "FastAPI Python type hints padhkar input validate karta hai, types badalta hai aur OpenAPI documentation khud banata hai. Pydantic models request aur response bodies batate hain, isliye galat data aapka code chalne se pehle saaf 422 error ke saath lautta hai.",
@@ -498,8 +1020,32 @@
        "pick": "Naye Python APIs ke liye jinhe validation aur docs muft chahiye.",
        "skip": "Create aur read dono ke liye ek hi model use karna.",
        "story_title": "Password jo response mein dikh gaya",
-       "story": "Ek user endpoint ne poora database model lauta diya, hashed password samet. Farah ne sirf surakshit fields wala alag response model banaya. FastAPI ne output khud chhaan diya aur leak dobara nahi ho sakta tha."
-      }
+       "story": "Ek user endpoint ne poora database model lauta diya, hashed password samet. Farah ne sirf surakshit fields wala alag response model banaya. FastAPI ne output khud chhaan diya aur leak dobara nahi ho sakta tha.",
+       "design": "Type hints validation, serialisation aur docs ek hi srot se chalate hain. Input aur output models alag rakhiye. Sauda zyada model classes aur surakshit, swa-dastavezi APIs ka hai.",
+       "example": "12 fields wale user model mein 3 sanvedansheel: baaki 9 batane wala response model guarantee deta hai ki 3 kabhi bahar na jayein, chahe developer baad mein database model mein field jode.",
+       "question": "Request aur response models alag kyun?",
+       "answer": "Unke niyam alag hain: requests password leti hain, responses kabhi lauti nahi. Alag models anjaane mein khulna rokte hain aur har ek ko swatantra badalne dete hain.",
+       "failures": [
+        {
+         "n": "Leaked fields",
+         "r": "Sirf surakshit fields wala alag response model use kijiye."
+        },
+        {
+         "n": "Coercion surprises",
+         "r": "Jahan sateekta chahiye wahan strict types use kijiye."
+        },
+        {
+         "n": "Stale docs",
+         "r": "Docs code se aate hain, isliye type hints sateek rakhiye."
+        }
+       ]
+      },
+      "route": [
+       "Request body",
+       "Pydantic validation",
+       "Handler runs",
+       "Response model filters"
+      ]
      },
      {
       "id": "fa-async",
@@ -518,7 +1064,25 @@
        "pick": "I/O-heavy APIs calling databases and other services.",
        "skip": "Calling requests or a sync database driver inside async def.",
        "story_title": "The API that stopped for everyone",
-       "story": "One endpoint called a synchronous library inside an async route, and during a slow upstream the whole service stopped answering. Gaurav changed the route to plain def so it ran in the threadpool, and later moved to an async client. The other endpoints kept flowing."
+       "story": "One endpoint called a synchronous library inside an async route, and during a slow upstream the whole service stopped answering. Gaurav changed the route to plain def so it ran in the threadpool, and later moved to an async client. The other endpoints kept flowing.",
+       "design": "async def routes share one event loop, so one blocking call stalls all. Depends keeps shared things injectable. The trade-off is discipline about what blocks in return for high concurrency.",
+       "example": "If a handler blocks 2 s and the loop serves 50 requests per second, 100 requests queue within 2 s and everyone waits. Moving it to a threadpool lets the other 50 per second continue.",
+       "question": "When should a FastAPI route be def instead of async def?",
+       "answer": "When it calls blocking libraries. FastAPI runs plain def routes in a threadpool so the event loop stays free.",
+       "failures": [
+        {
+         "n": "Blocking call in async",
+         "r": "Use async clients or run sync code in a threadpool."
+        },
+        {
+         "n": "Session leaks",
+         "r": "Yield sessions from a dependency with cleanup."
+        },
+        {
+         "n": "Hard-to-test auth",
+         "r": "Override dependencies in tests."
+        }
+       ]
       },
       "hi": {
        "summary": "async def wale routes event loop par chalte hain aur block nahi karne chahiye, jabki saadharan def routes threadpool mein chalte hain. Depends database sessions aur current user jaisi saajhi cheezein inject karta hai aur tests mein override kiya ja sakta hai.",
@@ -532,8 +1096,32 @@
        "pick": "Database aur doosri services bulane wale I/O-bhari APIs ke liye.",
        "skip": "async def ke andar requests ya sync database driver bulana.",
        "story_title": "API jo sabke liye ruk gayi",
-       "story": "Ek endpoint ne async route ke andar synchronous library bulayi, aur dheemi upstream ke samay poori service jawab dena band kar gayi. Gaurav ne route ko saadharan def kiya taaki wo threadpool mein chale, aur baad mein async client le aaya. Baaki endpoints chalte rahe."
-      }
+       "story": "Ek endpoint ne async route ke andar synchronous library bulayi, aur dheemi upstream ke samay poori service jawab dena band kar gayi. Gaurav ne route ko saadharan def kiya taaki wo threadpool mein chale, aur baad mein async client le aaya. Baaki endpoints chalte rahe.",
+       "design": "async def routes ek event loop baantate hain, isliye ek blocking call sabko rok deti hai. Depends saajhi cheezon ko inject karne layak rakhta hai. Sauda kya block karta hai is par anushasan aur ucch concurrency ka hai.",
+       "example": "Agar handler 2 s block kare aur loop 50 requests per second sambhale, to 2 s mein 100 requests line mein lagti hain aur sab intezaar karte hain. Threadpool mein bhejne se baaki 50 per second chalti rehti hain.",
+       "question": "FastAPI route kab async def ke bajay def ho?",
+       "answer": "Jab wo blocking libraries bulata ho. FastAPI saadharan def routes ko threadpool mein chalata hai taaki event loop khali rahe.",
+       "failures": [
+        {
+         "n": "Blocking call in async",
+         "r": "Async clients use kijiye ya sync code threadpool mein chalaiye."
+        },
+        {
+         "n": "Session leaks",
+         "r": "Dependency se cleanup ke saath sessions yield kijiye."
+        },
+        {
+         "n": "Hard-to-test auth",
+         "r": "Tests mein dependencies override kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Request arrives",
+       "Dependencies resolved",
+       "Await I/O",
+       "Response sent"
+      ]
      },
      {
       "id": "fa-sec",
@@ -552,7 +1140,25 @@
        "pick": "Any API reachable by a browser or by partners.",
        "skip": "Decoding a JWT without verifying it.",
        "story_title": "The token that never expired",
-       "story": "A stolen token worked for months because nobody checked expiry. Hira added expiry and audience checks, shortened token life and introduced refresh tokens. A leaked token now becomes useless within minutes."
+       "story": "A stolen token worked for months because nobody checked expiry. Hira added expiry and audience checks, shortened token life and introduced refresh tokens. A leaked token now becomes useless within minutes.",
+       "design": "The framework helps read tokens, but verification and key handling are yours. Short lifetimes limit damage. The trade-off is more auth code against a leaked token having little time to be useful.",
+       "example": "A 30-day token stolen on day 1 gives 29 days of access. A 10-minute token gives at most 10 minutes, and refresh rotation catches reuse, shrinking exposure by about 4,000 times.",
+       "question": "What do you verify in a JWT?",
+       "answer": "The signature with the right key and an allowed algorithm, then expiry, issuer and audience, and finally scopes or roles for the action.",
+       "failures": [
+        {
+         "n": "Unverified token",
+         "r": "Always verify signature, expiry, issuer and audience."
+        },
+        {
+         "n": "Open CORS",
+         "r": "List exact origins; never wildcard with credentials."
+        },
+        {
+         "n": "Brute force",
+         "r": "Add rate limits at the gateway or middleware."
+        }
+       ]
       },
       "hi": {
        "summary": "FastAPI OAuth2 password aur bearer flows aur JWT padhne ke helpers deta hai, par verification, expiry aur key management aapka kaam hai. CORS middleware tay karta hai ki kaun se browser origins API bula sakte hain. Rate limiting aur input limits middleware ya gateway se jodi jaati hain.",
@@ -566,8 +1172,32 @@
        "pick": "Browser ya partners dwara pahunchi ja sakne wali har API ke liye.",
        "skip": "JWT ko verify kiye bina decode karna.",
        "story_title": "Token jo kabhi expire nahi hua",
-       "story": "Chori hua token mahino chala kyunki kisi ne expiry nahi jaanchi. Hira ne expiry aur audience checks jode, token ki umr chhoti ki aur refresh tokens laye. Leak hua token ab minuton mein bekaar ho jaata hai."
-      }
+       "story": "Chori hua token mahino chala kyunki kisi ne expiry nahi jaanchi. Hira ne expiry aur audience checks jode, token ki umr chhoti ki aur refresh tokens laye. Leak hua token ab minuton mein bekaar ho jaata hai.",
+       "design": "Framework tokens padhne mein madad karta hai, par verification aur key sambhalna aapka hai. Chhoti umr nuksaan seemit karti hai. Sauda zyada auth code aur leak hue token ke paas kam samay hone ka hai.",
+       "example": "Din 1 par chori hua 30 din ka token 29 din ka access deta hai. 10 minute ka token adhiktam 10 minute deta hai, aur refresh rotation dohrav pakadta hai, exposure lagbhag 4,000 guna kam.",
+       "question": "JWT mein kya verify karte hain?",
+       "answer": "Sahi key aur anumat algorithm se signature, phir expiry, issuer aur audience, aur ant mein kriya ke liye scopes ya roles.",
+       "failures": [
+        {
+         "n": "Unverified token",
+         "r": "Hamesha signature, expiry, issuer aur audience verify kijiye."
+        },
+        {
+         "n": "Open CORS",
+         "r": "Sateek origins likhiye; credentials ke saath wildcard kabhi nahi."
+        },
+        {
+         "n": "Brute force",
+         "r": "Gateway ya middleware par rate limits lagaiye."
+        }
+       ]
+      },
+      "route": [
+       "Token received",
+       "Signature and expiry checked",
+       "Scope checked",
+       "Handler or 401/403"
+      ]
      },
      {
       "id": "fa-prod",
@@ -586,7 +1216,25 @@
        "pick": "Taking a working API to a steady production setup.",
        "skip": "Running long jobs in BackgroundTasks.",
        "story_title": "The report job lost in a restart",
-       "story": "A report generated in a background task disappeared whenever the container restarted for a deploy. Jaya moved it to a queue with retries. Deploys stopped eating reports, and users stopped asking where their file went."
+       "story": "A report generated in a background task disappeared whenever the container restarted for a deploy. Jaya moved it to a queue with retries. Deploys stopped eating reports, and users stopped asking where their file went.",
+       "design": "Run an ASGI server with several workers behind a proxy, and keep slow work off the request path. The trade-off is more moving parts for steady throughput.",
+       "example": "On 4 cores, 4 workers each handling 25 concurrent requests serve 100 at once. At 5 s per request that is 20 requests per second of capacity.",
+       "question": "Why not use BackgroundTasks for a report?",
+       "answer": "They run in the same process and vanish if it restarts. A durable queue with retries is right for work that must complete.",
+       "failures": [
+        {
+         "n": "Lost background work",
+         "r": "Use a durable queue for anything that must finish."
+        },
+        {
+         "n": "Worker count wrong",
+         "r": "Size workers by cores and load test."
+        },
+        {
+         "n": "Unpinned dependencies",
+         "r": "Pin and lock versions in the image."
+        }
+       ]
       },
       "hi": {
        "summary": "Production mein Uvicorn jaisa ASGI server chalta hai, aam taur par proxy ke peeche ya containers mein kai worker processes ke saath. TestClient aur dependency overrides tests ko tez banate hain. Background tasks chhote follow-ups ke liye theek hain, asli jobs Celery ya cloud worker jaisi queue mein jaani chahiye.",
@@ -600,8 +1248,32 @@
        "pick": "Chalte API ko sthir production setup tak le jaane ke liye.",
        "skip": "Lambe jobs BackgroundTasks mein chalana.",
        "story_title": "Report job jo restart mein kho gayi",
-       "story": "Background task mein ban rahi report har deploy ke restart par gayab ho jaati thi. Jaya ne ise retries wali queue mein daala. Deploys ne reports khana band kiya, aur users ne file kahan gayi poochhna band kiya."
-      }
+       "story": "Background task mein ban rahi report har deploy ke restart par gayab ho jaati thi. Jaya ne ise retries wali queue mein daala. Deploys ne reports khana band kiya, aur users ne file kahan gayi poochhna band kiya.",
+       "design": "Proxy ke peeche kai workers wala ASGI server chalaiye, aur dheema kaam request raaste se door rakhiye. Sauda sthir throughput ke liye zyada chalte hisse ka hai.",
+       "example": "4 cores par 4 workers jo har ek 25 concurrent requests sambhalte hain, ek saath 100 seva dete hain. 5 s per request par yeh 20 requests per second ki kshamta hai.",
+       "question": "Report ke liye BackgroundTasks kyun nahi?",
+       "answer": "Wo usi process mein chalte hain aur restart par gayab ho jaate hain. Jo kaam poora hona chahiye uske liye retries wali durable queue sahi hai.",
+       "failures": [
+        {
+         "n": "Lost background work",
+         "r": "Jo poora hona zaroori hai uske liye durable queue use kijiye."
+        },
+        {
+         "n": "Worker count wrong",
+         "r": "Workers cores se tay kijiye aur load test kijiye."
+        },
+        {
+         "n": "Unpinned dependencies",
+         "r": "Image mein versions pin aur lock kijiye."
+        }
+       ]
+      },
+      "route": [
+       "Build image",
+       "Start workers",
+       "Serve traffic",
+       "Queue long jobs"
+      ]
      }
     ]
    }
