@@ -1,0 +1,614 @@
+{
+  "1": {
+    "title": "Topic badges",
+    "title_hi": "Topic badges",
+    "intro": "Select a topic for key decisions, common pitfalls and a worked example.",
+    "intro_hi": "Topic chuno aur samjho kab use karein, kya galti ho sakti hai aur ek example dekho.",
+    "groups": [
+      {
+        "id": "group-0",
+        "title": "Compute, storage and databases",
+        "title_hi": "Compute, storage aur database",
+        "color": "cy",
+        "items": [
+          {
+            "id": "foundation-0",
+            "name": "EC2 ↔ Azure VMs",
+            "tag": "Compute",
+            "tag_hi": "Compute",
+            "en": {
+              "summary": "A VM gives the team control over the guest OS and runtime.",
+              "understand": "Compare CPU, memory and storage under the same load.",
+              "points": [
+                "Keep images patched",
+                "Test replacement time"
+              ],
+              "pick": "A legacy app needs OS access.",
+              "skip": "Idle machines still cost money.",
+              "story_title": "Meera’s example",
+              "story": "Meera moves a document converter and tests a fresh VM before switching traffic."
+            },
+            "hi": {
+              "summary": "VM mein team guest OS aur runtime control karti hai.",
+              "understand": "Ek hi load par CPU, memory aur storage compare karo.",
+              "points": [
+                "Images patch rakho",
+                "Replacement ka time test karo"
+              ],
+              "pick": "Legacy app ko OS access chahiye.",
+              "skip": "Idle machine ka bhi kharcha hai.",
+              "story_title": "Meera ki kahaani",
+              "story": "Meera converter shift karke traffic bhejne se pehle nayi VM test karti hai."
+            }
+          },
+          {
+            "id": "foundation-1",
+            "name": "S3 ↔ Blob Storage",
+            "tag": "Objects",
+            "tag_hi": "Objects",
+            "en": {
+              "summary": "Both store files as objects with metadata.",
+              "understand": "Map a bucket and key to a container and blob name.",
+              "points": [
+                "Plan retention",
+                "Verify download permissions"
+              ],
+              "pick": "You store PDFs or backups.",
+              "skip": "Archive retrieval may take time.",
+              "story_title": "Meera’s example",
+              "story": "Meera keeps this month’s invoices online and tests restore time before archiving older copies."
+            },
+            "hi": {
+              "summary": "Dono files ko metadata ke saath objects mein rakhte hain.",
+              "understand": "Bucket aur key ko container aur blob name se map karo.",
+              "points": [
+                "Retention decide karo",
+                "Download access check karo"
+              ],
+              "pick": "PDF ya backup rakhna hai.",
+              "skip": "Archive se file milne mein waqt lag sakta hai.",
+              "story_title": "Meera ki kahaani",
+              "story": "Meera current invoices online rakhti hai aur purani copies archive karne se pehle restore time dekhti hai."
+            }
+          },
+          {
+            "id": "foundation-2",
+            "name": "RDS ↔ Azure SQL",
+            "tag": "Databases",
+            "tag_hi": "Databases",
+            "en": {
+              "summary": "Match engine compatibility before comparing database prices.",
+              "understand": "Compare equivalent SQL Server workloads. For PostgreSQL use Azure Database for PostgreSQL as the comparison.",
+              "points": [
+                "Check extensions",
+                "Rehearse restore"
+              ],
+              "pick": "Relational transactions matter.",
+              "skip": "SQL dialects and extensions differ.",
+              "story_title": "Meera’s example",
+              "story": "A test migration reveals an unsupported extension before Meera schedules cutover."
+            },
+            "hi": {
+              "summary": "Price se pehle database engine ki compatibility dekho.",
+              "understand": "SQL Server ka same workload compare karo. PostgreSQL ke liye Azure Database for PostgreSQL dekho.",
+              "points": [
+                "Extensions check karo",
+                "Restore ki practice karo"
+              ],
+              "pick": "Related records ek transaction mein chahiye.",
+              "skip": "SQL syntax aur extensions alag ho sakte hain.",
+              "story_title": "Meera ki kahaani",
+              "story": "Test migration mein Meera ko cutover se pehle unsupported extension milti hai."
+            }
+          }
+        ]
+      },
+      {
+        "id": "group-1",
+        "title": "Access, networks and events",
+        "title_hi": "Access, network aur events",
+        "color": "or",
+        "items": [
+          {
+            "id": "foundation-3",
+            "name": "IAM ↔ Entra ID + RBAC",
+            "tag": "Identity",
+            "tag_hi": "Identity",
+            "en": {
+              "summary": "Separate identity from permission to act on a resource.",
+              "understand": "Trace principal → role → scope → allowed action.",
+              "points": [
+                "Prefer workload identities",
+                "Test denied access"
+              ],
+              "pick": "Services need limited access.",
+              "skip": "A broad inherited role can expose other resources.",
+              "story_title": "Meera’s example",
+              "story": "Meera’s indexer can read incoming PDFs but cannot remove originals."
+            },
+            "hi": {
+              "summary": "User ki pehchaan aur resource ki permission alag rakho.",
+              "understand": "Principal se role, scope aur allowed action tak trace karo.",
+              "points": [
+                "Workload identity lo",
+                "Denied access test karo"
+              ],
+              "pick": "Service ko limited access chahiye.",
+              "skip": "Parent role se extra access mil sakta hai.",
+              "story_title": "Meera ki kahaani",
+              "story": "Meera ka indexer PDF padh sakta hai par original delete nahi kar sakta."
+            }
+          },
+          {
+            "id": "foundation-4",
+            "name": "VPC ↔ VNet",
+            "tag": "Networking",
+            "tag_hi": "Networking",
+            "en": {
+              "summary": "Private networks define where traffic can flow.",
+              "understand": "Trace DNS, route and firewall rules for a single request.",
+              "points": [
+                "Plan address ranges",
+                "Verify private DNS"
+              ],
+              "pick": "An internal service needs isolation.",
+              "skip": "Overlapping address ranges complicate connectivity.",
+              "story_title": "Meera’s example",
+              "story": "Meera fixes private DNS when the app resolves its database to the public address."
+            },
+            "hi": {
+              "summary": "Private network tay karta hai traffic kahaan ja sakta hai.",
+              "understand": "Ek request ki DNS, route aur firewall rules dekho.",
+              "points": [
+                "IP range plan karo",
+                "Private DNS verify karo"
+              ],
+              "pick": "Internal service ko alag rakhna hai.",
+              "skip": "Same IP range se connection mushkil hota hai.",
+              "story_title": "Meera ki kahaani",
+              "story": "Database ka public address mil raha tha. Meera private DNS theek karti hai."
+            }
+          },
+          {
+            "id": "foundation-5",
+            "name": "Lambda ↔ Azure Functions",
+            "tag": "Events",
+            "tag_hi": "Events",
+            "en": {
+              "summary": "Functions run small units of work in response to events.",
+              "understand": "Follow one file upload through its trigger and retry.",
+              "points": [
+                "Bound execution time",
+                "Deduplicate events"
+              ],
+              "pick": "Work arrives in bursts.",
+              "skip": "Long jobs may exceed plan limits.",
+              "story_title": "Meera’s example",
+              "story": "Two upload events arrive for one PDF. Meera uses its version to create one job."
+            },
+            "hi": {
+              "summary": "Event aane par function chhota kaam karta hai.",
+              "understand": "Ek upload ka trigger aur retry dekho.",
+              "points": [
+                "Time limit rakho",
+                "Duplicate event hatao"
+              ],
+              "pick": "Kaam bursts mein aata hai.",
+              "skip": "Lamba kaam plan limit paar kar sakta hai.",
+              "story_title": "Meera ki kahaani",
+              "story": "Ek PDF ke do events aaye. Meera version se ek hi job banati hai."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "2": {
+    "title": "Topic badges",
+    "title_hi": "Topic badges",
+    "intro": "Select a topic for key decisions, common pitfalls and a worked example.",
+    "intro_hi": "Topic chuno aur samjho kab use karein, kya galti ho sakti hai aur ek example dekho.",
+    "groups": [
+      {
+        "id": "group-2",
+        "title": "From files to passages",
+        "title_hi": "File se passages tak",
+        "color": "cy",
+        "items": [
+          {
+            "id": "foundation-6",
+            "name": "Document intake",
+            "tag": "Versioning",
+            "tag_hi": "Versioning",
+            "en": {
+              "summary": "Track each source document and revision separately.",
+              "understand": "Follow source ID → revision → ingestion job.",
+              "points": [
+                "Record ownership",
+                "Deduplicate retries"
+              ],
+              "pick": "Sources change frequently.",
+              "skip": "File names can repeat.",
+              "story_title": "Meera’s example",
+              "story": "Meera receives two policy.pdf files and uses source IDs to separate them."
+            },
+            "hi": {
+              "summary": "Har document aur revision ka alag record rakho.",
+              "understand": "Source ID se revision aur job tak dekho.",
+              "points": [
+                "Owner save karo",
+                "Retry duplicate roko"
+              ],
+              "pick": "Files baar baar badalti hain.",
+              "skip": "File naam repeat ho sakta hai.",
+              "story_title": "Meera ki kahaani",
+              "story": "Meera ko do policy.pdf mile. Source ID se dono alag hue."
+            }
+          },
+          {
+            "id": "foundation-7",
+            "name": "Parsing & OCR",
+            "tag": "Extraction",
+            "tag_hi": "Extraction",
+            "en": {
+              "summary": "Extract machine-readable text and preserve layout cues.",
+              "understand": "Compare extracted text with the original page.",
+              "points": [
+                "Keep page numbers",
+                "Inspect table headers"
+              ],
+              "pick": "Documents mix scans and native text.",
+              "skip": "OCR can confuse digits.",
+              "story_title": "Meera’s example",
+              "story": "Meera catches a missing decimal by checking the scanned fee table."
+            },
+            "hi": {
+              "summary": "Readable text nikalo aur layout ki jaankari bachao.",
+              "understand": "Nikla text original page se milao.",
+              "points": [
+                "Page number rakho",
+                "Table headers dekho"
+              ],
+              "pick": "Scans aur text dono hain.",
+              "skip": "OCR numbers galat padh sakta hai.",
+              "story_title": "Meera ki kahaani",
+              "story": "Scan ki fee table dekhkar Meera missing decimal pakadti hai."
+            }
+          },
+          {
+            "id": "foundation-8",
+            "name": "Chunking",
+            "tag": "Boundaries",
+            "tag_hi": "Boundaries",
+            "en": {
+              "summary": "Split content into passages that make sense alone.",
+              "understand": "Keep a rule together with its exception.",
+              "points": [
+                "Preserve headings",
+                "Measure retrieval recall"
+              ],
+              "pick": "Documents exceed the useful context window.",
+              "skip": "Large overlaps repeat evidence.",
+              "story_title": "Meera’s example",
+              "story": "Meera joins a refund rule to its exception so a search returns both."
+            },
+            "hi": {
+              "summary": "Text ko aise hisson mein baanto jo akele samajh aayein.",
+              "understand": "Rule aur uska exception saath rakho.",
+              "points": [
+                "Heading bachao",
+                "Recall measure karo"
+              ],
+              "pick": "Document ek prompt mein fit nahi hota.",
+              "skip": "Zyada overlap se evidence repeat hota hai.",
+              "story_title": "Meera ki kahaani",
+              "story": "Meera refund rule aur exception jodti hai taaki search dono laaye."
+            }
+          }
+        ]
+      },
+      {
+        "id": "group-3",
+        "title": "From vectors to publication",
+        "title_hi": "Vector se publication tak",
+        "color": "or",
+        "items": [
+          {
+            "id": "foundation-9",
+            "name": "Embeddings",
+            "tag": "Vectors",
+            "tag_hi": "Vectors",
+            "en": {
+              "summary": "An embedding represents a passage numerically for similarity search.",
+              "understand": "Compare a question to passages with different wording.",
+              "points": [
+                "Record model version",
+                "Check dimensions"
+              ],
+              "pick": "Queries use synonyms.",
+              "skip": "Mixing incompatible models breaks similarity.",
+              "story_title": "Meera’s example",
+              "story": "Meera verifies that delayed payment retrieves overdue invoice guidance."
+            },
+            "hi": {
+              "summary": "Embedding passage ko similarity search ke liye numbers mein badalti hai.",
+              "understand": "Ek sawaal ko alag wording wale passages se compare karo.",
+              "points": [
+                "Model version rakho",
+                "Dimensions dekho"
+              ],
+              "pick": "Query mein similar meaning ke alag shabd hain.",
+              "skip": "Incompatible models se similarity galat hogi.",
+              "story_title": "Meera ki kahaani",
+              "story": "Meera test karti hai ki delayed payment se overdue invoice guidance mile."
+            }
+          },
+          {
+            "id": "foundation-10",
+            "name": "Index permissions",
+            "tag": "ACLs",
+            "tag_hi": "ACLs",
+            "en": {
+              "summary": "Carry source permissions into retrieval filters.",
+              "understand": "Trace one user’s access from source to chunk.",
+              "points": [
+                "Store tenant IDs",
+                "Refresh revoked permissions"
+              ],
+              "pick": "Teams share an index.",
+              "skip": "Missing permissions must fail closed.",
+              "story_title": "Meera’s example",
+              "story": "After a transfer Meera checks that the old branch’s private files disappear."
+            },
+            "hi": {
+              "summary": "Source permissions ko search filters tak le jao.",
+              "understand": "Source se chunk tak user ka access dekho.",
+              "points": [
+                "Tenant ID rakho",
+                "Revoked access update karo"
+              ],
+              "pick": "Kai teams ek index use karti hain.",
+              "skip": "Permission missing ho toh access roko.",
+              "story_title": "Meera ki kahaani",
+              "story": "Transfer ke baad Meera dekhti hai ki purani branch ki private files nahi dikhti."
+            }
+          },
+          {
+            "id": "foundation-11",
+            "name": "Publish & delete",
+            "tag": "Freshness",
+            "tag_hi": "Freshness",
+            "en": {
+              "summary": "Publish verified revisions and retire obsolete chunks.",
+              "understand": "Compare the active index with the source inventory.",
+              "points": [
+                "Validate chunk counts",
+                "Propagate deletes"
+              ],
+              "pick": "Policies get revised.",
+              "skip": "Old caches may retain removed answers.",
+              "story_title": "Meera’s example",
+              "story": "Meera removes a retired policy from search and invalidates cached answers."
+            },
+            "hi": {
+              "summary": "Verified version publish karo aur purane chunks hatao.",
+              "understand": "Active index ko source list se milao.",
+              "points": [
+                "Chunks gino",
+                "Deletes sync karo"
+              ],
+              "pick": "Policies update hoti hain.",
+              "skip": "Cache mein purana answer reh sakta hai.",
+              "story_title": "Meera ki kahaani",
+              "story": "Meera retired policy search se hata kar cached answers clear karti hai."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "3": {
+    "title": "Topic badges",
+    "title_hi": "Topic badges",
+    "intro": "Select a topic for key decisions, common pitfalls and a worked example.",
+    "intro_hi": "Topic chuno aur samjho kab use karein, kya galti ho sakti hai aur ek example dekho.",
+    "groups": [
+      {
+        "id": "group-4",
+        "title": "Three architecture planes",
+        "title_hi": "Architecture ke teen planes",
+        "color": "cy",
+        "items": [
+          {
+            "id": "foundation-12",
+            "name": "Ingestion plane",
+            "tag": "Prepare",
+            "tag_hi": "Prepare",
+            "en": {
+              "summary": "Prepare trusted, searchable passages before serving questions.",
+              "understand": "Track a revision from upload to index publication.",
+              "points": [
+                "Separate batch capacity",
+                "Measure freshness"
+              ],
+              "pick": "Large updates run offline.",
+              "skip": "A backlog can leave rules stale.",
+              "story_title": "Meera’s example",
+              "story": "Meera publishes a new policy index after verifying citations."
+            },
+            "hi": {
+              "summary": "Sawaal se pehle verified searchable passages taiyaar karo.",
+              "understand": "Upload se index tak revision follow karo.",
+              "points": [
+                "Batch capacity alag rakho",
+                "Freshness measure karo"
+              ],
+              "pick": "Bade updates offline chalte hain.",
+              "skip": "Backlog se purane rules dikh sakte hain.",
+              "story_title": "Meera ki kahaani",
+              "story": "Meera citations check karke naya policy index publish karti hai."
+            }
+          },
+          {
+            "id": "foundation-13",
+            "name": "Query plane",
+            "tag": "Serve",
+            "tag_hi": "Serve",
+            "en": {
+              "summary": "Retrieve evidence and generate a grounded answer per request.",
+              "understand": "Trace question → search → ranking → answer.",
+              "points": [
+                "Apply access filters",
+                "Budget latency"
+              ],
+              "pick": "Reviewers need interactive answers.",
+              "skip": "Weak evidence requires clarification.",
+              "story_title": "Meera’s example",
+              "story": "Meera asks which region applies before selecting a policy."
+            },
+            "hi": {
+              "summary": "Har request par evidence laakar jawab banao.",
+              "understand": "Sawaal se search, ranking aur answer tak dekho.",
+              "points": [
+                "Access filter lagao",
+                "Time budget rakho"
+              ],
+              "pick": "Reviewer ko turant jawab chahiye.",
+              "skip": "Kam evidence par clarification lo.",
+              "story_title": "Meera ki kahaani",
+              "story": "Meera policy chunne se pehle region poochti hai."
+            }
+          },
+          {
+            "id": "foundation-14",
+            "name": "Control plane",
+            "tag": "Govern",
+            "tag_hi": "Govern",
+            "en": {
+              "summary": "Manage versions, permissions and rollout rules across the system.",
+              "understand": "Trace who approved a change and how to reverse it.",
+              "points": [
+                "Version configuration",
+                "Audit changes"
+              ],
+              "pick": "Multiple teams share the service.",
+              "skip": "Stale policy caches delay revocation.",
+              "story_title": "Meera’s example",
+              "story": "Meera rolls back a ranking setting without rebuilding documents."
+            },
+            "hi": {
+              "summary": "System ke versions, permissions aur rollout rules manage karo.",
+              "understand": "Kisne change approve kiya aur rollback kaise hoga dekho.",
+              "points": [
+                "Config version rakho",
+                "Changes audit karo"
+              ],
+              "pick": "Kai teams service share karti hain.",
+              "skip": "Stale cache access removal delay karta hai.",
+              "story_title": "Meera ki kahaani",
+              "story": "Meera documents rebuild kiye bina ranking setting rollback karti hai."
+            }
+          }
+        ]
+      },
+      {
+        "id": "group-5",
+        "title": "Retrieval and quality",
+        "title_hi": "Retrieval aur quality",
+        "color": "or",
+        "items": [
+          {
+            "id": "foundation-15",
+            "name": "Hybrid retrieval",
+            "tag": "Search",
+            "tag_hi": "Search",
+            "en": {
+              "summary": "Combine keyword matches with semantic similarity.",
+              "understand": "Compare exact codes and paraphrased questions.",
+              "points": [
+                "Merge ranked lists",
+                "Remove duplicates"
+              ],
+              "pick": "Queries include IDs and descriptions.",
+              "skip": "Raw scores use different scales.",
+              "story_title": "Meera’s example",
+              "story": "Meera finds policy A17 by ID and related exceptions by meaning."
+            },
+            "hi": {
+              "summary": "Keywords aur meaning ki similarity dono use karo.",
+              "understand": "Exact code aur badli wording wale sawaal compare karo.",
+              "points": [
+                "Rank lists jodo",
+                "Duplicate hatao"
+              ],
+              "pick": "Query mein IDs aur description hain.",
+              "skip": "Raw scores ke scales alag hain.",
+              "story_title": "Meera ki kahaani",
+              "story": "Meera ID se A17 aur meaning se exceptions dhoondhti hai."
+            }
+          },
+          {
+            "id": "foundation-16",
+            "name": "Reranking & citations",
+            "tag": "Evidence",
+            "tag_hi": "Evidence",
+            "en": {
+              "summary": "Rank candidate passages and link claims to their sources.",
+              "understand": "Read the cited passage beside the generated claim.",
+              "points": [
+                "Limit candidate count",
+                "Verify source version"
+              ],
+              "pick": "Similar documents compete.",
+              "skip": "A citation may not support the claim.",
+              "story_title": "Meera’s example",
+              "story": "Meera rejects an answer citing a rule for a different region."
+            },
+            "hi": {
+              "summary": "Passages ko rank karo aur claims ko source se jodo.",
+              "understand": "Claim aur cited passage saath padho.",
+              "points": [
+                "Candidate limit rakho",
+                "Source version dekho"
+              ],
+              "pick": "Documents kaafi similar hain.",
+              "skip": "Citation claim ko support na bhi kare.",
+              "story_title": "Meera ki kahaani",
+              "story": "Meera doosre region ka citation dekh kar answer reject karti hai."
+            }
+          },
+          {
+            "id": "foundation-17",
+            "name": "Evaluation & tracing",
+            "tag": "Quality",
+            "tag_hi": "Quality",
+            "en": {
+              "summary": "Measure retrieval and generation separately.",
+              "understand": "Check whether the right passage arrived before grading the answer.",
+              "points": [
+                "Track recall at k",
+                "Measure groundedness"
+              ],
+              "pick": "You compare two releases.",
+              "skip": "An average can hide rare failures.",
+              "story_title": "Meera’s example",
+              "story": "Meera sees correct retrieval but wrong amounts and investigates generation."
+            },
+            "hi": {
+              "summary": "Retrieval aur generation alag measure karo.",
+              "understand": "Answer grade karne se pehle sahi passage check karo.",
+              "points": [
+                "Recall at k dekho",
+                "Evidence support naapho"
+              ],
+              "pick": "Do releases compare karne hain.",
+              "skip": "Average rare failures chhupa sakta hai.",
+              "story_title": "Meera ki kahaani",
+              "story": "Meera ko passage sahi par amount galat mila toh generation check karti hai."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
