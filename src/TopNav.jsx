@@ -9,6 +9,7 @@ export const LABS = [
     ['/lab/rag', 'Enterprise RAG lab', 'AI02 interactive (Hinglish + English): ingestion, chunking, hybrid search, permissions, scale and evaluation'],
     ['/lab/hallucination', 'Hallucination-resistant assistant lab', 'AI03 interactive (Hinglish + English): evidence gate, claim verification, abstention, streaming and evaluation'],
     ['/lab/mcp', 'MCP security lab', 'MCP.10 interactive: authorisation layers, OAuth, threats, payment timeout, scale and audit'],
+    ['/lab/transactions', 'Distributed transactions lab', 'SD53 interactive (Hinglish + English): Saga, idempotency, outbox, circuit breaker and reconciliation, told as a story'],
 ];
 
 export const MENU = [

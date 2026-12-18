@@ -346,5 +346,56 @@ export const LAB_NAV = [
     "Quiz, project and final mental model"
    ]
   ]
+ },
+ {
+  "to": "/lab/transactions",
+  "tag": "SD53",
+  "name": "Distributed transactions",
+  "secs": [
+   [
+    "story",
+    "The bad night: why one transaction cannot span services"
+   ],
+   [
+    "arch",
+    "Architecture overview"
+   ],
+   [
+    "saga",
+    "Saga: the wedding planner"
+   ],
+   [
+    "idem",
+    "Idempotency: the receipt number"
+   ],
+   [
+    "outbox",
+    "Transactional outbox: the diary"
+   ],
+   [
+    "cb",
+    "Circuit breaker, retries and bulkheads: the MCB"
+   ],
+   [
+    "recon",
+    "Reconciliation: passbook versus tracker"
+   ],
+   [
+    "client",
+    "Payment lifecycle and what the client sees"
+   ],
+   [
+    "ops",
+    "End to end, operations and the better ending"
+   ],
+   [
+    "qa",
+    "Principal architect interview"
+   ],
+   [
+    "lab",
+    "Quiz, exercises and revision"
+   ]
+  ]
  }
 ];
