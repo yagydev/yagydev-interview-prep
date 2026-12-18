@@ -1,0 +1,740 @@
+{
+  "1": [
+    [
+      "Asha’s exporter has a ship waiting at port. The bank shows a $2M hold, but the supplier wants a reason before loading.",
+      "Payments supplies the hold code",
+      "Compliance confirms the reason",
+      "Asha can report only the visible hold.",
+      "The code identifies a review queue. The reason is still provisional.",
+      "Asha sends the documented reason to the exporter. Release stays a separate decision."
+    ],
+    [
+      "Asha ke exporter ka ship port par khada hai. $2M hold ka reason mile tabhi supplier loading karega.",
+      "Payments hold code bhejta hai",
+      "Compliance reason confirm karti hai",
+      "Asha sirf hold ka status bata sakti hai.",
+      "Code se review queue mili. Reason abhi provisional hai.",
+      "Asha documented reason bhejti hai. Release ka decision alag rahega."
+    ]
+  ],
+  "3": [
+    [
+      "Ravi’s Java copilot needs an investigation from a Python team. Their model changes overnight while the case is open.",
+      "Both sides support the same binding",
+      "Remote team returns a task ID",
+      "The client stops before dispatch and requests a compatible adapter.",
+      "The client checks for a direct answer before assuming background work exists.",
+      "Ravi tracks the same investigation across the model upgrade."
+    ],
+    [
+      "Ravi ke Java copilot ne Python team se investigation maangi. Case ke beech raat ko unka model badal gaya.",
+      "Dono same binding support karte hain",
+      "Remote team task ID deti hai",
+      "Dispatch rok kar compatible adapter maango.",
+      "Background job assume karne se pehle direct answer dekho.",
+      "Model badalne par bhi Ravi wahi investigation track karta hai."
+    ]
+  ],
+  "4": [
+    [
+      "A teller starts with a balance lookup. The customer then asks why three transfers failed across different banks.",
+      "An AI assistant handles the request",
+      "Another team must investigate",
+      "The teller app reads the ledger API directly.",
+      "The assistant uses an MCP tool for the authorized lookup.",
+      "The assistant delegates the investigation via A2A. The specialist can still use the ledger tool."
+    ],
+    [
+      "Teller balance dekh raha tha. Customer ne poocha ki teen banks mein transfers kyun fail hue.",
+      "AI assistant request sambhalta hai",
+      "Doosri team ko investigation karni hai",
+      "Teller app seedha ledger API padhta hai.",
+      "Assistant authorized lookup ke liye MCP tool chalata hai.",
+      "Assistant A2A se investigation deta hai. Specialist ledger tool bhi chala sakta hai."
+    ]
+  ],
+  "5": [
+    [
+      "A partner sends 12500 as a payment amount. Nisha’s dashboard reads rupees and the partner means paise.",
+      "Currency is explicit",
+      "Minor units are declared",
+      "Quarantine the amount. The currency is unknown.",
+      "INR alone leaves a 100-fold ambiguity.",
+      "Normalize 12500 paise to ₹125 before scoring risk."
+    ],
+    [
+      "Partner ne amount 12500 bheja. Nisha ka dashboard rupees samajhta hai aur partner paise.",
+      "Currency likhi hai",
+      "Minor units defined hain",
+      "Currency missing hai. Amount alag rakho.",
+      "Sirf INR se 100 guna farak aa sakta hai.",
+      "Risk score se pehle 12500 paise ko ₹125 banao."
+    ]
+  ],
+  "6": [
+    [
+      "A regional fraud team replaces its rules engine. The branch copilot still expects yesterday’s task contract.",
+      "Gateway validates the request",
+      "Server adapter supports the contract",
+      "Reject the malformed envelope at entry.",
+      "Return an incompatibility error before invoking the engine.",
+      "The adapter translates the request and returns a stable task reference."
+    ],
+    [
+      "Regional fraud team ne rules engine badla. Branch copilot ko purana task contract chahiye.",
+      "Gateway request validate karta hai",
+      "Server adapter contract support karta hai",
+      "Galat envelope entry par reject karo.",
+      "Engine chalane se pehle incompatibility batao.",
+      "Adapter request translate karke stable task reference deta hai."
+    ]
+  ],
+  "7": [
+    [
+      "A vendor advertises a new invoice skill. Meera notices its Agent Card points to a different host.",
+      "Endpoint ownership verified",
+      "Invoice skill approved for this tenant",
+      "Block outbound traffic to the changed host.",
+      "The host is genuine but this tenant cannot send invoices.",
+      "Send a redacted sample to the approved endpoint."
+    ],
+    [
+      "Vendor ne invoice skill add ki. Meera ne Agent Card mein naya host dekha.",
+      "Endpoint owner verify hua",
+      "Tenant ke liye invoice skill approved hai",
+      "Naye host ko traffic mat bhejo.",
+      "Host asli hai par tenant invoice nahi bhej sakta.",
+      "Approved endpoint par redacted sample bhejo."
+    ]
+  ],
+  "8": [
+    [
+      "A branch caches the registry on Friday. On Monday a partner has been removed after an audit.",
+      "Registry refreshed",
+      "Partner still listed",
+      "The cache expired. Pause discovery until refresh.",
+      "Drop the revoked route and alert its owner.",
+      "Use the current approved route after caller checks."
+    ],
+    [
+      "Branch ne Friday ko registry cache ki. Monday audit ke baad ek partner hat gaya.",
+      "Registry refresh hui",
+      "Partner abhi listed hai",
+      "Cache expire hua. Refresh tak discovery roko.",
+      "Revoked route hatao aur owner ko batao.",
+      "Caller checks ke baad current approved route lo."
+    ]
+  ],
+  "9": [
+    [
+      "A mobile claim desk requests live updates from an older partner. The adjuster can tolerate a short delay.",
+      "Shared protocol version",
+      "Streaming available",
+      "Route to a compatible provider or stop.",
+      "Use bounded polling on the task ID.",
+      "Stream progress and recover gaps from a task snapshot."
+    ],
+    [
+      "Mobile claims desk ko purane partner se live update chahiye. Adjuster thoda wait kar sakta hai.",
+      "Protocol version common hai",
+      "Streaming available hai",
+      "Compatible provider lo ya ruk jao.",
+      "Task ID par limited polling karo.",
+      "Progress stream karo aur gaps snapshot se bharo."
+    ]
+  ],
+  "10": [
+    [
+      "Dev asks to cancel a duplicate document check while the worker is finishing it.",
+      "Task ID known",
+      "Worker already completed",
+      "Find the original submission before canceling.",
+      "Request cancellation and read back the confirmed state.",
+      "Keep the completed result and reconcile the duplicate separately."
+    ],
+    [
+      "Dev duplicate document check cancel kar raha hai aur worker finish karne wala hai.",
+      "Task ID mili",
+      "Worker ka kaam poora hua",
+      "Cancel se pehle original submission dhoondo.",
+      "Cancellation maango aur confirmed state padho.",
+      "Completed result rakho aur duplicate alag reconcile karo."
+    ]
+  ],
+  "11": [
+    [
+      "A surveyor sends a photo and a chat note saying damage is minor. An insurer needs a signed assessment.",
+      "Photo attached as a part",
+      "Assessment artifact verified",
+      "Request the missing photo in the same case.",
+      "The photo supports review. The chat note cannot settle the claim.",
+      "Attach the verified assessment to the claim file for approval."
+    ],
+    [
+      "Surveyor ne photo aur chat mein minor damage likha. Insurer ko signed assessment chahiye.",
+      "Photo part mein lagi",
+      "Assessment artifact verify hua",
+      "Isi case mein missing photo maango.",
+      "Photo review ke liye hai. Chat se claim settle nahi hoga.",
+      "Verified assessment approval ke liye claim file mein lagao."
+    ]
+  ],
+  "12": [
+    [
+      "An investigator pauses task F17 for a missing invoice. Priya uploads it just as her shift ends.",
+      "Invoice received",
+      "Reviewer still authorized",
+      "F17 waits for input without starting another task.",
+      "Hold the invoice until an authorized reviewer takes over.",
+      "Resume F17 with the invoice and record the reviewer."
+    ],
+    [
+      "Task F17 invoice ke liye ruka. Priya ne shift ke end par invoice upload ki.",
+      "Invoice mili",
+      "Reviewer abhi authorized hai",
+      "F17 input ka wait karega. Naya task nahi banega.",
+      "Authorized reviewer aane tak invoice roko.",
+      "Invoice ke saath F17 resume karo aur reviewer record karo."
+    ]
+  ],
+  "13": [
+    [
+      "A relationship manager switches between two companies. “Show the earlier transfer” could expose another client’s records.",
+      "Tenant matches",
+      "Case reference matches",
+      "Start a clean context and exclude previous messages.",
+      "Ask which transfer the manager means.",
+      "Retrieve only the authorized transfer linked to this case."
+    ],
+    [
+      "Manager do companies ke beech switch karta hai. “Pehla transfer dikhao” se doosre client ka data khul sakta hai.",
+      "Tenant match hua",
+      "Case reference match hua",
+      "Naya context lo aur purane messages hatao.",
+      "Manager se transfer confirm karao.",
+      "Sirf isi case ka authorized transfer lao."
+    ]
+  ],
+  "14": [
+    [
+      "A mortgage desk needs a credit check and a valuation. The valuer may need a verified property ID first.",
+      "Property ID already verified",
+      "Credit and valuation teams available",
+      "Verify the property first, then start valuation.",
+      "Queue the unavailable specialist and show partial progress.",
+      "Run both checks in parallel and join their evidence."
+    ],
+    [
+      "Mortgage desk ko credit check aur valuation chahiye. Valuer ko verified property ID lag sakti hai.",
+      "Property ID pehle se verified hai",
+      "Dono teams available hain",
+      "Pehle property verify karo phir valuation shuru karo.",
+      "Unavailable specialist ko queue karo aur partial progress dikhao.",
+      "Dono checks parallel chalao aur evidence jodo."
+    ]
+  ],
+  "15": [
+    [
+      "A branch promises a result in ten seconds. Payments takes 3s, Fraud 8s and Compliance 5s.",
+      "Parallel workers available",
+      "Fraud needs the payment result",
+      "One worker takes 16s and misses the promise by 6s.",
+      "Independent workers finish in 8s with 2s spare.",
+      "Payments then Fraud takes 11s. Compliance finishes earlier but the deadline slips."
+    ],
+    [
+      "Branch ne 10 second ka promise kiya. Payments 3s, Fraud 8s aur Compliance 5s lete hain.",
+      "Parallel workers hain",
+      "Fraud ko payment result chahiye",
+      "Ek worker ko 16s lage. 6s late.",
+      "Independent workers 8s mein khatam. 2s bache.",
+      "Payments ke baad Fraud se 11s lage. Compliance jaldi hua phir bhi 1s late."
+    ]
+  ],
+  "16": [
+    [
+      "Asha submits case P42 before a network interruption. The customer calls back asking for the final report.",
+      "Remote receipt recorded",
+      "Evidence verified",
+      "Look up the submission by correlation ID before sending anything again.",
+      "Show accepted and wait for verified evidence.",
+      "Return the report with references under P42."
+    ],
+    [
+      "Asha ne network jaane se pehle P42 submit kiya. Customer ne report ke liye dobara call kiya.",
+      "Remote receipt save hui",
+      "Evidence verify hua",
+      "Dobara bhejne se pehle correlation ID se submission dhoondo.",
+      "Accepted dikhao aur verified evidence ka wait karo.",
+      "P42 ke andar references ke saath report do."
+    ]
+  ],
+  "17": [
+    [
+      "An airline refund desk has a two-second response window. Some claims need overnight partner review.",
+      "Review exceeds two seconds",
+      "Durable worker available",
+      "Return the verified result directly within the window.",
+      "Decline deferred processing until the request can be stored safely.",
+      "Persist the job and give the passenger a tracking reference."
+    ],
+    [
+      "Airline refund desk ko do second mein reply karna hai. Kuch claims ka overnight review hota hai.",
+      "Review do second se lamba hai",
+      "Durable worker hai",
+      "Window ke andar verified result do.",
+      "Safe storage milne tak deferred request accept mat karo.",
+      "Job save karo aur passenger ko tracking reference do."
+    ]
+  ],
+  "18": [
+    [
+      "A courier tracking screen goes offline in a tunnel. Dispatch still needs the delivery update.",
+      "Live connection available",
+      "Event sequence continuous",
+      "Use a verified callback at the backend or poll after reconnect.",
+      "Fetch current state before resuming the stream.",
+      "Apply the next event once and update the arrival time."
+    ],
+    [
+      "Tunnel mein courier screen offline hui. Dispatch ko delivery update chahiye.",
+      "Live connection hai",
+      "Event sequence mein gap nahi hai",
+      "Backend par verified callback lo ya reconnect par poll karo.",
+      "Stream resume karne se pehle current state lao.",
+      "Agla event ek baar lagao aur arrival time badlo."
+    ]
+  ],
+  "19": [
+    [
+      "A trade officer asks whether a shipment qualifies for an exception. The specialist must read both policy and invoice.",
+      "RAG finds the applicable policy",
+      "MCP permits invoice access",
+      "Pause the graph and request the relevant policy version.",
+      "Keep the policy citation but withhold a case decision.",
+      "The remote specialist compares both sources and returns evidence to the graph."
+    ],
+    [
+      "Trade officer ne shipment exception poocha. Specialist ko policy aur invoice dono chahiye.",
+      "RAG ko applicable policy mili",
+      "MCP se invoice access mila",
+      "Graph roko aur sahi policy version maango.",
+      "Policy citation rakho par case decision roko.",
+      "Remote specialist dono sources compare karke graph ko evidence deta hai."
+    ]
+  ],
+  "20": [
+    [
+      "At salary time one regional bank floods the shared investigation service. Other branches still need access.",
+      "Tenant queues isolated",
+      "Spare workers available",
+      "One backlog delays every branch.",
+      "Apply a quota to the busy region and protect other queues.",
+      "Scale the busy queue within provider limits."
+    ],
+    [
+      "Salary day par ek region ne shared service bhar di. Baaki branches ko bhi access chahiye.",
+      "Tenant queues alag hain",
+      "Extra workers hain",
+      "Ek backlog se sab branches slow hain.",
+      "Busy region pe quota lagao aur baaki queues bachao.",
+      "Provider limits ke andar busy queue scale karo."
+    ]
+  ],
+  "21": [
+    [
+      "Two workers try to close the same dispute. One saw new evidence after the other read the record.",
+      "State transition validated",
+      "Record version unchanged",
+      "Reject the illegal transition before writing.",
+      "Reload the newer version and evaluate the evidence again.",
+      "Commit one transition and publish its audit event through the outbox."
+    ],
+    [
+      "Do workers ek dispute close kar rahe hain. Ek ko naya evidence mila.",
+      "State transition valid hai",
+      "Record version same hai",
+      "Invalid transition write se pehle roko.",
+      "Naya version padho aur evidence phir check karo.",
+      "Ek transition commit karo aur outbox se audit event bhejo."
+    ]
+  ],
+  "22": [
+    [
+      "A merchant retries a refund form after a browser freeze. Both submissions reach different database connections.",
+      "Unique tenant and request key enforced",
+      "Payload matches stored request",
+      "Two rows may survive the race.",
+      "Reject key reuse with a different refund amount.",
+      "Return the existing refund reference and keep one row."
+    ],
+    [
+      "Browser freeze par merchant ne refund form phir bheja. Dono requests alag DB connections par gayin.",
+      "Tenant aur request key unique hain",
+      "Payload saved request se match hai",
+      "Race mein do rows ban sakti hain.",
+      "Alag amount ke saath same key reject karo.",
+      "Purana refund reference do aur ek row rakho."
+    ]
+  ],
+  "23": [
+    [
+      "A Spring Boot client calls a slow insurer. Its thread pool fills while customers refresh the page.",
+      "Client deadline configured",
+      "Insurer returns a valid task receipt",
+      "Waiting requests occupy the pool until upstream timeouts.",
+      "Stop waiting at the deadline and reconcile the uncertain submission.",
+      "Store the task ID and free the client thread."
+    ],
+    [
+      "Spring Boot client slow insurer ko call karta hai. Refresh se thread pool bhar gaya.",
+      "Client deadline set hai",
+      "Valid task receipt mili",
+      "Upstream timeout tak threads busy hain.",
+      "Deadline par wait roko aur submission reconcile karo.",
+      "Task ID save karke client thread chhodo."
+    ]
+  ],
+  "24": [
+    [
+      "A complaint contains a pasted URL. The routing model suggests sending documents there.",
+      "Output parses as an allowed skill",
+      "Policy permits this customer and skill",
+      "Reject the raw URL and ask for a structured route.",
+      "Keep the documents local and escalate the denied request.",
+      "Resolve the skill through the registry and dispatch only permitted fields."
+    ],
+    [
+      "Complaint mein pasted URL hai. Routing model wahin documents bhejna chahta hai.",
+      "Output allowed skill mein parse hua",
+      "Customer aur skill policy se allowed hain",
+      "Raw URL reject karo aur structured route maango.",
+      "Documents local rakho aur denial escalate karo.",
+      "Registry se skill resolve karke allowed fields bhejo."
+    ]
+  ],
+  "25": [
+    [
+      "A Java service has six independent two-second checks. The partner accepts only three concurrent requests.",
+      "Use parallel futures",
+      "Limit concurrency to three",
+      "Sequential execution takes 12 seconds.",
+      "Six simultaneous calls exceed the partner limit by three.",
+      "Two waves finish in about four seconds before overhead."
+    ],
+    [
+      "Java service mein chhe checks hain, har ek 2s ka. Partner ek saath teen leta hai.",
+      "Parallel futures chalao",
+      "Concurrency teen rakho",
+      "Sequential run mein 12s lagenge.",
+      "Chhe calls ek saath limit se teen zyada hain.",
+      "Do batches lagbhag 4s mein poore honge, overhead alag hai."
+    ]
+  ],
+  "26": [
+    [
+      "A LangGraph worker restarts after the fraud service accepts its request. The graph node runs again.",
+      "Checkpoint contains task ID",
+      "Remote task finished",
+      "Reconcile by business key before issuing a new command.",
+      "Reattach to the existing task and wait.",
+      "Load its artifact and continue at the verification node."
+    ],
+    [
+      "Fraud service ke accept karte hi LangGraph worker restart hua. Node dobara chala.",
+      "Checkpoint mein task ID hai",
+      "Remote task poora hua",
+      "Nayi command se pehle business key se reconcile karo.",
+      "Existing task se judkar wait karo.",
+      "Artifact lao aur verification node se aage badho."
+    ]
+  ],
+  "27": [
+    [
+      "Neha switches from claim A to B. A late React event for A arrives after B appears.",
+      "Event belongs to visible claim",
+      "Event version is newer",
+      "Discard the event so claim A stays private.",
+      "Ignore the stale update and keep the latest status.",
+      "Update the visible claim and announce its new status."
+    ],
+    [
+      "Neha claim A se B par gayi. A ka late event ab aaya.",
+      "Event visible claim ka hai",
+      "Event version naya hai",
+      "Event hatao taaki A ka data private rahe.",
+      "Purana update ignore karo aur latest status rakho.",
+      "Visible claim update karo aur naya status batao."
+    ]
+  ],
+  "28": [
+    [
+      "A Kafka consumer crashes after saving a notification request but before committing its offset. The event returns.",
+      "Event ID recorded atomically with outbox",
+      "Delivery provider deduplicates sends",
+      "Replay can enqueue a second notification.",
+      "One outbox entry remains but an uncertain send needs reconciliation.",
+      "Replay reuses the delivery key and the customer receives one notice."
+    ],
+    [
+      "Notification save hui par offset commit se pehle Kafka consumer crash hua. Event phir aaya.",
+      "Event ID aur outbox saath save hue",
+      "Provider duplicate sends rokta hai",
+      "Replay doosra notification queue kar sakta hai.",
+      "Ek outbox entry hai par uncertain send reconcile karo.",
+      "Replay same delivery key lega aur ek hi notice jayega."
+    ]
+  ],
+  "29": [
+    [
+      "A loan review stops at page 90 of 100 during maintenance. The borrower uploads a revised statement overnight.",
+      "Checkpoint available",
+      "Document digest unchanged",
+      "Recover the case and process all 100 pages.",
+      "Invalidate results affected by the revision before continuing.",
+      "Reuse the first 90 pages and process the last ten."
+    ],
+    [
+      "Maintenance se loan review page 90 par ruka. Borrower ne raat mein revised statement upload ki.",
+      "Checkpoint mila",
+      "Document digest same hai",
+      "Case recover karke 100 pages process karo.",
+      "Revision se affected results invalidate karo.",
+      "Pehle 90 reuse karo aur aakhri 10 padho."
+    ]
+  ],
+  "30": [
+    [
+      "A support agent requests a VIP account statement through a trusted backend. The employee moved teams yesterday.",
+      "Workload identity verified",
+      "Employee still has access",
+      "Reject the caller before any account lookup.",
+      "Deny the request despite the trusted service identity.",
+      "Issue a short-lived read grant limited to this account."
+    ],
+    [
+      "Trusted backend se VIP statement maangi gayi. Employee ki team kal badli thi.",
+      "Workload identity verified hai",
+      "Employee ka access abhi hai",
+      "Lookup se pehle caller reject karo.",
+      "Service trusted hai phir bhi request deny karo.",
+      "Sirf is account ke liye short-lived read grant do."
+    ]
+  ],
+  "31": [
+    [
+      "A returns agent sends a case to billing. Billing sends the same unresolved question back to returns.",
+      "Next delegation is new",
+      "Shared call budget remains",
+      "Detect the repeated case and skill pair and stop the loop.",
+      "Stop before dispatch and hand the unresolved case to staff.",
+      "Reserve one call and append the delegation to the case history."
+    ],
+    [
+      "Returns ne case billing ko diya. Billing ne wahi sawaal returns ko wapas bheja.",
+      "Agla delegation naya hai",
+      "Shared call budget bacha hai",
+      "Same case aur skill pehchaan kar loop roko.",
+      "Dispatch se pehle ruko aur case staff ko do.",
+      "Ek call reserve karo aur history mein delegation jodo."
+    ]
+  ],
+  "32": [
+    [
+      "The partner accepts an investigation but its reply disappears. A branch operator presses retry.",
+      "Partner supports correlation lookup",
+      "Existing task located",
+      "Hold the uncertain request for manual reconciliation.",
+      "Check the partner’s deduplication guarantee before any replay.",
+      "Attach to the recovered task and suppress the retry."
+    ],
+    [
+      "Partner ne investigation li par reply kho gaya. Branch operator ne retry dabaya.",
+      "Partner correlation lookup deta hai",
+      "Existing task mila",
+      "Uncertain request manual reconciliation ke liye roko.",
+      "Replay se pehle partner ki deduplication guarantee dekho.",
+      "Recovered task se judo aur retry roko."
+    ]
+  ],
+  "33": [
+    [
+      "A sale doubles arrivals from 50 to 100 tasks per second. Each task holds a worker slot for two seconds.",
+      "Sale traffic active",
+      "Double the 120 slots",
+      "Normal load needs 100 slots on average.",
+      "Demand reaches 200 slots. At 60 completions per second the queue grows by 40 per second.",
+      "240 slots cover average demand with 40 spare. Check tail latency before promising an SLA."
+    ],
+    [
+      "Sale se traffic 50 se 100 tasks per second ho gaya. Ek task 2s slot leta hai.",
+      "Sale traffic hai",
+      "120 slots double karo",
+      "Normal load ko average 100 slots chahiye.",
+      "200 slots chahiye. 60 completions per second par queue har second 40 badhegi.",
+      "240 slots mein average 40 spare hain. SLA se pehle tail latency dekho."
+    ]
+  ],
+  "34": [
+    [
+      "An investigation lasts 12 seconds but the fraud model reports only two. Operations needs to find the missing ten.",
+      "Trace context propagated",
+      "Queue wait recorded",
+      "The model span cannot be tied to this case.",
+      "The trace identifies the worker but leaves ten seconds unexplained.",
+      "Eight seconds were queued. Investigate the remaining two in transport and aggregation."
+    ],
+    [
+      "Investigation 12s chali par fraud model ne 2s bataye. Operations ko baaki 10s dhoondhne hain.",
+      "Trace context aage gaya",
+      "Queue wait record hua",
+      "Model span ko case se jod nahi paaye.",
+      "Worker mila par 10s abhi unclear hain.",
+      "8s queue mein gaye. Baaki 2s transport aur aggregation mein dekho."
+    ]
+  ],
+  "35": [
+    [
+      "Finance challenges a $700 monthly estimate. Asha proposes fewer agents after noticing repeated document checks.",
+      "Remove one redundant agent",
+      "Reduce remaining agents to two calls each",
+      "Four agents making three calls plus two supervisor calls cost $700 for 10,000 workflows at $0.005 per call.",
+      "Three agents making three calls plus two cost $550.",
+      "Eight calls per workflow cost $400. Compare evidence coverage before rollout."
+    ],
+    [
+      "Finance ne $700 estimate poocha. Asha ne duplicate document checks dekhe.",
+      "Ek redundant agent hatao",
+      "Baaki agents ko do calls tak rakho",
+      "Chaar agents ki teen calls aur do supervisor calls se 10,000 workflows ka $700 laga, rate $0.005 per call.",
+      "Teen agents ki teen calls aur do extra se $550 lage.",
+      "Har workflow ki aath calls se $400 lage. Rollout se pehle evidence coverage dekho."
+    ]
+  ],
+  "36": [
+    [
+      "A new router improves average accuracy but misses a rare sanctions case. The release board meets tonight.",
+      "Critical cases pass",
+      "Latency within target",
+      "Block rollout and add the missed case to regression tests.",
+      "Keep the candidate in shadow mode until the latency regression is understood.",
+      "Canary a small share with monitoring and a rollback threshold."
+    ],
+    [
+      "Naye router ki average accuracy badhi par rare sanctions case miss hua. Aaj release meeting hai.",
+      "Critical cases pass hue",
+      "Latency target ke andar hai",
+      "Rollout roko aur missed case regression suite mein jodo.",
+      "Latency issue samajhne tak shadow mode rakho.",
+      "Chhota canary chalao aur rollback threshold monitor karo."
+    ]
+  ],
+  "37": [
+    [
+      "Two teams propose a remote agent for address validation. The review board asks what would justify the extra network hop.",
+      "Independent ownership required",
+      "Remote lifecycle required",
+      "Keep a local validator and document when to revisit.",
+      "Publish a typed address API with an owner and version.",
+      "Record the A2A decision, operational cost and review date."
+    ],
+    [
+      "Address validation ke liye do teams remote agent chahti hain. Board extra network hop ka reason poochta hai.",
+      "Independent ownership chahiye",
+      "Remote task lifecycle chahiye",
+      "Local validator rakho aur review condition likho.",
+      "Owner aur version ke saath typed address API do.",
+      "A2A decision, operational cost aur review date likho."
+    ]
+  ],
+  "38": [
+    [
+      "During a demo, Kavya restarts her prototype just after submission. Her mentor asks for proof that only one case survived.",
+      "Stable business key recorded",
+      "Restart test shows one remote task",
+      "Add a stable key before running the failure test.",
+      "Inspect replay and deduplication logs before signing off.",
+      "Save the trace, task ID and database assertion as test evidence."
+    ],
+    [
+      "Demo mein Kavya submission ke turant baad prototype restart karti hai. Mentor ek hi case ka proof maangta hai.",
+      "Stable business key save hui",
+      "Restart test mein ek remote task hai",
+      "Failure test se pehle stable key jodo.",
+      "Sign-off se pehle replay aur deduplication logs dekho.",
+      "Trace, task ID aur DB assertion proof mein rakho."
+    ]
+  ],
+  "39": [
+    [
+      "A panel asks Arjun why he chose A2A. His first answer lists technologies. The interviewer asks what happens when a partner fails.",
+      "Explain the ownership boundary",
+      "Demonstrate a lost-response recovery test",
+      "The panel still needs a reason to pay for distributed execution.",
+      "The design is justified. Show how to recover an accepted task.",
+      "The panel sees the original task recovered and zero duplicate effects. Explain the added lookup latency."
+    ],
+    [
+      "Panel ne Arjun se A2A ka reason poocha. Usne technologies ginayi. Ab partner failure ka sawaal aaya.",
+      "Ownership boundary samjhao",
+      "Lost-response recovery test dikhao",
+      "Panel ko distributed execution ki cost ka reason chahiye.",
+      "Design justify hua. Ab accepted task ki recovery dikhao.",
+      "Original task mila aur duplicate effect zero hai. Extra lookup latency bhi samjhao."
+    ]
+  ],
+  "40": [
+    [
+      "A diagram review follows one payment from the browser to three specialists. The architect disconnects the supervisor mid-flight.",
+      "Workflow persisted before dispatch",
+      "All required artifacts recovered",
+      "Reconstruct outstanding work from audit records before resuming.",
+      "Restore the graph and request only the missing evidence.",
+      "Verify the joined report and restore the UI from the durable snapshot."
+    ],
+    [
+      "Review mein browser se teen specialists tak payment trace hua. Architect ne beech mein supervisor disconnect kiya.",
+      "Dispatch se pehle workflow save hua",
+      "Saare required artifacts mile",
+      "Resume se pehle audit records se pending kaam dhoondo.",
+      "Graph restore karo aur sirf missing evidence maango.",
+      "Combined report verify karo aur snapshot se UI restore karo."
+    ]
+  ],
+  "41": [
+    [
+      "During handover a new engineer confuses the job of the supervisor with the job of a tool. A blocked card needs a review.",
+      "Supervisor assigns the investigation",
+      "Specialist needs ledger data",
+      "Identify the owner and plan the checks before choosing a protocol.",
+      "Use A2A to request the specialist’s assessment from existing evidence.",
+      "The specialist uses MCP for ledger access and returns the assessment through A2A."
+    ],
+    [
+      "Handover mein engineer supervisor aur tool ka role mix karta hai. Blocked card ka review chahiye.",
+      "Supervisor investigation assign karta hai",
+      "Specialist ko ledger data chahiye",
+      "Protocol se pehle owner aur checks tay karo.",
+      "Existing evidence par specialist ka assessment A2A se maango.",
+      "Specialist MCP se ledger dekhta hai aur A2A se assessment deta hai."
+    ]
+  ],
+  "42": [
+    [
+      "A team copies a teaching payload into a staging client. The partner rejects a field after an SDK upgrade.",
+      "Specification and SDK pinned",
+      "Binding contract tests pass",
+      "Pin both versions and identify the target binding.",
+      "Compare the serialized payload against the supported schema.",
+      "Keep the passing fixture in CI and test compatibility again before upgrades."
+    ],
+    [
+      "Team ne teaching payload staging mein copy kiya. SDK upgrade ke baad partner ne field reject ki.",
+      "Spec aur SDK pin kiye",
+      "Binding contract tests pass hue",
+      "Versions pin karo aur target binding dekho.",
+      "Serialized payload supported schema se compare karo.",
+      "Passing fixture CI mein rakho aur upgrade se pehle compatibility test karo."
+    ]
+  ]
+}

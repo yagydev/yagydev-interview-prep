@@ -1,3 +1,4 @@
+import cases from '../data/a2aCases.json';
 import { memo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Markdown from 'react-markdown';
@@ -40,7 +41,33 @@ const Reading = memo(function Reading({ body, hi }) {
   return <Markdown remarkPlugins={[gfm]} components={components}>{text}</Markdown>;
 });
 
-function Exercise({ n, t }) {
+function Scenario({ number, hi, t }) {
+  const [step, setStep] = useState(0);
+  const [story, first, second, ...outcomes] = cases[number][hi ? 1 : 0];
+  const stages = [t('Starting point', 'Shuruaat'), first, second];
+  return <>
+    <div className="il-story"><b>{t('Field example', 'Kaam ka example')}</b><p>{story}</p></div>
+    <div className="il-card">
+      <h3>{t('Simulate the case', 'Case chala kar dekho')}</h3>
+      <p className="il-mute">{t('Change one condition at a time. Turn it off to compare the previous outcome.', 'Ek baar mein ek condition badlo. Pichhla result dekhne ke liye use off karo.')}</p>
+      {[first, second].map((label, i) => <label className="il-tog" key={i}>
+        <input type="checkbox" disabled={step < i} checked={step > i}
+          onChange={e => setStep(e.target.checked ? i + 1 : i)} /> {label}
+      </label>)}
+      <div aria-live="polite" aria-atomic="true">
+        <p className="il-mute">{stages.slice(0, step + 1).join(' → ')}</p>
+        <p><b>{t('Outcome', 'Nateeja')} · {step + 1}/3</b> {outcomes[step]}</p>
+      </div>
+      <div className="il-chips2">
+        <button type="button" onClick={() => setStep((step + 1) % 3)}>
+          {step === 2 ? t('Start over', 'Phir se shuru karo') : t('Next step →', 'Agla step →')}
+        </button>
+      </div>
+    </div>
+  </>;
+}
+
+function Exercise({ n, t, hi }) {
   const [dependent, setDependent] = useState(false);
   const [values, setValues] = useState(n === 35 ? [4, 3] : [3, 8, 5]);
   const [choice, choose] = useState(null);
@@ -50,7 +77,7 @@ function Exercise({ n, t }) {
     const duration = Math.max(dependent ? a+b : Math.max(a,b), c);
     return <div className="il-card">
       <h3>{timing ? t('Find the critical path','Critical path nikalo') : t('Count the model calls','Model calls gino')}</h3>
-      {(timing ? ['Payment','Fraud','Compliance'] : ['Agents','Calls per agent']).map((label,i) =>
+      {(timing ? ['Payment','Fraud','Compliance'] : ['Agents',t('Calls per agent','Har agent ki calls')]).map((label,i) =>
         <Slider key={label} label={label} min={1} max={20} unit={timing ? ' s' : ''} v={values[i]}
           set={v => setValues(values.map((x,j) => i === j ? v : x))} />)}
       {timing ? <>
@@ -62,13 +89,13 @@ function Exercise({ n, t }) {
   }
   const quiz = {
     8: [t('The model found an unknown endpoint. What comes first?', 'Model ko unknown endpoint mila. Pehle kya karoge?'),
-      ['Send payment data','Check registry and authorization'], 1,
+      hi ? ['Payment data bhejo','Registry aur authorization check karo'] : ['Send payment data','Check registry and authorization'], 1,
       t('A skill description cannot grant access to customer records.', 'Skill description se customer records ka access nahi milta.')],
     12: [t('The fraud task needs input. What should the client do?', 'Fraud task ko input chahiye. Client kya kare?'),
-      ['Resume with the requested evidence','Create a duplicate task','Publish the report'], 0,
+      hi ? ['Evidence ke saath resume karo','Duplicate task banao','Report publish karo'] : ['Resume with the requested evidence','Create a duplicate task','Publish the report'], 0,
       t('Keep the task reference and verify the final artifact before reporting.', 'Task reference rakho aur report se pehle final artifact verify karo.')],
     32: [t('The connection dropped after submission. What now?', 'Submit karne ke baad connection toot gaya. Ab kya?'),
-      ['Retry blindly','Reconcile task status'], 1,
+      hi ? ['Seedha retry karo','Task status reconcile karo'] : ['Retry blindly','Reconcile task status'], 1,
       t('A timeout leaves the remote outcome unknown. Check the existing task first.', 'Timeout ke baad remote result unknown hai. Pehle existing task check karo.')]
   }[n];
   if (!quiz) return null;
@@ -95,8 +122,9 @@ export default function A2ALab() {
       <nav className="il-toc" aria-label="Sections">{sections.map(({id,title}) =>
         <button key={id} onClick={() => document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}>{title}</button>)}</nav>
     </header>
-    {sections.map(({id,title,body},i) => <Sec key={id} id={id} n={i+1} title={title}>
-      <Exercise n={i+1} t={t} />
+    {sections.map(({id,title,body,number},i) => <Sec key={id} id={id} n={i+1} title={title}>
+      <Scenario number={number} hi={hi} t={t} />
+      <Exercise n={number} t={t} hi={hi} />
       {title.startsWith('Principal AI Architect') ? body.split(/^### /m).filter(q => q.trim()).map(q =>
         <details className="il-card" key={q}><summary style={{cursor:'pointer'}}>{q.split('\n')[0]}</summary>
           <Reading body={q.slice(q.indexOf('\n'))} hi={hi} />

@@ -47,51 +47,6 @@ flowchart TD
 
 Business goals: faster investigation, reduced integration coupling, governed reuse, traceable evidence, controlled authorization, independent scaling, and resilient long-running workflows. Do not allow autonomous high-impact transaction release merely because the investigation report is complete.
 
-## 2. Complete learning roadmap
-
-The 38 numbered learning topics below map to the detailed lesson sections that follow; sections retain the previous lesson's ordering.
-
-| Module | Topic |
-|---|---|
-| AI06.01 | Enterprise business problems |
-| AI06.02 | A2A fundamentals |
-| AI06.03 | Traditional API vs MCP vs A2A |
-| AI06.04 | Agent interoperability |
-| AI06.05 | A2A architecture |
-| AI06.06 | Agent Card |
-| AI06.07 | Agent discovery |
-| AI06.08 | Capability negotiation |
-| AI06.09 | A2A protocol primitives |
-| AI06.10 | Task lifecycle |
-| AI06.11 | Messages, Parts and Artifacts |
-| AI06.12 | Context management |
-| AI06.13 | Agent delegation patterns |
-| AI06.14 | Sequential delegation |
-| AI06.15 | Parallel delegation |
-| AI06.16 | Hierarchical delegation |
-| AI06.17 | Dynamic agent routing |
-| AI06.18 | Synchronous vs asynchronous communication |
-| AI06.19 | Streaming and push notifications |
-| AI06.20 | A2A and MCP integration |
-| AI06.21 | A2A and LangGraph integration |
-| AI06.22 | Enterprise HLD |
-| AI06.23 | Enterprise LLD |
-| AI06.24 | Java Spring Boot implementation |
-| AI06.25 | Python LangGraph implementation |
-| AI06.26 | React frontend architecture |
-| AI06.27 | Kafka event-driven architecture |
-| AI06.28 | Agent memory and persistence |
-| AI06.29 | Authentication and authorization |
-| AI06.30 | Agent trust and security |
-| AI06.31 | Resilience and failure handling |
-| AI06.32 | Scalability and capacity planning |
-| AI06.33 | Observability and distributed tracing |
-| AI06.34 | Cost and token optimization |
-| AI06.35 | Evaluation and governance |
-| AI06.36 | Architecture Decision Records |
-| AI06.37 | Hands-on assignments |
-| AI06.38 | Principal Architect interview questions |
-
 ## 3. What is A2A?
 
 Agent2Agent (A2A) is an open interoperability protocol that enables independently implemented AI agents to communicate and collaborate without requiring access to each other's internal implementation.
@@ -124,7 +79,6 @@ Official references:
 - [A2A specification](https://a2a-protocol.org/latest/specification/)
 - [A2A project repository](https://github.com/a2aproject/A2A)
 
-These links preserve the original lesson's official reference and provide starting points; this save is an archival conversion, not a new compatibility test.
 
 ## 4. Traditional REST API vs MCP vs A2A
 
@@ -438,7 +392,7 @@ Diagram shows common illustrative transitions, not exhaustive normative spec. Ex
 | Canceled | Investigation stopped |
 | Rejected | Request refused |
 
-### Task lifecycle simulation (static Markdown equivalent)
+### Task lifecycle simulation
 
 Task FRAUD-1001 initially Submitted. Practice possible events:
 1. Submitted → Working: payment analysis begins.
@@ -1260,7 +1214,7 @@ flowchart LR
     E --> B
 ```
 
-### Illustrative dashboard state (static replacement for interactive simulator)
+### Illustrative dashboard state
 
 Investigation #INV-1001 — "Investigate why international payment PAY-1001 was blocked."
 
@@ -1808,83 +1762,83 @@ Expected submission: README, Agent Cards, API contract, HLD/LLD diagrams, task s
 
 ### Q1. What is the A2A protocol?
 
-A2A is an open interoperability protocol that enables independently implemented agents to discover capabilities, exchange messages, delegate work and retrieve results through standardized communication contracts.
+Main A2A tab use karta hoon jab Payments aur Fraud ki ownership alag ho. Payments investigation maangta hai aur Fraud apna model, execution aur evidence sambhalta hai. Dono teams skill, allowed inputs, deadline aur versioned evidence schema agree karti hain. Chhote kaam mein message mil sakta hai. Lambe kaam mein remote task reference save karke outcome reconcile karta hoon. Acceptance test mein evidence se conclusion verify karta hoon aur Fraud unavailable hone ka case bhi chalata hoon. ||EN|| I use A2A at an ownership boundary. Payments can ask Fraud to investigate a transfer while Fraud owns its model, execution and evidence collection. We agree on the skill, authorized inputs, deadlines and a versioned evidence schema. A short request may return a message. For longer work I persist the remote task reference and reconcile its outcome. The protocol gives us a common interaction model. Our acceptance test still checks whether the evidence supports the conclusion, including what happens when Fraud is unavailable.
 
 ### Q2. What is the difference between MCP and A2A?
 
-MCP standardizes how AI applications access tools, resources and context. A2A standardizes communication and collaboration between independent agents. They solve complementary architectural problems.
+Main dekhta hoon agla decision kaun lega. Copilot ko exact payment record chahiye toh scoped MCP tool kaafi hai. Fraud ko investigation ka tareeka decide karna hai toh A2A se outcome delegate karta hoon. Fraud andar MCP use kar sakta hai. Har hop par alag authorization rakhta hoon, warna report maangne se poora ledger access mil sakta hai. Test mein ledger read deny karke dekhta hoon ki report missing evidence clearly bataye. ||EN|| I choose based on who owns the next decision. If the copilot knows which payment record it needs, an MCP tool can expose that scoped read. If Fraud owns the investigation strategy, I delegate the outcome over A2A. Fraud may use MCP internally. I authorize each hop separately so the right to request a report never implies blanket ledger access. I test this by denying the ledger read and checking that the report explicitly marks the evidence gap.
 
 ### Q3. What is an Agent Card?
 
-An Agent Card is a machine-readable metadata document describing an agent's identity, capabilities, skills, supported interfaces and security requirements. It enables discovery and interaction configuration.
+Agent Card discovery metadata hai. Isse advertised skills, interfaces, formats aur authentication ka pata chalta hai. Registry approved version ko owner aur endpoint se jodti hai. Endpoint badle toh ownership aur egress policy dobara check hone tak route rokta hoon. Chhoti cache TTL se stale data kam hota hai par registry load badhta hai. Isliye bounded cache ke saath urgent revocation rakhta hoon aur measure karta hoon ki revoked route par traffic kitni jaldi rukta hai. ||EN|| I treat the Agent Card as discovery metadata. It tells my client which skills, interfaces, formats and authentication mechanisms the agent advertises. The platform registry binds an approved card version to an owner and endpoint. If the endpoint changes, I quarantine that route until ownership and egress policy are revalidated. Short cache lifetimes reduce stale exposure but increase registry load, so I combine bounded caching with urgent revocation and test how quickly a withdrawn route stops receiving traffic.
 
 ### Q4. How does A2A differ from traditional REST APIs?
 
-REST exposes application-specific operations. A2A provides standardized agent interaction semantics, including discovery, messages, stateful tasks and artifacts. A2A itself can use HTTP-based bindings.
+Payment status jaise fixed operation ke liye domain REST API leta hoon. Investigation evidence ke liye ruk sakti hai aur kai artifacts de sakti hai, isliye teams ke beech common A2A lifecycle ka fayda hai. REST se bhi async jobs ban sakti hain aur A2A HTTP use kar sakta hai. Main doosre provider ka onboarding time aur connection tootne ke baad recovery test karke dekhta hoon ki adapter ka kharcha justify hota hai ya nahi. ||EN|| For a known operation such as reading payment status I prefer a domain REST API. For an investigation that can pause for evidence and produce several artifacts, A2A supplies shared interaction semantics across teams. REST can implement asynchronous jobs too, and A2A can use HTTP. The economic question is whether shared clients and lifecycle handling repay the adapter and operational cost. I compare onboarding time for a second provider and test recovery after the original HTTP connection disappears.
 
 ### Q5. Is A2A an agent orchestration framework?
 
-No. A2A is a communication protocol. Frameworks such as LangGraph implement orchestration logic, while A2A enables communication with independently deployed agents.
+Orchestrator business graph, deadlines, approvals aur compensation sambhalta hai. A2A independent workers se baat karta hai. Payment review mein independent checks saath chalata hoon, required evidence ka wait karta hoon aur disagreement reviewer ko deta hoon. Remote task complete ho sakta hai jab parent case abhi blocked ho. Dono states aur mapping save karta hoon. Ek branch ke baad supervisor restart karke test karta hoon ki sirf pending kaam resume ho. ||EN|| The orchestrator owns the business graph, deadlines, approvals and compensation. A2A carries interactions with independently operated workers. In a payment review I run independent checks concurrently, wait for mandatory evidence and route disagreement to a reviewer. A remote task can finish while the parent case remains blocked. I persist both states and their mapping. A recovery test restarts the supervisor after one branch finishes and verifies that only outstanding work resumes.
 
 ### Q6. Explain the A2A task lifecycle.
 
-A task may be submitted, processed, interrupted for additional input or authorization, and eventually completed, failed, canceled or rejected. The task identifier allows clients to track remote execution. Exact states and transitions should follow the pinned specification.
+Main selected binding ke states se durable state machine banata hoon. Acceptance par task ID, owner aur deadline save karta hoon. Input ya authorization maange toh execution rok kar resume se pehle access dobara check karta hoon. Cancel aur completion saath aa sakte hain, isliye parent update se pehle remote state reconcile karta hoon. Completion ke baad artifacts alag verify karta hoon. Input wait time aur deadline cross karne wale tasks monitor karta hoon. ||EN|| I model a task as a durable state machine using the selected binding’s states. After acceptance I store the task ID, owner and deadline. When input or authorization is required, I suspend processing and recheck access before continuing. Cancellation can race with completion, so I reconcile the authoritative remote state before updating the parent. On completion I validate artifacts separately. I monitor time spent waiting for input and alert on tasks that outlive their business deadline.
 
 ### Q7. What is the difference between a Message and an Artifact?
 
-A Message represents a communication turn. An Artifact represents an output generated through task execution, such as a report, document or structured result.
+Message conversation ka ek turn hai aur artifact kaam ka output hai. Dono mein parts ho sakte hain. Message mein invoice reference bhejta hoon aur artifact mein structured assessment leta hoon. Use se pehle schema, issuer, case ID, trusted reference se hash aur linked files ki permissions check karta hoon. Hash match hone se claim sach prove nahi hota. Evidence case policy ke hisaab se rakhta hoon aur sensitive documents chat logs se bahar rakhta hoon. ||EN|| A message represents a communication turn. An artifact represents a work product. Both can contain parts. I might send an invoice reference in a message and receive a structured assessment as an artifact. Before using it I check the schema, issuer, case ID, hash against a trusted reference and permissions on linked files. A valid hash alone cannot establish truth. I retain evidence under the case policy and keep sensitive documents out of conversational logs.
 
 ### Q8. How would you implement enterprise agent discovery?
 
-I would implement a governed agent registry containing approved Agent Cards, ownership information, capabilities, protocol versions, security classifications and health metadata. Discovery would be constrained by authorization policies.
+Onboarding aur runtime selection alag rakhta hoon. Platform team owner, interfaces, data residency aur contract tests verify karke versioned entry publish karti hai. Runtime par tenant, purpose, region aur allowed skill filter karta hoon. Phir eligible providers ko health, latency aur cost se rank karta hoon. Registry down ho toh policy ke andar sirf valid approved entries use karta hoon. Approval freshness unclear ho toh sensitive route band karta hoon. Discovery misses aur revocation delay measure karta hoon. ||EN|| I separate onboarding from runtime selection. A platform team verifies ownership, interfaces, data residency and contract tests before publishing a versioned registry entry. At runtime I filter by tenant, purpose, region and permitted skill before ranking eligible providers by health, latency and cost. During a registry outage I use only still-valid approved entries under policy. Sensitive routes close when approval freshness is unknown. I track discovery misses and revocation propagation time.
 
 ### Q9. How would you prevent infinite agent delegation?
 
-I would enforce maximum delegation depth, call limits, deadlines, token budgets and cycle detection through a deterministic policy layer.
+Sirf depth limit se wide fan-out nahi rukta. Har workflow ko deadline aur shared calls, tokens aur spend limits deta hoon. Dispatch aur retry se pehle policy service atomically budget reserve karti hai. Active path mein case, skill aur input version repeat ho toh cycle check hota hai. Revised invoice par naya pass valid ho sakta hai. Same recursive request rokta hoon. Last allowance ke liye concurrent branches race kara ke test karta hoon aur blocked path record karta hoon. ||EN|| A depth limit alone misses wide fan-out. I give each workflow an absolute deadline and shared limits on calls, tokens and spend. A policy service reserves budget atomically before dispatch, including retries, and detects repeated combinations of case, skill and input version along the active path. A changed invoice can justify another pass. An identical recursive request stops. I test concurrent branches racing for the last allowance and record the blocked path for review.
 
 ### Q10. How do you secure A2A communication?
 
-I would use TLS, workload identity, OAuth2 scoped tokens, endpoint allowlisting, tenant isolation, user entitlement propagation, audit logging and data classification controls.
+Workload authenticate karke original user aur purpose preserve karta hoon. Receiver submission, status read aur artifact retrieval par audience, tenant, skill aur object entitlement check karta hai. Short-lived scoped credentials, approved destinations aur minimum data use karta hoon. Remote content khud tool call authorize nahi kar sakta. Cross-tenant reads, expired grants aur replayed callbacks test karta hoon. Audit mein policy decisions aur evidence references rakhta hoon, bearer tokens nahi. ||EN|| I authenticate the workload and preserve the initiating user’s identity and purpose. The receiving service checks audience, tenant, skill and object entitlement on submission, status reads and artifact retrieval. I use scoped short-lived credentials, approved destinations and minimum necessary data. Returned content is untrusted, so it cannot authorize another tool call. I test cross-tenant task reads, expired grants and replayed callbacks. The audit trail records policy decisions and evidence references without storing bearer tokens.
 
 ### Q11. How would you handle an A2A request timeout?
 
-I would treat the timeout as an ambiguous outcome. Before retrying, I would attempt to recover the existing remote task through a supported correlation or deduplication mechanism to avoid duplicate execution. If recovery is unavailable and a side effect is possible, I would reconcile rather than blindly retry.
+Confirmed rejection aur lost response alag hain. Send se pehle operation aur stable business key save karta hoon. Task ID mili toh uska status padhta hoon, warna agreed lookup ya dedup contract use karta hoon. Sirf correlation ID replay safety nahi deti. Safe recovery na ho toh outcome unknown mark karke side effect retry se pehle reconcile karta hoon. Acceptance ke turant baad response drop karke verify karta hoon ki ek hi investigation bani. ||EN|| I distinguish a confirmed rejection from a lost response. I persist the intended operation and stable business key before sending. If I have a task ID, I query it. Otherwise I use a negotiated lookup or deduplication contract. A correlation ID by itself gives no replay guarantee. Without a safe recovery path I mark the outcome unknown and reconcile before retrying any side effect. I inject a lost response immediately after acceptance and verify that only one investigation survives.
 
 ### Q12. Does A2A guarantee exactly-once execution?
 
-No. Exactly-once business effects require application-level idempotency, durable state management, deduplication and reconciliation.
+Mera invariant hai har approved instruction par ek refund. Tenant-scoped unique key aur payload fingerprint lagata hoon, local state aur outbox saath commit karta hoon aur consumers idempotent banata hoon. Same key par alag amount reject hota hai. External payment rail se idempotency contract chahiye, warna ambiguous failure par ledger reconcile karta hoon. Remote commit ke pehle aur baad crash test karta hoon kyunki local transaction us boundary ko cover nahi karti. ||EN|| I promise a specific business invariant, such as one refund per approved instruction. I enforce a tenant-scoped unique key and payload fingerprint, commit the local state and outbox together, and make consumers idempotent. A second request with the same key and different amount is rejected. For an external payment rail I require its idempotency contract or reconcile its ledger after ambiguous failures. I test crashes on both sides of the remote commit because a local transaction cannot cover that boundary.
 
 ### Q13. How do you integrate A2A with LangGraph?
 
-I would represent remote agent delegation as graph nodes, persist remote task identifiers in workflow state, and use checkpointing and conditional edges for recovery and controlled execution.
+Graph node ke peeche typed A2A adapter rakhta hoon. Graph mein workflow ID, business key, remote task reference aur artifact pointers save karta hoon. Long wait mein graph suspend karke worker release karta hoon. Verified callback ya scheduled status check graph resume karta hai. Risk hai remote acceptance ke baad checkpoint se pehle crash. Replay par pehle submission reconcile karta hoon. Isi gap mein crash test karta hoon aur state version se simultaneous resume signals control karta hoon. ||EN|| I put a typed A2A adapter behind a graph node. The graph stores the workflow ID, business key, remote task reference and artifact pointers. Long waits suspend the graph and release the worker. A verified callback or scheduled status check resumes it. The dangerous gap is remote acceptance before the graph checkpoint. On replay the node reconciles the submission before issuing another command. I test that exact crash window and serialize competing resume signals with a state version.
 
 ### Q14. How would you scale an A2A platform?
 
-I would independently scale orchestration services and specialized agents, introduce bounded concurrency, durable queues, backpressure, caching and provider-aware rate limiting.
+50 workflows per second, har ek mein chaar calls aur har call 2s ho toh average 400 calls in-flight hongi, retries alag. Provider quota aur connection limits se compare karke bursts aur slow partners test karta hoon. Tenant queues alag, dependency concurrency bounded aur worker scaling queue age se karta hoon. Provider saturated ho toh workers badhane se retries badh sakti hain. Optional kaam kam karta hoon aur mandatory checks bachata hoon. ||EN|| I size the platform from arrival rate, fan-out and service time. At 50 workflows per second, four calls each and two seconds per call, steady demand averages 400 in-flight calls before retries. I compare that with provider quotas and connection limits, then load-test bursts and slow partners. I isolate tenant queues, cap concurrency per dependency and scale workers on queue age. If the provider is saturated, adding workers can worsen retries. I shed optional work and protect mandatory checks.
 
 ### Q15. How do you handle conflicting agent responses?
 
-I would validate evidence, apply deterministic business rules and confidence thresholds, and escalate unresolved conflicts to an authorized human reviewer.
+Pehle customer, time window, currency aur policy version match karta hoon. Phir har claim ko authoritative evidence se check karta hoon. Low fraud score aur compliance hold dono sahi ho sakte hain kyunki sawaal alag hain. Mandatory policy controls pehle aate hain. Equal authority wale evidence mein conflict rahe toh dono findings preserve karke reviewer ko deta hoon. Conflict type ke hisaab se overturned decisions dekhkar routing aur data quality issues dhoondhta hoon. ||EN|| I first check whether the agents evaluated the same customer, time window, currency and policy version. Then I compare each claim with its authoritative evidence. A low fraud score and a compliance hold can both be correct because they answer different questions. Mandatory policy controls take precedence. If equally authoritative evidence conflicts, I preserve both findings and route the case to an authorized reviewer. I measure overturn rates by conflict type to find systematic routing or data quality problems.
 
 ### Q16. How would you optimize multi-agent latency?
 
-I would parallelize independent tasks, eliminate unnecessary delegation, cache discovery metadata, optimize model selection and enforce end-to-end deadlines.
+Dependency graph banakar verification samet deadline budget karta hoon. Payment 3s, Fraud 8s aur Compliance 5s independent hon toh overhead se pehle 8s lagte hain. Fraud ko Payment chahiye toh critical path 11s hai. Duplicate reads hatata hoon, concurrency limit karta hoon aur remaining time downstream deta hoon. Real load mein p95, p99 aur evidence completeness saath dekhta hoon. UI deadline chhoti ho toh tracking reference dekar kaam async poora karta hoon. ||EN|| I draw the dependency graph and allocate an end-to-end deadline including verification. With Payment at 3s, Fraud at 8s and Compliance at 5s, independent execution takes about 8s before overhead. If Fraud needs Payment, the critical path becomes 11s. I remove redundant reads, bound concurrency and pass remaining time downstream. I measure p95 and p99 under realistic contention alongside evidence completeness. If required checks exceed the UI deadline, I return a tracking reference and finish asynchronously.
 
 ### Q17. What is the role of Kafka in A2A architecture?
 
-Kafka provides durable internal event distribution, decoupling task processing from audit, monitoring and notification services. It complements rather than replaces the A2A interaction protocol.
+Kafka se investigation completed jaise internal events audit, analytics aur notification consumers ko bhejta hoon. Recovery ke liye authoritative task store use karta hoon. State change ke saath outbox likhta hoon, workflow se partition karta hoon aur event ID aur version deta hoon. Consumers duplicate aur stale transitions rokte hain. Analytics replay par customer ko dobara notification nahi jaana chahiye. Consumer lag monitor karke notification ledger ke against replay test karta hoon. ||EN|| I use Kafka to distribute internal facts such as investigation completed to audit, analytics and notification consumers. The authoritative task store remains the source for recovery. I write the event to an outbox with the state change, partition by workflow for local ordering and include an event ID and state version. Consumers deduplicate and reject stale transitions. Replaying analytics should never resend a customer notification. I monitor consumer lag and test a replay against the notification ledger.
 
 ### Q18. How do you prevent hallucinations in agent collaboration?
 
-I would require structured artifacts, evidence references, retrieval grounding, schema validation, independent verification and explicit uncertainty reporting.
+Har artifact mein claim ko evidence se map karta hoon. Verifier access, source freshness, entity aur amount trusted records se check karke deterministic policy lagata hai. Asli citation bhi claim support na kare toh unsupported statement hata deta hoon ya uncertain mark karta hoon. High-impact gaps review mein jaate hain. Missing, contradictory aur adversarial evidence par unsupported claims aur unnecessary abstentions dono measure karta hoon, warna har case refuse karke score improve ho sakta hai. ||EN|| I require a claim-to-evidence mapping in each artifact. The verifier checks access, source freshness, entity and amount against trusted records, then applies deterministic policy rules. A real citation can still fail to support a claim. Unsupported statements are removed or labeled uncertain, and high-impact gaps go to review. I evaluate on missing, contradictory and adversarial evidence, tracking unsupported claims together with unnecessary abstentions so an agent cannot improve its score simply by refusing every case.
 
 ### Q19. How would you design observability for A2A?
 
-I would propagate distributed trace context, correlate parent workflows with remote tasks and collect metrics for latency, failures, cost, retries, policy decisions and artifact verification.
+Operator ka sawaal hai “Case kahan atka?” Trace context se workflow, remote tasks, tool calls aur model spans jodta hoon. Async resume par span links lagata hoon. Queue time, execution aur verification alag measure karta hoon. Deadline misses, duplicate suppression, verified case ki cost aur backlog age dekhta hoon. Case IDs metric labels mein nahi daalta. Approvals ka restricted audit trace sampling se alag hai. Callback drop karke poora case reconstruct karta hoon. ||EN|| I start from the operator’s question, “Where is this case waiting?” I connect the workflow, remote tasks, tool calls and model spans through trace context and use span links for asynchronous resumes. I separate queue time, execution and verification. Metrics cover deadline misses, duplicate suppression, cost per verified case and backlog age. High-cardinality case IDs stay out of metric labels. Restricted audit records capture approvals independently of trace sampling. I validate the design by reconstructing a deliberately lost callback.
 
 ### Q20. When should an enterprise choose A2A?
 
-A2A is appropriate when agents are independently deployed, owned by different teams, built with heterogeneous frameworks or required to collaborate across organizational boundaries. For tightly coupled agents within one runtime, local orchestration may be simpler.
+Jab independent teams ko skills discover karni hain, multi-step outcome delegate karna hai aur releases ke beech kaam recover karna hai tab A2A choose karta hoon. Fixed lookup ke liye API ya MCP aur same runtime mein local orchestration rakhta hoon. Do providers ke saath read-only pilot chalakar integration effort, recovery success, p95 latency aur verified report ki cost simpler design se compare karta hoon. Nayi trust boundary aur on-call responsibility justify ho tabhi expand karta hoon. ||EN|| I choose A2A when independent teams need a common way to discover skills, delegate multi-step outcomes and recover work across releases. For a fixed lookup I use a domain API or MCP tool. For nodes sharing one runtime I keep orchestration local. I pilot one read-only investigation with two providers and compare integration effort, recovery success, p95 latency and cost per verified report against the simpler design. I expand only if the benefit justifies the new trust boundary and on-call ownership.
 
 ---
 
