@@ -3,7 +3,6 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { PanelButton } from './FrameworksPanel.jsx';
 
 // One source of truth for the site structure. Every page of the app is reachable from here.
-// Labs live inside the Learn menu as a sub-list.
 export const LABS = [
     ['/lab/inference', 'LLM inference lab', 'P01.03: interactive tokens, attention, sampling, KV cache, batching, cost and capacity'],
     ['/lab/gateway', 'Multi-LLM gateway lab', 'AI01 interactive: routing, fallback, budgets, caching, scale and security'],
@@ -21,6 +20,7 @@ export const MENU = [
     ['/posters', 'Posters', 'All 42 one-page cheat sheets'],
     ['/paths', 'Learning paths', 'Recommended routes from a concept to practice'],
   ] },
+  { id: 'labs', label: 'Labs', items: LABS },
   { id: 'practise', label: 'Practise', items: [
     ['/masterclass/interview', 'Interview question bank', '247 real questions with architect answers, stories and use cases'],
     ['/kit', 'Interview kit', 'FDE loop, role plays, question banks and hands-on builds'],
@@ -39,7 +39,7 @@ const isOn = (path, to) => {
   if (to === '/masterclass') return (path === '/masterclass' || path.startsWith('/masterclass/')) && !path.startsWith('/masterclass/interview') && !path.startsWith('/masterclass/frontend');
   return path === to || path.startsWith(to + '/');
 };
-const groupOn = (path, g) => g.items.some(([to]) => isOn(path, to)) || (g.id === 'learn' && LABS.some(([to]) => isOn(path, to)));
+const groupOn = (path, g) => g.items.some(([to]) => isOn(path, to));
 
 export function TopBar() {
   const nav = useNavigate(); const loc = useLocation();
@@ -54,7 +54,7 @@ export function TopBar() {
     return () => { document.removeEventListener('mousedown', down); document.removeEventListener('keydown', key); };
   }, []);
   const row = ([to, t, d]) => <li key={to}><Link to={to} className={isOn(loc.pathname, to) ? 'cur' : ''} aria-current={isOn(loc.pathname, to) ? 'page' : undefined}><b>{t}</b><span>{d}</span></Link></li>;
-  const list = g => <><ul>{g.items.map(row)}</ul>{g.id === 'learn' && <><h4 className="dd-sub">Labs</h4><ul>{LABS.map(row)}</ul></>}</>;
+  const list = g => <ul>{g.items.map(row)}</ul>;
   return (
     <header className="top" ref={ref}><div className="in">
       <Link to="/" className="brand"><i />Interview Prep</Link>
@@ -82,7 +82,7 @@ export function SiteFooter() {
   return (
     <footer className="sitemap">
       <div className="sm-grid">
-        {MENU.map(g => <div key={g.id}><h4>{g.label}</h4>{g.items.map(([to, t]) => <Link key={to} to={to}>{t}</Link>)}{g.id === 'learn' && LABS.map(([to, t]) => <Link key={to} to={to}>{t}</Link>)}</div>)}
+        {MENU.map(g => <div key={g.id}><h4>{g.label}</h4>{g.items.map(([to, t]) => <Link key={to} to={to}>{t}</Link>)}</div>)}
         <div><h4>Reference</h4>{DIRECT.map(([to, t]) => <Link key={to} to={to}>{t}</Link>)}<Link to="/">Home</Link></div>
       </div>
       <p>Interview Prep · AI Architect, Solution Architect, FDE · yagydev.com</p>

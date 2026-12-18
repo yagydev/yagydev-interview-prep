@@ -1,0 +1,350 @@
+// Section index of every lab, used by the Labs sidebar.
+export const LAB_NAV = [
+ {
+  "to": "/lab/inference",
+  "tag": "P01.03",
+  "name": "LLM inference",
+  "secs": [
+   [
+    "story",
+    "What is inference? The banking analyst"
+   ],
+   [
+    "modes",
+    "Training, fine-tuning, inference and RAG"
+   ],
+   [
+    "journey",
+    "One banking request, end to end"
+   ],
+   [
+    "tokens",
+    "Tokenisation, embeddings and the token budget"
+   ],
+   [
+    "attn",
+    "Attention: query, key and value"
+   ],
+   [
+    "sampling",
+    "Logits, next-token prediction and decoding"
+   ],
+   [
+    "latency",
+    "Prefill, decode, TTFT and end-to-end time"
+   ],
+   [
+    "memory",
+    "KV cache, weights and GPU memory"
+   ],
+   [
+    "batching",
+    "Concurrency and batching"
+   ],
+   [
+    "cost",
+    "Cost, token budgets and capacity planning"
+   ],
+   [
+    "optim",
+    "Inference optimisation toolbox"
+   ],
+   [
+    "fail",
+    "Production failure scenarios"
+   ],
+   [
+    "host",
+    "Serving architecture, managed versus self-hosted, and code"
+   ],
+   [
+    "qa",
+    "Principal architect interview answers"
+   ],
+   [
+    "lab",
+    "Quick check, hands-on assignments and cheat sheet"
+   ]
+  ]
+ },
+ {
+  "to": "/lab/gateway",
+  "tag": "AI01",
+  "name": "Multi-LLM gateway",
+  "secs": [
+   [
+    "story",
+    "The story: Banking Copilot’s production problem"
+   ],
+   [
+    "who",
+    "LLM gateway, MCP gateway or API gateway?"
+   ],
+   [
+    "req",
+    "Requirements"
+   ],
+   [
+    "hld",
+    "High-level design: control plane and data plane"
+   ],
+   [
+    "route",
+    "Model routing lab"
+   ],
+   [
+    "lld",
+    "Low-level design"
+   ],
+   [
+    "api",
+    "The unified inference API"
+   ],
+   [
+    "seq",
+    "One chat message, many model calls"
+   ],
+   [
+    "stream",
+    "React and streaming architecture"
+   ],
+   [
+    "fail",
+    "Failure: the primary provider is unavailable"
+   ],
+   [
+    "cost",
+    "Token budgets, cost and one lakh users"
+   ],
+   [
+    "sec",
+    "Security architecture"
+   ],
+   [
+    "data",
+    "Database and caching architecture"
+   ],
+   [
+    "eval",
+    "Observability and model evaluation"
+   ],
+   [
+    "tech",
+    "Technology choices and trade-offs"
+   ],
+   [
+    "qa",
+    "Principal architect interview"
+   ],
+   [
+    "lab",
+    "Quiz, project and the whole story in one table"
+   ]
+  ]
+ },
+ {
+  "to": "/lab/rag",
+  "tag": "AI02",
+  "name": "Enterprise RAG",
+  "secs": [
+   [
+    "story",
+    "Why an enterprise needs RAG"
+   ],
+   [
+    "ingest",
+    "Architecture, multi-source ingestion and lifecycle"
+   ],
+   [
+    "drive",
+    "Google Drive sync and the revocation story"
+   ],
+   [
+    "chunk",
+    "Chunking: preserve meaning"
+   ],
+   [
+    "embed",
+    "Embeddings and vector databases"
+   ],
+   [
+    "hybrid",
+    "Hybrid search, RRF and reranking"
+   ],
+   [
+    "runtime",
+    "Runtime flow, grounded answers and permissions"
+   ],
+   [
+    "design",
+    "Low-level design, Java/Spring AI and Python workers"
+   ],
+   [
+    "scale",
+    "Scale, latency and cost"
+   ],
+   [
+    "eval",
+    "RAG evaluation"
+   ],
+   [
+    "sec",
+    "Threats, failures and versioning"
+   ],
+   [
+    "deploy",
+    "AWS deployment and Azure options"
+   ],
+   [
+    "agentic",
+    "RAG, fine-tuning, MCP, agentic RAG and the AI01 + AI02 + MCP picture"
+   ],
+   [
+    "road",
+    "Implementation roadmap"
+   ],
+   [
+    "qa",
+    "Principal architect interview"
+   ],
+   [
+    "lab",
+    "Quiz, assignments, cheat sheet"
+   ]
+  ]
+ },
+ {
+  "to": "/lab/hallucination",
+  "tag": "AI03",
+  "name": "Hallucination-resistant assistant",
+  "secs": [
+   [
+    "story",
+    "The Banking Copilot story"
+   ],
+   [
+    "what",
+    "What is a hallucination?"
+   ],
+   [
+    "layers",
+    "Root causes and the ten-layer defence"
+   ],
+   [
+    "hld",
+    "High-level design and risk routing"
+   ],
+   [
+    "ground",
+    "Grounding and the evidence quality gate"
+   ],
+   [
+    "tools",
+    "Deterministic tools instead of LLM reasoning"
+   ],
+   [
+    "gen",
+    "Grounded prompts, structured output and claim verification"
+   ],
+   [
+    "abst",
+    "Confidence, uncertainty and abstention"
+   ],
+   [
+    "e2e",
+    "The complete execution flow"
+   ],
+   [
+    "lld",
+    "Low-level design: Spring Boot, Spring AI, rules and Python"
+   ],
+   [
+    "ui",
+    "Trustworthy UX and streaming"
+   ],
+   [
+    "sec",
+    "Corrective RAG, security and failure recovery"
+   ],
+   [
+    "scale",
+    "Scalability, capacity and cost"
+   ],
+   [
+    "eval",
+    "Evaluation and the golden dataset"
+   ],
+   [
+    "obs",
+    "Observability and audit"
+   ],
+   [
+    "adr",
+    "Architecture decisions"
+   ],
+   [
+    "qa",
+    "Principal architect interview"
+   ],
+   [
+    "lab",
+    "Quiz, assignments and GRAVES"
+   ]
+  ]
+ },
+ {
+  "to": "/lab/mcp",
+  "tag": "MCP.10",
+  "name": "MCP security",
+  "secs": [
+   [
+    "proto",
+    "Function calling vs MCP vs A2A"
+   ],
+   [
+    "tools",
+    "Design tools for the model, not for the REST API"
+   ],
+   [
+    "authz",
+    "Two independent authorisation layers"
+   ],
+   [
+    "oauth",
+    "OAuth and the confused deputy"
+   ],
+   [
+    "threat",
+    "Enterprise threat model"
+   ],
+   [
+    "arch",
+    "Complete enterprise MCP architecture"
+   ],
+   [
+    "scale",
+    "Operating MCP at scale"
+   ],
+   [
+    "fail",
+    "Failure scenarios and recovery"
+   ],
+   [
+    "eval",
+    "Tool-selection accuracy and evaluation"
+   ],
+   [
+    "obs",
+    "Enterprise audit and observability"
+   ],
+   [
+    "qa",
+    "Principal architect interview"
+   ],
+   [
+    "lab",
+    "Quiz, project and final mental model"
+   ]
+  ]
+ }
+];

@@ -1,26 +1,47 @@
 import { useEffect, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { LABS } from '../TopNav.jsx';
+import { LAB_NAV } from '../data/labsNav.js';
 
-const TAG = { '/lab/inference': 'P01.03', '/lab/gateway': 'AI01', '/lab/rag': 'AI02', '/lab/hallucination': 'AI03', '/lab/mcp': 'MCP.10' };
+const rd = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
 export default function LabsLayout() {
   const { pathname } = useLocation();
-  const labs = LABS;
-  const [secs, setSecs] = useState([]);
+  const [collapsed, setCollapsed] = useState(() => rd('labs-side-collapsed', false));
+  const [open, setOpen] = useState(() => rd('labs-side-open', {}));
+  const [cur, setCur] = useState('');
+  const toggleSide = () => setCollapsed(c => { wr('labs-side-collapsed', !c); return !c; });
+  const toggle = to => setOpen(o => { const n = { ...o, [to]: !o[to] }; wr('labs-side-open', n); return n; });
+  const allOpen = LAB_NAV.every(l => open[l.to]);
+  const setAll = v => { const n = Object.fromEntries(LAB_NAV.map(l => [l.to, v])); wr('labs-side-open', n); setOpen(n); };
+  // the lab you are reading is always expanded
+  useEffect(() => { setOpen(o => o[pathname] ? o : { ...o, [pathname]: true }); }, [pathname]);
+  // scroll spy for the section links of the current lab
   useEffect(() => {
-    setSecs([]);
-    const t = setTimeout(() => setSecs([...document.querySelectorAll('.labs-main section[id]')].map(s => [s.id, (s.querySelector('h2')?.innerText || s.id)])), 400);
-    return () => clearTimeout(t);
+    const lab = LAB_NAV.find(l => l.to === pathname); if (!lab) return;
+    let raf = 0;
+    const spy = () => { raf = 0; let id = ''; for (const [sid] of lab.secs) { const el = document.getElementById(sid); if (el && el.getBoundingClientRect().top < 220) id = sid; } setCur(id); };
+    const on = () => { if (!raf) raf = requestAnimationFrame(spy); };
+    window.addEventListener('scroll', on, { passive: true }); on();
+    return () => { window.removeEventListener('scroll', on); if (raf) cancelAnimationFrame(raf); };
   }, [pathname]);
-  const go = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  return <div className="labs-shell">
+  const jump = (e, to, id) => {
+    if (pathname === to) { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); history.replaceState(null, '', to + '#' + id); }
+  };
+  return <div className={'labs-shell' + (collapsed ? ' is-collapsed' : '')}>
     <aside className="side labs-side" aria-label="Labs">
-      <h4>Labs</h4>
-      {labs.map(([to, t]) => { const on = pathname === to; return <div key={to}>
-        <Link to={to} className={on ? 'active' : ''} aria-current={on ? 'page' : undefined}><span>{TAG[to]}</span>{t.replace(/ lab$/, '')}</Link>
-        {on && secs.length > 0 && <ul className="labs-secs">{secs.map(([id, h]) => <li key={id}><button type="button" onClick={() => go(id)}>{h}</button></li>)}</ul>}
-      </div>; })}
+      <div className="labs-bar">
+        {!collapsed && <strong>Labs</strong>}
+        {!collapsed && <button type="button" className="labs-all" onClick={() => setAll(!allOpen)}>{allOpen ? 'Collapse all' : 'Expand all'}</button>}
+        <button type="button" className="labs-hide" aria-expanded={!collapsed} aria-label={collapsed ? 'Expand the labs sidebar' : 'Collapse the labs sidebar'} title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} onClick={toggleSide}>{collapsed ? '»' : '«'}</button>
+      </div>
+      {!collapsed && LAB_NAV.map(l => { const on = pathname === l.to, isOpen = !!open[l.to]; return <section key={l.to} className="labs-grp">
+        <div className={'labs-gh' + (on ? ' on' : '')}>
+          <button type="button" className="labs-chev" aria-expanded={isOpen} aria-label={(isOpen ? 'Collapse ' : 'Expand ') + l.name} onClick={() => toggle(l.to)}>{isOpen ? '▾' : '▸'}</button>
+          <Link to={l.to} aria-current={on ? 'page' : undefined}><span>{l.tag}</span>{l.name}</Link><small>{l.secs.length}</small>
+        </div>
+        {isOpen && <ul className="labs-secs">{l.secs.map(([id, t], i) => <li key={id}><Link to={l.to + '#' + id} onClick={e => jump(e, l.to, id)} className={on && cur === id ? 'active' : ''} aria-current={on && cur === id ? 'location' : undefined}><span>{i + 1}</span>{t}</Link></li>)}</ul>}
+      </section>; })}
     </aside>
     <div className="labs-main"><Outlet /></div>
   </div>;
