@@ -1077,3 +1077,5 @@ section.oneline{max-width:none}
 @media(max-width:700px){.il-wf button{grid-template-columns:100px 1fr 54px}}
 /* rag lab */
 .il-chunks{position:relative;height:34px;margin:10px 0;background:var(--bg);border-radius:8px;overflow:hidden}.il-chunks i{position:absolute;height:7px;border-radius:3px;background:var(--cy);opacity:.75}
+.il-depts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:12px 0}.il-depts button{all:unset;box-sizing:border-box;display:grid;gap:6px;justify-items:start;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);cursor:pointer;color:var(--cy);min-height:44px}.il-depts button b{color:var(--ink);font-size:16px}.il-depts button span{color:var(--mute);font-size:14px;line-height:1.5}.il-depts button.on{border-color:var(--y);background:var(--mc-selected)}.il-depts button:focus-visible{outline:2px solid var(--y)}
+.il-scatter{display:block;width:100%;height:auto;margin:12px 0;color:var(--ink)}

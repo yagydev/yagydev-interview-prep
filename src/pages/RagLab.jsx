@@ -10,6 +10,41 @@ const initHi = () => { try { return localStorage.getItem(LK) !== 'en'; } catch {
 const Chk = ({ v, set, children }) => <label className="il-tog"><input type="checkbox" checked={v} onChange={e => set(e.target.checked)} /> {children}</label>;
 const tr = (hi, en, h) => hi ? h : en;
 
+
+/* 1 · bank departments story, with illustrations */
+const ICON = {
+  ops: <><circle cx="40" cy="40" r="12" /><path d="M40 16v8M40 56v8M16 40h8M56 40h8M23 23l6 6M51 51l6 6M57 23l-6 6M29 51l-6 6" /><path d="M14 72h52" strokeDasharray="4 4" /></>,
+  comp: <><path d="M40 10l24 8v20c0 16-10 26-24 32C26 64 16 54 16 38V18z" /><path d="M29 40l8 8 15-17" /></>,
+  hr: <><circle cx="28" cy="30" r="8" /><circle cx="54" cy="32" r="7" /><path d="M12 62c0-10 7-16 16-16s16 6 16 16M44 62c1-8 6-13 12-13 7 0 12 5 12 13" /></>,
+  tech: <><rect x="14" y="14" width="52" height="16" rx="3" /><rect x="14" y="36" width="52" height="16" rx="3" /><circle cx="24" cy="22" r="2" /><circle cx="24" cy="44" r="2" /><path d="M32 22h24M32 44h24M40 52v10M28 66h24" /></>,
+};
+const DEPTS = [
+  ['ops', 'Operations', 'Operations', 'Trade settlement procedures, operational SOPs and exception handling.', 'Trade settlement procedures, operational SOPs aur exception handling.'],
+  ['comp', 'Compliance', 'Compliance', 'Regulatory policies, sanctions procedures and internal controls.', 'Regulatory policies, sanctions procedures aur internal controls.'],
+  ['hr', 'Human Resources', 'Human Resources', 'Leave policies, employee benefits and onboarding.', 'Leave policies, employee benefits aur onboarding.'],
+  ['tech', 'Technology', 'Technology', 'Architecture documents, application runbooks and incident procedures.', 'Architecture documents, application runbooks aur incident procedures.'],
+];
+const SRC = ['PDF', 'Word', 'Excel', 'PPT', 'Drive', 'SharePoint', 'Confluence', 'Database', 'Website', 'API'];
+function Departments({ hi }) {
+  const [sel, setSel] = useState(0);
+  return <div className="il-card"><p className="il-lead">{tr(hi, 'Imagine you are an AI Solution Architect at a global investment bank. The bank has thousands of employees and multiple departments.', 'Imagine kijiye aap ek global investment bank mein AI Solution Architect hain. Bank mein thousands of employees hain aur multiple departments hain.')}</p>
+    <div className="il-depts">{DEPTS.map((d, i) => <button type="button" key={d[0]} className={i === sel ? 'on' : ''} aria-pressed={i === sel} onClick={() => setSel(i)}>
+      <svg viewBox="0 0 80 80" width="72" height="72" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label={d[1] + ' icon'}>{ICON[d[0]]}</svg>
+      <b>{d[1]}</b><span>{hi ? d[4] : d[3]}</span></button>)}</div>
+    <svg className="il-scatter" viewBox="0 0 640 150" role="img" aria-label={tr(hi, 'Knowledge scattered across ten kinds of sources, with no single place to ask', 'Knowledge das tarah ke sources mein bikhra hua, poochne ki koi ek jagah nahi')}>
+      {SRC.map((s, i) => { const x = 20 + (i % 5) * 124, y = 14 + Math.floor(i / 5) * 56; return <g key={s}><rect x={x} y={y} width="108" height="40" rx="8" fill="var(--panel)" stroke="var(--line)" /><text x={x + 54} y={y + 25} textAnchor="middle" fill="currentColor" fontSize="14">{s}</text></g>; })}
+      <text x="320" y="140" textAnchor="middle" fill="var(--mute)" fontSize="13">{tr(hi, 'Scattered knowledge: PDFs, Office files, Drive, SharePoint, Confluence, databases, websites and APIs', 'Bikhra hua knowledge: PDFs, Office files, Drive, SharePoint, Confluence, databases, websites aur APIs')}</text>
+    </svg>
+    <svg className="il-scatter" viewBox="0 0 640 120" role="img" aria-label={tr(hi, 'Employee asks a question and gets an authorised, cited answer from enterprise knowledge', 'Employee sawaal poochta hai aur enterprise knowledge se authorised, cited answer paata hai')}>
+      <rect x="10" y="30" width="130" height="60" rx="10" fill="var(--panel)" stroke="var(--y)" /><text x="75" y="55" textAnchor="middle" fill="currentColor" fontSize="13">{tr(hi, 'Employee', 'Employee')}</text><text x="75" y="74" textAnchor="middle" fill="var(--mute)" fontSize="11">{tr(hi, 'asks the question', 'sawaal poochta hai')}</text>
+      <path d="M140 60h60" stroke="var(--y)" strokeWidth="2" markerEnd="url(#a)" /><defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--y)" /></marker></defs>
+      <rect x="200" y="30" width="240" height="60" rx="10" fill="var(--panel)" stroke="var(--cy)" /><text x="320" y="55" textAnchor="middle" fill="currentColor" fontSize="13">{tr(hi, 'Authorised enterprise search', 'Authorised enterprise search')}</text><text x="320" y="74" textAnchor="middle" fill="var(--mute)" fontSize="11">{tr(hi, 'only what this person may see', 'sirf wahi jo is vyakti ko dikhna chahiye')}</text>
+      <path d="M440 60h60" stroke="var(--y)" strokeWidth="2" markerEnd="url(#a)" />
+      <rect x="500" y="30" width="130" height="60" rx="10" fill="var(--panel)" stroke="var(--gr)" /><text x="565" y="55" textAnchor="middle" fill="currentColor" fontSize="13">{tr(hi, 'Cited answer', 'Cited answer')}</text><text x="565" y="74" textAnchor="middle" fill="var(--mute)" fontSize="11">{tr(hi, 'policy + section', 'policy + section')}</text>
+    </svg>
+    <p className="il-note">{tr(hi, 'Selected: ', 'Selected: ')}<b>{DEPTS[sel][1]}</b>: {hi ? DEPTS[sel][4] : DEPTS[sel][3]} {tr(hi, 'Each department owns knowledge the others must not necessarily see.', 'Har department ka knowledge hai jo baaki sabko dikhna zaroori nahi.')}</p></div>;
+}
+
 /* 1 · story + problems */
 function Problems({ hi }) {
   const [i, setI] = useState(0); const p = D.PROBLEMS[i];
@@ -233,7 +268,7 @@ export default function RagLab() {
       <p className="lead">{T('Employees need the current, approved, cited policy, not a generic model answer. Build the two pipelines, break permissions, version a policy and size the platform.', 'Employees ko current, approved aur cited policy chahiye, generic model answer nahi. Do pipelines banao, permissions tod ke dekho, policy ko version karo aur platform ka size nikalo.')}</p>
       <p className="il-mute">{T('All banking data, policy IDs, prices and workloads are illustrative. Code is an architectural skeleton, not tested production code. Companion to the Multi-LLM gateway lab.', 'Saara banking data, policy IDs, prices aur workloads illustrative hain. Code architectural skeleton hai, tested production code nahi. Multi-LLM gateway lab ka companion.')}</p>
       <nav className="il-toc" aria-label="Sections">{TOC.map(([id, t]) => <button key={id} type="button" onClick={() => go(id)}>{t}</button>)}</nav></header>
-    <Sec id="story" n="1" title={T('Why an enterprise needs RAG', 'Enterprise ko RAG kyun chahiye')} lead={T('An employee asks: “What is the approved escalation procedure if a securities settlement fails?” They want the current approved policy, the right section and a citation. The LLM does not know confidential, current bank policy. RAG retrieves authorised facts and supplies them as context; the source stays authoritative, not the model.', 'Employee poochta hai: “Securities settlement fail ho jaaye to approved escalation procedure kya hai?” Use current approved policy, sahi section aur citation chahiye. LLM ko confidential, current bank policy nahi pata. RAG authorised facts retrieve karke context mein deta hai; authoritative source rehta hai, model nahi.')}><Problems hi={hi} /><Pipelines hi={hi} /></Sec>
+    <Sec id="story" n="1" title={T('Why an enterprise needs RAG', 'Enterprise ko RAG kyun chahiye')} lead={T('An employee asks: “What is the approved escalation procedure if a securities settlement fails?” They want the current approved policy, the right section and a citation. The LLM does not know confidential, current bank policy. RAG retrieves authorised facts and supplies them as context; the source stays authoritative, not the model.', 'Employee poochta hai: “Securities settlement fail ho jaaye to approved escalation procedure kya hai?” Use current approved policy, sahi section aur citation chahiye. LLM ko confidential, current bank policy nahi pata. RAG authorised facts retrieve karke context mein deta hai; authoritative source rehta hai, model nahi.')}><Departments hi={hi} /><Problems hi={hi} /><Pipelines hi={hi} /></Sec>
     <Sec id="ingest" n="2" title={T('Architecture, multi-source ingestion and lifecycle', 'Architecture, multi-source ingestion aur lifecycle')}><Ingest hi={hi} /></Sec>
     <Sec id="drive" n="3" title={T('Google Drive sync and the revocation story', 'Google Drive sync aur revocation ki kahani')}><Revoke hi={hi} /></Sec>
     <Sec id="chunk" n="4" title={T('Chunking: preserve meaning', 'Chunking: meaning bachao')} lead={T('One escalation paragraph inside a 100-page PDF. Sending the whole PDF wastes tokens, adds latency and distracts the model.', '100 page ke PDF mein ek escalation paragraph. Poora PDF bhejne se tokens waste hote hain, latency badhti hai aur model distract hota hai.')}><Chunker hi={hi} /></Sec>
