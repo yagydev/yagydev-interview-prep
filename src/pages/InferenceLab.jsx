@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Flow from '../Flow.jsx';
+import LangQA from './LangQA.jsx';
+import * as HI from '../data/labsHinglish.js';
 import { FLOWS, STEPS, OPT, FAIL, QA, QUIZ, ASSIGN, CODE, REFS } from '../data/inferenceLab.js';
 
 const KEY = 'inference-lab-v1';
@@ -323,8 +325,7 @@ export default function InferenceLab() {
         <div className="il-grid2"><div><h3>Java / Spring AI skeleton</h3><Code c={CODE.java} lang="Java" /><p className="il-mute">Pin the Spring AI version, enforce authorisation, deadlines, tool and output validation outside the prompt. Not compiled or deployed.</p></div>
           <div><h3>SSE contract and React sketch</h3><Code c={CODE.sse} lang="SSE" /><Code c={CODE.react} lang="TypeScript" /><p className="il-mute">One network chunk is not one token or event. Keep partial state and explicit retry; use complete-output validation for restricted data.</p></div></div></Sec>
 
-      <Sec id="qa" n="14" title="Principal architect interview answers" lead="Open a question, press the timer and answer out loud before you read."><QAList />
-        <blockquote className="il-story">“I design an inference architecture by separating business orchestration, model routing and actual model serving. A request becomes tokens; the transformer processes the input during prefill, initialises its KV cache and generates tokens during decode. The engine schedules concurrent requests and manages GPU memory. The gateway enforces policy, quotas, budgets and controlled fallback. I measure first-token latency, throughput, end-to-end latency, quality and cost per successful business task, and I size infrastructure from benchmarks, not registered users.”</blockquote></Sec>
+      <Sec id="qa" n="14" title="Principal architect interview answers" lead="Open a question, press the timer and answer out loud before you read."><LangQA en={QA} hi={HI.INFERENCE.qa} twoEn={"“I design an inference architecture by separating business orchestration, model routing and actual model serving. A request becomes tokens; the transformer processes the input during prefill, initialises its KV cache and generates tokens during decode. The engine schedules concurrent requests and manages GPU memory. The gateway enforces policy, quotas, budgets and controlled fallback. I measure first-token latency, throughput, end-to-end latency, quality and cost per successful business task, and I size infrastructure from benchmarks, not registered users.”"} twoHi={HI.INFERENCE.two} /></Sec>
 
       <Sec id="lab" n="15" title="Quick check, hands-on assignments and cheat sheet"><h3>Quick check</h3><Quiz st={st} save={save} /><h3>Hands-on assignments</h3><Assign st={st} save={save} />
         <h3>Whiteboard cheat sheet</h3><Dia code={FLOWS.cheat} id="cheat" />

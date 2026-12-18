@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Slider, Sec, Code, Note, Dia, fmt } from './InferenceLab.jsx';
 import * as D from '../data/gatewayLab.js';
+import LangQA from './LangQA.jsx';
+import * as HI from '../data/labsHinglish.js';
 
 const KEY = 'gateway-lab-v1';
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
@@ -238,7 +240,7 @@ export default function GatewayLab() {
     <Sec id="data" n="13" title="Database and caching architecture"><div className="il-grid2"><div><Dia code={D.FLOWS.er} id="er" cap="Conceptual relationships; a physical schema needs versioned mapping tables and immutable attempt IDs." /></div><div className="il-card"><h3>Nine PostgreSQL tables</h3><Table head={['Table', 'Purpose']} rows={D.TABLES} /></div></div><CacheTrap /></Sec>
     <Sec id="eval" n="14" title="Observability and model evaluation"><Evals /></Sec>
     <Sec id="tech" n="15" title="Technology choices and trade-offs"><Tech /></Sec>
-    <Sec id="qa" n="16" title="Principal architect interview" lead="Twelve questions. Say your answer aloud before opening it."><QAList /><blockquote className="il-story">{D.TWO_MIN}</blockquote></Sec>
+    <Sec id="qa" n="16" title="Principal architect interview" lead="Twelve questions. Say your answer aloud before opening it."><LangQA en={D.QA} hi={HI.GATEWAY.qa} twoEn={D.TWO_MIN} twoHi={HI.GATEWAY.two} /></Sec>
     <Sec id="lab" n="17" title="Quiz, project and the whole story in one table"><h3>Quick check</h3><Quiz st={st} save={save} /><h3>Project</h3><Project st={st} save={save} />
       <h3>Before and after</h3><Table head={['Before', 'After']} rows={D.ESSENCE} />
       <p className="il-remember"><b>Final mental model:</b> a Multi-LLM Gateway is not just about integrating many models. It centrally governs model access, intelligent routing, cost, reliability and security.</p>

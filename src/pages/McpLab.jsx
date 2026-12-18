@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { Slider, Sec, Code, Note, Dia, fmt } from './InferenceLab.jsx';
 import { Tabs, Table } from './GatewayLab.jsx';
 import * as D from '../data/mcpLab.js';
+import LangQA from './LangQA.jsx';
+import * as HI from '../data/labsHinglish.js';
 
 const KEY = 'mcp-lab-v1';
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
@@ -206,7 +208,7 @@ export default function McpLab() {
     <Sec id="fail" n="8" title="Failure scenarios and recovery" lead="₹50,000 leaves the account but the response is lost. The host sees a timeout. What now?"><Payment /><Failures /></Sec>
     <Sec id="eval" n="9" title="Tool-selection accuracy and evaluation" lead="Green infrastructure does not prove correct model behaviour."><Eval /></Sec>
     <Sec id="obs" n="10" title="Enterprise audit and observability"><Observe /></Sec>
-    <Sec id="qa" n="11" title="Principal architect interview" lead="Ten questions. Say your answer aloud before opening it."><QAList /><blockquote className="il-story">{D.TWO_MIN}</blockquote></Sec>
+    <Sec id="qa" n="11" title="Principal architect interview" lead="Ten questions. Say your answer aloud before opening it."><LangQA en={D.QA} hi={HI.MCP.qa} twoEn={D.TWO_MIN} twoHi={HI.MCP.two} /></Sec>
     <Sec id="lab" n="12" title="Quiz, project and final mental model"><h3>Quick check</h3><Quiz st={st} save={save} /><h3>Hands-on project</h3><Project st={st} save={save} />
       <p className="il-remember"><b>Final mental model:</b> Model proposes. Host governs. MCP standardises. Server authorises. Business service executes. Audit proves what happened. Adapt gateway, orchestration style, transport and SLOs to your trust boundaries, workloads and organisational policy.</p>
       <div className="il-refs"><b>References</b> (not re-verified; match guidance to your deployed versions)<ul>{D.REFS.map(([t, u]) => <li key={u}><a href={u} target="_blank" rel="noreferrer">{t}</a></li>)}</ul></div></Sec>
