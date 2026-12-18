@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Link, Outlet, useLocation } from 'react-router-dom';
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { LAB_NAV } from '../data/labsNav.js';
 
 const rd = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
 export default function LabsLayout() {
+  const navigate = useNavigate();
   const { pathname } = useLocation();
   const [collapsed, setCollapsed] = useState(() => rd('labs-side-collapsed', false));
   const [open, setOpen] = useState(() => rd('labs-side-open', {}));
@@ -29,6 +30,11 @@ export default function LabsLayout() {
     if (pathname === to) { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); history.replaceState(null, '', to + '#' + id); }
   };
   return <div className={'labs-shell' + (collapsed ? ' is-collapsed' : '')}>
+    <label className="labs-picker">Lab
+      <select value={pathname} onChange={e => navigate(e.target.value)}>
+        {LAB_NAV.map(lab => <option key={lab.to} value={lab.to}>{lab.tag} · {lab.name}</option>)}
+      </select>
+    </label>
     <aside className="side labs-side" aria-label="Labs">
       <div className="labs-bar">
         {!collapsed && <strong>Labs</strong>}

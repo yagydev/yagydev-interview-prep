@@ -26,7 +26,7 @@ export const MENU = [
     ['/posters', 'Posters', 'All 42 one-page cheat sheets'],
     ['/paths', 'Learning paths', 'Recommended routes from a concept to practice'],
   ] },
-  { id: 'labs', label: 'Labs', items: LABS },
+  { id: 'labs', label: 'Labs', to: '/lab', items: LABS },
   { id: 'practise', label: 'Practise', items: [
     ['/masterclass/interview', 'Interview question bank', '247 real questions with architect answers, stories and use cases'],
     ['/kit', 'Interview kit', 'FDE loop, role plays, question banks and hands-on builds'],
@@ -60,13 +60,15 @@ export function TopBar() {
     return () => { document.removeEventListener('mousedown', down); document.removeEventListener('keydown', key); };
   }, []);
   const row = ([to, t, d]) => <li key={to}><Link to={to} className={isOn(loc.pathname, to) ? 'cur' : ''} aria-current={isOn(loc.pathname, to) ? 'page' : undefined}><b>{t}</b><span>{d}</span></Link></li>;
+  const directLink = g => <NavLink key={g.id} to={g.to} onClick={() => setOpen(null)}
+    className={({ isActive }) => isActive ? 'active cur' : ''}>{g.label}</NavLink>;
   const list = g => <ul>{g.items.map(row)}</ul>;
   return (
     <header className="top" ref={ref}><div className="in">
       <Link to="/" className="brand"><i />Interview Prep</Link>
       <button type="button" className="menu-btn" aria-expanded={open === 'all'} aria-controls="mnav" onClick={() => setOpen(open === 'all' ? null : 'all')}>{open === 'all' ? 'Close' : 'Menu'}</button>
       <nav className="nav" aria-label="Main">
-        {MENU.map(g => <div className="grp-wrap" key={g.id}>
+        {MENU.map(g => g.to ? directLink(g) : <div className="grp-wrap" key={g.id}>
           <button type="button" className={'grp' + (groupOn(loc.pathname, g) ? ' active' : '')} aria-expanded={open === g.id} aria-controls={'dd-' + g.id} onClick={() => setOpen(open === g.id ? null : g.id)}>{g.label} <span aria-hidden="true">▾</span></button>
           {open === g.id && <div className="dd" id={'dd-' + g.id}>{list(g)}</div>}
         </div>)}
@@ -77,7 +79,7 @@ export function TopBar() {
       </form>
       <PanelButton />
       {open === 'all' && <div className="mnav" id="mnav">
-        {MENU.map(g => <section key={g.id}><h3>{g.label}</h3>{list(g)}</section>)}
+        {MENU.map(g => g.to ? directLink(g) : <section key={g.id}><h3>{g.label}</h3>{list(g)}</section>)}
         <section><h3>Reference</h3><ul>{DIRECT.map(([to, t]) => <li key={to}><Link to={to} className={isOn(loc.pathname, to) ? 'cur' : ''}><b>{t}</b><span>Every technical term in plain words</span></Link></li>)}</ul></section>
       </div>}
     </div></header>

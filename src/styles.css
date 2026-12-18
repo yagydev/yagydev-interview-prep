@@ -1080,6 +1080,9 @@ section.oneline{max-width:none}
 .il-depts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:12px 0}.il-depts button{all:unset;box-sizing:border-box;display:grid;gap:6px;justify-items:start;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);cursor:pointer;color:var(--cy);min-height:44px}.il-depts button b{color:var(--ink);font-size:16px}.il-depts button span{color:var(--mute);font-size:14px;line-height:1.5}.il-depts button.on{border-color:var(--y);background:var(--mc-selected)}.il-depts button:focus-visible{outline:2px solid var(--y)}
 .il-scatter{display:block;width:100%;height:auto;margin:12px 0;color:var(--ink)}
 /* labs layout */
+.labs-picker{display:flex;align-items:center;gap:12px;margin:14px var(--gutter) 0}
+.labs-picker select{min-width:0;flex:1;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px}
+@media(min-width:980px){.labs-picker{display:none}}
 .labs-shell{display:block}.labs-main{min-width:0}.labs-side{display:none}
 .labs-bar{display:flex;align-items:center;gap:8px;margin-bottom:8px}.labs-bar strong{font-size:15px;flex:1}
 .labs-bar button{all:unset;cursor:pointer;color:var(--mute);font-size:13px;padding:6px 8px;border-radius:6px;min-height:20px}.labs-bar button:hover,.labs-bar button:focus-visible{background:var(--panel);color:var(--y)}.labs-hide{font-size:18px!important;line-height:1}
