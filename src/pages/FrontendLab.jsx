@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Sec, Code, Dia } from './InferenceLab.jsx';
 import { mcTopics, mcGroups } from '../data.js';
 import * as D from '../data/frontendLab.js';
+import { ALL as DEEP } from '../data/frontendDeep.js';
 import * as A from './FrontendSimsA.jsx';
 import * as B from './FrontendSimsB.jsx';
 
@@ -18,8 +19,11 @@ function Topic({ t, hi, st, save }) {
   const done = st.ck?.[t.n] || [];
   const tog = i => save({ ck: { ...st.ck, [t.n]: done.includes(i) ? done.filter(x => x !== i) : [...done, i] } });
   const code = t.deep?.code || [];
+  const dp = DEEP[t.n];
   return <>
+    {dp && <div className="il-note" lang={hi ? 'hi-Latn' : 'en'}><b>{tr(hi, 'Architect briefing', 'Architect briefing')} · {tr(hi, '1 min read', '1 minute ka padhna')}</b><p>{hi ? dp[1] : dp[0]}</p></div>}
     <div className="il-story"><b>{tr(hi, 'The story', 'Kahani')}</b><p>{L.story}</p></div>
+    {dp && <div className="il-story"><b>{hi ? dp[3] : dp[2]}</b><p>{hi ? dp[5] : dp[4]}</p></div>}
     <Dia code={D.FX[t.n]} id={'fx-' + t.n} />
     <Sim hi={hi} t={t} />
     <div className="il-card"><h3>{tr(hi, 'Key ideas, one tap each', 'Mukhya ideas, ek tap mein')}</h3>
