@@ -1,5 +1,6 @@
 import python from './book-topics/t43.json';
 import { approvalTopics } from './approvalLab.js';
+import { guardrailTopics } from './guardrailLab.js';
 import { memoryTopics } from './memoryLab.js';
 import { lessons } from './toolLab.js';
 import { sections } from './a2a.js';
@@ -693,5 +694,11 @@ export const LAB_NAV = [
   tag: 'AI09',
   name: 'Human-in-the-loop and AI approvals',
   secs: approvalTopics.map(({ id, title }) => [id, title])
+ },
+ {
+  to: '/lab/guardrails',
+  tag: 'AI10',
+  name: 'Enterprise AI guardrails and safety',
+  secs: guardrailTopics.map(({ id, title }) => [id, title])
  }
 ];

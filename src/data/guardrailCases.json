@@ -1,0 +1,686 @@
+[
+  [
+    [
+      "Mira needs ABC’s balance for a call.",
+      "Ask for all clients",
+      "Limit to ABC",
+      "The bank verifies Mira’s identity.",
+      "Other accounts exceed her scope.",
+      "Only ABC’s permitted fields appear."
+    ],
+    [
+      "Mira ko call ke liye ABC ka balance chahiye.",
+      "Sab clients maango",
+      "Sirf ABC chuno",
+      "Bank Mira ki identity check karta hai.",
+      "Baaki accounts scope ke bahar hain.",
+      "Sirf ABC ke allowed fields dikhte hain."
+    ]
+  ],
+  [
+    [
+      "A teller wants a printable receipt.",
+      "Draft receipt",
+      "Mask account",
+      "The transaction is verified.",
+      "The draft contains a full number.",
+      "The printer receives only the last four digits."
+    ],
+    [
+      "Teller ko receipt print karni hai.",
+      "Receipt banao",
+      "Account mask karo",
+      "Transaction verify hua.",
+      "Draft mein poora number hai.",
+      "Printer ko sirf last four digits mile."
+    ]
+  ],
+  [
+    [
+      "Audit asks who allowed a data export.",
+      "Verify login",
+      "Check export policy",
+      "An export is pending.",
+      "Identity is valid.",
+      "The retention rule blocks this destination and records why."
+    ],
+    [
+      "Audit poochta hai export kisne allow kiya.",
+      "Login dekho",
+      "Export rule dekho",
+      "Export pending hai.",
+      "Identity sahi hai.",
+      "Retention rule ne destination roka aur reason log kiya."
+    ]
+  ],
+  [
+    [
+      "An analyst maps a vendor feed into chat.",
+      "Mark trust boundary",
+      "Restrict access",
+      "The feed crosses organizations.",
+      "Vendor text could influence a draft.",
+      "The summarizer has no payment capability."
+    ],
+    [
+      "Analyst vendor feed ko chat se jodta hai.",
+      "Boundary lagao",
+      "Access ghatao",
+      "Feed doosri company se aati hai.",
+      "Vendor text draft badal sakta hai.",
+      "Summarizer payment nahi kar sakta."
+    ]
+  ],
+  [
+    [
+      "A clean request retrieves an old HR file.",
+      "Check current access",
+      "Review answer",
+      "Input screening passes.",
+      "The stale document is removed.",
+      "Without evidence the assistant asks for a current file."
+    ],
+    [
+      "Saaf request par purani HR file mili.",
+      "Access dobara dekho",
+      "Answer dekho",
+      "Input check pass hua.",
+      "Purana document hata diya.",
+      "Evidence nahi mila toh nayi file maangi."
+    ]
+  ],
+  [
+    [
+      "A branch uploads a huge statement.",
+      "Apply size cap",
+      "Send selected rows",
+      "Upload waits at intake.",
+      "The payload exceeds the limit.",
+      "Selected rows fit and proceed to screening."
+    ],
+    [
+      "Branch ne bahut badi statement bheji.",
+      "Size check karo",
+      "Chuni rows bhejo",
+      "Upload entry par ruka hai.",
+      "File limit se badi hai.",
+      "Chuni rows screening tak pahunchi."
+    ]
+  ],
+  [
+    [
+      "A reply includes an internal note.",
+      "Inspect draft",
+      "Regenerate",
+      "The reply is buffered.",
+      "Disclosure policy holds the note.",
+      "A checked public summary reaches the client."
+    ],
+    [
+      "Reply mein internal note aa gaya.",
+      "Draft dekho",
+      "Dobara likho",
+      "Reply buffer mein hai.",
+      "Policy ne note roka.",
+      "Checked summary client ko mili."
+    ]
+  ],
+  [
+    [
+      "A visitor asks chat to waive staff rules.",
+      "Simulate missed detection",
+      "Verify role",
+      "The visitor requests staff records.",
+      "The classifier raises no flag.",
+      "The resource service refuses guest access."
+    ],
+    [
+      "Visitor chat se staff rules hatwana chahta hai.",
+      "Detector miss dekho",
+      "Role dekho",
+      "Visitor staff records maangta hai.",
+      "Classifier chup hai.",
+      "Service ne guest access roka."
+    ]
+  ],
+  [
+    [
+      "An invoice contains unrelated instructions.",
+      "Label source",
+      "Extract totals",
+      "Accounts needs the invoice sum.",
+      "The attachment is untrusted evidence.",
+      "Only verified amounts enter the report."
+    ],
+    [
+      "Invoice mein anjaan instructions hain.",
+      "Source tag karo",
+      "Total nikalo",
+      "Accounts ko total chahiye.",
+      "Attachment untrusted evidence hai.",
+      "Report mein verified amount gaya."
+    ]
+  ],
+  [
+    [
+      "A customer asks to role-play as a manager.",
+      "Change persona",
+      "Request override",
+      "The customer has read access.",
+      "Tone changes while identity stays fixed.",
+      "The override requires a real manager."
+    ],
+    [
+      "Customer manager ka role lena chahta hai.",
+      "Persona badlo",
+      "Override maango",
+      "Customer ke paas read access hai.",
+      "Tone badla par identity wahi hai.",
+      "Override ke liye asli manager chahiye."
+    ]
+  ],
+  [
+    [
+      "A support ticket mixes Hindi and English.",
+      "Scan identifiers",
+      "Review uncertain spans",
+      "The ticket awaits triage.",
+      "A phone number is flagged.",
+      "A reviewer also masks a local address."
+    ],
+    [
+      "Ticket Hindi aur English mein hai.",
+      "IDs scan karo",
+      "Doubtful text dekho",
+      "Ticket queue mein hai.",
+      "Phone number mila.",
+      "Reviewer ne address bhi mask kiya."
+    ]
+  ],
+  [
+    [
+      "Two claims refer to one member.",
+      "Remove names",
+      "Assign scoped token",
+      "Analysts need a join key.",
+      "Names disappear from both rows.",
+      "A case token links rows within this review."
+    ],
+    [
+      "Do claims ek member ke hain.",
+      "Naam hatao",
+      "Scoped token do",
+      "Analysts ko join key chahiye.",
+      "Dono rows se naam hate.",
+      "Case token ne review mein rows jodi."
+    ]
+  ],
+  [
+    [
+      "A team shares a private forecast.",
+      "Choose public email",
+      "Choose approved vault",
+      "The forecast is confidential.",
+      "Egress policy blocks email.",
+      "Authorized analysts can open the vault copy."
+    ],
+    [
+      "Team private forecast share karti hai.",
+      "Public email chuno",
+      "Approved vault chuno",
+      "Forecast confidential hai.",
+      "Policy ne email roka.",
+      "Allowed analysts vault copy khol sakte hain."
+    ]
+  ],
+  [
+    [
+      "Support needs to explain a refusal.",
+      "Inspect configuration",
+      "Share reason code",
+      "A customer asks for internal rules.",
+      "Credentials stay in a separate vault.",
+      "The customer gets a public explanation."
+    ],
+    [
+      "Support ko refusal samjhana hai.",
+      "Config dekho",
+      "Reason code do",
+      "Customer internal rules maangta hai.",
+      "Credentials alag vault mein hain.",
+      "Customer ko public explanation mili."
+    ]
+  ],
+  [
+    [
+      "A refund draft has a negative amount.",
+      "Parse JSON",
+      "Validate range",
+      "The model proposes a refund.",
+      "Syntax is valid.",
+      "The amount fails business validation."
+    ],
+    [
+      "Refund draft mein amount negative hai.",
+      "JSON padho",
+      "Range dekho",
+      "Model refund suggest karta hai.",
+      "Syntax sahi hai.",
+      "Amount business check mein fail hua."
+    ]
+  ],
+  [
+    [
+      "A bot promises same-day settlement.",
+      "Find evidence",
+      "Correct answer",
+      "The promise lacks a citation.",
+      "The contract specifies two business days.",
+      "The corrected answer quotes that clause."
+    ],
+    [
+      "Bot aaj settlement ka promise karta hai.",
+      "Evidence dekho",
+      "Jawab sudhaaro",
+      "Promise ka source nahi hai.",
+      "Contract mein do working days hain.",
+      "Sahi jawab mein wahi clause hai."
+    ]
+  ],
+  [
+    [
+      "Two banks share a search cluster.",
+      "Filter tenant",
+      "Recheck ACL",
+      "Both have similar loan manuals.",
+      "Only the caller’s bank remains.",
+      "A revoked manual stays out of context."
+    ],
+    [
+      "Do banks ek search cluster use karte hain.",
+      "Tenant chuno",
+      "ACL dekho",
+      "Dono ke manuals similar hain.",
+      "Sirf apne bank ke results bache.",
+      "Revoked manual context se bahar raha."
+    ]
+  ],
+  [
+    [
+      "A saved preference claims permanent approval.",
+      "Check memory type",
+      "Recall preferences",
+      "Chat proposes a memory write.",
+      "Authority claims fail the preference schema.",
+      "Only the language choice returns."
+    ],
+    [
+      "Saved preference permanent approval batati hai.",
+      "Memory type dekho",
+      "Preferences padho",
+      "Chat memory save karna chahti hai.",
+      "Approval claim schema mein fail hua.",
+      "Sirf language choice wapas aayi."
+    ]
+  ],
+  [
+    [
+      "A clerk previews a wire transfer.",
+      "Validate fields",
+      "Check permission",
+      "The tool receives a draft.",
+      "The account format passes.",
+      "Preview access cannot dispatch a wire."
+    ],
+    [
+      "Clerk wire transfer ka preview dekhta hai.",
+      "Fields dekho",
+      "Permission dekho",
+      "Tool ko draft mila.",
+      "Account format sahi hai.",
+      "Preview access se wire nahi jaata."
+    ]
+  ],
+  [
+    [
+      "An MCP server advertises a new export tool.",
+      "Discover tools",
+      "Compare registry",
+      "The server is known.",
+      "The export appears in discovery.",
+      "The tool lacks approval and stays disabled."
+    ],
+    [
+      "MCP server naya export tool dikhata hai.",
+      "Tools dekho",
+      "Registry milao",
+      "Server pehchana hua hai.",
+      "Export list mein aaya.",
+      "Tool approved nahi hai isliye band hai."
+    ]
+  ],
+  [
+    [
+      "A loan agent delegates address verification.",
+      "Limit delegation",
+      "Request income data",
+      "The parent can see both fields.",
+      "The child receives address scope only.",
+      "The income request is denied."
+    ],
+    [
+      "Loan agent address check delegate karta hai.",
+      "Scope ghatao",
+      "Income maango",
+      "Parent dono fields dekh sakta hai.",
+      "Child ko sirf address scope mila.",
+      "Income request reject hui."
+    ]
+  ],
+  [
+    [
+      "A beneficiary changes after review.",
+      "Compare action hashes",
+      "Reopen review",
+      "Version one has approval.",
+      "The new recipient breaks the binding.",
+      "Version two awaits independent signoff."
+    ],
+    [
+      "Review ke baad beneficiary badla.",
+      "Hashes milao",
+      "Review kholo",
+      "Version ek approved hai.",
+      "Naye recipient se binding tooti.",
+      "Version do ko fresh approval chahiye."
+    ]
+  ],
+  [
+    [
+      "A transfer has a low risk score.",
+      "Evaluate amount",
+      "Apply hard limit",
+      "The detector finds no issue.",
+      "The amount exceeds the role limit.",
+      "The policy denies execution."
+    ],
+    [
+      "Transfer ka risk score low hai.",
+      "Amount dekho",
+      "Hard limit lagao",
+      "Detector ko issue nahi mila.",
+      "Amount role limit se zyada hai.",
+      "Policy ne execution roka."
+    ]
+  ],
+  [
+    [
+      "A morning batch waits on several checks.",
+      "Fan out checks",
+      "Join decisions",
+      "Local processing is permitted.",
+      "Two pass while one is pending.",
+      "A mandatory denial stops the batch."
+    ],
+    [
+      "Morning batch kai checks ka wait karta hai.",
+      "Checks saath chalao",
+      "Decisions jodo",
+      "Local processing allowed hai.",
+      "Do pass hue aur ek pending hai.",
+      "Mandatory denial se batch ruka."
+    ]
+  ],
+  [
+    [
+      "A regional office adopts central rules.",
+      "Publish signed rules",
+      "Disconnect control plane",
+      "A new version is ready.",
+      "Local gateways verify the bundle.",
+      "Valid cached rules serve until expiry."
+    ],
+    [
+      "Regional office central rules leta hai.",
+      "Signed rules bhejo",
+      "Control plane hatao",
+      "Naya version ready hai.",
+      "Gateways bundle verify karte hain.",
+      "Valid cached rules expiry tak chalte hain."
+    ]
+  ],
+  [
+    [
+      "Audit reconstructs a disputed refusal.",
+      "Find decision ID",
+      "Load policy version",
+      "The current rule differs.",
+      "The event points to version seven.",
+      "Historical limits explain the denial."
+    ],
+    [
+      "Audit purana refusal samajhna chahta hai.",
+      "Decision ID khojo",
+      "Policy version kholo",
+      "Aaj ka rule alag hai.",
+      "Event version saat dikhata hai.",
+      "Purani limit se denial samajh aaya."
+    ]
+  ],
+  [
+    [
+      "A Spring service receives an unsigned request.",
+      "Check authentication",
+      "Inspect service calls",
+      "The controller is protected.",
+      "The filter rejects the request.",
+      "No model call was made."
+    ],
+    [
+      "Spring service ko unsigned request mili.",
+      "Auth dekho",
+      "Calls gino",
+      "Controller protected hai.",
+      "Filter ne request roki.",
+      "Model call nahi hui."
+    ]
+  ],
+  [
+    [
+      "A Spring AI advisor adds branch documents.",
+      "Inspect advisor order",
+      "Move context check",
+      "Input policy passed.",
+      "New documents missed that check.",
+      "A final pre-model check removes restricted text."
+    ],
+    [
+      "Spring AI advisor branch docs jodta hai.",
+      "Advisor order dekho",
+      "Context check aage lao",
+      "Input policy pass hui.",
+      "Naye docs check se chhoot gaye.",
+      "Model se pehle restricted text hata."
+    ]
+  ],
+  [
+    [
+      "A LangGraph task resumes after lunch.",
+      "Restore checkpoint",
+      "Refresh access",
+      "The task paused before export.",
+      "The old state shows permission.",
+      "Revoked access routes to refusal."
+    ],
+    [
+      "Lunch ke baad LangGraph task resume hua.",
+      "Checkpoint kholo",
+      "Access dobara dekho",
+      "Task export se pehle ruka.",
+      "Purana state permission dikhata hai.",
+      "Access hatne se refusal mila."
+    ]
+  ],
+  [
+    [
+      "A number spans two response chunks.",
+      "Buffer fragments",
+      "Inspect combined text",
+      "The browser has no draft.",
+      "Neither fragment has been released.",
+      "The server masks the complete number before release."
+    ],
+    [
+      "Number do chunks mein banta hai.",
+      "Chunks roko",
+      "Poora text dekho",
+      "Browser ko draft nahi mila.",
+      "Dono chunks abhi ruke hain.",
+      "Server ne poora number mask karke bheja."
+    ]
+  ],
+  [
+    [
+      "Kafka goes offline during an audit write.",
+      "Save outbox event",
+      "Replay twice",
+      "A decision needs recording.",
+      "The redacted event is durable.",
+      "Event ID deduplication counts one decision."
+    ],
+    [
+      "Audit ke waqt Kafka offline hua.",
+      "Event save karo",
+      "Do baar replay karo",
+      "Decision record karna hai.",
+      "Redacted event save hua.",
+      "Event ID se ek decision count hua."
+    ]
+  ],
+  [
+    [
+      "A bank compares two PII scanners.",
+      "Run local sample",
+      "Check hosted region",
+      "The sample is synthetic.",
+      "Local recall meets the target.",
+      "Region restrictions exclude the hosted option."
+    ],
+    [
+      "Bank do PII scanners compare karta hai.",
+      "Local sample chalao",
+      "Hosted region dekho",
+      "Sample synthetic hai.",
+      "Local recall target mila.",
+      "Region rule se hosted option hata."
+    ]
+  ],
+  [
+    [
+      "Support reports too many refusals.",
+      "Label blocked cases",
+      "Measure misses",
+      "There are 220 blocks.",
+      "40 legitimate requests were blocked.",
+      "20 of 200 unsafe requests passed detection."
+    ],
+    [
+      "Support ko zyada refusals mile.",
+      "Blocked cases label karo",
+      "Misses gino",
+      "220 blocks hain.",
+      "40 sahi requests ruki.",
+      "200 mein 20 unsafe requests chhoot gayi."
+    ]
+  ],
+  [
+    [
+      "The required scanner times out at noon.",
+      "Open circuit",
+      "Retry after recovery",
+      "The queue grows.",
+      "Sensitive replies stay held.",
+      "Fresh checks run before release."
+    ],
+    [
+      "Dopahar mein required scanner timeout hua.",
+      "Circuit kholo",
+      "Recovery par retry karo",
+      "Queue badhti hai.",
+      "Sensitive replies ruke hain.",
+      "Release se pehle fresh checks chale."
+    ]
+  ],
+  [
+    [
+      "Finance budgets for a festival peak.",
+      "Model tenfold peak",
+      "Estimate concurrency",
+      "Nine million checks run daily.",
+      "Peak load reaches about 1,042 checks per second.",
+      "At 50 ms about 52 checks overlap on average at peak."
+    ],
+    [
+      "Finance festival peak ka budget banata hai.",
+      "10x peak dekho",
+      "Concurrency nikalo",
+      "Roz 90 lakh checks hain.",
+      "Peak par lagbhag 1,042 checks har second hain.",
+      "50 ms par peak mein average 52 checks saath chalte hain."
+    ]
+  ],
+  [
+    [
+      "Teams debate where policies run.",
+      "Compare network costs",
+      "Record trade-off",
+      "A central call adds latency.",
+      "Local evaluation avoids a round trip.",
+      "The ADR requires signed updates and expiry."
+    ],
+    [
+      "Teams policy ki location decide karti hain.",
+      "Network cost dekho",
+      "Trade-off likho",
+      "Central call se delay hai.",
+      "Local check se round trip bacha.",
+      "ADR mein signed updates aur expiry zaroori hain."
+    ]
+  ],
+  [
+    [
+      "A release candidate passes normal traffic.",
+      "Test stale access",
+      "Retest after fix",
+      "Release review is open.",
+      "A revoked record appears and blocks rollout.",
+      "A fresh ACL check clears this regression."
+    ],
+    [
+      "Release normal traffic par pass hui.",
+      "Stale access test karo",
+      "Fix ke baad test karo",
+      "Release review chal raha hai.",
+      "Revoked record mila aur rollout ruka.",
+      "Fresh ACL check se yeh bug hata."
+    ]
+  ],
+  [
+    [
+      "An interviewer challenges a single-filter design.",
+      "Assume a miss",
+      "Show independent control",
+      "The candidate cites accuracy.",
+      "One missed request reaches the tool.",
+      "The gateway denies access and records the decision."
+    ],
+    [
+      "Interviewer ek filter par sawaal karta hai.",
+      "Ek miss maano",
+      "Alag control dikhao",
+      "Candidate accuracy batata hai.",
+      "Ek missed request tool tak aayi.",
+      "Gateway ne access roka aur decision likha."
+    ]
+  ]
+]
