@@ -1,3 +1,4 @@
+import python from './book-topics/t43.json';
 import { sections } from './a2a.js';
 // Section index of every lab, used by the Labs sidebar.
 export const LAB_NAV = [
@@ -477,6 +478,12 @@ export const LAB_NAV = [
     "Quiz, roadmap, assignments and revision"
    ]
   ]
+ },
+ {
+  to: '/lab/python',
+  tag: 'PY',
+  name: 'Python AI orchestration',
+  secs: python[43].groups.flatMap(g => g.items.map(item => [item.id, item.name]))
  },
  {
   "to": "/lab/frontend",

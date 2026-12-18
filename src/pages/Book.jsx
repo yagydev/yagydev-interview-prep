@@ -164,6 +164,7 @@ export function BookChapter() {
       <PathwayHint href={'/book/' + c.id} />
       <ChapterDeepButton id={c.id} />
       {hs.length > 1 && <nav className="onpage" aria-label="On this page">{hs.map(h => <a key={h} href={'#' + slug(h)}>{h}</a>)}{bx && <a href="#architect-deep-dive">Architect deep dive</a>}</nav>}
+      {c.num === '43' && <p><Link className="ghost" to="/lab/python">Open Python AI orchestration lab · 25 simulations →</Link></p>}
       {c.num && bookTopics[c.num] && <TopicBadges data={bookTopics[c.num]} />}
       <div className={'chapter' + (c.num && +c.num <= 42 ? ' has-poster' : '')}>
         {c.num && +c.num <= 42 && <figure className="poster">

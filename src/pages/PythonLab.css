@@ -1,0 +1,14 @@
+.py-lab {overflow-wrap:anywhere}
+.py-lab .il-toc a {font-size:14px; border:1px solid var(--line); border-radius:18px; padding:7px 12px}
+.py-lab summary {cursor:pointer; color:var(--cy); padding:8px 0}
+.py-lab details + details {border-top:1px solid var(--line)}
+.py-experiment {display:grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items:center; gap:16px}
+.py-experiment .mm {justify-content:center}
+.py-experiment .mm svg {max-width:100%!important; max-height:460px}
+.py-result {border-left:3px solid var(--cy); padding:12px; background:var(--panel2); margin:14px 0}
+.py-result strong {font-size:1.2rem; color:var(--cy)}
+.py-alternate .py-result {border-color:var(--y)}
+.py-alternate .py-result strong {color:var(--y)}
+.py-normal .mm .normalPath rect {stroke:#4cc9f0!important; stroke-width:3px!important; fill:#114457!important}
+.py-alternate .mm .alternatePath rect {stroke:#ffce63!important; stroke-width:3px!important; fill:#513b1f!important}
+@media(max-width:1000px){.py-experiment {grid-template-columns:minmax(0,1fr);gap:0}}

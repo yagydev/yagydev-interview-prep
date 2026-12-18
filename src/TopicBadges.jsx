@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useLang } from './useLang.js';
 
 // Clickable topic badges for a book chapter. Each opens a dialog with a summary,
@@ -76,6 +77,7 @@ export default function TopicBadges({ data }) {
           <h2 id="tdlg-title">{cur.name}</h2>
           <p className="tdlg-tag">{L(cur.tag, cur.tag_hi)}</p>
           <p className="tdlg-sum">{t.summary}</p>
+          {/^py\d{2}$/.test(cur.id) && <p><Link to={'/lab/python#' + cur.id} onClick={close}>{L('Open this simulation', 'Yeh simulation kholo')} →</Link></p>}
           {cur.route && t.design && <Architecture key={cur.id} item={cur} t={t} hi={hi}/>}
           <div className="tdlg-card u"><h4>{L('Best way to understand it', 'Samajhne ka sabse achha tareeka')}</h4><p>{t.understand}</p></div>
           <h4>{L('Key points', 'Mukhya baatein')}</h4>
