@@ -7,6 +7,7 @@ export const MENU = [
   { id: 'learn', label: 'Learn', items: [
     ['/masterclass', 'MCP Masterclass', 'MCP foundations, lifecycle and capability negotiation, and distributed transactions'],
     ['/masterclass/frontend', 'Frontend and AI masterclass', '24 topics from JavaScript internals to agentic AI frontends, in English and Hinglish'],
+    ['/lab/hallucination', 'Hallucination-resistant assistant lab', 'AI03 interactive (Hinglish + English): evidence gate, claim verification, abstention, streaming and evaluation'],
     ['/lab/rag', 'Enterprise RAG lab', 'AI02 interactive (Hinglish + English): ingestion, chunking, hybrid search, permissions, scale and evaluation'],
     ['/lab/mcp', 'MCP security lab', 'MCP.10 interactive: authorisation layers, OAuth, threats, payment timeout, scale and audit'],
     ['/lab/gateway', 'Multi-LLM gateway lab', 'AI01 interactive: routing, fallback, budgets, caching, scale and security'],
