@@ -46,9 +46,9 @@ function Scenario({ number, hi, t }) {
   const [story, first, second, ...outcomes] = cases[number][hi ? 1 : 0];
   const stages = [t('Starting point', 'Shuruaat'), first, second];
   return <>
-    <div className="il-story"><b>{t('Field example', 'Kaam ka example')}</b><p>{story}</p></div>
+    <div className="il-story"><b>{t('Real-world example', 'Real-world kahani')}</b><p>{story}</p></div>
     <div className="il-card">
-      <h3>{t('Simulate the case', 'Case chala kar dekho')}</h3>
+      <h3>{t('Run the simulation', 'Simulation chala kar dekho')}</h3>
       <p className="il-mute">{t('Change one condition at a time. Turn it off to compare the previous outcome.', 'Ek baar mein ek condition badlo. Pichhla result dekhne ke liye use off karo.')}</p>
       {[first, second].map((label, i) => <label className="il-tog" key={i}>
         <input type="checkbox" disabled={step < i} checked={step > i}
