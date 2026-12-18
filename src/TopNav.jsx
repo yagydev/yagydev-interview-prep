@@ -7,6 +7,7 @@ export const MENU = [
   { id: 'learn', label: 'Learn', items: [
     ['/masterclass', 'MCP Masterclass', 'MCP foundations, lifecycle and capability negotiation, and distributed transactions'],
     ['/masterclass/frontend', 'Frontend and AI masterclass', '24 topics from JavaScript internals to agentic AI frontends, in English and Hinglish'],
+    ['/lab/gateway', 'Multi-LLM gateway lab', 'AI01 interactive: routing, fallback, budgets, caching, scale and security'],
     ['/lab/inference', 'LLM inference lab', 'P01.03: interactive tokens, attention, sampling, KV cache, batching, cost and capacity'],
     ['/ai-architect', 'AI Architect course', '17 interactive lessons with diagrams and interview answers'],
     ['/book', 'The Poster Book', '43 chapters: 42 poster chapters plus Python AI orchestration'],
