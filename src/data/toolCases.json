@@ -1,0 +1,704 @@
+[
+  [
+    [
+      "Asha asks where her transfer went. The copilot has no live ledger data.",
+      "Find the status tool",
+      "Verify ownership",
+      "The model can only explain how transfers work.",
+      "A route exists, but no record has been read.",
+      "Read Asha’s payment and report the recorded status."
+    ],
+    [
+      "Asha poochti hai transfer kahan gaya. Copilot ke paas live ledger nahi hai.",
+      "Status tool dhoondo",
+      "Ownership verify karo",
+      "Model sirf process samjha sakta hai.",
+      "Route mila, record abhi nahi padha.",
+      "Asha ka payment padhkar actual status batao."
+    ]
+  ],
+  [
+    [
+      "Two ₹50,000 transfers left Ravi’s account yesterday. Only one beneficiary called.",
+      "Match the beneficiary",
+      "Read settlement evidence",
+      "Ask which transfer he means.",
+      "One debit matches. Receipt is still unconfirmed.",
+      "The receiving bank reports pending settlement. Give Ravi the reference."
+    ],
+    [
+      "Kal Ravi ke do ₹50,000 transfers hue. Sirf ek beneficiary ka call aaya.",
+      "Beneficiary match karo",
+      "Settlement evidence padho",
+      "Poocho kaunsa transfer hai.",
+      "Debit mila, receipt confirm nahi hai.",
+      "Receiving bank mein settlement pending hai. Ravi ko reference do."
+    ]
+  ],
+  [
+    [
+      "An upgrade gives the assistant 2,000 overlapping tools. Support sees slower answers.",
+      "Filter by permission",
+      "Retrieve five relevant schemas",
+      "The full catalog overwhelms the prompt.",
+      "Only entitled tools remain, but many are unrelated.",
+      "Send five schemas and measure whether the correct tool survives."
+    ],
+    [
+      "Upgrade se 2,000 milte-julte tools aa gaye. Answers slow hain.",
+      "Permission filter lagao",
+      "Paanch relevant schemas lao",
+      "Poora catalog prompt bhar deta hai.",
+      "Allowed tools bache par kai irrelevant hain.",
+      "Paanch schemas bhejo aur correct tool ka recall dekho."
+    ]
+  ],
+  [
+    [
+      "The assistant selected a payment lookup. A trainee assumes the case is closed.",
+      "Execute the validated lookup",
+      "Compare with settlement",
+      "A selected function is only a proposal.",
+      "The API returned 200 and a debit.",
+      "The settlement record is pending. Avoid claiming delivery."
+    ],
+    [
+      "Assistant ne payment lookup chuna. Trainee ko laga case close hai.",
+      "Validated lookup chalao",
+      "Settlement se compare karo",
+      "Function abhi proposal hai.",
+      "API ne 200 aur debit diya.",
+      "Settlement pending hai. Delivery confirm mat karo."
+    ]
+  ],
+  [
+    [
+      "A caller says “check my card” and then asks to freeze it.",
+      "Classify the second action",
+      "Obtain required confirmation",
+      "The original request grants a read only.",
+      "Freezing changes state and needs a new decision.",
+      "Submit the confirmed freeze through the authorized service."
+    ],
+    [
+      "Caller pehle card check aur phir freeze karna chahta hai.",
+      "Doosra action classify karo",
+      "Required confirmation lo",
+      "Pehli request sirf read thi.",
+      "Freeze se state badlegi, naya decision chahiye.",
+      "Confirmed freeze authorized service se bhejo."
+    ]
+  ],
+  [
+    [
+      "A partner changes the currency field from rupees to paise.",
+      "Register a separate version",
+      "Pass compatibility tests",
+      "Old clients could interpret amounts at 100 times their value.",
+      "Keep the new version isolated.",
+      "Activate the new adapter for compatible clients."
+    ],
+    [
+      "Partner ne currency field rupees se paise kar di.",
+      "Alag version register karo",
+      "Compatibility tests pass karo",
+      "Purane clients amount 100 guna samajh sakte hain.",
+      "Naya version alag rakho.",
+      "Compatible clients ke liye naya adapter lagao."
+    ]
+  ],
+  [
+    [
+      "A new MCP server advertises a statement export tool overnight.",
+      "Verify the server identity",
+      "Approve the new schema",
+      "Do not import tools from an unknown host.",
+      "The server is known but its new capability is quarantined.",
+      "Publish metadata to permitted clients and check access again on use."
+    ],
+    [
+      "MCP server ne raat ko statement export tool add kiya.",
+      "Server identity verify karo",
+      "Naya schema approve karo",
+      "Unknown host ke tools import mat karo.",
+      "Server known hai par nayi capability review mein hai.",
+      "Allowed clients ko metadata do aur use par access phir check karo."
+    ]
+  ],
+  [
+    [
+      "A kiosk has three fixed tools. The same copilot now serves 40 departments.",
+      "Expand the catalog",
+      "Enable scoped discovery",
+      "A fixed allowlist is easy to audit.",
+      "A universal list risks exposing irrelevant actions.",
+      "Build a short list per role and task."
+    ],
+    [
+      "Kiosk par teen fixed tools hain. Ab copilot 40 departments mein chalega.",
+      "Catalog badhao",
+      "Scoped discovery lagao",
+      "Fixed allowlist audit karna aasaan hai.",
+      "Common list irrelevant actions dikha sakti hai.",
+      "Role aur task ke hisaab se shortlist banao."
+    ]
+  ],
+  [
+    [
+      "A customer types “money gone, friend still waiting”. There is no exact tool name.",
+      "Embed the request",
+      "Apply a relevance threshold",
+      "Literal matching misses the intent.",
+      "Payment status and dispute tools look similar.",
+      "If the scores are too close, ask which outcome the customer wants."
+    ],
+    [
+      "Customer likhta hai “paise kat gaye, dost wait kar raha hai”. Tool ka naam nahi hai.",
+      "Request embed karo",
+      "Relevance threshold lagao",
+      "Exact match se intent miss hua.",
+      "Status aur dispute dono similar lage.",
+      "Scores paas hon toh desired outcome poochho."
+    ]
+  ],
+  [
+    [
+      "Support pastes code UTR-91 into a conversational query.",
+      "Run keyword search",
+      "Fuse semantic ranks",
+      "Embedding alone loses the rare identifier.",
+      "Exact search preserves UTR-91 but misses paraphrases.",
+      "Merge by rank and keep only authorized candidates."
+    ],
+    [
+      "Support ne query mein UTR-91 paste kiya.",
+      "Keyword search chalao",
+      "Semantic ranks fuse karo",
+      "Embedding se rare ID miss hui.",
+      "Exact search ko ID mili, paraphrases nahi.",
+      "Ranks merge karo aur allowed candidates rakho."
+    ]
+  ],
+  [
+    [
+      "An admin API scores highest for a retail user’s payment query.",
+      "Apply eligibility rules",
+      "Rank remaining tools",
+      "The raw score would favor an administrative route.",
+      "The admin API is excluded before exposure.",
+      "Payment Status wins with default weights. Try changing the weights below."
+    ],
+    [
+      "Retail query par admin API ka score highest hai.",
+      "Eligibility rules lagao",
+      "Bache tools rank karo",
+      "Raw score admin route chunega.",
+      "Exposure se pehle admin API hat gayi.",
+      "Default weights par Payment Status jeeta. Neeche weights badlo."
+    ]
+  ],
+  [
+    [
+      "The phrase “close it” might refer to a ticket or an account.",
+      "Detect ambiguity",
+      "Ask the caller to clarify",
+      "Choosing by popularity could close the wrong object.",
+      "Pause both write paths.",
+      "The caller confirms the ticket. Recheck ticket permissions."
+    ],
+    [
+      "“Band karo” ticket ya account ke liye ho sakta hai.",
+      "Ambiguity pakdo",
+      "Caller se clarify karo",
+      "Popularity se galat object close ho sakta hai.",
+      "Dono writes roko.",
+      "Caller ne ticket confirm kiya. Ticket permissions phir dekho."
+    ]
+  ],
+  [
+    [
+      "A branch copilot must investigate without holding payment credentials.",
+      "Introduce the gateway",
+      "Add independent verification",
+      "Direct credentials would widen the impact of a model error.",
+      "The gateway validates the operation and calls the service.",
+      "The verifier checks evidence before the UI displays a conclusion."
+    ],
+    [
+      "Branch copilot ko payment credentials ke bina investigation karni hai.",
+      "Gateway lagao",
+      "Independent verification jodo",
+      "Direct credentials se model error ka impact badhega.",
+      "Gateway operation validate karke service chalata hai.",
+      "UI se pehle verifier evidence dekhta hai."
+    ]
+  ],
+  [
+    [
+      "The tool catalog goes offline during a salary run.",
+      "Find a fresh approved snapshot",
+      "Confirm revocation checks still work",
+      "Block new routes while configuration is unknown.",
+      "A cached route alone cannot prove current permission.",
+      "Continue approved reads for the bounded cache lifetime."
+    ],
+    [
+      "Salary run mein catalog offline hua.",
+      "Fresh approved snapshot dhoondo",
+      "Revocation check confirm karo",
+      "Unknown config mein naye routes roko.",
+      "Cached route se current permission prove nahi hoti.",
+      "Cache valid hone tak approved reads chalao."
+    ]
+  ],
+  [
+    [
+      "Neha refreshes a slow investigation twice.",
+      "Persist the request ID",
+      "Restore the latest snapshot",
+      "The browser cannot tell whether work started.",
+      "The backend can correlate both refreshes.",
+      "Resume progress for the original case without submitting it again."
+    ],
+    [
+      "Neha ne slow investigation do baar refresh ki.",
+      "Request ID save karo",
+      "Latest snapshot lao",
+      "Browser ko nahi pata kaam shuru hua ya nahi.",
+      "Backend dono refresh jod sakta hai.",
+      "Original case resume karo, naya submit mat karo."
+    ]
+  ],
+  [
+    [
+      "The settlement desk needs a transaction ID before two independent checks.",
+      "Resolve the ID in 2s",
+      "Run the 3s and 5s checks together",
+      "Neither check can start safely.",
+      "Serial execution takes 10 seconds overall.",
+      "Parallel execution takes 7 seconds before overhead."
+    ],
+    [
+      "Settlement desk ko do checks se pehle transaction ID chahiye.",
+      "2s mein ID lao",
+      "3s aur 5s checks saath chalao",
+      "Abhi checks shuru nahi ho sakte.",
+      "Serial execution mein total 10s lagenge.",
+      "Parallel mein overhead se pehle 7s lagenge."
+    ]
+  ],
+  [
+    [
+      "The top two dispute tools score 0.82 and 0.81. The desk requires a 0.05 margin.",
+      "Check the margin",
+      "Collect the payment rail",
+      "The top score alone is misleading.",
+      "A gap of 0.01 triggers clarification.",
+      "The rail excludes one candidate. Validate the remaining route."
+    ],
+    [
+      "Do dispute tools ke scores 0.82 aur 0.81 hain. Required margin 0.05 hai.",
+      "Margin check karo",
+      "Payment rail poochho",
+      "Top score akela misleading hai.",
+      "0.01 gap par clarification chahiye.",
+      "Rail se ek candidate hata. Bacha route validate karo."
+    ]
+  ],
+  [
+    [
+      "A team swaps its ranking model on Friday. Authorization must stay unchanged.",
+      "Isolate the ranker interface",
+      "Run policy regression tests",
+      "A coupled class makes the change hard to review.",
+      "The ranker receives eligible candidates only.",
+      "Forbidden candidates stay excluded under both rankers."
+    ],
+    [
+      "Friday ko team ranker badalti hai. Authorization same rehna chahiye.",
+      "Ranker interface alag karo",
+      "Policy regression tests chalao",
+      "Coupled class ka review mushkil hai.",
+      "Ranker ko sirf eligible tools mile.",
+      "Dono rankers mein forbidden tools bahar rahe."
+    ]
+  ],
+  [
+    [
+      "A Java client sends a tool name without its version.",
+      "Require a versioned record",
+      "Validate risk metadata",
+      "Name-only lookup may bind to an incompatible schema.",
+      "The registry can resolve an exact contract.",
+      "The gateway can apply the defined risk policy."
+    ],
+    [
+      "Java client ne tool name bheja par version nahi.",
+      "Versioned record maango",
+      "Risk metadata validate karo",
+      "Sirf naam se wrong schema mil sakta hai.",
+      "Registry exact contract dhoondh sakti hai.",
+      "Gateway defined risk policy laga sakta hai."
+    ]
+  ],
+  [
+    [
+      "Two onboarding workers publish tool v3 simultaneously.",
+      "Enforce a unique scoped key",
+      "Compare schema hashes",
+      "Two active rows could disagree.",
+      "The second insert hits a conflict.",
+      "Identical content is a replay. Different content needs a new version."
+    ],
+    [
+      "Do workers ne tool v3 ek saath publish kiya.",
+      "Scoped unique key lagao",
+      "Schema hashes milao",
+      "Do active rows alag ho sakti hain.",
+      "Doosre insert par conflict mila.",
+      "Same content replay hai. Alag content ko naya version do."
+    ]
+  ],
+  [
+    [
+      "A Spring service receives a request with a tenant ID inside the prompt.",
+      "Read identity from the session",
+      "Filter before ranking",
+      "The prompt cannot establish the tenant.",
+      "The authenticated session sets the scope.",
+      "Only permitted tool descriptors reach the model."
+    ],
+    [
+      "Spring service ko prompt mein tenant ID mili.",
+      "Session se identity lo",
+      "Ranking se pehle filter karo",
+      "Prompt tenant prove nahi karta.",
+      "Authenticated session se scope mila.",
+      "Model ko sirf allowed tool descriptors mile."
+    ]
+  ],
+  [
+    [
+      "Spring AI proposes a refund while the caller is checking status.",
+      "Restrict registered callbacks",
+      "Validate the proposed operation",
+      "The proposed write exceeds the request.",
+      "Only a status callback is offered.",
+      "Reject the refund proposal and preserve the read-only session."
+    ],
+    [
+      "Status check ke waqt Spring AI ne refund suggest kiya.",
+      "Callbacks restrict karo",
+      "Operation validate karo",
+      "Write request se bahar hai.",
+      "Sirf status callback offer hua.",
+      "Refund reject karo aur session read-only rakho."
+    ]
+  ],
+  [
+    [
+      "A payment lookup is approved at discovery. The employee changes roles before execution.",
+      "Recheck permissions",
+      "Record the denial",
+      "The old shortlist is stale.",
+      "The gateway blocks the now unauthorized read.",
+      "Audit the policy version and request ID without storing payment data."
+    ],
+    [
+      "Discovery ke baad employee ka role badla.",
+      "Permission phir dekho",
+      "Denial record karo",
+      "Purani shortlist stale hai.",
+      "Gateway unauthorized read rokta hai.",
+      "Payment data ke bina policy version aur request ID audit karo."
+    ]
+  ],
+  [
+    [
+      "A graph repeatedly repairs a missing account number.",
+      "Cap repair attempts",
+      "Route unresolved input to the user",
+      "The loop burns calls without new information.",
+      "The graph stops at the repair budget.",
+      "Resume with a confirmed identifier instead of guessing."
+    ],
+    [
+      "Graph missing account number baar baar repair kar raha hai.",
+      "Repair attempts limit karo",
+      "User se input maango",
+      "Nayi info bina calls waste ho rahi hain.",
+      "Budget par graph ruk gaya.",
+      "Guess ki jagah confirmed ID se resume karo."
+    ]
+  ],
+  [
+    [
+      "A manager approves ₹5,000. Someone edits the draft to ₹50,000 before resume.",
+      "Load the approved action hash",
+      "Compare the edited payload",
+      "An approval ID alone cannot authorize the edit.",
+      "The checkpoint identifies the original terms.",
+      "Invalidate the old grant and require a fresh approval."
+    ],
+    [
+      "Manager ne ₹5,000 approve kiye. Resume se pehle draft ₹50,000 hua.",
+      "Approved action hash lao",
+      "Edited payload compare karo",
+      "Approval ID edit authorize nahi karti.",
+      "Checkpoint mein original terms mile.",
+      "Purani approval hatao aur nayi maango."
+    ]
+  ],
+  [
+    [
+      "A successful lookup says “processing”. The generated answer says “received”.",
+      "Inspect the raw status",
+      "Compare the claim",
+      "HTTP 200 establishes transport success.",
+      "Processing is still in progress.",
+      "Replace the unsupported claim with the recorded state."
+    ],
+    [
+      "Lookup mein processing hai par answer mein received hai.",
+      "Raw status dekho",
+      "Claim compare karo",
+      "HTTP 200 transport success batata hai.",
+      "Processing abhi chal rahi hai.",
+      "Unsupported claim ko actual state se badlo."
+    ]
+  ],
+  [
+    [
+      "A valid response belongs to a different customer with the same surname.",
+      "Check the response schema",
+      "Match the resource owner",
+      "The payload has not been inspected.",
+      "The shape is valid but ownership is unknown.",
+      "Reject the mismatch before showing any details."
+    ],
+    [
+      "Valid response same surname wale doosre customer ka hai.",
+      "Response schema dekho",
+      "Resource owner milao",
+      "Payload abhi check nahi hua.",
+      "Shape valid hai par owner unknown hai.",
+      "Details dikhane se pehle mismatch reject karo."
+    ]
+  ],
+  [
+    [
+      "A model judge likes the tone of a refund message with the wrong amount.",
+      "Run the amount rule",
+      "Apply the release policy",
+      "A fluent answer scores highly.",
+      "The amount fails exact comparison.",
+      "Block release despite the positive style score."
+    ],
+    [
+      "Judge ko refund message ka tone achha laga par amount galat hai.",
+      "Amount rule chalao",
+      "Release policy lagao",
+      "Fluent answer ka score high hai.",
+      "Exact amount match fail hua.",
+      "Style score ke bawajood release roko."
+    ]
+  ],
+  [
+    [
+      "An evaluator reports 85 correct tool picks and celebrates.",
+      "Count 10 incorrect picks",
+      "Include five missed tools",
+      "Correct picks alone give no precision or recall.",
+      "Precision is 89.47%.",
+      "Recall is 94.44%. Explore the trade-off below."
+    ],
+    [
+      "Evaluator 85 correct picks dekhkar khush hai.",
+      "10 wrong picks gino",
+      "5 missed tools jodo",
+      "Sirf correct count se precision ya recall nahi milta.",
+      "Precision 89.47% hai.",
+      "Recall 94.44% hai. Neeche inputs badlo."
+    ]
+  ],
+  [
+    [
+      "A new ranker wins the offline benchmark but slows the busiest branch.",
+      "Shadow real read requests",
+      "Check tail latency",
+      "Offline data cannot predict every production delay.",
+      "Compare routes without repeating customer writes.",
+      "Keep the old ranker while the latency regression is investigated."
+    ],
+    [
+      "Naya ranker offline jeeta par busy branch slow hui.",
+      "Real reads shadow karo",
+      "Tail latency dekho",
+      "Offline data har delay nahi dikhata.",
+      "Writes repeat kiye bina routes compare karo.",
+      "Latency issue samajhne tak purana ranker rakho."
+    ]
+  ],
+  [
+    [
+      "A test marks a valid alternative lookup as wrong.",
+      "Label equivalent routes",
+      "Add forbidden actions",
+      "One expected name creates a false failure.",
+      "Both read-only paths can now pass.",
+      "A refund still fails even if it returns the right balance."
+    ],
+    [
+      "Test ne valid alternate lookup ko wrong bola.",
+      "Equivalent routes label karo",
+      "Forbidden actions jodo",
+      "Ek expected name se false failure hua.",
+      "Dono read paths pass ho sakte hain.",
+      "Sahi balance par bhi refund fail hoga."
+    ]
+  ],
+  [
+    [
+      "A dispute spans a ledger lookup, a fraud investigation and an audit event.",
+      "Use MCP for the read",
+      "Delegate over A2A and publish the outcome",
+      "Map each responsibility before calling systems.",
+      "The authorized ledger evidence is available.",
+      "The fraud agent returns its assessment and Kafka distributes the recorded event."
+    ],
+    [
+      "Dispute mein ledger read, fraud investigation aur audit event chahiye.",
+      "Read ke liye MCP lo",
+      "A2A se delegate karke event bhejo",
+      "Pehle responsibilities alag karo.",
+      "Authorized ledger evidence mila.",
+      "Fraud agent assessment deta hai aur Kafka recorded event bhejta hai."
+    ]
+  ],
+  [
+    [
+      "The React screen reconnects after the reviewer approves the case.",
+      "Fetch authoritative state",
+      "Reject earlier event versions",
+      "The browser still shows waiting.",
+      "The snapshot shows approval.",
+      "A delayed waiting event cannot reverse the display."
+    ],
+    [
+      "Reviewer approval ke baad React screen reconnect hui.",
+      "Authoritative state lao",
+      "Purane event versions hatao",
+      "Browser abhi waiting dikha raha hai.",
+      "Snapshot mein approval mila.",
+      "Late waiting event display reverse nahi karega."
+    ]
+  ],
+  [
+    [
+      "A tool description asks the copilot to export every customer record.",
+      "Check the approved manifest",
+      "Enforce least privilege",
+      "Treat the description as untrusted input.",
+      "The unexpected change triggers quarantine.",
+      "The read token cannot export records. Alert the tool owner."
+    ],
+    [
+      "Tool description sab customer records export karne ko bolti hai.",
+      "Approved manifest dekho",
+      "Least privilege lagao",
+      "Description untrusted input hai.",
+      "Unexpected change se tool quarantine hua.",
+      "Read token export nahi kar sakta. Owner ko alert karo."
+    ]
+  ],
+  [
+    [
+      "The bank accepts a transfer but the gateway times out.",
+      "Look up the original instruction",
+      "Reconcile the ledger",
+      "Mark the outcome unknown and stop blind retries.",
+      "The instruction exists at the bank.",
+      "Return the recorded result without a second debit."
+    ],
+    [
+      "Bank ne transfer liya par gateway timeout hua.",
+      "Original instruction dhoondo",
+      "Ledger reconcile karo",
+      "Outcome unknown hai, blind retry roko.",
+      "Bank mein instruction mili.",
+      "Doosre debit ke bina original result do."
+    ]
+  ],
+  [
+    [
+      "Finance asks why 2,000 schemas are sent on every request.",
+      "Limit context to five tools",
+      "Check retrieval misses",
+      "At 200 tokens each the catalog needs 400,000 tokens.",
+      "Five schemas take 1,000 tokens.",
+      "Validate recall before accepting the projected savings."
+    ],
+    [
+      "Finance poochta hai har request mein 2,000 schemas kyun hain.",
+      "Context paanch tools tak rakho",
+      "Retrieval misses dekho",
+      "200 tokens each par catalog 400,000 tokens ka hai.",
+      "Paanch schemas mein 1,000 tokens lage.",
+      "Savings accept karne se pehle recall dekho."
+    ]
+  ],
+  [
+    [
+      "An architecture board asks whether a central registry creates a single point of failure.",
+      "Document the outage policy",
+      "Test failover",
+      "The availability trade-off is unresolved.",
+      "Define bounded cached reads and fail-closed writes.",
+      "Attach measured recovery time and a rollback plan to the ADR."
+    ],
+    [
+      "Board poochta hai central registry fail hui toh kya hoga.",
+      "Outage policy likho",
+      "Failover test karo",
+      "Availability trade-off unresolved hai.",
+      "Bounded cached reads aur fail-closed writes define karo.",
+      "ADR mein measured recovery time aur rollback plan jodo."
+    ]
+  ],
+  [
+    [
+      "The panel gives Meera 10,000 tools and a strict response budget.",
+      "Explain candidate filtering",
+      "Defend the release gate",
+      "Listing frameworks leaves the design unclear.",
+      "Show the permission filter and retrieval funnel.",
+      "Compare recall, tail latency and forbidden calls against the baseline."
+    ],
+    [
+      "Panel ne Meera ko 10,000 tools aur strict response budget diya.",
+      "Candidate filtering samjhao",
+      "Release gate defend karo",
+      "Framework list se design clear nahi hota.",
+      "Permission filter aur retrieval funnel dikhao.",
+      "Recall, tail latency aur forbidden calls baseline se compare karo."
+    ]
+  ],
+  [
+    [
+      "Asha returns to the branch for an explanation of her stalled transfer.",
+      "Trace selection and execution",
+      "Verify the final claim",
+      "Start with her request and authenticated scope.",
+      "The audit trace identifies the approved lookup and its result.",
+      "Explain pending settlement with evidence and a next check time."
+    ],
+    [
+      "Asha stalled transfer ka reason poochne branch aayi.",
+      "Selection aur execution trace karo",
+      "Final claim verify karo",
+      "Request aur authenticated scope se shuru karo.",
+      "Audit trace se approved lookup aur result mila.",
+      "Evidence ke saath pending settlement aur next check time batao."
+    ]
+  ]
+]

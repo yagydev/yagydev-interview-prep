@@ -1,4 +1,5 @@
 import python from './book-topics/t43.json';
+import { lessons } from './toolLab.js';
 import { sections } from './a2a.js';
 // Section index of every lab, used by the Labs sidebar.
 export const LAB_NAV = [
@@ -672,5 +673,11 @@ export const LAB_NAV = [
   tag: 'AI06',
   name: 'Agent-to-agent delegation',
   secs: sections.map(({ id, title }) => [id, title])
+ },
+ {
+  to: '/lab/tool-selection',
+  tag: 'AI07',
+  name: 'Tool selection and evaluation',
+  secs: lessons.map(({ id, title }) => [id, title])
  }
 ];

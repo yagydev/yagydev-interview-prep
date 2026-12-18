@@ -1,71 +1,9 @@
 import cases from '../data/a2aCases.json';
-import { memo, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import Markdown from 'react-markdown';
-import gfm from 'remark-gfm';
-import { Dia, Sec, Slider } from './InferenceLab.jsx';
+import { Reading, Scenario } from './LabReading.jsx';
+import { Sec, Slider } from './InferenceLab.jsx';
 import { sections } from '../data/a2a.js';
-
-function Assignment({ node }) {
-  const key = 'a2a-assignment-' + node.position.start.line;
-  const [done, setDone] = useState(() => {
-    try { return localStorage.getItem(key) === 'true'; } catch { return false; }
-  });
-  return <input type="checkbox" checked={done}
-    onChange={e => {
-      setDone(e.target.checked);
-      try { localStorage.setItem(key, String(e.target.checked)); } catch {}
-    }} />;
-}
-
-const components = {
-  li({ node, children }) {
-    if (!node.properties.className?.includes('task-list-item')) return <li>{children}</li>;
-    return <li><label><Assignment node={node} />{children}</label></li>;
-  },
-  input: () => null,
-  pre({ children, node }) {
-    const code = node.children[0];
-    return code.properties.className?.includes('language-mermaid')
-      ? <Dia code={code.children[0].value} id="a2a" />
-      : <pre className="il-code">{children}</pre>;
-  },
-  table: ({ children }) => <div style={{ overflowX: 'auto' }}><table>{children}</table></div>
-};
-
-const Reading = memo(function Reading({ body, hi }) {
-  const text = body.split('\n').map(line => {
-    const [original, english] = line.split(' ||EN|| ');
-    return hi ? original : english ?? original;
-  }).join('\n');
-  return <Markdown remarkPlugins={[gfm]} components={components}>{text}</Markdown>;
-});
-
-function Scenario({ number, hi, t }) {
-  const [step, setStep] = useState(0);
-  const [story, first, second, ...outcomes] = cases[number][hi ? 1 : 0];
-  const stages = [t('Starting point', 'Shuruaat'), first, second];
-  return <>
-    <div className="il-story"><b>{t('Real-world example', 'Real-world kahani')}</b><p>{story}</p></div>
-    <div className="il-card">
-      <h3>{t('Run the simulation', 'Simulation chala kar dekho')}</h3>
-      <p className="il-mute">{t('Change one condition at a time. Turn it off to compare the previous outcome.', 'Ek baar mein ek condition badlo. Pichhla result dekhne ke liye use off karo.')}</p>
-      {[first, second].map((label, i) => <label className="il-tog" key={i}>
-        <input type="checkbox" disabled={step < i} checked={step > i}
-          onChange={e => setStep(e.target.checked ? i + 1 : i)} /> {label}
-      </label>)}
-      <div aria-live="polite" aria-atomic="true">
-        <p className="il-mute">{stages.slice(0, step + 1).join(' → ')}</p>
-        <p><b>{t('Outcome', 'Nateeja')} · {step + 1}/3</b> {outcomes[step]}</p>
-      </div>
-      <div className="il-chips2">
-        <button type="button" onClick={() => setStep((step + 1) % 3)}>
-          {step === 2 ? t('Start over', 'Phir se shuru karo') : t('Next step →', 'Agla step →')}
-        </button>
-      </div>
-    </div>
-  </>;
-}
 
 function Exercise({ n, t, hi }) {
   const [dependent, setDependent] = useState(false);
@@ -123,7 +61,7 @@ export default function A2ALab() {
         <button key={id} onClick={() => document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}>{title}</button>)}</nav>
     </header>
     {sections.map(({id,title,body,number},i) => <Sec key={id} id={id} n={i+1} title={title}>
-      <Scenario number={number} hi={hi} t={t} />
+      <Scenario scenario={cases[number]} hi={hi} t={t} />
       <Exercise n={number} t={t} hi={hi} />
       {title.startsWith('Principal AI Architect') ? body.split(/^### /m).filter(q => q.trim()).map(q =>
         <details className="il-card" key={q}><summary style={{cursor:'pointer'}}>{q.split('\n')[0]}</summary>
