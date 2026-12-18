@@ -476,5 +476,112 @@ export const LAB_NAV = [
     "Quiz, roadmap, assignments and revision"
    ]
   ]
+ },
+ {
+  "to": "/lab/frontend",
+  "tag": "FE",
+  "name": "Frontend and AI",
+  "secs": [
+   [
+    "f01",
+    "Advanced JavaScript Internals"
+   ],
+   [
+    "f02",
+    "Advanced TypeScript"
+   ],
+   [
+    "f03",
+    "Browser Rendering Architecture"
+   ],
+   [
+    "f04",
+    "React Internals and Fiber"
+   ],
+   [
+    "f05",
+    "Concurrent React"
+   ],
+   [
+    "f06",
+    "Advanced Hooks and Design Patterns"
+   ],
+   [
+    "f07",
+    "React Rendering Optimization"
+   ],
+   [
+    "f08",
+    "Enterprise State Management"
+   ],
+   [
+    "f09",
+    "CSR, SSR, SSG, ISR and RSC"
+   ],
+   [
+    "f10",
+    "Microfrontend Architecture"
+   ],
+   [
+    "f11",
+    "Bundlers and Build Architecture"
+   ],
+   [
+    "f12",
+    "API and BFF Architecture"
+   ],
+   [
+    "f13",
+    "Real-time Communication"
+   ],
+   [
+    "f14",
+    "GenAI Frontend Architecture"
+   ],
+   [
+    "f15",
+    "Agentic AI Frontend Architecture"
+   ],
+   [
+    "f16",
+    "Frontend Performance Engineering"
+   ],
+   [
+    "f17",
+    "Frontend Security and Authentication"
+   ],
+   [
+    "f18",
+    "Enterprise Design Systems"
+   ],
+   [
+    "f19",
+    "Accessibility"
+   ],
+   [
+    "f20",
+    "Testing Architecture"
+   ],
+   [
+    "f21",
+    "Observability and Reliability"
+   ],
+   [
+    "f22",
+    "CI/CD and Cloud Deployment"
+   ],
+   [
+    "f23",
+    "Scalability and Architecture Decisions"
+   ],
+   [
+    "f24",
+    "Frontend System Design Case Studies"
+   ],
+   [
+    "all",
+    "Every interview question in one place"
+   ]
+  ]
  }
 ];
