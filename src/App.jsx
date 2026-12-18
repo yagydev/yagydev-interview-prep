@@ -18,6 +18,7 @@ import GatewayLab from './pages/GatewayLab.jsx';
 import McpLab from './pages/McpLab.jsx';
 import RagLab from './pages/RagLab.jsx';
 import HallLab from './pages/HallLab.jsx';
+import LabsLayout from './pages/LabsLayout.jsx';
 import { LearningPathsPage } from './pages/LearningPaths.jsx';
 import FrameworksPanel, { EdgeTab } from './FrameworksPanel.jsx';
 import { TopBar, SiteFooter } from './TopNav.jsx';
@@ -42,11 +43,13 @@ export default function App() {
       <Routes>
         <Route path="/ai-architect/:lesson?" element={<Architect />} />
         <Route path="/" element={<Home />} />
-        <Route path="/lab/inference" element={<InferenceLab />} />
-        <Route path="/lab/gateway" element={<GatewayLab />} />
-        <Route path="/lab/mcp" element={<McpLab />} />
-        <Route path="/lab/rag" element={<RagLab />} />
-        <Route path="/lab/hallucination" element={<HallLab />} />
+        <Route element={<LabsLayout />}>
+          <Route path="/lab/inference" element={<InferenceLab />} />
+          <Route path="/lab/gateway" element={<GatewayLab />} />
+          <Route path="/lab/rag" element={<RagLab />} />
+          <Route path="/lab/hallucination" element={<HallLab />} />
+          <Route path="/lab/mcp" element={<McpLab />} />
+        </Route>
         <Route path="/sprint" element={<SprintHome />} />
         <Route path="/sprint/:n" element={<SprintDay />} />
         <Route path="/paths" element={<LearningPathsPage />} />
