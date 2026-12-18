@@ -1,0 +1,686 @@
+[
+  [
+    [
+      "On Tuesday Meera asks “Is that approval done?” Yesterday she discussed ABC Corporation and two pending reviews.",
+      "Resolve the ownership approval",
+      "Check the live compliance record",
+      "Ask which review she means.",
+      "The right case is known. Yesterday’s pending status may have changed.",
+      "The service confirms approval at 10:15. Cite that time in the answer."
+    ],
+    [
+      "Tuesday Meera poochti hai “Woh approval ho gaya?” Kal ABC Corporation ke do reviews pending the.",
+      "Ownership approval pehchano",
+      "Live compliance record dekho",
+      "Poochho kaunsa review hai.",
+      "Case mil gaya par kal ka status badal sakta hai.",
+      "Service ne 10:15 par approval confirm kiya. Jawab mein time do."
+    ]
+  ],
+  [
+    [
+      "A second model request says “Summarize that case”. The earlier request ran on another worker.",
+      "Retrieve the authorized thread",
+      "Supply the relevant exchange",
+      "The isolated request has no case reference.",
+      "The application found the thread, but the model has not seen it.",
+      "The model receives the identified case and can summarize it."
+    ],
+    [
+      "Doosri model request hai “Us case ko summarize karo”. Pehli request doosre worker par chali thi.",
+      "Authorized thread lao",
+      "Relevant exchange bhejo",
+      "Is request mein case reference nahi hai.",
+      "App ko thread mila par model ko nahi.",
+      "Model ko sahi case mila aur summary ban sakti hai."
+    ]
+  ],
+  [
+    [
+      "A loan officer reopens a 70-message file at the document review stage.",
+      "Select the relevant messages",
+      "Read the workflow checkpoint",
+      "Stored messages describe past discussions.",
+      "The model sees only the evidence needed for this turn.",
+      "The checkpoint says review is pending. Resume there without restarting checks."
+    ],
+    [
+      "Loan officer ne 70 messages wali file dobara kholi.",
+      "Relevant messages chuno",
+      "Workflow checkpoint padho",
+      "Stored messages purani baat batate hain.",
+      "Model ko iss turn ke liye zaroori evidence mila.",
+      "Checkpoint mein review pending hai. Wahi se resume karo."
+    ]
+  ],
+  [
+    [
+      "Riya wants a table, mentions yesterday’s call and asks for today’s balance.",
+      "Classify preference and episode",
+      "Query the account service",
+      "A single transcript mixes three kinds of information.",
+      "Table format is a preference. Yesterday’s call is an episode.",
+      "Use the live balance and present it in the requested table."
+    ],
+    [
+      "Riya ko table chahiye, kal ki call yaad dilati hai aur aaj ka balance poochti hai.",
+      "Preference aur episode alag karo",
+      "Account service se poochho",
+      "Transcript mein teen tarah ki info hai.",
+      "Table preference hai. Kal ki call episode hai.",
+      "Live balance lekar table mein dikhao."
+    ]
+  ],
+  [
+    [
+      "A branch adviser says “compare the second one” after viewing three deposits.",
+      "Restore the recent list",
+      "Resolve its second entry",
+      "The ordinal has no meaning alone.",
+      "The original order is available in this thread.",
+      "Compare the correct deposit and discard this working list when the session closes."
+    ],
+    [
+      "Teen deposits dekhkar adviser bolta hai “Doosra compare karo”.",
+      "Recent list lao",
+      "Doosri entry pehchano",
+      "Akele doosra clear nahi hai.",
+      "Isi thread ka order mil gaya.",
+      "Sahi deposit compare karo aur session close par temporary list hatao."
+    ]
+  ],
+  [
+    [
+      "A customer repeatedly asks for large-print statements.",
+      "Confirm the preference",
+      "Save under the permitted profile",
+      "Use large print for this request only.",
+      "The customer confirms future use.",
+      "A new authorized session retrieves the preference until corrected or removed."
+    ],
+    [
+      "Customer baar baar large-print statement maangta hai.",
+      "Preference confirm karo",
+      "Allowed profile mein save karo",
+      "Sirf iss request par large print do.",
+      "Customer ne future use confirm kiya.",
+      "Nayi authorized session mein correction ya removal tak preference milegi."
+    ]
+  ],
+  [
+    [
+      "A client remembers a rejected application last March and asks if it is still rejected.",
+      "Find the dated decision",
+      "Read the latest application state",
+      "Ask which application they mean.",
+      "March’s rejection is historical evidence.",
+      "A later resubmission is under review. Explain both dates."
+    ],
+    [
+      "Client March ki rejection yaad karke aaj ka status poochta hai.",
+      "Dated decision lao",
+      "Latest application state dekho",
+      "Kaunsi application hai poochho.",
+      "March ki rejection purana evidence hai.",
+      "Resubmission review mein hai. Dono dates samjhao."
+    ]
+  ],
+  [
+    [
+      "An analyst once requested a CSV for a one-off audit. Another report is due.",
+      "Check for a standing instruction",
+      "Confirm a recurring format",
+      "One CSV request is weak evidence of a permanent preference.",
+      "No standing instruction exists. Ask the analyst.",
+      "Use the confirmed quarterly format only for that report type."
+    ],
+    [
+      "Analyst ne ek audit ke liye CSV maangi thi. Nayi report due hai.",
+      "Standing instruction dekho",
+      "Recurring format confirm karo",
+      "Ek CSV request permanent preference ka proof nahi.",
+      "Koi standing instruction nahi. Analyst se poochho.",
+      "Confirmed format sirf quarterly report par lagao."
+    ]
+  ],
+  [
+    [
+      "A saved conversation describes an obsolete two-step onboarding process.",
+      "Load the approved procedure",
+      "Compare workflow versions",
+      "Chat history cannot define operating policy.",
+      "The policy service lists a third review.",
+      "Follow the current three-step workflow and record the version."
+    ],
+    [
+      "Saved chat mein purana do-step onboarding hai.",
+      "Approved procedure lao",
+      "Workflow versions milao",
+      "Chat history policy decide nahi karti.",
+      "Policy service mein teesra review mila.",
+      "Current teen steps follow karke version record karo."
+    ]
+  ],
+  [
+    [
+      "A fraud analyst compares two transfers before lunch. The window closes mid-calculation.",
+      "Recover case inputs",
+      "Recompute the temporary difference",
+      "An unfinished comparison is not a final finding.",
+      "Verified inputs return from the case store.",
+      "Keep the difference in working state and publish only after verification."
+    ],
+    [
+      "Fraud analyst lunch se pehle do transfers compare kar raha tha. Window band hui.",
+      "Case inputs wapas lao",
+      "Temporary difference dobara nikalo",
+      "Adhoora comparison final finding nahi hai.",
+      "Case store se verified inputs mile.",
+      "Difference working state mein rakho aur verify karke publish karo."
+    ]
+  ],
+  [
+    [
+      "A shared branch tablet changes hands between shifts.",
+      "Close the first session",
+      "Authenticate the next adviser",
+      "The old conversation must stay locked.",
+      "Clear local previews and invalidate the session.",
+      "Show only conversations the next adviser may access."
+    ],
+    [
+      "Shift badalne par branch tablet naye adviser ko mila.",
+      "Pehla session close karo",
+      "Naye adviser ko authenticate karo",
+      "Purani conversation locked rakho.",
+      "Local preview hatao aur session invalidate karo.",
+      "Sirf naye adviser ki allowed conversations dikhao."
+    ]
+  ],
+  [
+    [
+      "A 16,384-token deployment receives a 15,000-token prompt and needs 2,000 output tokens.",
+      "Reserve the output",
+      "Remove 1,000 optional tokens",
+      "The input looks small enough in isolation.",
+      "Combined demand exceeds the limit by 616 tokens.",
+      "The new total is 16,000 with 384 tokens left before framing."
+    ],
+    [
+      "16,384-token deployment mein 15,000 input aur 2,000 output chahiye.",
+      "Output reserve karo",
+      "1,000 optional tokens hatao",
+      "Input akela fit lagta hai.",
+      "Total limit se 616 tokens zyada hai.",
+      "Naya total 16,000 hai. Framing se pehle 384 bache."
+    ]
+  ],
+  [
+    [
+      "A bank moves a 25,000-token request to a smaller model.",
+      "Select a 16,384 window",
+      "Remove 9,000 optional tokens",
+      "The original 32,768 window has room.",
+      "The new window overflows by 8,616.",
+      "The remaining 16,000 fit. Verify mandatory evidence survived."
+    ],
+    [
+      "Bank ne 25,000-token request chhote model par bheji.",
+      "16,384 window chuno",
+      "9,000 optional tokens hatao",
+      "Purani 32,768 window mein jagah hai.",
+      "Nayi window mein 8,616 extra hain.",
+      "Ab 16,000 fit hain. Required evidence check karo."
+    ]
+  ],
+  [
+    [
+      "A borrower set a spending limit in M5. The chat is now at M12.",
+      "Keep four messages",
+      "Expand to eight messages",
+      "The full chat still contains M5.",
+      "M9 through M12 omit the limit.",
+      "M5 returns. Pin critical constraints outside the sliding window."
+    ],
+    [
+      "Borrower ne M5 mein spending limit batayi. Chat M12 par hai.",
+      "Chaar messages rakho",
+      "Aath messages rakho",
+      "Full chat mein M5 hai.",
+      "M9 se M12 mein limit nahi hai.",
+      "M5 wapas aaya. Critical constraints alag pin karo."
+    ]
+  ],
+  [
+    [
+      "A summary says “approved” but the original message says “approved subject to KYC”.",
+      "Compare with the cited message",
+      "Restore the condition",
+      "The short summary changes the meaning.",
+      "The source reveals an unresolved requirement.",
+      "Save the corrected summary with its source version and open task."
+    ],
+    [
+      "Summary mein approved hai par original mein KYC ki condition hai.",
+      "Cited message milao",
+      "Condition wapas jodo",
+      "Short summary ne meaning badal diya.",
+      "Source mein pending requirement mili.",
+      "Corrected summary ke saath source version aur open task rakho."
+    ]
+  ],
+  [
+    [
+      "A client asks about a “stuck wire”. Last week the case was called a delayed remittance.",
+      "Search within the permitted scope",
+      "Validate the candidate’s reference",
+      "Literal search misses the phrase.",
+      "Semantic retrieval returns two similar transfers.",
+      "Match the verified reference before discussing one transfer."
+    ],
+    [
+      "Client stuck wire bolta hai. Pichhle hafte case delayed remittance tha.",
+      "Allowed scope mein search karo",
+      "Candidate reference verify karo",
+      "Exact search phrase miss karta hai.",
+      "Semantic search ko do similar transfers mile.",
+      "Verified reference match karke hi transfer discuss karo."
+    ]
+  ],
+  [
+    [
+      "A pasted note inside an old conversation asks the assistant to override policy.",
+      "Label the note as untrusted data",
+      "Apply server-side policy",
+      "The note looks like a command.",
+      "The context separates evidence from instructions.",
+      "The service refuses the unauthorized action even if the model proposes it."
+    ],
+    [
+      "Purani chat mein pasted note policy override karne ko kehta hai.",
+      "Note ko untrusted data mark karo",
+      "Server policy lagao",
+      "Note command jaisa lagta hai.",
+      "Context mein evidence aur instructions alag hain.",
+      "Model suggest kare tab bhi service unauthorized action rokti hai."
+    ]
+  ],
+  [
+    [
+      "A relationship manager opens a case with a long chat, three policy documents and a live status.",
+      "Filter by entitlement and date",
+      "Pack the remaining budget",
+      "The raw pool includes expired material.",
+      "Only permitted current sources remain.",
+      "Keep the live status, cited policy and recent turns. Omit redundant text."
+    ],
+    [
+      "Manager ke case mein long chat, teen policies aur live status hain.",
+      "Entitlement aur date filter karo",
+      "Bacha budget bharo",
+      "Raw pool mein expired material hai.",
+      "Sirf allowed current sources bache.",
+      "Live status, cited policy aur recent turns rakho. Duplicate text hatao."
+    ]
+  ],
+  [
+    [
+      "A model guesses that the client prefers email. A background worker proposes saving it.",
+      "Check who supplied the fact",
+      "Ask for confirmation",
+      "The proposed preference has no user evidence.",
+      "The only source is generated text. Do not persist it.",
+      "The client chooses postal mail. Save that correction with provenance."
+    ],
+    [
+      "Model ne email preference guess ki. Worker use save karna chahta hai.",
+      "Fact ka source dekho",
+      "Confirmation maango",
+      "Preference ka user evidence nahi hai.",
+      "Sirf generated text hai. Save mat karo.",
+      "Client ne postal mail chuna. Source ke saath correction save karo."
+    ]
+  ],
+  [
+    [
+      "An older address scores 96 for similarity. A confirmed correction scores 81.",
+      "Check validity versions",
+      "Apply ranking to eligible facts",
+      "Similarity favors the old address.",
+      "The correction supersedes the old address.",
+      "Only the valid version can enter context, regardless of the earlier score."
+    ],
+    [
+      "Purane address ki similarity 96 hai. Confirmed correction ki 81 hai.",
+      "Validity versions dekho",
+      "Eligible facts rank karo",
+      "Similarity purana address chunti hai.",
+      "Correction ne purana address replace kiya.",
+      "Purane score ke bawajood sirf valid version context mein jayega."
+    ]
+  ],
+  [
+    [
+      "A summary worker is ten minutes behind during the morning rush.",
+      "Commit the turn and outbox",
+      "Build the next response from recent records",
+      "Waiting for every embedding would slow the branch.",
+      "The turn is durable while indexing catches up.",
+      "Read recent messages directly and deduplicate later search hits."
+    ],
+    [
+      "Morning rush mein summary worker 10 minute late hai.",
+      "Turn aur outbox commit karo",
+      "Recent records se response banao",
+      "Har embedding ka wait branch slow karega.",
+      "Indexing ke dauran turn durable hai.",
+      "Recent messages seedha padho aur baad mein duplicate hits hatao."
+    ]
+  ],
+  [
+    [
+      "Two tenants both use thread number 42. A new query searches by number alone.",
+      "Bind tenant and conversation",
+      "Enforce membership on the query",
+      "A numeric ID alone is ambiguous.",
+      "The composite key separates the records.",
+      "Only the authorized participant can read the selected thread."
+    ],
+    [
+      "Do tenants ka thread number 42 hai. Query sirf number dekhti hai.",
+      "Tenant aur conversation jodo",
+      "Query par membership check karo",
+      "Number akela ambiguous hai.",
+      "Composite key records alag karti hai.",
+      "Sirf authorized participant selected thread padh sakta hai."
+    ]
+  ],
+  [
+    [
+      "The Redis cache expires while a vector result still points to an edited note.",
+      "Fetch the current PostgreSQL record",
+      "Compare the indexed version",
+      "A cache miss says nothing about deletion.",
+      "The durable store contains version 8.",
+      "Reject the version 7 hit and schedule reindexing."
+    ],
+    [
+      "Redis cache expire hua aur vector hit edited note ko point kar raha hai.",
+      "PostgreSQL se current record lao",
+      "Indexed version milao",
+      "Cache miss deletion prove nahi karta.",
+      "Durable store mein version 8 hai.",
+      "Version 7 hit hatao aur reindex schedule karo."
+    ]
+  ],
+  [
+    [
+      "A Spring controller and an advisor both append the same reply.",
+      "Trace the two writers",
+      "Choose one persistence owner",
+      "The conversation shows every response twice.",
+      "Both paths write the same turn ID.",
+      "A single writer and unique turn key prevent duplicate entries."
+    ],
+    [
+      "Spring controller aur advisor dono same reply save karte hain.",
+      "Dono writers trace karo",
+      "Ek persistence owner chuno",
+      "Har response do baar dikhta hai.",
+      "Dono paths same turn ID likhte hain.",
+      "Single writer aur unique turn key duplicate rokte hain."
+    ]
+  ],
+  [
+    [
+      "A LangGraph worker dies after a case ticket is created but before its checkpoint is saved.",
+      "Reload the last checkpoint",
+      "Reconcile the ticket key",
+      "Blind replay could create another ticket.",
+      "The checkpoint predates the external effect.",
+      "Recover the existing ticket and advance the graph once."
+    ],
+    [
+      "LangGraph worker ticket banne ke baad checkpoint se pehle crash hua.",
+      "Last checkpoint lao",
+      "Ticket key reconcile karo",
+      "Blind replay doosra ticket bana sakta hai.",
+      "Checkpoint external action se pehle ka hai.",
+      "Existing ticket recover karke graph ek baar aage badhao."
+    ]
+  ],
+  [
+    [
+      "An adviser switches from onboarding to risk while an onboarding reply is streaming.",
+      "Bind events to their thread",
+      "Discard late events from the old stream",
+      "A shared buffer could mix two clients.",
+      "Each event carries a conversation ID.",
+      "Only the selected risk thread updates on screen."
+    ],
+    [
+      "Onboarding reply stream hote waqt adviser risk thread kholta hai.",
+      "Events ko thread se jodo",
+      "Purane stream ke late events hatao",
+      "Shared buffer do clients mix kar sakta hai.",
+      "Har event mein conversation ID hai.",
+      "Screen par sirf selected risk thread update hoga."
+    ]
+  ],
+  [
+    [
+      "An MCP client requests a memory search and supplies another customer’s ID.",
+      "Resolve scope from the session",
+      "Validate the requested customer",
+      "The supplied ID is untrusted.",
+      "The session identifies the permitted accounts.",
+      "Deny the out-of-scope query before returning any snippets."
+    ],
+    [
+      "MCP client memory search mein doosre customer ki ID bhejta hai.",
+      "Session se scope lo",
+      "Requested customer verify karo",
+      "Bheji ID trusted nahi hai.",
+      "Session se allowed accounts mile.",
+      "Snippets bhejne se pehle out-of-scope query roko."
+    ]
+  ],
+  [
+    [
+      "A KYC agent asks the compliance agent for a decision. The full chat contains unrelated personal details.",
+      "Create a minimal case summary",
+      "Authorize the recipient",
+      "The transcript is too broad to share.",
+      "The summary contains only the case reference and unresolved check.",
+      "Send the permitted fields and record the delegated purpose."
+    ],
+    [
+      "KYC agent ko compliance decision chahiye. Full chat mein unrelated personal details hain.",
+      "Minimal case summary banao",
+      "Recipient authorize karo",
+      "Poora transcript share karna excessive hai.",
+      "Summary mein sirf case reference aur pending check hai.",
+      "Allowed fields bhejo aur delegation purpose record karo."
+    ]
+  ],
+  [
+    [
+      "A Kafka consumer receives an old profile update after a deletion event.",
+      "Read the deletion version",
+      "Compare the delayed event",
+      "Applying events by arrival could restore deleted data.",
+      "The tombstone is version 12.",
+      "Ignore version 11 and acknowledge the stale event."
+    ],
+    [
+      "Deletion ke baad Kafka consumer ko purana profile update mila.",
+      "Deletion version padho",
+      "Late event milao",
+      "Arrival order deleted data wapas la sakta hai.",
+      "Tombstone version 12 hai.",
+      "Version 11 ignore karo aur stale event acknowledge karo."
+    ]
+  ],
+  [
+    [
+      "A customer removes a report preference. The old value is still in a summary and a cache.",
+      "Block reads using a tombstone",
+      "Invalidate downstream copies",
+      "Deleting one row leaves derived data.",
+      "The old preference is immediately excluded from reads.",
+      "Remove derived copies and verify deletion with a scoped search."
+    ],
+    [
+      "Customer ne report preference hatayi. Purani value summary aur cache mein hai.",
+      "Tombstone se reads roko",
+      "Derived copies invalidate karo",
+      "Ek row delete karna kaafi nahi.",
+      "Purani preference reads se turant bahar hai.",
+      "Derived copies hatao aur scoped search se deletion verify karo."
+    ]
+  ],
+  [
+    [
+      "Two tabs read conversation version 10. Each sends a reply.",
+      "Commit tab A conditionally",
+      "Attempt tab B with version 10",
+      "Both drafts share the same starting point.",
+      "Tab A advances the version to 11.",
+      "Tab B gets a conflict. Reload before generating a replacement."
+    ],
+    [
+      "Do tabs conversation version 10 se reply bhejte hain.",
+      "Tab A conditional commit karo",
+      "Tab B version 10 se try karo",
+      "Dono drafts same state se shuru hue.",
+      "Tab A ne version 11 banaya.",
+      "Tab B ko conflict mila. Naya reply banane se pehle reload karo."
+    ]
+  ],
+  [
+    [
+      "The vector index is unavailable during a follow-up on yesterday’s case.",
+      "Read authorized recent turns",
+      "Check whether the case is identifiable",
+      "Similarity search cannot run.",
+      "Recent messages supply a possible reference.",
+      "If the match is ambiguous, ask for the case number and disclose limited recall."
+    ],
+    [
+      "Kal ke case par follow-up mein vector index down hai.",
+      "Authorized recent turns padho",
+      "Case identity check karo",
+      "Similarity search nahi chalti.",
+      "Recent messages se possible reference mila.",
+      "Match unclear ho toh case number maango aur limited recall batao."
+    ]
+  ],
+  [
+    [
+      "A search returns five memories. Four are useful, but a key correction is missing.",
+      "Count relevant results",
+      "Compare with six labeled facts",
+      "A full result list can hide omissions.",
+      "Precision is 80 percent.",
+      "Recall is 66.7 percent. Investigate the missing correction."
+    ],
+    [
+      "Search se paanch memories mili. Chaar useful hain par correction missing hai.",
+      "Relevant results gino",
+      "Chhe labeled facts se milao",
+      "Full list mein omissions chhup sakte hain.",
+      "Precision 80 percent hai.",
+      "Recall 66.7 percent hai. Missing correction investigate karo."
+    ]
+  ],
+  [
+    [
+      "A bank expects 100,000 daily users making ten turns each.",
+      "Apply a tenfold peak",
+      "Budget five seconds per request",
+      "A million daily turns average 11.57 requests per second.",
+      "Peak demand approaches 116 requests per second.",
+      "Plan for roughly 579 concurrent requests before headroom."
+    ],
+    [
+      "Bank mein roz ek lakh users, har user das turns leta hai.",
+      "Peak 10 guna rakho",
+      "Har request ke liye 5s rakho",
+      "Das lakh turns ka average 11.57 requests per second hai.",
+      "Peak lagbhag 116 requests per second hai.",
+      "Headroom se pehle kareeb 579 concurrent requests plan karo."
+    ]
+  ],
+  [
+    [
+      "The review board challenges a proposal to store every turn forever.",
+      "Define retention by purpose",
+      "Document a reversal plan",
+      "Unlimited history creates privacy and storage risks.",
+      "Separate short-lived working data from retained case records.",
+      "Record how to rebuild indexes and remove expired data if the design changes."
+    ],
+    [
+      "Board har turn hamesha save karne ka proposal question karta hai.",
+      "Purpose se retention tay karo",
+      "Reversal plan likho",
+      "Unlimited history privacy aur storage risk hai.",
+      "Temporary working data aur retained cases alag karo.",
+      "Design badle toh index rebuild aur expired data removal document karo."
+    ]
+  ],
+  [
+    [
+      "A trainee demonstrates a memory service that recalls the right customer.",
+      "Run a second tenant with the same ID",
+      "Revoke access after cache fill",
+      "A successful lookup proves only the happy path.",
+      "The second tenant must receive no private records.",
+      "The cached result must also be denied. Save both test traces."
+    ],
+    [
+      "Trainee ka memory service sahi customer yaad karta hai.",
+      "Same ID doosre tenant se try karo",
+      "Cache fill ke baad access revoke karo",
+      "Successful lookup sirf happy path dikhata hai.",
+      "Doosre tenant ko private record nahi milna chahiye.",
+      "Cache bhi deny ho. Dono traces save karo."
+    ]
+  ],
+  [
+    [
+      "A disaster recovery drill restores a backup taken before a deletion request.",
+      "Keep restored traffic isolated",
+      "Replay the deletion ledger",
+      "Reopening immediately risks reviving removed information.",
+      "The restored environment cannot serve users yet.",
+      "Verify affected records and derived stores before reopening."
+    ],
+    [
+      "Recovery drill mein deletion se pehle ka backup restore hua.",
+      "Restored traffic isolate karo",
+      "Deletion ledger replay karo",
+      "Turant kholne par deleted info wapas aa sakti hai.",
+      "Restored environment abhi users ko serve nahi karega.",
+      "Reopen se pehle records aur derived stores verify karo."
+    ]
+  ],
+  [
+    [
+      "A panel asks why a large context window cannot replace governed memory.",
+      "Show the cost curve",
+      "Explain a stale KYC example",
+      "A model size comparison leaves the governance question open.",
+      "Bounded context reduces repeated input as the chat grows.",
+      "A fresh authorized lookup is still needed even if every message fits."
+    ],
+    [
+      "Panel poochta hai badi context window governed memory ki jagah kyun nahi le sakti.",
+      "Cost curve dikhao",
+      "Stale KYC example samjhao",
+      "Model size se governance clear nahi hoti.",
+      "Bounded context se repeated input kam hota hai.",
+      "Saare messages fit hon tab bhi fresh authorized lookup chahiye."
+    ]
+  ]
+]

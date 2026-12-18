@@ -1,4 +1,5 @@
 import python from './book-topics/t43.json';
+import { memoryTopics } from './memoryLab.js';
 import { lessons } from './toolLab.js';
 import { sections } from './a2a.js';
 // Section index of every lab, used by the Labs sidebar.
@@ -679,5 +680,11 @@ export const LAB_NAV = [
   tag: 'AI07',
   name: 'Tool selection and evaluation',
   secs: lessons.map(({ id, title }) => [id, title])
+ },
+ {
+  to: '/lab/memory',
+  tag: 'AI08',
+  name: 'Conversation memory and context',
+  secs: memoryTopics.map(({ id, title }) => [id, title])
  }
 ];

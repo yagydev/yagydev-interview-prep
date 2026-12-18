@@ -1,3 +1,4 @@
+import MemoryLab from './pages/MemoryLab.jsx';
 import ToolLab from './pages/ToolLab.jsx';
 import A2ALab from './pages/A2ALab.jsx';
 import { Navigate } from 'react-router-dom';
@@ -62,6 +63,7 @@ export default function App() {
           <Route path="/lab/python" element={<PythonLab />} />
           <Route path="/lab/frontend" element={<FrontendLab />} />
           <Route path="/lab" element={<Navigate to="/lab/a2a" replace />} />
+          <Route path="/lab/memory" element={<MemoryLab />} />
           <Route path="/lab/tool-selection" element={<ToolLab />} />
           <Route path="/lab/a2a" element={<A2ALab />} />
           <Route path="/lab/multi-agent" element={<AgentLab />} />
