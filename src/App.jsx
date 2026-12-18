@@ -20,6 +20,7 @@ import RagLab from './pages/RagLab.jsx';
 import HallLab from './pages/HallLab.jsx';
 import LabsLayout from './pages/LabsLayout.jsx';
 import TxnLab from './pages/TxnLab.jsx';
+import McpPlatformLab from './pages/McpPlatformLab.jsx';
 import { LearningPathsPage } from './pages/LearningPaths.jsx';
 import FrameworksPanel, { EdgeTab } from './FrameworksPanel.jsx';
 import { TopBar, SiteFooter } from './TopNav.jsx';
@@ -51,6 +52,7 @@ export default function App() {
           <Route path="/lab/hallucination" element={<HallLab />} />
           <Route path="/lab/mcp" element={<McpLab />} />
           <Route path="/lab/transactions" element={<TxnLab />} />
+          <Route path="/lab/mcp-platform" element={<McpPlatformLab />} />
         </Route>
         <Route path="/sprint" element={<SprintHome />} />
         <Route path="/sprint/:n" element={<SprintDay />} />

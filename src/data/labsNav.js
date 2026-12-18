@@ -397,5 +397,84 @@ export const LAB_NAV = [
     "Quiz, exercises and revision"
    ]
   ]
+ },
+ {
+  "to": "/lab/mcp-platform",
+  "tag": "AI04",
+  "name": "Enterprise MCP platform",
+  "secs": [
+   [
+    "story",
+    "The business problem: one line, ten systems"
+   ],
+   [
+    "why",
+    "What problems an enterprise MCP platform solves"
+   ],
+   [
+    "basics",
+    "MCP fundamentals, host, client and server"
+   ],
+   [
+    "proto",
+    "Protocol: JSON-RPC, lifecycle and transport"
+   ],
+   [
+    "req",
+    "Requirements"
+   ],
+   [
+    "hld",
+    "High-level design"
+   ],
+   [
+    "plane",
+    "Control plane, data plane and the gateway"
+   ],
+   [
+    "disc",
+    "Registry and dynamic tool discovery"
+   ],
+   [
+    "lld",
+    "Low-level design and database"
+   ],
+   [
+    "code",
+    "Java and Python MCP servers"
+   ],
+   [
+    "front",
+    "React frontend, LangGraph and MCP"
+   ],
+   [
+    "sec",
+    "Authentication, authorization, approval and multi-tenancy"
+   ],
+   [
+    "res",
+    "Resilience and distributed transactions"
+   ],
+   [
+    "scale",
+    "Scalability, capacity and observability"
+   ],
+   [
+    "test",
+    "MCP Inspector, testing and evaluation"
+   ],
+   [
+    "deploy",
+    "AWS deployment and architecture decisions"
+   ],
+   [
+    "qa",
+    "Principal architect interview"
+   ],
+   [
+    "lab",
+    "Quiz, roadmap, assignments and revision"
+   ]
+  ]
  }
 ];

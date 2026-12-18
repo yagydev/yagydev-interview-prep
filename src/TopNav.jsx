@@ -10,6 +10,7 @@ export const LABS = [
     ['/lab/hallucination', 'Hallucination-resistant assistant lab', 'AI03 interactive (Hinglish + English): evidence gate, claim verification, abstention, streaming and evaluation'],
     ['/lab/mcp', 'MCP security lab', 'MCP.10 interactive: authorisation layers, OAuth, threats, payment timeout, scale and audit'],
     ['/lab/transactions', 'Distributed transactions lab', 'SD53 interactive (Hinglish + English): Saga, idempotency, outbox, circuit breaker and reconciliation, told as a story'],
+    ['/lab/mcp-platform', 'Enterprise MCP platform lab', 'AI04 interactive (Hinglish + English): gateway, registry, discovery, approval, idempotency and capacity for a banking copilot'],
 ];
 
 export const MENU = [
