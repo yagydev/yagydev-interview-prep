@@ -7,6 +7,7 @@ import Markdown from '../Markdown.jsx';
 import {kit} from '../data.js';
 import notes from './architectNotes.js';
 import cases from './architectCases.js';
+import {LABS,DRILLS} from './architectLab.js';
 import './architect.css';
 
 const decisionsHi=decisionText.trim().split('\n#\n').map(row=>[null,null,...row.split('\n')]);
@@ -66,6 +67,39 @@ function Lab({spec,hi,n}){
     <input type="range" min={min} max={max} step={step} value={values[i]} onChange={e=>change(values.map((v,j)=>j===i?+e.target.value:v))}/></label>)}
     <output>{result}</output><p>{hi?labNotes[n][1]:note}</p><button onClick={()=>change([a[1],b[1]])}>Reset values</button></section>
 }
+
+function ArchLab({n,hi}){
+  const spec=LABS[n];
+  const [vals,setVals]=useState(()=>spec&&spec.type==='calc'?spec.inputs.map(i=>i[1]):[]);
+  const [on,setOn]=useState([]);
+  if(!spec)return null;
+  if(spec.type==='calc'){
+    const [head,en,hin]=spec.out(vals);
+    return <section className="ai-box"><small>{hi?'Architect lab · Numbers badlo':'Architect lab · Change the numbers'}</small><h2>{hi?spec.hi:spec.title}</h2>
+      {spec.inputs.map(([label,def,min,max,step],i)=><label key={label}>{label} <b>{vals[i].toLocaleString('en-US')}</b>
+        <input type="range" min={min} max={max} step={step} value={vals[i]} onChange={e=>setVals(vals.map((v,j)=>j===i?+e.target.value:v))}/></label>)}
+      <output>{head}</output><p>{hi?hin:en}</p><button onClick={()=>setVals(spec.inputs.map(i=>i[1]))}>{hi?'Values reset karo':'Reset values'}</button></section>;
+  }
+  const toggle=i=>setOn(on.includes(i)?on.filter(x=>x!==i):[...on,i]);
+  const tri=spec.trifecta&&spec.trifecta.every(i=>on.includes(i));
+  return <section className="ai-box"><small>{hi?'Architect lab · Khud check karo':'Architect lab · Check yourself'}</small><h2>{hi?spec.hi:spec.title}</h2>
+    <p>{hi?spec.headHi:spec.head}</p>
+    {spec.items.map((it,i)=><label key={i}><input type="checkbox" checked={on.includes(i)} onChange={()=>toggle(i)}/> {hi?it[1]:it[0]}</label>)}
+    {spec.score&&<output>{on.length} / {spec.items.length}</output>}
+    {tri&&<p className="ai-result"><strong>{hi?'Lethal trifecta: ':'Lethal trifecta: '}</strong>{hi?'untrusted input, sensitive data aur outbound channel teeno maujood hain. Inmein se ek hatao ya isolate karo.':'untrusted input, sensitive data and an outbound channel are all present. Remove or isolate one.'}</p>}
+    <div aria-live="polite">{spec.items.map((it,i)=>{const show=spec.invert?!on.includes(i):on.includes(i);return show&&<p key={i}><strong>{hi?it[1]:it[0]}</strong> · {hi?it[3]:it[2]}</p>})}</div>
+    {!spec.invert&&!on.length&&<p>{hi?'Upar se koi bhi tick karke advice dekho.':'Tick any item above to see what to add.'}</p>}</section>;
+}
+function Drills({n,hi}){
+  const [known,save]=useRecord('drills');
+  const [secs,setSecs]=useState(0);
+  const list=DRILLS[n-1];
+  return <section className="ai-box"><small>{hi?'Architect drills · Pehle bolkar dekho':'Architect drills · Say it aloud first'}</small><h2>{hi?'Teen interview sawaal, architect level':'Three interview questions at architect level'}</h2>
+    {list.map((d,i)=>{const k=n+'-'+i;return <details key={k}><summary>{known[k]?'✓ ':''}{hi?d[2]:d[0]}</summary>
+      <p><button onClick={()=>{setSecs(45);const h=setInterval(()=>setSecs(x=>{if(x<=1){clearInterval(h);return 0}return x-1}),1000)}}>{secs?'⏱ '+secs+'s':(hi?'🎙 45 second mein bolo':'🎙 Answer in 45 s first')}</button></p>
+      <p>{hi?d[3]:d[1]}</p>
+      <button aria-pressed={!!known[k]} onClick={()=>save(k,!known[k])}>{known[k]?(hi?'Dobara review':'Review again'):(hi?'Confident mark karo':'Mark confident')}</button></details>})}</section>
+}
 function Practice({hi,set}){
   const [topic,filter]=useState('All');
   const [known,save,error]=useRecord('practice');
@@ -111,7 +145,7 @@ function Lesson({n,done,save}){
     </section>
     {n===17&&<Checklist md={raw} hi={hi}/>}
     <Markdown md={md}/></div>
-    <div id="exercise">{n===14&&<Practice hi={hi} set={set}/>}<Decision n={n} item={hi?decisionsHi[n-1]:item} hi={hi}/>{labs[n]&&<Lab spec={labs[n]} hi={hi} n={n}/>}</div>
+    <div id="exercise">{n===14&&<Practice hi={hi} set={set}/>}<Decision n={n} item={hi?decisionsHi[n-1]:item} hi={hi}/>{labs[n]&&<Lab spec={labs[n]} hi={hi} n={n}/>}<ArchLab key={n} n={n} hi={hi}/><Drills n={n} hi={hi}/></div>
     <section id="deeper" className="ai-box"><small>Go deeper · Architect handbook</small>
       {[item[1],...({3:[4],5:[6],7:[9]}[n]||[])].map(i=><details key={i}><summary>{book[i-1].split('\n')[0].replace(/^\d+\. /,'')}</summary><Markdown md={body(book[i-1]).replace(/^- \[ \] /gm,'- ')} idPrefix={'extra'+i}/></details>)}
     </section>
