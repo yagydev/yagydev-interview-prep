@@ -5,8 +5,8 @@ import * as D from '../data/gatewayLab.js';
 
 const KEY = 'gateway-lab-v1';
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
-const Tabs = ({ items, v, set }) => <div className="il-tabs" role="tablist">{items.map((t, i) => <button key={t} type="button" role="tab" aria-selected={i === v} className={i === v ? 'on' : ''} onClick={() => set(i)}>{t}</button>)}</div>;
-const Table = ({ head, rows }) => <div className="il-tbl il-cmp" style={{}}><div className="il-th" style={{ gridTemplateColumns: `repeat(${head.length},1fr)` }}>{head.map(h => <b key={h}>{h}</b>)}</div>{rows.map((r, i) => <div key={i} style={{ gridTemplateColumns: `repeat(${head.length},1fr)` }}>{r.map((c, j) => <span key={j}>{c}</span>)}</div>)}</div>;
+export const Tabs = ({ items, v, set }) => <div className="il-tabs" role="tablist">{items.map((t, i) => <button key={t} type="button" role="tab" aria-selected={i === v} className={i === v ? 'on' : ''} onClick={() => set(i)}>{t}</button>)}</div>;
+export const Table = ({ head, rows }) => <div className="il-tbl il-cmp" style={{}}><div className="il-th" style={{ gridTemplateColumns: `repeat(${head.length},1fr)` }}>{head.map(h => <b key={h}>{h}</b>)}</div>{rows.map((r, i) => <div key={i} style={{ gridTemplateColumns: `repeat(${head.length},1fr)` }}>{r.map((c, j) => <span key={j}>{c}</span>)}</div>)}</div>;
 
 /* 1 · before/after + problems */
 function Story() {
