@@ -13,6 +13,7 @@ import { KitIndex, KitPage } from './pages/Kit.jsx';
 import { InterviewIndex, InterviewPage } from './pages/InterviewBank.jsx';
 import { FrontendIndex, FrontendPage } from './pages/FrontendMasterclass.jsx';
 import { SprintHome, SprintDay } from './pages/Sprint.jsx';
+import InferenceLab from './pages/InferenceLab.jsx';
 import { LearningPathsPage } from './pages/LearningPaths.jsx';
 import FrameworksPanel, { EdgeTab } from './FrameworksPanel.jsx';
 import { TopBar, SiteFooter } from './TopNav.jsx';
@@ -37,6 +38,7 @@ export default function App() {
       <Routes>
         <Route path="/ai-architect/:lesson?" element={<Architect />} />
         <Route path="/" element={<Home />} />
+        <Route path="/lab/inference" element={<InferenceLab />} />
         <Route path="/sprint" element={<SprintHome />} />
         <Route path="/sprint/:n" element={<SprintDay />} />
         <Route path="/paths" element={<LearningPathsPage />} />
