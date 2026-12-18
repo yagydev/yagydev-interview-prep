@@ -15,6 +15,7 @@ export const LABS = [
     ['/lab/a2a', 'Agent-to-agent delegation lab', 'AI06 interactive (Hinglish + English): Agent Cards, task lifecycle, parallel investigations and token budgets'],
     ['/lab/tool-selection', 'Tool selection and evaluation lab', 'AI07 · Tool discovery, ranking, secure execution, evaluation and cost'],
     ['/lab/memory', 'Conversation memory and context lab', 'AI08 · Memory lifecycle, context budgets, retrieval, recovery and cost'],
+    ['/lab/approvals', 'Human-in-the-loop and AI approval workflows lab', 'AI09 · Maker-checker, approval policy, durable workflows, recovery and review capacity'],
     ['/lab/python', 'Python AI orchestration lab', 'Chapter 43 · PY01–PY25 · Hinglish and English stories, Mermaid flows and interactive simulations'],
     ['/lab/frontend', 'Frontend and AI lab', 'Frontend masterclass interactive (Hinglish + English): 24 topics from JavaScript internals to agentic AI interfaces, each with a story, flow and simulator'],
 ];

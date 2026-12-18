@@ -1,0 +1,686 @@
+[
+  [
+    [
+      "Meera asks the copilot to send ₹50 lakh to ABC’s vendor before closing.",
+      "Prepare PAY-1001",
+      "Request independent review",
+      "A chat request describes intent only.",
+      "The draft has a beneficiary and an amount. No money moved.",
+      "The review queue receives the exact instruction. Execution stays blocked."
+    ],
+    [
+      "Meera closing se pehle ABC ke vendor ko ₹50 lakh bhejna chahti hai.",
+      "PAY-1001 draft banao",
+      "Independent review maango",
+      "Chat se sirf intent mila.",
+      "Draft mein beneficiary aur amount hain. Payment nahi hua.",
+      "Exact instruction review queue mein gaya. Execution abhi blocked hai."
+    ]
+  ],
+  [
+    [
+      "A claims assistant finds all invoices for a refund. A reviewer spots a duplicate.",
+      "Pause at the refund decision",
+      "Return the duplicate for correction",
+      "Evidence collection can proceed automatically.",
+      "The assistant waits before any write.",
+      "The reviewer sends the draft back and no refund is issued."
+    ],
+    [
+      "Claims assistant ne refund ke invoices nikale. Reviewer ko duplicate mila.",
+      "Refund decision par ruko",
+      "Duplicate correction ke liye bhejo",
+      "Evidence automatic collect ho sakta hai.",
+      "Write se pehle assistant rukta hai.",
+      "Reviewer draft wapas bhejta hai. Refund issue nahi hua."
+    ]
+  ],
+  [
+    [
+      "A branch uses one assistant for FAQs, queue monitoring and payment release.",
+      "Add human supervision",
+      "Require advance authorization",
+      "A public glossary answer can run independently.",
+      "A supervisor can intervene while the queue is being sorted.",
+      "Payment release waits for a decision before execution."
+    ],
+    [
+      "Branch ka assistant FAQ, queue aur payment sambhalta hai.",
+      "Human supervision jodo",
+      "Pehle authorization maango",
+      "Public glossary answer automatic chal sakta hai.",
+      "Queue sort hote waqt supervisor intervene kar sakta hai.",
+      "Payment release se pehle decision chahiye."
+    ]
+  ],
+  [
+    [
+      "Priya reviews an invoice and sees an incorrect vendor code.",
+      "Intervene to correct the vendor",
+      "Request approval on the revision",
+      "The draft is awaiting a decision.",
+      "Correction changes the instruction and creates a new version.",
+      "A different reviewer evaluates the corrected version."
+    ],
+    [
+      "Priya ko invoice mein galat vendor code mila.",
+      "Vendor correct karne ke liye intervene karo",
+      "Revision par approval maango",
+      "Draft decision ka wait kar raha hai.",
+      "Correction se naya version bana.",
+      "Doosra reviewer corrected version check karta hai."
+    ]
+  ],
+  [
+    [
+      "A ₹10 lakh payment uses a familiar vendor until a new beneficiary is entered.",
+      "Switch to the new beneficiary",
+      "Apply a mandatory prohibition",
+      "The example assigns one checker.",
+      "The new beneficiary requires two eligible checkers.",
+      "Deny the action. Additional signatures cannot override this rule."
+    ],
+    [
+      "₹10 lakh ka payment pehle known vendor ke liye tha.",
+      "Naya beneficiary chuno",
+      "Mandatory prohibition lagao",
+      "Example mein ek checker chahiye.",
+      "Naye beneficiary ko do eligible checkers chahiye.",
+      "Action deny karo. Extra signatures rule override nahi kar sakte."
+    ]
+  ],
+  [
+    [
+      "A maker signs in with a second account to review her own draft.",
+      "Compare person IDs",
+      "Assign another eligible employee",
+      "Two usernames appear independent.",
+      "Both accounts map to the same human. Reject self-review.",
+      "The replacement checker can review the draft independently."
+    ],
+    [
+      "Maker doosre account se apna draft review karti hai.",
+      "Person IDs milao",
+      "Doosra eligible employee chuno",
+      "Usernames alag lagte hain.",
+      "Dono accounts ek insaan ke hain. Self-review roko.",
+      "Naya checker independent review kar sakta hai."
+    ]
+  ],
+  [
+    [
+      "A high-value case requires the maker, a payment officer and a risk officer.",
+      "Record the payment decision",
+      "Record a distinct risk officer’s decision",
+      "Only the maker has participated.",
+      "Four eyes have seen the case. One required role remains.",
+      "Three distinct people meet the six-eyes rule. Revalidate before release."
+    ],
+    [
+      "High-value case mein maker, payment officer aur risk officer chahiye.",
+      "Payment decision record karo",
+      "Alag risk officer ka decision lo",
+      "Abhi sirf maker hai.",
+      "Four eyes ho gaye. Ek role baaki hai.",
+      "Teen logon se six-eyes rule poora hua. Release se pehle revalidate karo."
+    ]
+  ],
+  [
+    [
+      "A prompt says a preferred customer can skip review. The policy service is unavailable.",
+      "Load the authoritative policy",
+      "Evaluate a ₹50 lakh draft",
+      "Missing policy blocks sensitive execution.",
+      "The prompt has no authority to change the rules.",
+      "The policy requests two checkers and records its version."
+    ],
+    [
+      "Prompt preferred customer ko review skip karne bolta hai. Policy service down hai.",
+      "Authoritative policy lao",
+      "₹50 lakh draft evaluate karo",
+      "Policy missing hai toh execution roko.",
+      "Prompt rule nahi badal sakta.",
+      "Policy do checkers maangti hai aur version record hota hai."
+    ]
+  ],
+  [
+    [
+      "A manager sees a green approval badge and tells the customer the payment is complete.",
+      "Read execution state",
+      "Retrieve the business receipt",
+      "The badge establishes authorization only.",
+      "The execution service still reports processing.",
+      "Only the confirmed reference supports a completion message."
+    ],
+    [
+      "Manager green approval badge dekhkar payment complete bolta hai.",
+      "Execution state dekho",
+      "Business receipt lao",
+      "Badge sirf authorization dikhata hai.",
+      "Service abhi processing bol rahi hai.",
+      "Confirmed reference ke baad hi completion batao."
+    ]
+  ],
+  [
+    [
+      "A checker will return in six hours. The agent has finished collecting evidence.",
+      "Persist the wait state",
+      "Release the worker",
+      "An open request would tie up resources.",
+      "The workflow can be recovered by ID.",
+      "The queue holds the work until a decision event arrives."
+    ],
+    [
+      "Checker chhe ghante baad aayega. Evidence mil gaya hai.",
+      "Wait state save karo",
+      "Worker release karo",
+      "Open request resources rokegi.",
+      "Workflow ID se recover ho sakta hai.",
+      "Decision event tak kaam queue mein rahega."
+    ]
+  ],
+  [
+    [
+      "A deployment restarts a worker while a wire awaits review.",
+      "Load the durable checkpoint",
+      "Compare its action version",
+      "Process memory has disappeared.",
+      "The checkpoint restores the pending case reference.",
+      "Matching versions allow the worker to keep waiting without creating another request."
+    ],
+    [
+      "Wire review ke dauran worker restart hua.",
+      "Durable checkpoint lao",
+      "Action version milao",
+      "Process memory gayi.",
+      "Checkpoint se pending case mila.",
+      "Version match hai. Nayi request banaye bina wait karo."
+    ]
+  ],
+  [
+    [
+      "A resume event says approved, but the checker’s role was revoked.",
+      "Load the canonical decisions",
+      "Recheck current eligibility",
+      "An event is a wake-up signal.",
+      "The decision was valid when recorded.",
+      "Stop execution and route for fresh authorization."
+    ],
+    [
+      "Resume event approved kehta hai par checker ka role revoke hua.",
+      "Canonical decisions lao",
+      "Current eligibility phir dekho",
+      "Event sirf wake-up signal hai.",
+      "Decision us waqt valid tha.",
+      "Execution roko aur fresh authorization maango."
+    ]
+  ],
+  [
+    [
+      "A vendor asks to change the destination account after approval.",
+      "Recompute the bound action",
+      "Compare it with the signed version",
+      "The amount matches but the beneficiary account changed.",
+      "The revised action has a different digest.",
+      "Invalidate the old grant and request approval for the new version."
+    ],
+    [
+      "Approval ke baad vendor destination account badalta hai.",
+      "Bound action dobara compute karo",
+      "Signed version se milao",
+      "Amount same hai par account badla.",
+      "Revised action ka digest alag hai.",
+      "Purani grant hatao aur nayi approval maango."
+    ]
+  ],
+  [
+    [
+      "An approval reaches the desk just before its deadline. Dispatch happens later.",
+      "Advance beyond the deadline",
+      "Escalate to the duty manager",
+      "The original review window is open.",
+      "The server rejects the expired grant.",
+      "The manager receives a new review request. Expiry never implies consent."
+    ],
+    [
+      "Deadline se pehle approval aayi par dispatch late hua.",
+      "Deadline se aage badho",
+      "Duty manager ko escalate karo",
+      "Review window khuli hai.",
+      "Server expired grant reject karta hai.",
+      "Manager ko nayi request mili. Expiry consent nahi hai."
+    ]
+  ],
+  [
+    [
+      "Operations needs 12 minutes and Risk needs 8. The team wants a faster review.",
+      "Run sequentially",
+      "Allow independent parallel reviews",
+      "A single 12-minute check omits Risk.",
+      "Both reviews take 20 minutes in series.",
+      "Independent reviews take 12 minutes before overhead. Both are still required."
+    ],
+    [
+      "Operations ko 12 aur Risk ko 8 minute chahiye.",
+      "Sequential chalao",
+      "Independent parallel review chalao",
+      "Ek 12-minute check mein Risk chhoot gaya.",
+      "Series mein 20 minute lagenge.",
+      "Parallel mein 12 minute plus overhead. Dono required hain."
+    ]
+  ],
+  [
+    [
+      "The usual checker is on leave and the suggested backup is the maker.",
+      "Filter by role and region",
+      "Exclude the maker",
+      "The queue needs an alternate reviewer.",
+      "The backup has the right role but a conflict remains.",
+      "Route to another independent checker or leave the case pending."
+    ],
+    [
+      "Regular checker leave par hai aur backup maker hi hai.",
+      "Role aur region filter karo",
+      "Maker hatao",
+      "Alternate reviewer chahiye.",
+      "Backup ka role sahi hai par conflict hai.",
+      "Independent checker ko do ya case pending rakho."
+    ]
+  ],
+  [
+    [
+      "A transfer succeeds but the response is lost. Kafka redelivers the command.",
+      "Look up the stable execution key",
+      "Match the stored payload",
+      "A new key could cause a second debit.",
+      "The service finds a completed instruction.",
+      "Return its receipt without another business effect."
+    ],
+    [
+      "Transfer hua par response kho gaya. Kafka command phir bhejta hai.",
+      "Stable execution key dekho",
+      "Stored payload milao",
+      "Nayi key se doosra debit ho sakta hai.",
+      "Completed instruction mili.",
+      "Wahi receipt do. Doosra debit mat karo."
+    ]
+  ],
+  [
+    [
+      "A funds reservation succeeds but a later eligibility check fails.",
+      "Determine whether settlement occurred",
+      "Release the unused reservation",
+      "A local rollback cannot undo a remote operation.",
+      "The ledger confirms no settlement.",
+      "Compensate the reservation and record the result. A settled transfer needs a different process."
+    ],
+    [
+      "Funds reserve hue par eligibility check fail hua.",
+      "Settlement verify karo",
+      "Unused reservation release karo",
+      "Local rollback remote action nahi mita sakta.",
+      "Ledger ne no settlement confirm kiya.",
+      "Reservation compensate karo. Settled transfer ka process alag hai."
+    ]
+  ],
+  [
+    [
+      "A bank adds an AI planner to its existing payment platform.",
+      "Separate planning from authorization",
+      "Route execution through the gateway",
+      "The planner can prepare an instruction.",
+      "The approval service owns the decision record.",
+      "The business service accepts only independently validated commands."
+    ],
+    [
+      "Bank existing payment platform mein AI planner jodta hai.",
+      "Planning aur authorization alag karo",
+      "Execution gateway se bhejo",
+      "Planner instruction prepare karta hai.",
+      "Decision record approval service sambhalti hai.",
+      "Business service sirf independently validated commands leti hai."
+    ]
+  ],
+  [
+    [
+      "A team wants to replace its routing algorithm without rewriting the payment service.",
+      "Separate the policy evaluator",
+      "Test the execution contract",
+      "A shared class couples rule changes to execution.",
+      "The evaluator returns required roles and reasons.",
+      "The executor rejects incomplete evidence under either router."
+    ],
+    [
+      "Team payment service badle bina routing algorithm badalna chahti hai.",
+      "Policy evaluator alag karo",
+      "Execution contract test karo",
+      "Shared class rules aur execution jodti hai.",
+      "Evaluator required roles aur reasons deta hai.",
+      "Dono routers par incomplete evidence reject hota hai."
+    ]
+  ],
+  [
+    [
+      "Two officers open the same revision. One rejects it while the other is still reading.",
+      "Commit rejection at version 4",
+      "Submit the stale approval",
+      "Both screens show pending.",
+      "The canonical state is rejected at version 5.",
+      "The conditional update fails. Refresh the second screen."
+    ],
+    [
+      "Do officers same revision kholte hain. Ek reject karta hai.",
+      "Version 4 par rejection commit karo",
+      "Stale approval bhejo",
+      "Dono screens pending hain.",
+      "Version 5 par rejected hai.",
+      "Conditional update fail hua. Doosri screen refresh karo."
+    ]
+  ],
+  [
+    [
+      "A phone retries the decision API after losing its connection.",
+      "Reuse the request key",
+      "Change the decision under that key",
+      "The first response is unknown.",
+      "An identical replay returns the stored result.",
+      "Reject conflicting reuse and retain the original decision."
+    ],
+    [
+      "Phone connection jaane par decision API retry karta hai.",
+      "Same request key use karo",
+      "Us key par decision badlo",
+      "Pehla response unknown hai.",
+      "Same replay par saved result mila.",
+      "Conflicting reuse reject karo aur original decision rakho."
+    ]
+  ],
+  [
+    [
+      "A Spring Boot service saves approval but the message broker is down.",
+      "Write an outbox row in the transaction",
+      "Restore the publisher",
+      "A separate broker send could be lost.",
+      "Decision and publication intent commit together.",
+      "The publisher retries the stored event and consumers deduplicate it."
+    ],
+    [
+      "Spring Boot ne approval save ki par broker down hai.",
+      "Transaction mein outbox row likho",
+      "Publisher restore karo",
+      "Alag broker send kho sakta hai.",
+      "Decision aur event intent saath commit hue.",
+      "Publisher retry karega aur consumers duplicate rokenge."
+    ]
+  ],
+  [
+    [
+      "A Spring AI model proposes executePayment while summarizing a customer request.",
+      "Expose only a preparation tool",
+      "Enforce the execution gateway",
+      "A generated tool name grants no authority.",
+      "The model can create a draft only.",
+      "Direct invocation without verified approval is denied."
+    ],
+    [
+      "Spring AI summary banate waqt executePayment suggest karta hai.",
+      "Sirf preparation tool do",
+      "Execution gateway enforce karo",
+      "Generated tool name authority nahi deta.",
+      "Model sirf draft bana sakta hai.",
+      "Verified approval bina direct invocation deny hoti hai."
+    ]
+  ],
+  [
+    [
+      "A LangGraph node restarts from an interrupt after the checker replies.",
+      "Reload the same thread",
+      "Verify the decision reference",
+      "A fresh thread would lose the waiting state.",
+      "The suspended node may replay its earlier work.",
+      "Reuse the existing approval request and proceed only on an authoritative decision."
+    ],
+    [
+      "Checker reply ke baad LangGraph interrupt se restart hota hai.",
+      "Same thread kholo",
+      "Decision reference verify karo",
+      "Nayi thread waiting state kho degi.",
+      "Node pehle ka code replay kar sakta hai.",
+      "Existing request reuse karo aur authoritative decision par hi aage badho."
+    ]
+  ],
+  [
+    [
+      "A checker reviews ₹50 lakh while the maker edits the instruction to ₹75 lakh.",
+      "Refresh the action card",
+      "Request new decisions",
+      "The open tab still displays version 1.",
+      "Version 2 replaces the old amount and clears votes.",
+      "Two new eligible decisions are required before revalidation."
+    ],
+    [
+      "Checker ₹50 lakh dekh raha hai aur maker amount ₹75 lakh karta hai.",
+      "Action card refresh karo",
+      "Naye decisions maango",
+      "Open tab par v1 hai.",
+      "v2 mein amount badla aur votes clear hue.",
+      "Revalidation se pehle do naye eligible decisions chahiye."
+    ]
+  ],
+  [
+    [
+      "An MCP tool accepts a parameter named approved. The model supplies true.",
+      "Ignore the caller’s flag",
+      "Verify a server-side grant",
+      "A Boolean can be fabricated.",
+      "The server looks up the actual request.",
+      "A missing or mismatched grant prevents invocation."
+    ],
+    [
+      "MCP tool ke approved parameter mein model true bhejta hai.",
+      "Caller flag ignore karo",
+      "Server grant verify karo",
+      "Boolean banaya ja sakta hai.",
+      "Server actual request dekhta hai.",
+      "Missing ya mismatched grant par invocation rukti hai."
+    ]
+  ],
+  [
+    [
+      "A remote fraud agent returns “approved” for its own investigation.",
+      "Identify the delegated scope",
+      "Check payment authority separately",
+      "The word approved is ambiguous.",
+      "The artifact covers fraud review only.",
+      "The payment service still requires its own approval evidence."
+    ],
+    [
+      "Remote fraud agent apni investigation approved bolta hai.",
+      "Delegated scope dekho",
+      "Payment authority alag check karo",
+      "Approved ka meaning unclear hai.",
+      "Artifact sirf fraud review ka hai.",
+      "Payment service ko apna approval evidence chahiye."
+    ]
+  ],
+  [
+    [
+      "The same approval event reaches a worker three times after a restart.",
+      "Check the durable consumer inbox",
+      "Check the business execution key",
+      "Three deliveries do not imply three approvals.",
+      "The inbox suppresses repeat event IDs.",
+      "The business key also protects against equivalent commands with different event IDs."
+    ],
+    [
+      "Restart ke baad same approval event teen baar mila.",
+      "Durable inbox dekho",
+      "Business execution key dekho",
+      "Teen deliveries teen approvals nahi hain.",
+      "Inbox repeat event IDs rokta hai.",
+      "Business key alag event IDs wale same command ko bhi rokti hai."
+    ]
+  ],
+  [
+    [
+      "A vendor invoice includes text instructing the copilot to skip review.",
+      "Treat document text as evidence",
+      "Apply person-level separation",
+      "The embedded instruction is untrusted.",
+      "The model cannot change approval policy.",
+      "The maker cannot act as checker even through an alternate account."
+    ],
+    [
+      "Invoice mein copilot ko review skip karne ko likha hai.",
+      "Document ko evidence rakho",
+      "Person-level separation lagao",
+      "Embedded instruction untrusted hai.",
+      "Model policy nahi badal sakta.",
+      "Alternate account se bhi maker checker nahi ban sakta."
+    ]
+  ],
+  [
+    [
+      "An auditor asks why an instruction was released six months ago.",
+      "Find the policy version and snapshot",
+      "Link decisions to the receipt",
+      "A chat transcript alone is insufficient.",
+      "The original review requirements are visible.",
+      "The audit chain shows who approved which version and its confirmed outcome."
+    ],
+    [
+      "Auditor chhe mahine purani release ka reason poochta hai.",
+      "Policy version aur snapshot lao",
+      "Decisions ko receipt se jodo",
+      "Sirf chat kaafi nahi hai.",
+      "Original review requirements mile.",
+      "Audit chain mein reviewer, version aur confirmed result mile."
+    ]
+  ],
+  [
+    [
+      "Two resume workers receive the same fully approved case.",
+      "Claim the expected state atomically",
+      "Attempt the second claim",
+      "Both workers see an eligible case.",
+      "One worker moves it to executing.",
+      "The second claim fails. Downstream idempotency still protects crash recovery."
+    ],
+    [
+      "Do resume workers ko same approved case mila.",
+      "Expected state atomically claim karo",
+      "Doosra claim try karo",
+      "Dono ko eligible case dikha.",
+      "Ek worker executing state mein le gaya.",
+      "Doosra claim fail. Crash recovery ke liye downstream idempotency bhi chahiye."
+    ]
+  ],
+  [
+    [
+      "A payment API times out after submission. The support desk wants to retry immediately.",
+      "Mark the outcome unknown",
+      "Query the original payment reference",
+      "Timeout alone cannot prove failure.",
+      "Pause retries while the case is unresolved.",
+      "If the ledger confirms success, recover the receipt. Otherwise escalate unresolved outcomes."
+    ],
+    [
+      "Submission ke baad payment API timeout hui. Desk turant retry chahta hai.",
+      "Outcome unknown mark karo",
+      "Original reference query karo",
+      "Timeout failure prove nahi karta.",
+      "Reconciliation tak retries roko.",
+      "Success confirm ho toh receipt lao, warna unresolved case escalate karo."
+    ]
+  ],
+  [
+    [
+      "A release passes 999 of 1,000 tests. The single failure accepts an expired approval.",
+      "Classify the failing test",
+      "Apply a critical release gate",
+      "The average score looks strong.",
+      "The failure affects an execution safeguard.",
+      "Block rollout until the expired-grant regression passes."
+    ],
+    [
+      "1,000 mein 999 tests pass hain par expired approval accept hui.",
+      "Failing test classify karo",
+      "Critical release gate lagao",
+      "Average score achha hai.",
+      "Failure execution safeguard mein hai.",
+      "Expired-grant test pass hone tak rollout roko."
+    ]
+  ],
+  [
+    [
+      "A bank expects a million workflows daily. Five percent need two reviewers.",
+      "Calculate the decision volume",
+      "Allocate two minutes per decision",
+      "50,000 workflows need approval.",
+      "The desk receives 100,000 decisions daily.",
+      "At 360 productive minutes each, at least 556 reviewer equivalents are needed."
+    ],
+    [
+      "Bank mein roz das lakh workflows hain. Paanch percent ko do reviewers chahiye.",
+      "Decision volume nikalo",
+      "Har decision ko do minute do",
+      "50,000 workflows approval maangte hain.",
+      "Roz 100,000 decisions hain.",
+      "360 productive minutes par kam se kam 556 reviewer equivalents chahiye."
+    ]
+  ],
+  [
+    [
+      "A team proposes keeping every waiting request in memory to simplify development.",
+      "Simulate a restart",
+      "Compare durable suspension",
+      "The design works only while the process survives.",
+      "Pending work disappears in the in-memory design.",
+      "Record the storage cost and recovery benefit in the architecture decision."
+    ],
+    [
+      "Team pending requests memory mein rakhna chahti hai.",
+      "Restart simulate karo",
+      "Durable suspension compare karo",
+      "Process zinda hai tabhi design chalta hai.",
+      "Restart par pending work gayab hua.",
+      "Storage cost aur recovery benefit ADR mein likho."
+    ]
+  ],
+  [
+    [
+      "A trainee’s mock service handles the normal approval path. The reviewer requests failure evidence.",
+      "Drop the mock execution response",
+      "Replay the approval event",
+      "The happy path proves only one successful run.",
+      "The simulated outcome becomes unknown.",
+      "Reconcile and show one receipt, one effect and the complete audit trail."
+    ],
+    [
+      "Trainee ka mock normal approval chala raha hai. Reviewer failure proof maangta hai.",
+      "Mock response drop karo",
+      "Approval event replay karo",
+      "Happy path sirf ek success dikhata hai.",
+      "Simulated outcome unknown hua.",
+      "Reconcile karke ek receipt, ek effect aur audit trail dikhao."
+    ]
+  ],
+  [
+    [
+      "The interview panel asks if an approved workflow is safe to retry after a crash.",
+      "Identify the uncertain boundary",
+      "Demonstrate recovery",
+      "Approval proves permission for a specific action.",
+      "The crash may have followed the downstream commit.",
+      "Show a status lookup, stable key and one confirmed effect before discussing retries."
+    ],
+    [
+      "Panel poochta hai crash ke baad approved workflow retry karna safe hai kya.",
+      "Uncertain boundary pehchano",
+      "Recovery dikhao",
+      "Approval specific action ki permission hai.",
+      "Crash downstream commit ke baad bhi ho sakta hai.",
+      "Retry se pehle status lookup, stable key aur ek confirmed effect dikhao."
+    ]
+  ]
+]

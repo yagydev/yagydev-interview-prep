@@ -1,4 +1,5 @@
 import python from './book-topics/t43.json';
+import { approvalTopics } from './approvalLab.js';
 import { memoryTopics } from './memoryLab.js';
 import { lessons } from './toolLab.js';
 import { sections } from './a2a.js';
@@ -686,5 +687,11 @@ export const LAB_NAV = [
   tag: 'AI08',
   name: 'Conversation memory and context',
   secs: memoryTopics.map(({ id, title }) => [id, title])
+ },
+ {
+  to: '/lab/approvals',
+  tag: 'AI09',
+  name: 'Human-in-the-loop and AI approvals',
+  secs: approvalTopics.map(({ id, title }) => [id, title])
  }
 ];
