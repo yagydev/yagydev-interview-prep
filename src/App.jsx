@@ -1,5 +1,6 @@
 import ApprovalLab from './pages/ApprovalLab.jsx';
 import GuardrailLab from './pages/GuardrailLab.jsx';
+import ObsLab from './pages/ObsLab.jsx';
 import MemoryLab from './pages/MemoryLab.jsx';
 import ToolLab from './pages/ToolLab.jsx';
 import A2ALab from './pages/A2ALab.jsx';
@@ -67,6 +68,7 @@ export default function App() {
           <Route path="/lab" element={<Navigate to="/lab/a2a" replace />} />
           <Route path="/lab/approvals" element={<ApprovalLab />} />
           <Route path="/lab/guardrails" element={<GuardrailLab />} />
+          <Route path="/lab/observability" element={<ObsLab />} />
           <Route path="/lab/memory" element={<MemoryLab />} />
           <Route path="/lab/tool-selection" element={<ToolLab />} />
           <Route path="/lab/a2a" element={<A2ALab />} />

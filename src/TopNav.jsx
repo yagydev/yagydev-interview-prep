@@ -17,6 +17,7 @@ export const LABS = [
     ['/lab/memory', 'Conversation memory and context lab', 'AI08 · Memory lifecycle, context budgets, retrieval, recovery and cost'],
     ['/lab/approvals', 'Human-in-the-loop and AI approval workflows lab', 'AI09 · Maker-checker, approval policy, durable workflows, recovery and review capacity'],
     ['/lab/guardrails', 'Enterprise AI guardrails and safety platform lab', 'AI10 · Policy enforcement, safe streaming, detection quality and cost'],
+    ['/lab/observability', 'AI observability and LLMOps lab', 'AI11 · Traces, metrics, usage ledger, evaluation, release gates and failure design'],
     ['/lab/python', 'Python AI orchestration lab', 'Chapter 43 · PY01–PY25 · Hinglish and English stories, Mermaid flows and interactive simulations'],
     ['/lab/frontend', 'Frontend and AI lab', 'Frontend masterclass interactive (Hinglish + English): 24 topics from JavaScript internals to agentic AI interfaces, each with a story, flow and simulator'],
 ];
