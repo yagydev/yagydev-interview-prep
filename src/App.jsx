@@ -16,6 +16,7 @@ import { SprintHome, SprintDay } from './pages/Sprint.jsx';
 import InferenceLab from './pages/InferenceLab.jsx';
 import GatewayLab from './pages/GatewayLab.jsx';
 import McpLab from './pages/McpLab.jsx';
+import RagLab from './pages/RagLab.jsx';
 import { LearningPathsPage } from './pages/LearningPaths.jsx';
 import FrameworksPanel, { EdgeTab } from './FrameworksPanel.jsx';
 import { TopBar, SiteFooter } from './TopNav.jsx';
@@ -43,6 +44,7 @@ export default function App() {
         <Route path="/lab/inference" element={<InferenceLab />} />
         <Route path="/lab/gateway" element={<GatewayLab />} />
         <Route path="/lab/mcp" element={<McpLab />} />
+        <Route path="/lab/rag" element={<RagLab />} />
         <Route path="/sprint" element={<SprintHome />} />
         <Route path="/sprint/:n" element={<SprintDay />} />
         <Route path="/paths" element={<LearningPathsPage />} />
