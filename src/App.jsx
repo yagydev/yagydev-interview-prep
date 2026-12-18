@@ -1,3 +1,5 @@
+import A2ALab from './pages/A2ALab.jsx';
+import { Navigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import Architect from './pages/Architect.jsx';
@@ -56,6 +58,8 @@ export default function App() {
           <Route path="/lab/transactions" element={<TxnLab />} />
           <Route path="/lab/mcp-platform" element={<McpPlatformLab />} />
           <Route path="/lab/frontend" element={<FrontendLab />} />
+          <Route path="/lab" element={<Navigate to="/lab/a2a" replace />} />
+          <Route path="/lab/a2a" element={<A2ALab />} />
           <Route path="/lab/multi-agent" element={<AgentLab />} />
         </Route>
         <Route path="/sprint" element={<SprintHome />} />

@@ -1,3 +1,4 @@
+import { sections } from './a2a.js';
 // Section index of every lab, used by the Labs sidebar.
 export const LAB_NAV = [
  {
@@ -658,5 +659,11 @@ export const LAB_NAV = [
     "Quiz, roadmap and assignments"
    ]
   ]
+ },
+ {
+  to: '/lab/a2a',
+  tag: 'AI06',
+  name: 'Agent-to-agent delegation',
+  secs: sections.map(({ id, title }) => [id, title])
  }
 ];

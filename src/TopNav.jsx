@@ -12,6 +12,7 @@ export const LABS = [
     ['/lab/transactions', 'Distributed transactions lab', 'SD53 interactive (Hinglish + English): Saga, idempotency, outbox, circuit breaker and reconciliation, told as a story'],
     ['/lab/mcp-platform', 'Enterprise MCP platform lab', 'AI04 interactive (Hinglish + English): gateway, registry, discovery, approval, idempotency and capacity for a banking copilot'],
     ['/lab/multi-agent', 'Multi-agent orchestration lab', 'AI05 interactive (Hinglish + English): supervisor, DAG, checkpoints, budgets, approval and cost for a banking copilot'],
+    ['/lab/a2a', 'Agent-to-agent delegation lab', 'AI06 interactive (Hinglish + English): Agent Cards, task lifecycle, parallel investigations and token budgets'],
     ['/lab/frontend', 'Frontend and AI lab', 'Frontend masterclass interactive (Hinglish + English): 24 topics from JavaScript internals to agentic AI interfaces, each with a story, flow and simulator'],
 ];
 
