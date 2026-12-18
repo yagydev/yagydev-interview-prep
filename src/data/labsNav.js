@@ -583,5 +583,80 @@ export const LAB_NAV = [
     "Every interview question in one place"
    ]
   ]
+ },
+ {
+  "to": "/lab/multi-agent",
+  "tag": "AI05",
+  "name": "Multi-agent orchestration",
+  "secs": [
+   [
+    "story",
+    "The business problem: one request, many departments"
+   ],
+   [
+    "single",
+    "Traditional, single agent or multi-agent?"
+   ],
+   [
+    "agent",
+    "What exactly is an AI agent?"
+   ],
+   [
+    "patterns",
+    "Orchestration patterns and workflow versus agentic"
+   ],
+   [
+    "hld",
+    "High-level design and request lifecycle"
+   ],
+   [
+    "plan",
+    "The supervisor, the plan and the DAG"
+   ],
+   [
+    "state",
+    "Memory, shared state and checkpoints"
+   ],
+   [
+    "design",
+    "Agent communication, MCP, A2A, LLD and data"
+   ],
+   [
+    "code",
+    "LangGraph, Spring Boot and Spring AI code"
+   ],
+   [
+    "stream",
+    "Kafka workers and the React dashboard"
+   ],
+   [
+    "gov",
+    "Human approval and security"
+   ],
+   [
+    "fail",
+    "Failures, loops and duplicate payments"
+   ],
+   [
+    "cost",
+    "Cost, tokens and capacity"
+   ],
+   [
+    "ops",
+    "Observability and evaluation"
+   ],
+   [
+    "adr",
+    "Frameworks, ADRs and roadmap"
+   ],
+   [
+    "qa",
+    "Principal architect interview"
+   ],
+   [
+    "lab",
+    "Quiz, roadmap and assignments"
+   ]
+  ]
  }
 ];
