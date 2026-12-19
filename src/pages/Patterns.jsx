@@ -3,6 +3,7 @@ import { Link, NavLink, useParams } from 'react-router-dom';
 import { parts, patterns, byN, glossary, trail, termId, IMG } from '../data.js';
 import { LearningPathsLink, PathwayHint } from './LearningPaths.jsx';
 import PatternLab from './PatternLab.jsx';
+import { DEEP } from '../data/patternDeep.js';
 import { useLang } from '../useLang.js';
 
 function Side({ k }) {
@@ -17,6 +18,10 @@ function Side({ k }) {
 }
 const chip = n => <Link key={n} to={'/patterns/' + n}>{n}. {byN(n).name}</Link>;
 
+const DL = {
+  en: { h: 'Principal architect deep dive', n: 'about a two-minute read', decide: 'When it earns its place', design: 'Design decisions that matter', fails: 'What goes wrong', measure: 'What to measure', say: 'Say it in an interview' },
+  hi: { h: 'Principal architect deep dive', n: 'lagbhag do minute ka padhna', decide: 'Kab yeh sahi baithta hai', design: 'Zaroori design faisle', fails: 'Kya galat hota hai', measure: 'Kya naapna hai', say: 'Interview mein aise kaho' },
+};
 const PL = {
   en: { what: 'What it is: ', simple: 'In simple words: ', like: 'Think of it like: ', story: 'Remember it: ', prob: 'Problem', when: 'Use when', how: 'How it works', trade: 'Trade-offs', ex: 'Example', real: 'Real problem', scene: 'What happened', wrong: 'Why it went wrong', fix: 'The fix with this pattern', result: 'Result', note: 'An illustrative scenario, not a specific company\'s incident.' },
   hi: { what: 'Yeh kya hai: ', simple: 'Saadi bhasha mein: ', like: 'Aise samjhiye: ', story: 'Yaad rakhne ki kahani: ', prob: 'Problem', when: 'Kab use karein', how: 'Kaise kaam karta hai', trade: 'Trade-offs', ex: 'Example', real: 'Asli problem', scene: 'Kya hua', wrong: 'Galat kyun hua', fix: 'Is pattern se fix', result: 'Nateeja', note: 'Ek illustrative scenario, kisi khaas company ka incident nahi.' }
@@ -37,6 +42,12 @@ export function Card({ p, single }) {
       {x && <PatternLab key={p.n} n={p.n} hi={hi} lab={x.lab} />}
       {real && <section className="real"><h3>{L.real} <small>{L.note}</small></h3><h4>{real.title}</h4>
         <dl><div><dt>{L.scene}</dt><dd>{real.scene}</dd></div><div><dt>{L.wrong}</dt><dd>{real.wrong}</dd></div><div><dt>{L.fix}</dt><dd>{real.fix}</dd></div><div><dt>{L.result}</dt><dd>{real.result}</dd></div></dl></section>}
+      {DEEP[p.n] && (() => { const d = DEEP[p.n][hi ? 'hi' : 'en'], D = DL[hi ? 'hi' : 'en']; return <section className="real deep" lang={hi ? 'hi-Latn' : 'en'}><h3>{D.h} <small>{D.n}</small></h3>
+        <dl><div><dt>{D.decide}</dt><dd>{d.decide}</dd></div>
+        <div><dt>{D.design}</dt><dd><ul>{d.design.map((x, i) => <li key={i}>{x}</li>)}</ul></dd></div>
+        <div><dt>{D.fails}</dt><dd><ul>{d.fails.map((x, i) => <li key={i}>{x}</li>)}</ul></dd></div>
+        <div><dt>{D.measure}</dt><dd>{d.measure}</dd></div>
+        <div><dt>{D.say}</dt><dd><em>{d.say}</em></dd></div></dl></section>; })()}
       <dl className="kv">
         <div className="k-prob"><dt>{L.prob}</dt><dd>{t('prob')}</dd></div>
         <div className="k-when"><dt>{L.when}</dt><dd>{t('when')}</dd></div>
