@@ -30,6 +30,19 @@ const tableTitles = {
   'Design item': 'Ingestion design',
 };
 function chapterGroups(lang) {
+  const v3 = {
+    tag: 'V3',
+    heading: 'Enterprise AI Platform V3',
+    name: lang === 'hi' ? 'Ek nazar mein' : 'Overview',
+    to: '/problem',
+    secs: sections
+      .map(({ title }, i) => [
+        'chapter-' + i,
+        title.replace(/^\d+\s+/, ''),
+        url(i),
+      ])
+      .slice(1),
+  };
   const cp = {
     tag: 'V5.02',
     heading: 'V5.02 · Centralized AI control plane',
@@ -37,42 +50,7 @@ function chapterGroups(lang) {
     to: '/problem/control-plane',
     secs: controlPlaneTopics.map(({ id, title }) => [id, title]),
   };
-  return [...sections.map(({ title, blocks }, i) => {
-    const secs =
-      i === 0
-        ? [
-            [
-              'diagrams',
-              lang === 'hi' ? 'Saare diagrams' : 'Diagram walkthroughs',
-            ],
-          ]
-        : [];
-    blocks.forEach((block, j) => {
-      const id = 'part-' + j;
-      if (block.heading) secs.push([id, block.heading]);
-      if (block.figure)
-        secs.push(['figure-' + block.figure, walks[block.figure].title[lang]]);
-      if (block.table) {
-        if (i === 17)
-          block.table
-            .slice(1)
-            .forEach(([name], k) => secs.push(['adr-' + (k + 1), name]));
-        else if (!blocks[j - 1]?.heading)
-          secs.push([id, tableTitles[block.table[0][0]] || block.table[0][0]]);
-      }
-    });
-    return {
-      heading: 'Enterprise AI Platform V3',
-      tag: i ? String(i).padStart(2, '0') : 'V3',
-      name: i
-        ? title.replace(/^\d+\s+/, '')
-        : lang === 'hi'
-          ? 'Ek nazar mein'
-          : 'Overview',
-      to: url(i),
-      secs,
-    };
-  }), cp];
+  return [v3, cp];
 }
 export const navigation = { en: chapterGroups('en'), hi: chapterGroups('hi') };
 

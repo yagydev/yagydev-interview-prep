@@ -21,10 +21,10 @@ export function SectionLayout({ groups, title, picker, sectionPicker, storageKey
   const allOpen = groups.every(l => open[l.to]);
   const setAll = v => { const n = Object.fromEntries(groups.map(l => [l.to, v])); wr(storageKey + '-open', n); setOpen(n); };
   // the lab you are reading is always expanded
-  useEffect(() => { setOpen(o => o[pathname] ? o : { ...o, [pathname]: true }); }, [pathname]);
+  useEffect(() => { const g = groups.find(l => l.to === pathname || l.secs.some(x => x[2] === pathname)); const k = g ? g.to : pathname; setOpen(o => o[k] ? o : { ...o, [k]: true }); }, [pathname, groups]);
   // scroll spy for the section links of the current lab
   useEffect(() => {
-    const lab = groups.find(l => l.to === pathname); if (!lab) return;
+    const lab = groups.find(l => l.to === pathname && !l.secs[0]?.[2]); if (!lab) return;
     let raf = 0;
     const spy = () => { raf = 0; let id = ''; for (const [sid] of lab.secs) { const el = document.getElementById(sid); if (el && el.getBoundingClientRect().top < 220) id = sid; } setCur(id); };
     const on = () => { if (!raf) raf = requestAnimationFrame(spy); };
@@ -36,11 +36,11 @@ export function SectionLayout({ groups, title, picker, sectionPicker, storageKey
   };
   return <div className={'labs-shell' + (collapsed ? ' is-collapsed' : '')}>
     <label className="labs-picker">{picker}
-      <select value={pathname} onChange={e => navigate(e.target.value)}>
+      <select value={(groups.find(l => l.to === pathname || l.secs.some(x => x[2] === pathname)) || {}).to || pathname} onChange={e => navigate(e.target.value)}>
         {groups.map(lab => <option key={lab.to} value={lab.to}>{lab.tag} · {lab.name}</option>)}
       </select>
     </label>
-    {sectionPicker && <label className="labs-picker">{sectionPicker}
+    {sectionPicker && !groups.find(g => g.to === pathname)?.secs[0]?.[2] && <label className="labs-picker">{sectionPicker}
       <select value={cur} onChange={e => navigate(pathname + '#' + e.target.value)}>
         <option value="" disabled>—</option>
         {groups.find(g => g.to === pathname)?.secs.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
@@ -52,12 +52,12 @@ export function SectionLayout({ groups, title, picker, sectionPicker, storageKey
         {!collapsed && <button type="button" className="labs-all" onClick={() => setAll(!allOpen)}>{allOpen ? 'Collapse all' : 'Expand all'}</button>}
         <button type="button" className="labs-hide" aria-expanded={!collapsed} aria-label={collapsed ? 'Expand the ' + title + ' sidebar' : 'Collapse the ' + title + ' sidebar'} title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} onClick={toggleSide}>{collapsed ? '»' : '«'}</button>
       </div>
-      {!collapsed && groups.map((l, gi) => { const on = pathname === l.to, isOpen = !!open[l.to]; return <Fragment key={l.to}>{l.heading && l.heading !== groups[gi - 1]?.heading && <h2 className="labs-top">{l.heading}</h2>}<section className="labs-grp">
+      {!collapsed && groups.map((l, gi) => { const on = pathname === l.to || l.secs.some(x => x[2] === pathname), isOpen = !!open[l.to]; return <Fragment key={l.to}>{l.heading && l.heading !== groups[gi - 1]?.heading && <h2 className="labs-top">{l.heading}</h2>}<section className="labs-grp">
         <div className={'labs-gh' + (on ? ' on' : '')}>
           <button type="button" className="labs-chev" aria-expanded={isOpen} aria-label={(isOpen ? 'Collapse ' : 'Expand ') + l.name} onClick={() => toggle(l.to)}>{isOpen ? '▾' : '▸'}</button>
           <Link to={l.to} aria-current={on ? 'page' : undefined}><span>{l.tag}</span>{l.name}</Link><small>{l.secs.length}</small>
         </div>
-        {isOpen && <ul className="labs-secs">{l.secs.map(([id, t], i) => <li key={id}><Link to={l.to + '#' + id} onClick={e => jump(e, l.to, id)} className={on && cur === id ? 'active' : ''} aria-current={on && cur === id ? 'location' : undefined}><span>{i + 1}</span>{t}</Link></li>)}</ul>}
+        {isOpen && <ul className="labs-secs">{l.secs.map(([id, t, href], i) => <li key={id}><Link to={href || l.to + '#' + id} onClick={href ? undefined : e => jump(e, l.to, id)} className={(href ? pathname === href : on && cur === id) ? 'active' : ''} aria-current={(href ? pathname === href : on && cur === id) ? 'location' : undefined}><span>{i + 1}</span>{t}</Link></li>)}</ul>}
       </section></Fragment>; })}
     </aside>
     <div className="labs-main">{children}</div>
