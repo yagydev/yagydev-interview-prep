@@ -9,6 +9,7 @@ export const LABS = [
     ['/lab/rag', 'Enterprise RAG lab', 'AI02 interactive (Hinglish + English): ingestion, chunking, hybrid search, permissions, scale and evaluation'],
     ['/lab/hallucination', 'Hallucination-resistant assistant lab', 'AI03 interactive (Hinglish + English): evidence gate, claim verification, abstention, streaming and evaluation'],
     ['/lab/mcp', 'MCP security lab', 'MCP.10 interactive: authorisation layers, OAuth, threats, payment timeout, scale and audit'],
+    ['/lab/payments', 'Resilient banking payments lab', 'PAY · Ledger recovery, idempotency, outbox, failover and capacity'],
     ['/lab/transactions', 'Distributed transactions lab', 'SD53 interactive (Hinglish + English): Saga, idempotency, outbox, circuit breaker and reconciliation, told as a story'],
     ['/lab/mcp-platform', 'Enterprise MCP platform lab', 'AI04 interactive (Hinglish + English): gateway, registry, discovery, approval, idempotency and capacity for a banking copilot'],
     ['/lab/multi-agent', 'Multi-agent orchestration lab', 'AI05 interactive (Hinglish + English): supervisor, DAG, checkpoints, budgets, approval and cost for a banking copilot'],

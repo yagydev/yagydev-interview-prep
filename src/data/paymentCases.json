@@ -1,0 +1,380 @@
+[
+  [
+    [
+      "Meera owes Ravi ₹50,000 for a delivery. His truck leaves at noon.",
+      "Submit",
+      "Check posting",
+      "Ravi has no receipt.",
+      "202 confirms the bank saved the request.",
+      "Only the matching ledger entries confirm the transfer."
+    ],
+    [
+      "Meera ko delivery ke ₹50,000 Ravi ko dene hain. Truck dopahar mein niklega.",
+      "Request bhejo",
+      "Posting dekho",
+      "Ravi ko receipt nahi mili.",
+      "202 se pata chala request save hui.",
+      "Matching ledger entries se transfer confirm hua."
+    ]
+  ],
+  [
+    [
+      "Farhan draws the route from Meera’s phone to Ravi’s account.",
+      "Follow the gateway",
+      "Trace the worker",
+      "The phone holds a request key.",
+      "The API saves a payment and an outbox event together.",
+      "A worker submits the payment ID to the ledger."
+    ],
+    [
+      "Farhan phone se Ravi ke account tak ka raasta banata hai.",
+      "Gateway dekho",
+      "Worker dekho",
+      "Phone par request key hai.",
+      "API ne payment aur outbox event saath save kiye.",
+      "Worker ne payment ID ledger ko di."
+    ]
+  ],
+  [
+    [
+      "The branch starts a large report just as Meera taps Pay.",
+      "Flood reports",
+      "Reserve payment slots",
+      "Both workloads share a pool.",
+      "Report jobs occupy every slot.",
+      "Separate limits let transfers continue."
+    ],
+    [
+      "Meera ke Pay dabate hi branch ne badi report chala di.",
+      "Reports badhao",
+      "Payment slots bachao",
+      "Dono ka pool shared hai.",
+      "Reports ne saare slots le liye.",
+      "Alag limits se transfers chalte rahe."
+    ]
+  ],
+  [
+    [
+      "Farhan replays a clean transfer in a sandbox before testing failures.",
+      "Accept draft",
+      "Post pair",
+      "Both balances are unchanged.",
+      "The payment is pending.",
+      "One atomic commit moves ₹50,000 from A to B."
+    ],
+    [
+      "Farhan pehle sandbox mein normal transfer chalata hai.",
+      "Draft lo",
+      "Pair post karo",
+      "Dono balances wahi hain.",
+      "Payment pending hai.",
+      "Ek commit mein ₹50,000 A se B gaye."
+    ]
+  ],
+  [
+    [
+      "Meera sees a spinner. Ravi asks if she should tap again.",
+      "Drop the reply",
+      "Find original ID",
+      "The payment has been accepted.",
+      "The screen cannot confirm the result.",
+      "Support finds the original record without creating another transfer."
+    ],
+    [
+      "Spinner chal raha hai. Ravi poochta hai dobara tap karein?",
+      "Reply roko",
+      "Purani ID khojo",
+      "Payment accept hua.",
+      "Screen par result clear nahi hai.",
+      "Support ko bina naya transfer banaye purana record mila."
+    ]
+  ],
+  [
+    [
+      "Ravi sees a credit while Meera still sees verifying.",
+      "Read stale replica",
+      "Read authoritative ledger",
+      "The ledger reply was lost.",
+      "An empty replica read leaves the outcome unknown.",
+      "The matching posting proves completion. No new debit."
+    ],
+    [
+      "Ravi ko credit dikha par Meera ko verifying.",
+      "Purani replica dekho",
+      "Main ledger dekho",
+      "Ledger reply kho gaya.",
+      "Replica khaali hai par result abhi unknown hai.",
+      "Posting mili. Payment complete aur doosra debit nahi."
+    ]
+  ],
+  [
+    [
+      "A delayed worker tries to reopen the completed payment.",
+      "Send old update",
+      "Check version",
+      "The worker remembers PENDING.",
+      "Its version is older than the stored one.",
+      "The conditional write fails. COMPLETED survives."
+    ],
+    [
+      "Late worker completed payment phir kholna chahta hai.",
+      "Purana update bhejo",
+      "Version milao",
+      "Worker ko PENDING yaad hai.",
+      "Uska version purana hai.",
+      "Update reject hua. COMPLETED bana raha."
+    ]
+  ],
+  [
+    [
+      "Farhan has three seconds to fetch status for the support screen.",
+      "Try three reads",
+      "Add a fourth",
+      "Each read has 800 ms.",
+      "With 100 and 200 ms waits the budget used is 2,700 ms.",
+      "3,900 ms exceeds the deadline. Skip that attempt."
+    ],
+    [
+      "Farhan ke paas status laane ke teen second hain.",
+      "Teen reads karo",
+      "Chauthi jodo",
+      "Har read ko 800 ms mile.",
+      "Wait mila kar 2,700 ms lage.",
+      "3,900 ms deadline se zyada hain. Attempt chhodo."
+    ]
+  ],
+  [
+    [
+      "Two API pods receive Meera’s request together.",
+      "Race inserts",
+      "Compare payloads",
+      "Both use one customer and key.",
+      "A unique constraint admits one row.",
+      "Matching details return the original payment ID."
+    ],
+    [
+      "Do pods ko Meera ki request saath mili.",
+      "Saath insert karo",
+      "Payload milao",
+      "Customer aur key same hain.",
+      "Unique constraint ne ek row li.",
+      "Details same hain toh original payment ID mili."
+    ]
+  ],
+  [
+    [
+      "Farhan stops the Spring service between two writes.",
+      "Insert payment",
+      "Fail outbox write",
+      "One database transaction begins.",
+      "The row is uncommitted.",
+      "Both writes roll back. No acceptance is returned."
+    ],
+    [
+      "Farhan Spring service ko do writes ke beech rokta hai.",
+      "Payment likho",
+      "Outbox fail karo",
+      "Ek DB transaction shuru hua.",
+      "Row abhi commit nahi hui.",
+      "Dono writes rollback hui. Acceptance nahi gaya."
+    ]
+  ],
+  [
+    [
+      "The relay publishes Ravi’s receipt event and crashes before marking it sent.",
+      "Restart relay",
+      "Check inbox",
+      "The event is still pending locally.",
+      "Kafka receives the same event ID twice.",
+      "The inbox and local update commit once together."
+    ],
+    [
+      "Relay receipt event bhej kar sent mark se pehle crash hua.",
+      "Relay chalao",
+      "Inbox dekho",
+      "Event local list mein pending hai.",
+      "Kafka ko same ID do baar mili.",
+      "Inbox aur local update ek hi baar commit hue."
+    ]
+  ],
+  [
+    [
+      "Ravi asks about the bank’s overseas transfer option.",
+      "Lose settlement reply",
+      "Confirm rejection",
+      "Funds are reserved in this separate example.",
+      "Keep the reservation while settlement is unknown.",
+      "A final rejection permits an idempotent release."
+    ],
+    [
+      "Ravi overseas transfer ka flow poochta hai.",
+      "Settlement reply roko",
+      "Rejection verify karo",
+      "Is alag example mein funds reserve hain.",
+      "Unknown par reservation rakho.",
+      "Final rejection par safe release kar sakte hain."
+    ]
+  ],
+  [
+    [
+      "A zone loses connectivity during a branch drill.",
+      "Fence old writer",
+      "Promote eligible standby",
+      "Two nodes cannot communicate.",
+      "The old leader can no longer commit.",
+      "A verified standby takes writes under a new term."
+    ],
+    [
+      "Branch drill mein ek zone disconnect hua.",
+      "Purana writer roko",
+      "Standby chalao",
+      "Nodes baat nahi kar paa rahe.",
+      "Purana leader ab commit nahi kar sakta.",
+      "Verified standby naye term mein writes leta hai."
+    ]
+  ],
+  [
+    [
+      "The noon rush slows the ledger without increasing arrivals.",
+      "Raise latency to 5 s",
+      "Cap concurrency",
+      "At 1,000/s and 100 ms demand is 100 slots.",
+      "Demand jumps to 5,000 slots.",
+      "200 slots sustain about 40/s at 5 s. Limit new work."
+    ],
+    [
+      "Dopahar mein traffic same hai par ledger slow hua.",
+      "Latency 5 s karo",
+      "Concurrency baandho",
+      "1,000/s aur 100 ms par 100 slots chahiye.",
+      "Demand 5,000 hui.",
+      "5 s par 200 slots se kareeb 40/s chalega. Naya load ghatao."
+    ]
+  ],
+  [
+    [
+      "Meera refreshes the browser before the receipt loads.",
+      "Restore reference",
+      "Poll status",
+      "Local progress disappears.",
+      "An authorized lookup restores the payment ID.",
+      "The UI shows the original receipt without a new POST."
+    ],
+    [
+      "Receipt se pehle Meera refresh karti hai.",
+      "Reference lao",
+      "Status dekho",
+      "Local progress gayi.",
+      "Authorized lookup se payment ID mili.",
+      "Bina naye POST ke purani receipt dikhi."
+    ]
+  ],
+  [
+    [
+      "Support sees green servers and a queue of worried customers.",
+      "Check oldest unknown",
+      "Trace one payment",
+      "API availability looks normal.",
+      "Unresolved payments are aging.",
+      "The trace shows reconciliation workers waiting on the ledger."
+    ],
+    [
+      "Servers green hain par support par bheed hai.",
+      "Sabse purana unknown dekho",
+      "Ek payment trace karo",
+      "API availability normal hai.",
+      "Unresolved payments ka wait badh raha hai.",
+      "Trace mein reconciliation workers ledger ka wait kar rahe hain."
+    ]
+  ],
+  [
+    [
+      "Two tickets say timeout. Farhan asks where each stopped.",
+      "Inspect gateway",
+      "Inspect ledger",
+      "The symptoms look identical.",
+      "One request was explicitly rejected before acceptance.",
+      "The other may have committed and needs reconciliation."
+    ],
+    [
+      "Do tickets mein timeout hai. Farhan poochta hai kahaan?",
+      "Gateway dekho",
+      "Ledger dekho",
+      "Dono symptoms same hain.",
+      "Ek request acceptance se pehle reject hui.",
+      "Doosri commit hui ho sakti hai. Reconcile karo."
+    ]
+  ],
+  [
+    [
+      "An engineer proposes a fresh key on every retry.",
+      "Model a new key",
+      "Reuse original key",
+      "The first response is missing.",
+      "A fresh key may create another payment.",
+      "The original key and matching payload recover the first result."
+    ],
+    [
+      "Engineer har retry par nayi key chahta hai.",
+      "Nayi key dekho",
+      "Purani key rakho",
+      "Pehla response missing hai.",
+      "Nayi key doosra payment bana sakti hai.",
+      "Purani key aur same payload se pehla result mila."
+    ]
+  ],
+  [
+    [
+      "At handover Meera asks which controls protected her money.",
+      "Name containment",
+      "Name recovery",
+      "A slow ledger tied up workers.",
+      "Bulkheads protected other operations.",
+      "Reconciliation established the financial outcome."
+    ],
+    [
+      "Handover par Meera poochti hai paise kaise bache?",
+      "Containment batao",
+      "Recovery batao",
+      "Slow ledger se workers busy hue.",
+      "Bulkheads ne baaki kaam bachaya.",
+      "Reconciliation se payment ka result mila."
+    ]
+  ],
+  [
+    [
+      "The interview panel asks Farhan to defend the design.",
+      "State the invariant",
+      "Give a failure test",
+      "The panel asks about duplicate transfers.",
+      "One payment ID permits one balanced posting.",
+      "Drop the reply and replay the key. Verify one posting pair."
+    ],
+    [
+      "Panel Farhan se design ka reason poochta hai.",
+      "Invariant batao",
+      "Failure test do",
+      "Panel duplicate transfers poochta hai.",
+      "Ek payment ID par ek balanced posting.",
+      "Reply roko aur key replay karo. Ek posting pair verify karo."
+    ]
+  ],
+  [
+    [
+      "Meera hands the team her original complaint as a test case.",
+      "Create a fixture",
+      "Run recovery drill",
+      "The team removes customer details.",
+      "Synthetic accounts reproduce the lost reply.",
+      "One debit, one credit and the original receipt close the case."
+    ],
+    [
+      "Meera apni complaint ko test case banati hai.",
+      "Test data banao",
+      "Recovery drill karo",
+      "Team ne customer details hata di.",
+      "Test accounts par reply loss hua.",
+      "Ek debit, ek credit aur original receipt se case band hua."
+    ]
+  ]
+]
