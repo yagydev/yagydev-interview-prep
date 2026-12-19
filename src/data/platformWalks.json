@@ -1,0 +1,475 @@
+{
+  "1": {
+    "title": {
+      "en": "One portal, five departments",
+      "hi": "Ek portal, paanch departments"
+    },
+    "steps": [
+      {
+        "component": "React → DNS → WAF → Load balancer → G01",
+        "en": "Five teams share the React portal. DNS resolves its address, the web application firewall screens traffic and the load balancer selects a healthy instance. The API gateway G01 enforces the entry contract so every team gets consistent request limits.",
+        "hi": "Paanch teams React portal use karti hain. DNS address dhoondhta hai, web application firewall traffic check karta hai aur load balancer healthy instance chunta hai. API gateway G01 entry par request limits lagaata hai taaki har team ko same checks milein."
+      },
+      {
+        "component": "Spring Boot AI BFF → Domain & cell router",
+        "en": "The backend for the frontend (BFF) verifies the session, conversation owner and input. The router combines identity, purpose and permissions to select one primary execution cell. Typing “Risk” in chat cannot move Meera into a privileged domain.",
+        "hi": "Frontend ka backend (BFF) session, conversation owner aur input verify karta hai. Router identity, purpose aur permissions se ek primary cell chunta hai. Chat mein “Risk” likhne se Meera ko Risk team ka access nahi milta."
+      },
+      {
+        "component": "Cells A, B & C",
+        "en": "Follow the solid request path to C for Support and Feedback. A owns Risk and Compliance. B owns Protection. Each cell has its own policy and data boundary. A governed cross-cell arrow means the receiving owner decides what it can share. Meera’s question need never reach B.",
+        "hi": "Solid request arrow se Support aur Feedback ke cell C tak aao. A mein Risk aur Compliance hain, B mein Protection. Har cell apne data aur rules sambhaalta hai. Cross-cell arrow par receiving team decide karti hai kya share hoga. Is sawaal ko B tak bhejna zaroori nahi."
+      },
+      {
+        "component": "Local orchestrator → G02 / G03 / G04",
+        "en": "The orchestrator asks G02 for authorised policy passages, G03 for live facts through tools and G04 for a draft. Keeping those roles separate lets the bank replace a model without changing the business API that owns the account status.",
+        "hi": "Orchestrator G02 se allowed policy passages, G03 se tool ke through live facts aur G04 se draft leta hai. Roles alag hain isliye model badalne par account status waali business API badalni nahi padti."
+      },
+      {
+        "component": "Control plane & ingestion plane",
+        "en": "Trace the dashed lines separately. The control plane distributes signed rules, registries and quotas. Ingestion carries source permissions and changes through Kafka, parsing, chunking and indexing. Neither operation needs to rebuild the index or republish policy during Meera’s call.",
+        "hi": "Dashed lines alag padho. Control plane signed rules, registries aur quotas bhejta hai. Ingestion source permissions aur changes ko Kafka, parsing, chunking aur indexing se le jaata hai. Meera ki har call par index dobara banaane ya policy publish karne ki zaroorat nahi."
+      },
+      {
+        "component": "Verification → BFF → React",
+        "en": "The owning cell checks evidence, applies data loss prevention (DLP) and requires approval where appropriate. It can release, abstain or escalate. Redacted telemetry, evaluation and audit explain that choice and help operators detect failures without copying the investigation file.",
+        "hi": "Cell evidence verify karta hai, data loss prevention (DLP) se sensitive output rokta hai aur zaroorat par approval leta hai. React par jawab, jawab rokne ki wajah ya escalation aati hai. Redacted telemetry, evaluation aur audit se investigation file copy kiye bina failure samajh aata hai."
+      }
+    ],
+    "story": {
+      "en": "At 9 a.m. Meera in Support takes a call about a frozen account. She needs a policy clause and an approved status. The investigator’s private notes sit in the same bank. How can the assistant help her without giving every department a copy of every file?",
+      "hi": "Subah 9 baje Support mein Meera ko frozen account ka call aata hai. Use policy ka clause aur allowed status chahiye. Investigator ke private notes bhi isi bank mein hain. Har department ko saari files diye bina assistant Meera ki madad kaise kare?"
+    },
+    "check": {
+      "en": "Cells cost more to operate because gateways and state are replicated. Test the benefit by taking B offline. Meera’s independent Support request should still work, while a request needing Protection must show that its evidence is unavailable.",
+      "hi": "Har cell ke gateways aur state sambhaalne ka extra kharcha hai. B band karke faayda test karo. Meera ki independent Support query chalni chahiye. Protection par dependent query ko missing evidence saaf bataana chahiye."
+    },
+    "width": 1628,
+    "height": 1295
+  },
+  "2": {
+    "title": {
+      "en": "Inside one execution cell",
+      "hi": "Ek execution cell ke andar"
+    },
+    "steps": [
+      {
+        "component": "Cell orchestrator ↔ Local policy",
+        "en": "Start at the top after G01 admits the request. The orchestrator checks both Meera’s delegated rights and the calling service’s workload identity. The return arrow carries the allowed operations, preventing a powerful service account from lending its full privileges to a caller.",
+        "hi": "G01 ke baad upar orchestrator se shuru karo. Woh Meera ke delegated rights aur call karne waali service ki workload identity dono check karta hai. Waapas allowed operations milte hain taaki service account ki saari permissions caller ko na mil jaayein."
+      },
+      {
+        "component": "G02 RAG ↔ Isolated indexes",
+        "en": "An access control list (ACL) limits the searchable documents. Hybrid search finds exact clause numbers and paraphrases. Reranking promotes the most relevant permitted text. The result must carry a version and citation so the reviewer can reproduce the decision.",
+        "hi": "Access control list (ACL) searchable documents limit karti hai. Hybrid search exact clause number aur alag wording dono pakadti hai. Reranking relevant allowed text upar laati hai. Version aur citation se reviewer wahi rule dobara dekh sakta hai."
+      },
+      {
+        "component": "G03 MCP ↔ Domain business APIs",
+        "en": "The tool gateway discovers an approved status lookup, authorises this account and calls the domain API. It returns the current status and timestamp. The two vertical branches can run together when neither needs the other’s output.",
+        "hi": "Tool gateway approved status lookup dhoondhta hai, is account ka access check karke domain API chalaata hai. Current status aur time milta hai. Agar G02 aur G03 ko ek doosre ka result nahi chahiye toh dono saath chal sakte hain."
+      },
+      {
+        "component": "G04 LLM ↔ Approved endpoints",
+        "en": "The orchestrator assembles just the permitted facts. G04 filters eligible deployments, chooses one and uses an adapter to translate the request. The double arrows mean the result returns to the orchestrator. The boxes do not form a compulsory left-to-right chain.",
+        "hi": "Orchestrator sirf allowed facts jodta hai. G04 eligible deployments chhaant kar ek chunta hai aur adapter se request ka format badalta hai. Double arrows ka matlab result orchestrator ko lautega. Har box ko left se right chalana compulsory nahi."
+      },
+      {
+        "component": "Draft + evidence → Verifier + release",
+        "en": "The verifier compares each eligibility claim with both the effective clause and the live response. Meera receives the supporting clause alongside the permitted status. A simple status-only request can skip generation entirely.",
+        "hi": "Verifier eligibility ke har claim ko effective clause aur live response se milaata hai. Meera ko status ke saath supporting clause milta hai. Agar sirf status chahiye toh generation skip kar sakte hain."
+      }
+    ],
+    "story": {
+      "en": "Meera asks, “Does this customer qualify for an exception today?” Yesterday’s handbook explains the rule, but the customer’s status changed this morning. A single search could answer half the question and still sound convincing.",
+      "hi": "Meera poochti hai, “Kya aaj is customer ko exception mil sakta hai?” Kal ki handbook rule bataati hai par aaj subah status badla hai. Sirf search se aadha jawab bhi poora sach lag sakta hai."
+    },
+    "check": {
+      "en": "Parallel reads reduce waiting but create partial results. Simulate a healthy policy search and a timed-out status lookup. Release only the general rule if permitted and clearly leave this customer’s eligibility unresolved.",
+      "hi": "Parallel reads wait ghataati hain par ek result missing ho sakta hai. Policy search successful aur status timeout karke dekho. Allowed ho toh sirf general rule dikhao aur customer ki eligibility pending rakho."
+    },
+    "width": 2004,
+    "height": 454
+  },
+  "3": {
+    "title": {
+      "en": "Publishing a policy change",
+      "hi": "Policy badalne ka safar"
+    },
+    "steps": [
+      {
+        "component": "Platform admin + independent approver",
+        "en": "One person proposes the change. A second checks the affected domains and impact. Separating these duties gives reviewers a chance to catch a mistaken permission expansion before it reaches every cell.",
+        "hi": "Ek insaan change propose karta hai. Doosra affected domains aur impact check karta hai. Alag review se galti se badhi permission ko sabhi cells tak pahunchne se pehle rok sakte hain."
+      },
+      {
+        "component": "Central registries",
+        "en": "Model and knowledge base entries identify allowed resources. MCP entries pin tools and schemas. Prompt and agent versions describe behaviour. Policies decide access, quotas bound usage and the kill switch can suspend an unsafe capability without redeploying every app.",
+        "hi": "Model aur knowledge base entries allowed resources bataati hain. MCP entries tool aur schema fix karti hain. Prompt aur agent versions behaviour bataate hain. Policy access, quota usage aur kill switch risky capability ko bina app redeploy kiye control karte hain."
+      },
+      {
+        "component": "Review → sign → publish",
+        "en": "Publish a signed version with expiry and revocation information. The signature lets a cell verify origin and integrity. The version prevents an older delayed message from silently restoring a withdrawn tool. Expiry bounds the use of stale information.",
+        "hi": "Expiry aur revocation details ke saath signed version publish karo. Signature se source aur integrity verify hoti hai. Version check purane delayed message ko withdrawn tool waapas laane se rokta hai. Expiry bataati hai purana snapshot kab tak valid hai."
+      },
+      {
+        "component": "Cells A / B / C → Local snapshot / PEP",
+        "en": "Dashed arrows mean delivery can finish at different times. Each policy enforcement point (PEP) validates the snapshot and applies it locally. For a protected action it must also establish current permission. If freshness cannot be proven, pause that action.",
+        "hi": "Dashed arrows ka matlab delivery ka time alag ho sakta hai. Har policy enforcement point (PEP) snapshot verify karke locally lagaata hai. Protected action ke liye current permission bhi confirm karo. Freshness prove na ho toh action roko."
+      },
+      {
+        "component": "Acknowledgement → Audit",
+        "en": "Cells report the applied version, time and rejection reason without customer content. The operations view must distinguish “published” from “applied in all cells.” The missing acknowledgement identifies where to investigate.",
+        "hi": "Cells customer content hata kar applied version, time aur rejection reason bhejte hain. Dashboard par publish hona aur sab jagah apply hona alag dikhao. Missing acknowledgement se pata chalta hai kis cell ko check karein."
+      }
+    ],
+    "story": {
+      "en": "At 10:05 an administrator withdraws a document tool after its owner changes the fields it returns. Two cells acknowledge the change. The third loses connectivity. Which rule will it apply to Meera’s next request?",
+      "hi": "10:05 par owner ne document tool ke response fields badle aur admin ne tool ki approval hata di. Do cells ne change confirm kiya, teesre ka connection chala gaya. Meera ki agli request par kaunsa rule lagega?"
+    },
+    "check": {
+      "en": "Local evaluation avoids a network dependency on each call but creates a propagation window. Disconnect C during revocation. Measure time to enforcement and verify that protected tool calls stop when C cannot confirm permission.",
+      "hi": "Local check har call ki network dependency ghataata hai par update pahunchne mein gap hai. Revocation ke waqt C disconnect karo. Enforcement ka time maapo aur verify karo ki permission confirm na ho toh protected calls ruk jaayein."
+    },
+    "width": 1060,
+    "height": 739
+  },
+  "4": {
+    "title": {
+      "en": "Surviving a zone outage",
+      "hi": "Ek zone band ho jaaye toh"
+    },
+    "steps": [
+      {
+        "component": "Regional ingress → Health checks",
+        "en": "Ingress sends traffic to ready replicas in the region. A process that answers a ping may still be unable to load policy. Readiness checks should remove unusable instances from rotation before users encounter repeated failures.",
+        "hi": "Regional ingress ready replicas ko traffic deta hai. Ping ka jawab dene waala process bhi policy load karne mein fail ho sakta hai. Readiness check aise instance ko rotation se hataata hai taaki user ko baar baar error na aaye."
+      },
+      {
+        "component": "AZ 1 / AZ 2 / AZ 3",
+        "en": "The three columns replicate one cell across failure zones. Each has BFF, orchestration and G02–G04 capacity so a surviving zone can retrieve evidence, call tools and invoke models. A zone here is distinct from the business cells in Figure 1.",
+        "hi": "Teen columns ek hi cell ki alag failure zones mein copies hain. Har zone mein BFF, orchestration aur G02–G04 hain taaki baaki zones retrieval, tools aur model calls sambhaal sakein. In zones ko Figure 1 ke business cells se alag samjho."
+      },
+      {
+        "component": "Cell-local PostgreSQL / Redis / index",
+        "en": "PostgreSQL holds durable workflow records, Redis accelerates transient lookups and the index serves search. Replication and failover must be tested for each store. On reconnect, recover the case from durable state and recheck ownership before returning it.",
+        "hi": "PostgreSQL durable workflow record rakhta hai, Redis temporary lookups tez karta hai aur index search deta hai. Har store ki replication aur failover test karo. Reconnect par durable state se case lao aur owner dobara verify karo."
+      },
+      {
+        "component": "Encrypted backup → Approved DR region",
+        "en": "The dashed path is for regional disaster recovery. Restore backups in a permitted region, reapply current policy and reconcile pending operations before enabling writes. A backup alone says little about how soon service can resume.",
+        "hi": "Dashed path regional disaster recovery ka hai. Allowed region mein backup restore karo, current policy lagao aur writes kholne se pehle pending operations reconcile karo. Sirf backup hone se recovery time pata nahi chalta."
+      }
+    ],
+    "story": {
+      "en": "A salary-day traffic spike coincides with a power failure in one availability zone. Meera refreshes her case. Can another instance recover the conversation without moving customer data into a different department?",
+      "hi": "Salary day par traffic badha aur ek availability zone ki power chali gayi. Meera case refresh karti hai. Kya doosra instance customer data kisi aur department mein bheje bina conversation recover kar sakta hai?"
+    },
+    "check": {
+      "en": "At 900 requests per second spread evenly, each zone carries 300. Losing one raises the other two to 450 each. Test that extra 50% under real token lengths. Record recovery time and the last recovered write against the agreed recovery objectives.",
+      "hi": "900 requests per second barabar baanto toh har zone par 300 hain. Ek gaya toh baaki dono par 450 each. Real token lengths ke saath 50% extra load test karo. Recovery time aur last recovered write ko agreed targets se milaao."
+    },
+    "width": 1162,
+    "height": 637
+  },
+  "5": {
+    "title": {
+      "en": "When a policy is withdrawn",
+      "hi": "Jab policy waapas li jaaye"
+    },
+    "steps": [
+      {
+        "component": "Sources → Ingestion connector",
+        "en": "SharePoint, files, databases and APIs own the content. A connector captures changes, access control lists (ACLs) and deletions with source IDs and versions. Without a stable identity the platform cannot locate every copy of a withdrawn page.",
+        "hi": "SharePoint, files, databases aur APIs original content rakhte hain. Connector change, access control list (ACL) aur deletion ke saath source ID aur version leta hai. Stable ID ke bina withdrawn page ki saari copies dhoondhna mushkil hai."
+      },
+      {
+        "component": "Left branch → Kafka / retry / DLQ",
+        "en": "Kafka buffers bursts so a slow scanner need not block the source. Retry temporary failures. Park persistently broken files in a dead-letter queue (DLQ) for repair and replay. Check versions during replay so an old update cannot undo a deletion.",
+        "hi": "Kafka burst sambhaalta hai taaki slow scanner source ko na roke. Temporary failure retry karo. Baar baar fail file dead-letter queue (DLQ) mein repair ke liye rakho. Replay par version check karo warna purana update deleted file waapas la sakta hai."
+      },
+      {
+        "component": "Scan → Parse / OCR → Classify / DLP",
+        "en": "Scan incoming files, parse digital text and use optical character recognition for images. Classification and data loss prevention decide where the text may go. Flag unreadable figures for review because a missing decimal can change a policy limit.",
+        "hi": "File scan karo, digital text parse karo aur image ka text OCR se padho. Classification aur data loss prevention decide karte hain text kahan ja sakta hai. Dhundhle numbers review ko bhejo kyunki decimal miss hua toh policy limit badal jaayegi."
+      },
+      {
+        "component": "Chunks → Embeddings → Quality gate",
+        "en": "Keep a clause and its exception together with page, version and access metadata. An approved encoder creates vectors for meaning. Test retrieval and access on a staged index, then switch its alias in one step so readers see one complete version.",
+        "hi": "Clause aur exception ko page, version aur access metadata ke saath rakho. Approved encoder meaning ke vectors banaata hai. Staged index par retrieval aur permissions test karke alias ek baar mein switch karo taaki readers ko complete version mile."
+      },
+      {
+        "component": "Right branch → Revocation → Domain index",
+        "en": "An ACL change or deletion takes the shorter path to invalidate caches and suppress stale entries. Vector search handles paraphrases and keyword search exact codes. Before delivery, check current source permissions even on a cache hit. A delayed index update must never grant access.",
+        "hi": "ACL change ya deletion short path se cache invalidate aur purani entries suppress karta hai. Vector search alag wording aur keyword search exact codes pakadti hai. Cache hit par bhi delivery se pehle current source access check karo. Index delay se permission nahi milni chahiye."
+      }
+    ],
+    "story": {
+      "en": "At noon Compliance replaces a scanned circular and removes Support’s access to an appendix. A search index takes minutes to rebuild. Meera has the old answer open in another tab. Which path prevents the next search from quoting the restricted appendix?",
+      "hi": "Dopahar mein Compliance scanned circular badalti hai aur appendix se Support ka access hataati hai. Index rebuild mein kuch minute lagenge. Meera ke doosre tab mein purana jawab khula hai. Agli search mein restricted appendix ko kaunsa path rokega?"
+    },
+    "check": {
+      "en": "Pause ingestion and revoke the appendix with a warm cache. Repeat Meera’s query and inspect citations, snippets and cached text. All three must exclude it. Measure revocation delay separately from document indexing time.",
+      "hi": "Ingestion pause karke warm cache mein appendix revoke karo. Meera ki query repeat karke citations, snippets aur cached text dekho. Teeno se appendix hatna chahiye. Revocation delay aur indexing time alag maapo."
+    },
+    "width": 797,
+    "height": 1232
+  },
+  "6": {
+    "title": {
+      "en": "How a tool call earns permission",
+      "hi": "Tool call ko permission kaise milti hai"
+    },
+    "steps": [
+      {
+        "component": "Orchestrator → MCP host",
+        "en": "Read the four columns from top to bottom in time. The orchestrator asks for eligible tools with Meera’s identity and purpose. The Model Context Protocol host manages the connection and enforces which capabilities the workflow may discover.",
+        "hi": "Chaar columns ko time ke hisaab se upar se neeche padho. Orchestrator Meera ki identity aur purpose ke saath eligible tools maangta hai. Model Context Protocol host connection sambhaalta hai aur decide karta hai workflow ko kaunse tools dikhenge."
+      },
+      {
+        "component": "initialize → result → notifications/initialized",
+        "en": "The host’s client and server negotiate a compatible protocol and capabilities. The client acknowledges readiness. Reusing a valid session avoids repeated setup, but that handshake only establishes how to communicate.",
+        "hi": "Host ka client aur server compatible protocol aur capabilities tay karte hain. Client ready hone ki notification deta hai. Valid session reuse se setup bachta hai. Handshake bas baat karne ka tareeka tay karta hai."
+      },
+      {
+        "component": "tools/list → schemas → authorised subset",
+        "en": "The server supplies tool names and input shapes. The host compares them with reviewed versions and policy. Meera’s workflow sees risk.get_status with a customer ID argument. The ability to change status stays hidden.",
+        "hi": "Server tool names aur input ka format bhejta hai. Host reviewed versions aur policy se match karta hai. Meera ke workflow ko customer ID lene waala risk.get_status dikhta hai. Status change ka tool hidden rehta hai."
+      },
+      {
+        "component": "Proposed call → tools/call → Business API",
+        "en": "The host validates the actual customer, arguments and any required approval again. The MCP server translates the request. The business API independently checks identity and case access because the customer could have changed since discovery.",
+        "hi": "Host actual customer, arguments aur required approval dobara check karta hai. MCP server request translate karta hai. Business API khud identity aur case access verify karti hai kyunki discovery ke baad customer badal sakta hai."
+      },
+      {
+        "component": "Result / operation ID → Filtered result",
+        "en": "The business service returns the authoritative result or an operation reference. The server packages it as a tool result and the host removes restricted fields. The orchestrator receives only the allowed category and observation time for this case.",
+        "hi": "Business service authoritative result ya operation reference deti hai. Server tool result banaata hai aur host restricted fields hataata hai. Is case mein orchestrator ko sirf allowed category aur observation time milte hain."
+      }
+    ],
+    "story": {
+      "en": "Meera asks for the current risk status of customer C1001. The same tool server also exposes account changes to authorised specialists. Showing every tool to the assistant would reveal operations that Support cannot perform.",
+      "hi": "Meera customer C1001 ka current risk status poochti hai. Usi tool server par specialists ke liye account change ka option bhi hai. Assistant ko saare tools dikha diye toh Support ko aise operations bhi pata chalenge jo woh kar nahi sakti."
+    },
+    "check": {
+      "en": "Revoke case access after tools/list but before tools/call. The call must be denied even with a cached schema. Record the denial and verify that no customer record was returned. This tests the gap between discovery and execution.",
+      "hi": "tools/list ke baad aur tools/call se pehle case access hatao. Cached schema ke saath bhi call deny honi chahiye. Denial record karo aur dekho customer record waapas nahi aaya. Isse discovery aur execution ke beech ka gap test hota hai."
+    },
+    "width": 1682,
+    "height": 1098
+  },
+  "7": {
+    "title": {
+      "en": "Choosing a model under constraints",
+      "hi": "Rules ke andar model ka chunaav"
+    },
+    "steps": [
+      {
+        "component": "Spring AI / LangGraph → Common contract",
+        "en": "Either framework submits a model profile, task, data classification, deadline and expected response schema. A shared contract lets the gateway apply the same restrictions even when teams use different orchestration libraries.",
+        "hi": "Dono mein se koi framework model profile, task, data class, deadline aur response schema bhejta hai. Common contract se alag orchestration libraries waali teams par bhi same restrictions lagti hain."
+      },
+      {
+        "component": "Approved profiles → Data controls",
+        "en": "Remove deployments that cannot handle the data class, approved processing location or retention terms. A cheap endpoint outside the permitted region leaves the candidate set here. A later ranking score cannot bring it back.",
+        "hi": "Data class, allowed location ya retention terms fail karne waale deployments hatao. Sasta endpoint allowed region ke bahar hai toh yahin nikal gaya. Baad ka ranking score use waapas nahi la sakta."
+      },
+      {
+        "component": "Capabilities → Context window",
+        "en": "Check structured output, tools and required input types. A 7,500-token prompt plus 1,000 reserved output tokens exceeds an 8,192-token window. Reject that fit or safely trim duplicate context before reevaluating. Keep the exception clause intact.",
+        "hi": "Structured output, tools aur input types check karo. 7,500 prompt aur 1,000 reserved output tokens milkar 8,192 ki window se zyada hain. Candidate hatao ya duplicate context safely ghata kar dobara check karo. Exception clause mat kaato."
+      },
+      {
+        "component": "Domain evaluation → Health / quota / budget",
+        "en": "Require evidence that this model version passed the domain’s citation and exception tests. Then check live health, rate allowance and remaining spend. A model can be accurate yet unable to finish before this request’s deadline.",
+        "hi": "Isi model version ke domain citation aur exception tests pass hone ka proof dekho. Phir live health, rate allowance aur bacha budget check karo. Accurate model bhi deadline ke andar unavailable ho sakta hai."
+      },
+      {
+        "component": "Cost / latency → One adapter",
+        "en": "Rank survivors by expected cost and response time. The chosen Bedrock, Azure or private adapter translates the common request and normalises the response. The three arrows are alternatives, so there is no reason to send the appendix to all three.",
+        "hi": "Bache options ko expected cost aur response time se rank karo. Chuna hua Bedrock, Azure ya private adapter request translate aur response normalize karta hai. Teen arrows options hain, appendix teeno ko bhejne ki zaroorat nahi."
+      }
+    ],
+    "story": {
+      "en": "Finance wants the cheapest summary model. Meera’s case includes a confidential appendix and needs citations in a fixed response format. Three endpoints are online. Only one can satisfy every requirement. Why does the router ignore two attractive prices?",
+      "hi": "Finance ko sabse sasta summary model chahiye. Meera ke case mein confidential appendix hai aur fixed format mein citations chahiye. Teen endpoints online hain par ek hi saari shartein poori karta hai. Router do achhe prices kyun chhodta hai?"
+    },
+    "check": {
+      "en": "Disable the last eligible endpoint. The gateway should return a controlled unavailability result and offer review. Inspect the routing trace for exclusion reasons and verify that no retry relaxed the confidential-data rules.",
+      "hi": "Aakhri eligible endpoint band karo. Gateway clear unavailable result aur review ka option de. Routing trace mein rejection reasons dekho aur verify karo ki retry par confidential data ke rules dheele nahi hue."
+    },
+    "width": 923,
+    "height": 982
+  },
+  "8": {
+    "title": {
+      "en": "When a question becomes an action",
+      "hi": "Jab sawaal action ban jaaye"
+    },
+    "steps": [
+      {
+        "component": "Start → Validate → Plan",
+        "en": "Load the workflow ID, conversation owner, case scope and remaining budget. The planner identifies whether the next step reads information or changes state. If “it” could mean two cards, request clarification before selecting a target.",
+        "hi": "Workflow ID, conversation owner, case scope aur bacha budget load karo. Planner dekhta hai agla step read hai ya state change. “Isko” do cards mein se koi bhi ho sakta hai toh pehle clarify karo."
+      },
+      {
+        "component": "Read → Context assembly → LLM",
+        "en": "Authorised retrieval supplies policy. A tool read supplies current status. Context assembly keeps source IDs, dates and only the required fields. The model drafts an explanation that the verifier can compare with the evidence.",
+        "hi": "Allowed retrieval se policy aur tool read se current status milta hai. Context assembly source IDs, dates aur zaroori fields rakhti hai. Model explanation draft karta hai jise verifier evidence se mila sake."
+      },
+      {
+        "component": "Write intent → Approval → Service",
+        "en": "The right branch captures an exact action for approval. A deterministic business service checks the card and its rules and performs any permitted change. The branch leads straight to verification because a generated success message cannot establish that a write committed.",
+        "hi": "Right branch exact action ko approval ke liye bhejti hai. Business service card aur fixed rules check karke allowed change karti hai. Branch seedha verification par jaati hai kyunki model ka success message write commit hone ka proof nahi hai."
+      },
+      {
+        "component": "Verify + DLP → Bounded retry",
+        "en": "Check factual support, operation outcome and sensitive fields. The dashed arrow returns to authorised reads when evidence is missing. Charge every attempt against a retry limit, deadline and budget. This loop cannot repeat the account change.",
+        "hi": "Facts, operation result aur sensitive fields check karo. Evidence missing ho toh dashed arrow authorised read par lautata hai. Har attempt retry limit, deadline aur budget mein count karo. Yeh loop account change dobara nahi chala sakta."
+      },
+      {
+        "component": "Release / abstain / escalate",
+        "en": "Release a verified result, say when the evidence is insufficient or send the case to a reviewer. Persist the last completed state and operation reference so recovery after a restart does not start the whole graph again.",
+        "hi": "Verified result dikhao, evidence kam ho toh clearly batao ya reviewer ko case bhejo. Last completed state aur operation reference save karo taaki restart par poora graph shuru se na chale."
+      }
+    ],
+    "story": {
+      "en": "“Why is the card blocked?” becomes “Unblock it now.” Meera types both messages in the same chat. The first needs evidence. The second can change an account. The fork in this graph keeps an ordinary conversation from silently authorising a write.",
+      "hi": "“Card block kyun hai?” ke baad Meera usi chat mein likhti hai, “Ab unblock kar do.” Pehle sawaal ko evidence chahiye. Doosra account badal sakta hai. Graph ka fork chat ko chupchaap write permission banne se rokta hai."
+    },
+    "check": {
+      "en": "Crash the worker just after a successful write. Resume from its checkpoint and query the operation reference. A correct recovery shows the existing outcome with one business change, even if the step ran twice.",
+      "hi": "Successful write ke turant baad worker roko. Checkpoint se resume karke operation reference dekho. Step do baar chala ho tab bhi business change ek hona chahiye aur existing outcome dikhna chahiye."
+    },
+    "width": 847,
+    "height": 1111
+  },
+  "9": {
+    "title": {
+      "en": "Tracing a slow answer without copying the case",
+      "hi": "Case copy kiye bina delay dhoondhna"
+    },
+    "steps": [
+      {
+        "component": "BFF → Orchestrator → Gateways / workers",
+        "en": "The BFF starts a trace. The orchestrator passes correlation context to gateways and asynchronous workers so Ravi can connect work that ran in different processes. Separate spans for queue wait and execution reveal who owned the delay.",
+        "hi": "BFF trace shuru karta hai. Orchestrator gateways aur background workers ko correlation context deta hai taaki Ravi alag processes ka kaam jod sake. Queue wait aur execution ke separate spans se delay ki jagah pata chalti hai."
+      },
+      {
+        "component": "OpenTelemetry → Source redaction",
+        "en": "Spans time individual operations, metrics count patterns across requests and logs record events. Allow only approved fields such as duration, outcome and model version. Strip prompts, credentials and personal fields at the producer before export.",
+        "hi": "Spans har operation ka time, metrics kai requests ka pattern aur logs events dikhaate hain. Sirf approved duration, outcome aur model version jaise fields rakho. Export se pehle source par hi prompts, credentials aur personal fields hatao."
+      },
+      {
+        "component": "Cell collector → Central collector",
+        "en": "Each cell checks and batches its telemetry locally. The central collector receives sanitised signals for comparison across cells. Four outgoing arrows represent different consumers of those signals, each with its own access needs.",
+        "hi": "Har cell telemetry locally check karke batch karta hai. Central collector ko cells compare karne ke liye sanitised signals milte hain. Neeche chaar arrows alag consumers ko dikhaate hain jinki access needs alag hain."
+      },
+      {
+        "component": "Prometheus / Grafana & trace backend",
+        "en": "Prometheus records queue depth, latency and errors. Grafana shows whether many users are affected. The trace backend follows this request’s dependencies. If eight seconds were spent waiting for a tool, upgrading the model cannot recover those seconds.",
+        "hi": "Prometheus queue depth, latency aur errors record karta hai. Grafana dikhaata hai kitne users affected hain. Trace backend is request ki dependencies dikhaata hai. Aath second tool ke wait mein gaye toh model upgrade se woh time nahi bachega."
+      },
+      {
+        "component": "SIEM / restricted audit & Quality / FinOps",
+        "en": "Security monitoring correlates suspicious denials. Restricted audit records who authorised a decision. Quality reviewers track supported answers and FinOps links token spend to resolved cases. Keep protected audit evidence separate from broadly shared dashboards.",
+        "hi": "Security monitoring suspicious denials jodti hai. Restricted audit bataata hai decision kisne approve kiya. Quality team supported answers dekhti hai aur FinOps token spend ko resolved cases se jodta hai. Protected audit evidence shared dashboard se alag rakho."
+      }
+    ],
+    "story": {
+      "en": "Meera reports a ten-second wait and gives Ravi a request reference. Ravi needs to distinguish a slow model from a queued tool call. He should be able to explain the delay without seeing the customer’s medical or financial details.",
+      "hi": "Meera das second ke wait ki complaint ke saath Ravi ko request reference deti hai. Ravi ko pata karna hai model slow tha ya tool queue mein tha. Iske liye customer ki medical ya financial details padhne ki zaroorat nahi honi chahiye."
+    },
+    "check": {
+      "en": "Inject a synthetic customer marker into a test prompt and force a timeout. Find the slow span by request ID, then check exported attributes and error logs for the marker. Troubleshooting should succeed without a single match.",
+      "hi": "Test prompt mein fake customer marker daal kar timeout karao. Request ID se slow span khojo aur exported attributes aur error logs mein marker search karo. Delay milna chahiye par marker ka ek bhi match nahi."
+    },
+    "width": 1397,
+    "height": 700
+  },
+  "10": {
+    "title": {
+      "en": "Two departments answer one question",
+      "hi": "Ek sawaal ka jawab do teams se"
+    },
+    "steps": [
+      {
+        "component": "React / BFF → Cell C",
+        "en": "The BFF validates the employee, tenant, conversation and case purpose. Support’s Cell C owns the response. It delegates two limited questions to A while keeping the caller’s conversation in C.",
+        "hi": "BFF employee, tenant, conversation aur case purpose verify karta hai. Support ka Cell C jawab ka owner hai. Woh A ko do limited sawaal deta hai aur caller ki conversation C mein rakhta hai."
+      },
+      {
+        "component": "C → Cell A RAG → C",
+        "en": "The first delegated query asks for the current review policy. Cell A checks access and returns only the permitted clause, source and effective date. That clause explains what the rule allows, without asserting anything about this account.",
+        "hi": "Pehli delegated query current review policy maangti hai. Cell A access check karke sirf allowed clause, source aur effective date deta hai. Clause rule samjhaata hai, is account ka actual status nahi."
+      },
+      {
+        "component": "C → Cell A MCP → C",
+        "en": "The second request asks the risk API for this customer’s permitted status. The response is filtered before crossing the cell boundary. These reads can overlap if the policy lookup needs no status field. Otherwise fetch the dependency first.",
+        "hi": "Doosri request risk API se customer ka allowed status maangti hai. Cell boundary paar karne se pehle response filter hota hai. Policy lookup ko status nahi chahiye toh dono reads saath chal sakti hain. Dependency ho toh pehle uska result lo."
+      },
+      {
+        "component": "C → LLM gateway → C",
+        "en": "C sends the clause, sanitised status and approved model profile. The gateway returns a draft and usage counts. C checks whether the draft invented a cause or exposed a restricted category, then applies the release policy.",
+        "hi": "C clause, sanitised status aur approved model profile bhejta hai. Gateway draft aur usage count lautaata hai. C check karta hai ki draft ne wajah banaayi ya restricted category dikhaayi toh nahi, phir release policy lagaata hai."
+      },
+      {
+        "component": "C → React / BFF",
+        "en": "Meera sees an allowed next step and the cited policy. The system distinguishes an internal citation for Meera from words she may share with the caller. The model never decides which audience is entitled to the source.",
+        "hi": "Meera ko allowed next step aur policy citation milte hain. System internal citation aur caller ko bata sakne waali baat alag rakhta hai. Source kis audience ko dikhana hai yeh model decide nahi karta."
+      }
+    ],
+    "story": {
+      "en": "A caller asks Meera why their account needs review. Support can explain the next step, but raw risk scores and investigator notes must stay with Risk. Follow the five columns down the page to see who can read each fact and who releases the final wording.",
+      "hi": "Caller Meera se poochta hai ki account review kyun chahiye. Support agla step samjha sakti hai par raw risk scores aur investigator notes Risk ke paas rehne chahiye. Paanch columns upar se neeche padho aur dekho kaun facts padh sakta hai aur final jawab kaun deta hai."
+    },
+    "check": {
+      "en": "Delay only the status response. Parallel reads usually finish near the slower branch’s time, but one missing branch changes what can be claimed. Offer general policy guidance where permitted and never infer a customer’s status from the policy alone.",
+      "hi": "Sirf status response delay karo. Parallel reads ka wait aam taur par slower branch ke kareeb hota hai par ek branch missing ho toh claims badalte hain. Allowed ho toh general rule batao. Policy se customer ka status guess mat karo."
+    },
+    "width": 1682,
+    "height": 741
+  },
+  "11": {
+    "title": {
+      "en": "The refund that timed out",
+      "hi": "Refund hua ya nahi?"
+    },
+    "steps": [
+      {
+        "component": "React → Orchestrator → Approval",
+        "en": "React captures the request. The orchestrator prepares a typed action with case, beneficiary, amount and currency. It sends the exact action and a hash of its canonical payload to the approval service so later edits are detectable.",
+        "hi": "React request leta hai. Orchestrator case, beneficiary, amount aur currency ke saath typed action banaata hai. Exact action aur standard format waale payload ka hash approval service ko bhejta hai taaki baad ka change pakda ja sake."
+      },
+      {
+        "component": "Approval challenge ↔ React",
+        "en": "An authorised independent reviewer sees the business details and accepts or denies them. React displays the challenge and carries the decision back. The approval service verifies the reviewer and expiry so a browser flag cannot grant permission.",
+        "hi": "Authorised independent reviewer details dekh kar haan ya naa karta hai. React challenge dikhaata aur decision lautaata hai. Approval service reviewer aur expiry verify karti hai taaki browser ka flag permission na de sake."
+      },
+      {
+        "component": "Scoped token → Orchestrator → MCP / Business",
+        "en": "Approval returns a short-lived token bound to that action. The orchestrator persists an operation key before dispatch. The business service validates the scope and enforces idempotency so the same key and payload identify one operation. A changed amount needs fresh approval.",
+        "hi": "Approval isi action ka short-lived token deta hai. Orchestrator dispatch se pehle operation key save karta hai. Business service scope aur idempotency enforce karti hai taaki same key aur payload ek hi operation bataayein. Amount badla toh naya approval chahiye."
+      },
+      {
+        "component": "Timeout → UNKNOWN → Status lookup",
+        "en": "The lost reply tells us only that the orchestrator lacks confirmation. It records UNKNOWN, displays pending and asks the business service for the original operation’s status using the stored reference. This arrow is a read. Sending a new refund would risk a duplicate.",
+        "hi": "Reply khone se sirf confirmation missing hai. Orchestrator UNKNOWN record karta hai, pending dikhaata hai aur saved reference se original operation ka status poochta hai. Yeh arrow read hai. Naya refund bhejne par double payment ka risk hai."
+      },
+      {
+        "component": "Authoritative outcome → React",
+        "en": "The service confirms a single posting. The orchestrator records the receipt and returns verified status plus an audit reference. Meera can quote that reference. If reconciliation remains inconclusive, keep the case pending and assign manual review.",
+        "hi": "Service ek posting confirm karti hai. Orchestrator receipt record karke verified status aur audit reference bhejta hai. Meera reference bata sakti hai. Reconciliation clear na ho toh case pending rakh kar manual review do."
+      }
+    ],
+    "story": {
+      "en": "A supervisor approves a ₹2,000 refund. The payment service commits it, but the network drops the reply. Meera sees a spinner and the caller asks her to try again. This sequence separates what was approved, what was sent and what the bank actually posted.",
+      "hi": "Supervisor ne ₹2,000 refund approve kiya. Payment service ne entry kar di par network par reply kho gaya. Meera ko spinner dikh raha hai aur caller bolta hai, “Dobara kar do.” Is flow mein approval, bheji gayi request aur actual posting alag track hoti hain."
+    },
+    "check": {
+      "en": "Drop the reply after commit, restart the worker and repeat the user click. Check the business ledger for exactly one posting and the audit trail for the approval and lookup. The cost is extra durable state and a pending screen while the outcome is uncertain.",
+      "hi": "Commit ke baad reply drop karo, worker restart karo aur button dobara dabao. Ledger mein ek hi posting aur audit mein approval aur lookup check karo. Is safety ke liye durable state rakhni padti hai aur confirmation tak pending screen dikhti hai."
+    },
+    "width": 1682,
+    "height": 884
+  }
+}
