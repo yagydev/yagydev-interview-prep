@@ -1,8 +1,8 @@
 import { useHinglish } from '../useLang.js';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Sec, Code, Dia, fmt } from './InferenceLab.jsx';
-import { Table } from './GatewayLab.jsx';
+import { Sec, Code, Dia, fmt } from './labKit.jsx';
+import { Table } from './labKit.jsx';
 
 export const OO_SECS = [['strategy', 'Strategy'], ['singleton', 'Singleton'], ['factory', 'Factory (Factory Method)'], ['abstract-factory', 'Abstract Factory'], ['compare', 'Side by side and quiz'], ['arch', 'Link to architecture patterns']];
 const tr = (hi, en, h) => hi ? h : en;

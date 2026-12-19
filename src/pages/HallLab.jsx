@@ -2,8 +2,8 @@ import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useHinglish } from '../useLang.js';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Slider, Sec, Code, Note, Dia, fmt } from './InferenceLab.jsx';
-import { Tabs, Table } from './GatewayLab.jsx';
+import { Slider, Sec, Code, Note, Dia, fmt } from './labKit.jsx';
+import { Tabs, Table } from './labKit.jsx';
 import * as D from '../data/hallLab.js';
 
 const KEY = 'hall-lab-v1';

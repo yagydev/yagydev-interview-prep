@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Slider, Code, fmt } from './InferenceLab.jsx';
-import { Table } from './GatewayLab.jsx';
+import { Slider, Code, fmt } from './labKit.jsx';
+import { Table } from './labKit.jsx';
 
 export const tr = (hi, en, h) => hi ? h : en;
 export const Chips = ({ items, v, set }) => <div className="il-chips2">{items.map((x, k) => <button key={k} type="button" className={k === v ? 'on' : ''} onClick={() => set(k)}>{x}</button>)}</div>;

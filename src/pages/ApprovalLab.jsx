@@ -3,7 +3,7 @@ import { useHinglish } from '../useLang.js';
 import { useState, useReducer } from 'react';
 import { Link } from 'react-router-dom';
 import { Reading, Scenario } from './LabReading.jsx';
-import { Sec, Slider } from './InferenceLab.jsx';
+import { Sec, Slider } from './labKit.jsx';
 import { approvalTopics } from '../data/approvalLab.js';
 import cases from '../data/approvalCases.json';
 import { initial, transition, reviewers } from '../data/approvalSimulation.js';

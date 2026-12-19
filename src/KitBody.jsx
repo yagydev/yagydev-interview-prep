@@ -3,7 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import Markdown from './Markdown.jsx';
 import ChapterBody from './ChapterBody.jsx';
-import { slug } from './data.js';
+import { slug } from './dataCore.js';
 
 const Inline = ({ md }) => <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ p: ({ children }) => <>{children}</> }}>{md}</ReactMarkdown>;
 

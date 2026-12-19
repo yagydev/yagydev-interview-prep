@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { DEEP } from './data/deep/index.js';
-import { book } from './data.js';
+import { book } from './dataCore.js';
 import Markdown from './Markdown.jsx';
 
 const chapterOf = path => { const m = path.match(/^\/book\/([^/]+)/); return m && DEEP[m[1]] ? m[1] : null; };

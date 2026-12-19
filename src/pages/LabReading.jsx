@@ -1,7 +1,7 @@
 import { createContext, memo, useContext, useState } from 'react';
 import Markdown from 'react-markdown';
 import gfm from 'remark-gfm';
-import { Dia } from './InferenceLab.jsx';
+import { Dia } from './labKit.jsx';
 
 const LabId = createContext('a2a');
 

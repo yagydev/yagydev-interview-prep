@@ -3,7 +3,7 @@ import { useHinglish } from '../useLang.js';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Reading } from './LabReading.jsx';
-import { Sec, Slider } from './InferenceLab.jsx';
+import { Sec, Slider } from './labKit.jsx';
 import { SectionLayout } from './LabsLayout.jsx';
 import { navigation } from './Problem.jsx';
 import { controlPlaneTopics } from '../data/controlPlaneLab.js';

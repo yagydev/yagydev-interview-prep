@@ -3,7 +3,7 @@ import { useHinglish } from '../useLang.js';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Reading, Scenario } from './LabReading.jsx';
-import { Sec, Slider } from './InferenceLab.jsx';
+import { Sec, Slider } from './labKit.jsx';
 import { guardrailTopics } from '../data/guardrailLab.js';
 import cases from '../data/guardrailCases.json';
 

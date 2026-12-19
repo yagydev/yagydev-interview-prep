@@ -2,7 +2,8 @@ import { useHinglish } from '../useLang.js';
 import {Progress} from './McpTrack.jsx';
 import {useEffect,useRef,useState} from 'react';
 import {Link,useLocation} from 'react-router-dom';
-import {kitGroups,mcGroups,mcTopics} from '../data.js';
+import { mcGroups, mcTopics } from '../dataMc.js';
+import { kitGroups } from '../dataKit.js';
 import './masterclass.css';
 
 // New kit groups ending in Masterclass become series automatically.

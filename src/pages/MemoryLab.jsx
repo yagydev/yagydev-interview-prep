@@ -3,7 +3,7 @@ import { useHinglish } from '../useLang.js';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Reading, Scenario } from './LabReading.jsx';
-import { Sec, Slider } from './InferenceLab.jsx';
+import { Sec, Slider } from './labKit.jsx';
 import { memoryTopics } from '../data/memoryLab.js';
 import cases from '../data/memoryCases.json';
 

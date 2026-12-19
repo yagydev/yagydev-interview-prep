@@ -2,7 +2,7 @@ import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useHinglish } from '../useLang.js';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Slider, Sec, Code, Note, Dia, fmt } from './InferenceLab.jsx';
+import { Slider, Sec, Code, Note, Dia, fmt } from './labKit.jsx';
 import * as D0 from '../data/gatewayLab.js';
 import { WalkCtx } from '../labsI18n.jsx';
 import { LangCtx, makeH, useH, useHi, translateNs } from '../labsI18n.jsx';
@@ -14,8 +14,8 @@ import * as HI from '../data/labsHinglish.js';
 
 const KEY = 'gateway-lab-v1';
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
-export const Tabs = ({ items, v, set }) => <div className="il-tabs" role="tablist">{items.map((t, i) => <button key={t} type="button" role="tab" aria-selected={i === v} className={i === v ? 'on' : ''} onClick={() => set(i)}>{t}</button>)}</div>;
-export const Table = ({ head, rows }) => <div className="il-tbl il-cmp" style={{}}><div className="il-th" style={{ gridTemplateColumns: `repeat(${head.length},1fr)` }}>{head.map(h => <b key={h}>{h}</b>)}</div>{rows.map((r, i) => <div key={i} style={{ gridTemplateColumns: `repeat(${head.length},1fr)` }}>{r.map((c, j) => <span key={j}>{c}</span>)}</div>)}</div>;
+import { Tabs, Table } from './labKit.jsx';
+export { Tabs, Table };
 
 /* 1 · before/after + problems */
 function Story() {

@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:size": "node scripts/check-bundle.mjs",
+    "build:check": "vite build && node scripts/check-bundle.mjs"
   },
   "dependencies": {
     "mermaid": "^11.17.2",

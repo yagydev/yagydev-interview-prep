@@ -2,7 +2,7 @@ import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useParams } from 'react-router-dom';
 import Markdown from '../Markdown.jsx';
-import { story } from '../data.js';
+import { story } from '../dataCore.js';
 import { ACTS, STORY_ARCH } from '../data/storyArch.js';
 import { LearningPathsLink, PathwayHint } from './LearningPaths.jsx';
 

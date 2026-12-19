@@ -1,8 +1,8 @@
 import { useHinglish } from '../useLang.js';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Sec, Code, Dia, fmt } from './InferenceLab.jsx';
-import { Table } from './GatewayLab.jsx';
+import { Sec, Code, Dia, fmt } from './labKit.jsx';
+import { Table } from './labKit.jsx';
 
 export const RES_SECS = [['idempotency', 'Idempotency key'], ['loadshed', 'Load shedding and backpressure'], ['deadline', 'Deadline and retry budget'], ['reconcile', 'Reconciliation'], ['dlq', 'Dead-letter queue'], ['fencing', 'Fencing token'], ['hedged', 'Hedged requests'], ['adaptive', 'Adaptive concurrency'], ['quorum', 'Quorum and replication'], ['dr', 'Disaster recovery'], ['model', 'Six-category model'], ['compare', 'Quiz and links']];
 const tr = (hi, en, h) => hi ? h : en;

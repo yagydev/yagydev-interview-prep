@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Markdown from '../Markdown.jsx';
-import { slug } from '../data.js';
+import { slug } from '../dataCore.js';
 import { ARCH_A } from '../data/llm140/archA.js';
 import { ARCH_B } from '../data/llm140/archB.js';
 import { ARCH_C } from '../data/llm140/archC.js';

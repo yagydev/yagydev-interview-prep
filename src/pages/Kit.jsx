@@ -9,7 +9,7 @@ import KitBody, { countQs } from '../KitBody.jsx';
 import AiPictures from './AiPictures.jsx';
 import { ChapterDeepButton } from '../FrameworksPanel.jsx';
 import { KIT_REFS } from '../data/kitRefs.js';
-import { kit, kitGroups } from '../data.js';
+import { kit, kitGroups } from '../dataKit.js';
 import Llm140 from './Llm140.jsx';
 import { LearningPathsLink, PathwayHint } from './LearningPaths.jsx';
 

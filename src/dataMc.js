@@ -1,0 +1,10 @@
+const mcRaw = import.meta.glob('./data/masterclass/*.json', { eager: true, import: 'default' });
+export const masterclass = Object.assign({}, ...Object.values(mcRaw));
+const bestRaw = import.meta.glob('./data/masterclass-best/*.json', { eager: true, import: 'default' });
+export const mcBest = Object.assign({}, ...Object.values(bestRaw));
+const flowRaw = import.meta.glob('./data/masterclass-flows/*.json', { eager: true, import: 'default' });
+export const mcFlows = Object.assign({}, ...Object.values(flowRaw));
+const deepRaw = import.meta.glob('./data/masterclass-deep/*.json', { eager: true, import: 'default' });
+export const mcDeep = Object.assign({}, ...Object.values(deepRaw));
+export const mcTopics = Object.entries(masterclass).sort(([a], [b]) => a.localeCompare(b)).map(([n, t]) => ({ ...t, n, deep: mcDeep[n], fx: mcFlows[n], best: mcBest[n], id: n.toLowerCase() + '-' + t.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') }));
+export const mcGroups = [...new Set(mcTopics.map(t => t.group))].map(name => ({ name, items: mcTopics.filter(t => t.group === name) }));

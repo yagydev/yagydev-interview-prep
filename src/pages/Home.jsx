@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import { book, story, patterns, glossary, parts, ibModules, IMG } from '../data.js';
+import { book, story, patterns, glossary, parts, IMG } from '../dataCore.js';
+import { qCount } from '../dataInterviewCount.js';
 
 export default function Home() {
   const chapters = book.filter(c => c.num);
-  const qCount = ibModules.reduce((n, m) => n + m.sections.reduce((k, sec) => k + sec.rows.filter(r => !/^Not available/.test(r[1] || '')).length, 0), 0);
   const pick = ['8', '2', '32', '14', '22', '39'].map(n => chapters.find(c => c.num === n)).filter(Boolean);
   return (
     <>

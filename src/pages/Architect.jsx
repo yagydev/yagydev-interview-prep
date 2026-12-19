@@ -5,7 +5,7 @@ import ArchitectStory, {hinglishPractice,checklist} from './ArchitectStory.jsx';
 import {useState} from 'react';
 import {Link, Navigate, useParams, useNavigate, useLocation} from 'react-router-dom';
 import Markdown from '../Markdown.jsx';
-import {kit} from '../data.js';
+import { kit } from '../dataKit.js';
 import notes from './architectNotes.js';
 import cases from './architectCases.js';
 import {LABS,DRILLS} from './architectLab.js';

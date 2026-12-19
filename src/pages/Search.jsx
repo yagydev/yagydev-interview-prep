@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { search } from '../data.js';
+import { search } from '../dataSearch.js';
 
 function hl(s, q) {
   const w = q.trim().split(/\s+/).filter(Boolean).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));

@@ -4,7 +4,7 @@ import { useHinglish } from '../useLang.js';
 import { jargonModules, jargonCount } from '../data/jargon.js';
 import { JARGON_DEEP } from '../data/jargonDeep.js';
 import { JARGON_STORIES } from '../data/jargonStories.js';
-import { glossary, patterns, termId } from '../data.js';
+import { glossary, patterns, termId } from '../dataCore.js';
 
 const items = glossary.map(([t, d], i) => ({ t, d, used: patterns.filter(p => p.terms.includes(i)) })).sort((a, b) => a.t.localeCompare(b.t));
 

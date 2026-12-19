@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { patterns } from '../data.js';
+import { patterns } from '../dataCore.js';
 import { reviews, references } from '../data/designReviews.js';
 import { useLang } from '../useLang.js';
 

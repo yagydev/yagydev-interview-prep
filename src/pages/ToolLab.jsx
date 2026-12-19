@@ -2,7 +2,7 @@ import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useHinglish } from '../useLang.js';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Sec, Slider } from './InferenceLab.jsx';
+import { Sec, Slider } from './labKit.jsx';
 import { Reading, Scenario } from './LabReading.jsx';
 import { parts, lessons } from '../data/toolLab.js';
 import cases from '../data/toolCases.json';

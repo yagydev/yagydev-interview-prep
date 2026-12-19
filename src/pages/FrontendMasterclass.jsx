@@ -3,7 +3,7 @@ import { useLang } from '../useLang.js';
 import { Link, useParams } from 'react-router-dom';
 import { ClassPanel } from './Masterclass.jsx';
 import { useLearnedKit } from './Kit.jsx';
-import { mcTopics, mcGroups } from '../data.js';
+import { mcTopics, mcGroups } from '../dataMc.js';
 import { FlowViz, CompareViz } from './FlowViz.jsx';
 
 const LABELS = {

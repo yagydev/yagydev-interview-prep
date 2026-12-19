@@ -25,11 +25,15 @@ export function SectionLayout({ groups, title, picker, sectionPicker, storageKey
   // scroll spy for the section links of the current lab
   useEffect(() => {
     const lab = groups.find(l => l.to === pathname && !l.secs[0]?.[2]); if (!lab) return;
-    let raf = 0;
-    const spy = () => { raf = 0; let id = ''; for (const [sid] of lab.secs) { const el = document.getElementById(sid); if (el && el.getBoundingClientRect().top < 220) id = sid; } setCur(id); };
-    const on = () => { if (!raf) raf = requestAnimationFrame(spy); };
+    // Throttled instead of per-frame: at most ~7 measurements a second, plus one when scrolling stops, all reads batched in one pass.
+    const ids = lab.secs.map(x => x[0]);
+    let last = 0, timer = 0;
+    const measure = () => { timer = 0; last = performance.now(); let id = ''; for (const sid of ids) { const el = document.getElementById(sid); if (el && el.getBoundingClientRect().top < 220) id = sid; } setCur(id); };
+    const on = () => { if (timer) return; const wait = Math.max(0, 140 - (performance.now() - last)); timer = window.setTimeout(measure, wait); };
     window.addEventListener('scroll', on, { passive: true }); on();
-    return () => { window.removeEventListener('scroll', on); if (raf) cancelAnimationFrame(raf); };
+    // sections of lazy pages appear a moment after the route changes
+    const late = window.setTimeout(on, 600);
+    return () => { window.removeEventListener('scroll', on); clearTimeout(timer); clearTimeout(late); };
   }, [pathname, groups]);
   const jump = (e, to, id) => {
     if (pathname === to && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); navigate(to + '#' + id, { replace: true }); }

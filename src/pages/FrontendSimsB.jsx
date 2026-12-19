@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Slider, fmt } from './InferenceLab.jsx';
-import { Table } from './GatewayLab.jsx';
+import { Slider, fmt } from './labKit.jsx';
+import { Table } from './labKit.jsx';
 import { tr, Chips, Chk } from './FrontendSimsA.jsx';
 
 const K = ({ items }) => <div className="il-kpis">{items.map((x, i) => <div key={i}><small>{x[0]}</small><b className={x[2] || ''}>{x[1]}</b></div>)}</div>;

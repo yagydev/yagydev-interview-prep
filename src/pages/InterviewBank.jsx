@@ -3,7 +3,7 @@ import { useLang } from '../useLang.js';
 import { useState, useMemo, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Markdown from '../Markdown.jsx';
-import { ibModules } from '../data.js';
+import { ibModules } from '../dataInterview.js';
 import './interviewBank.css';
 
 const fmt = n => Math.round(n).toLocaleString('en-US');

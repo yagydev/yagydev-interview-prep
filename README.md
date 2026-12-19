@@ -50,3 +50,7 @@ To edit content, change the JSON files in `src/data/` (book and story chapters a
    | CNAME | prep | cname.vercel-dns.com |
 
 5. Wait for Vercel to show the domain as valid (HTTPS is issued automatically). Every push to `main` then redeploys.
+
+## Bundle budget
+
+`npm run build:check` builds and then fails if the entry bundle passes 90 KB gzipped or any page chunk passes 1.6 MB. Run `npm run check:size` after a build to re-check.

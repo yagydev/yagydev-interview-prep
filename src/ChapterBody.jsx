@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import Markdown from './Markdown.jsx';
-import { slug } from './data.js';
+import { slug } from './dataCore.js';
 import { BOOK_LONG } from './data/bookLong.js';
 
 /* Turns a chapter's markdown into scannable pieces:

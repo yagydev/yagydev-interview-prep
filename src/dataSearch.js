@@ -1,0 +1,41 @@
+import platform from './data/platformV3.json';
+import { book, story, glossary, patterns, slug, termId } from './dataCore.js';
+import { ibModules } from './dataInterview.js';
+import { mcTopics } from './dataMc.js';
+import { kit } from './dataKit.js';
+
+const strip = md => md.replace(/[*_`>#|]/g, ' ').replace(/\s+/g, ' ').trim();
+function sections(md) {
+  const out = []; const parts = ('\n' + md).split(/\n### /);
+  out.push({ head: '', text: strip(parts[0]) });
+  for (const p of parts.slice(1)) { const i = p.indexOf('\n'); out.push({ head: p.slice(0, i).trim(), text: strip(p.slice(i)) }); }
+  return out;
+}
+export const index = [
+  ...platform.map((section, i) => ({
+    kind: 'Problem', title: 'Enterprise AI Platform V3 · ' + section.title,
+    href: i ? '/problem/' + i : '/problem',
+    text: section.blocks.flatMap(block => Object.values(block).flat(2)).join(' '),
+  })),
+  ...ibModules.map(m => ({ kind: 'Masterclass', title: 'Interview bank ' + m.num + ' · ' + m.title, href: '/masterclass/interview/' + m.id, text: [m.blurb, ...Object.values(m.round).flatMap(round => Object.values(round)), m.hi ? m.hi.t + ' ' + m.hi.b : '', ...m.sections.flatMap(x => x.rows.map(r => r[0] + ' ' + r[1] + ' ' + (r.x ? r.x.join(' ') : '') + ' ' + (r.hi ? r.hi.join(' ') : '') + ' ' + (r.hx ? r.hx.join(' ') : '')))].join(' ') })),
+  ...book.flatMap(c => sections(c.md).map(s => ({ kind: 'Book', title: (c.num ? c.num + ' · ' : '') + c.title + (s.head ? ' › ' + s.head : ''), href: '/book/' + c.id + (s.head ? '#' + slug(s.head) : ''), text: s.text }))),
+  ...story.flatMap(c => sections(c.md).map(s => ({ kind: 'Story', title: (c.num ? 'Chapter ' + c.num + ' · ' : '') + c.title + (s.head ? ' › ' + s.head : ''), href: '/story/' + c.id + (s.head ? '#' + slug(s.head) : ''), text: s.text }))),
+  ...kit.flatMap(c => sections(c.md).map(s => ({ kind: 'Kit', title: c.title + (s.head ? ' › ' + s.head : ''), href: '/kit/' + c.id + (s.head ? '#' + slug(s.head) : ''), text: s.text }))),
+  ...mcTopics.map(t => ({ kind: 'Masterclass', title: t.n + ' · ' + t.title, href: '/masterclass/frontend/' + t.id, text: [t.sum, t.hsum, ...['en', 'hi'].flatMap(l => [...(t.best && t.best[l] ? [t.best[l].say, t.best[l].tq, t.best[l].ta, ...t.best[l].pit, t.best[l].ai, t.best[l].take] : []), t[l].story, t[l].ai, t[l].ex, ...t[l].concepts.map(c => c.join(' ')), ...((t.deep && t.deep[l]) || []).map(d => [d.x, d.e, d.a].join(' ')), ...t[l].qa.map(q => q.join(' '))])].join(' ') })),
+  ...patterns.map(p => ({ kind: 'Pattern', title: p.n + '. ' + p.name, href: '/patterns/' + p.n, text: [p.what, p.simple, p.story, p.prob, p.how, p.when, p.trade, p.ex].join(' ') })),
+  ...glossary.map(([t, d]) => ({ kind: 'Term', title: t, href: '/glossary#' + termId(t), text: d })),
+];
+let prepared = null; // lowercase copies are built once, not on every query
+export function search(q) {
+  const t = q.trim().toLowerCase(); if (t.length < 2) return [];
+  const words = t.split(/\s+/);
+  if (!prepared) prepared = index.map(e => ({ e, T: e.title.toLowerCase(), X: e.text.toLowerCase() }));
+  const out = [];
+  for (const { e, T, X } of prepared) {
+    if (!words.every(w => T.includes(w) || X.includes(w))) continue;
+    const score = words.reduce((s, w) => s + (T.includes(w) ? 5 : 0) + (X.split(w).length - 1), 0) + (e.kind === 'Term' && T === t ? 50 : 0);
+    const i = X.indexOf(words[0]); const snip = (i > 60 ? '…' : '') + e.text.slice(Math.max(0, i - 60), i + 160) + '…';
+    out.push({ ...e, score, snip });
+  }
+  return out.sort((a, b) => b.score - a.score).slice(0, 60);
+}

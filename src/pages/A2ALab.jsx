@@ -4,7 +4,7 @@ import cases from '../data/a2aCases.json';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Reading, Scenario } from './LabReading.jsx';
-import { Sec, Slider } from './InferenceLab.jsx';
+import { Sec, Slider } from './labKit.jsx';
 import { sections } from '../data/a2a.js';
 
 function Exercise({ n, t, hi }) {

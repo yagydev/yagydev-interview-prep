@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { book, bookGroups, POSTER, posterFile } from '../data.js';
+import { book, bookGroups, POSTER, posterFile } from '../dataCore.js';
 
 const KEY = 'learned-chapters';
 const readLearned = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
