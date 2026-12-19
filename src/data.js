@@ -1,3 +1,4 @@
+import platform from './data/platformV3.json';
 import architectRounds from './data/architectRounds.json';
 import book from './data/book.json';
 import story from './data/story.json';
@@ -68,6 +69,11 @@ function sections(md) {
   return out;
 }
 export const index = [
+  ...platform.map((section, i) => ({
+    kind: 'Problem', title: 'Enterprise AI Platform V3 · ' + section.title,
+    href: i ? '/problem/' + i : '/problem',
+    text: section.blocks.flatMap(block => Object.values(block).flat(2)).join(' '),
+  })),
   ...ibModules.map(m => ({ kind: 'Masterclass', title: 'Interview bank ' + m.num + ' · ' + m.title, href: '/masterclass/interview/' + m.id, text: [m.blurb, ...Object.values(m.round).flatMap(round => Object.values(round)), m.hi ? m.hi.t + ' ' + m.hi.b : '', ...m.sections.flatMap(x => x.rows.map(r => r[0] + ' ' + r[1] + ' ' + (r.x ? r.x.join(' ') : '') + ' ' + (r.hi ? r.hi.join(' ') : '') + ' ' + (r.hx ? r.hx.join(' ') : '')))].join(' ') })),
   ...book.flatMap(c => sections(c.md).map(s => ({ kind: 'Book', title: (c.num ? c.num + ' · ' : '') + c.title + (s.head ? ' › ' + s.head : ''), href: '/book/' + c.id + (s.head ? '#' + slug(s.head) : ''), text: s.text }))),
   ...story.flatMap(c => sections(c.md).map(s => ({ kind: 'Story', title: (c.num ? 'Chapter ' + c.num + ' · ' : '') + c.title + (s.head ? ' › ' + s.head : ''), href: '/story/' + c.id + (s.head ? '#' + slug(s.head) : ''), text: s.text }))),

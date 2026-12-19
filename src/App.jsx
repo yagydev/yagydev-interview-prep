@@ -1,3 +1,4 @@
+import Problem from './pages/Problem.jsx';
 import { BreadcrumbTarget } from './Breadcrumb.jsx';
 import { LanguageProvider } from './useLang.js';
 import PaymentLab from './pages/PaymentLab.jsx';
@@ -58,6 +59,7 @@ export default function App() {
       <TopBar trailRef={setTrail} />
       <BreadcrumbTarget.Provider value={trail}>
       <Routes>
+        <Route path="/problem/:chapter?" element={<Problem />} />
         <Route path="/ai-architect/:lesson?" element={<Architect />} />
         <Route path="/" element={<Home />} />
         <Route element={<LabsLayout />}>

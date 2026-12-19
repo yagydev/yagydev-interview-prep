@@ -34,6 +34,9 @@ export const MENU = [
     ['/paths', 'Learning paths', 'Recommended routes from a concept to practice'],
   ] },
   { id: 'labs', label: 'Labs', to: '/lab', items: LABS },
+  { id: 'problem', label: 'Problem', to: '/problem', items: [
+    ['/problem', 'Enterprise AI Platform V3', 'Banking Copilot architecture design'],
+  ] },
   { id: 'practise', label: 'Practise', items: [
     ['/masterclass/interview', 'Interview question bank', '247 real questions with architect answers, stories and use cases'],
     ['/kit', 'Interview kit', 'FDE loop, role plays, question banks and hands-on builds'],

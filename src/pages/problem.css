@@ -1,0 +1,127 @@
+.problem-reader {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 32px;
+  max-width: 1450px;
+  margin: 16px auto;
+  align-items: start;
+}
+.problem-reader nav {
+  position: sticky;
+  top: calc(var(--site-header, 114px) + 14px);
+  max-height: calc(100dvh - var(--site-header, 114px) - 32px);
+  overflow: auto;
+  padding: 8px;
+  background: var(--panel);
+  border-radius: 12px;
+}
+.problem-reader nav a {
+  display: block;
+  padding: 8px;
+  color: var(--ink);
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.problem-reader nav a:hover,
+.problem-reader nav a.active {
+  background: var(--mc-selected);
+  color: var(--mc-heading);
+}
+.problem-reader main {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.problem-reader small,
+.problem-reader figcaption {
+  color: var(--mute);
+}
+.problem-reader h2 {
+  font-size: 1.35rem;
+  margin: 28px 0 12px;
+}
+.problem-summary {
+  border-left: 3px solid var(--y);
+  background: var(--panel);
+  padding: 14px 18px;
+}
+.problem-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 24px 0;
+}
+.problem-links a {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+.problem-reader figure {
+  margin: 24px 0;
+}
+.problem-reader img {
+  display: block;
+  width: 100%;
+  background: white;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+.problem-reader pre,
+.problem-table {
+  overflow: auto;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  margin: 16px 0;
+}
+.problem-reader pre {
+  padding: 16px;
+  background: var(--panel);
+}
+.problem-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.problem-table :is(th, td) {
+  min-width: 135px;
+  white-space: pre-line;
+  text-align: left;
+  vertical-align: top;
+  padding: 12px;
+  border: 1px solid var(--line);
+}
+.problem-table thead {
+  background: var(--panel2);
+  color: var(--mc-heading);
+}
+.problem-table tr:nth-child(even) {
+  background: var(--panel);
+}
+.problem-select {
+  display: none;
+}
+@media (max-width: 900px) {
+  .problem-reader {
+    display: block;
+  }
+  .problem-reader nav {
+    display: none;
+  }
+  .problem-select {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .problem-select select {
+    width: 100%;
+    font: inherit;
+    padding: 10px;
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+}

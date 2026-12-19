@@ -1,0 +1,2103 @@
+[
+  {
+    "title": "Overview",
+    "blocks": [
+      {
+        "heading": "Decision status",
+        "level": 2
+      },
+      {
+        "table": [
+          [
+            "Item",
+            "Status"
+          ],
+          [
+            "V3 target HLD and 35 ADRs",
+            "PROPOSED — awaiting architecture, business and security approval"
+          ],
+          [
+            "Existing Risk solution",
+            "Reported as already implemented; architecture and APIs not yet assessed"
+          ],
+          [
+            "Technology, cell boundaries and deployment counts",
+            "Illustrative design choices, subject to constraints and validation"
+          ],
+          [
+            "Implementation and deployment",
+            "Out of scope; no application built or deployed"
+          ]
+        ]
+      },
+      {
+        "heading": "Executive summary",
+        "level": 2
+      },
+      {
+        "text": "Build a shared platform where each department owns its knowledge, business tools, access rules and quality targets. The API, RAG, MCP and LLM gateways share common contracts. The central control plane governs the platform while cells enforce policies and execute requests locally. Production approval depends on threat modelling, model risk review, capacity, security tests and operational evidence.",
+        "hi": "Ek common AI platform banayenge, par har department apna knowledge, business tools, access rules aur quality targets own karega. API, RAG, MCP aur LLM gateways common logical contracts provide karenge. Control plane centrally govern karega; cells locally enforce aur execute karenge. Production approval depends on threat modelling, model risk review, capacity, security tests and operational evidence."
+      },
+      {
+        "text": "V4 cost/capacity changes discussed after V3 are explicitly identified as future proposals in sections 12 and 19; they do not silently alter this baseline."
+      }
+    ]
+  },
+  {
+    "title": "01  Master architecture and scope",
+    "blocks": [
+      {
+        "text": "Bank employees use one assistant while departments retain control of sensitive data and actions.",
+        "hi": "Bank ka AI assistant sab teams ke liye common hoga, lekin sensitive data aur actions department ke control mein rahenge."
+      },
+      {
+        "text": "Goal: enterprise staff assistant supporting governed knowledge queries, live business data and approved actions. Non-goals: replacing the core banking system, autonomous credit/fraud decisions, broad cross-domain access or unrestricted agents. Protection is assumed to include fraud/security; confirm scope with owner."
+      },
+      {
+        "table": [
+          [
+            "Domain",
+            "Use cases",
+            "Proposed cell"
+          ],
+          [
+            "Compliance",
+            "Current policies, evidence, regulatory checks",
+            "A"
+          ],
+          [
+            "Risk",
+            "Exposure, risk status, deterministic analysis",
+            "A"
+          ],
+          [
+            "Protection",
+            "Investigation status, permitted security actions",
+            "B"
+          ],
+          [
+            "Customer Support",
+            "Case assistance, CRM, approved resolution",
+            "C"
+          ],
+          [
+            "Customer Feedback",
+            "Sentiment, trends, batch analytics",
+            "C"
+          ],
+          [
+            "Shared enterprise",
+            "Common policies and employee directory",
+            "Governed shared services"
+          ]
+        ]
+      },
+      {
+        "figure": 1,
+        "caption": "Figure 1. Logical master HLD. Dashed lines are governed calls, configuration or asynchronous flows; a request selects one primary cell, not all cells."
+      },
+      {
+        "heading": "System constraints",
+        "level": 2
+      },
+      {
+        "items": [
+          "Default deny: no agent can grant itself permission. Data owners remain authoritative.",
+          "Enterprise identity, core APIs and approved cloud contracts are assumed available; validate during discovery.",
+          "Each externally visible answer has a release decision and audit correlation. Source documents, tool outputs and user messages are untrusted content."
+        ]
+      }
+    ]
+  },
+  {
+    "title": "02  Architecture inventory and boundaries",
+    "blocks": [
+      {
+        "text": "These counts describe logical components. One gateway type can have many running instances.",
+        "hi": "Numbers logical hain; ek gateway type ke multiple instances ho sakte hain."
+      },
+      {
+        "table": [
+          [
+            "Component",
+            "V3 baseline",
+            "Meaning"
+          ],
+          [
+            "Platform / control plane",
+            "1 / 1",
+            "One governance model, HA deployments"
+          ],
+          [
+            "Execution cells",
+            "3 proposed",
+            "A: Risk+Compliance; B: Protection; C: Support+Feedback"
+          ],
+          [
+            "Gateway types",
+            "4",
+            "Not necessarily four processes"
+          ],
+          [
+            "Logical knowledge bases",
+            "6",
+            "Five domains plus shared, multiple physical indexes possible"
+          ],
+          [
+            "Agents",
+            "5",
+            "Logical domain roles, not five mandatory services"
+          ],
+          [
+            "MCP servers",
+            "5+",
+            "Group by capability and trust boundary"
+          ],
+          [
+            "Models",
+            "N",
+            "Only approved profiles and endpoints"
+          ],
+          [
+            "ADRs",
+            "35 proposed",
+            "No approval inferred"
+          ]
+        ]
+      },
+      {
+        "heading": "Cross-domain trust",
+        "level": 2
+      },
+      {
+        "text": "A cell provides an independent security and failure boundary that extends beyond a Kubernetes namespace. Use separate credentials, policy scopes, state, encryption keys where required, network rules and capacity; hard isolation may require separate accounts or clusters.",
+        "hi": "Cell ka matlab independent security aur failure boundary hai, sirf Kubernetes namespace nahi. Use separate credentials, policy scopes, state, encryption keys where required, network rules and capacity; hard isolation may require separate accounts or clusters."
+      },
+      {
+        "heading": "Shared enterprise knowledge",
+        "level": 2
+      },
+      {
+        "text": "Provide a narrow read-only governed service or replicate approved common material into each eligible cell. No shared admin credentials, no direct access to another cell index. Recheck user entitlement at serving time."
+      }
+    ]
+  },
+  {
+    "title": "03  Twelve logical architecture layers",
+    "blocks": [
+      {
+        "text": "Each layer has its own job. Enforce security at every relevant boundary.",
+        "hi": "Har layer ka kaam alag hai; security har relevant boundary par enforce hogi."
+      },
+      {
+        "table": [
+          [
+            "Layer",
+            "Function",
+            "Ownership / boundary"
+          ],
+          [
+            "L01 Business",
+            "Use cases, criticality, domain policies",
+            "Domain owners"
+          ],
+          [
+            "L02 Experience",
+            "React chat, workspace, evidence, approvals",
+            "Frontend team"
+          ],
+          [
+            "L03 Perimeter",
+            "WAF, gateway, traffic, token validation",
+            "Platform/network"
+          ],
+          [
+            "L04 Security",
+            "Policy, DLP, input validation",
+            "Security + cell PEPs"
+          ],
+          [
+            "L05 Routing",
+            "Authorized domain, intent, cell",
+            "BFF/router"
+          ],
+          [
+            "L06 Execution",
+            "Workflow, RAG, MCP, model calls",
+            "Cell runtime"
+          ],
+          [
+            "L07 Inter-cell",
+            "Delegated identity, filtered exchange",
+            "Cell APIs"
+          ],
+          [
+            "L08 Release",
+            "Verification, output DLP, SSE",
+            "Cell + BFF"
+          ],
+          [
+            "L09 Control plane",
+            "Registries, config, revocation",
+            "Platform governance"
+          ],
+          [
+            "L10 Ingestion",
+            "ACL, parse, embed, index",
+            "Domain ingestion"
+          ],
+          [
+            "L11 Quality",
+            "Evaluation, model risk, LLMOps",
+            "QA + domain SMEs"
+          ],
+          [
+            "L12 Infrastructure",
+            "HA, IAM, audit, DR, cost",
+            "SRE + security"
+          ]
+        ]
+      },
+      {
+        "heading": "Separation of duties",
+        "level": 2
+      },
+      {
+        "text": "Request entry, authoritative access check, business action and answer release are separate responsibilities. Input screening is not authorization. A user token authenticates a user, but every resource or action still needs a policy decision."
+      }
+    ]
+  },
+  {
+    "title": "04  Four core gateways — detailed LLD",
+    "blocks": [
+      {
+        "text": "The API gateway handles users, RAG retrieves evidence, MCP invokes tools and the LLM generates responses.",
+        "hi": "API user ko handle karta hai, RAG knowledge laata hai, MCP tool chalata hai, LLM response banata hai."
+      },
+      {
+        "text": "Four gateways are logical enforcement and routing contracts. They may be co-located for approved workloads, deployed independently to scale, or replicated per cell to enforce hard isolation. G05 guardrail and G06 ingestion are capabilities; G07 remote agent and G08 egress are conditional/supporting controls."
+      },
+      {
+        "heading": "G01 — Enterprise API Gateway",
+        "level": 2
+      },
+      {
+        "text": "North-south entry; validate token issuer, signature, audience, expiry and rate limits. Do not perform document or tool authorization."
+      },
+      {
+        "table": [
+          [
+            "Internal component",
+            "LLD responsibilities"
+          ],
+          [
+            "Ingress/WAF",
+            "TLS, request size, DDoS, route allowlist"
+          ],
+          [
+            "Identity filter",
+            "OIDC discovery/JWKS; issuer/audience validation; short session TTL"
+          ],
+          [
+            "Quota",
+            "Per subject, app and domain; bounded concurrency"
+          ],
+          [
+            "Route adapter",
+            "Allowlisted backend; strip spoofed identity headers"
+          ],
+          [
+            "BFF",
+            "Conversation ownership, correlation ID, cancellation, validated SSE"
+          ]
+        ]
+      },
+      {
+        "text": "Runtime flow: Client → WAF → API gateway → BFF → router. Gateway forwards trusted identity context; cell revalidates scope. BFF is not the security source of truth."
+      },
+      {
+        "text": "Failure behavior: 401 invalid authentication; 403 denied; 413 payload too large; 429 throttled with Retry-After; 503 unavailable. Never retry a write without an idempotency contract."
+      },
+      {
+        "heading": "Acceptance criteria",
+        "level": 3
+      },
+      {
+        "items": [
+          "JWT invalid or wrong audience rejected",
+          "Expired session and cross-user conversation denied",
+          "SSE cancellation propagates; no raw sensitive tokens",
+          "Peak and failover traffic tested"
+        ]
+      },
+      {
+        "heading": "G02 — RAG Gateway",
+        "level": 2
+      },
+      {
+        "text": "Return authorized evidence and stable citations; do not generate final answers or broaden user access."
+      },
+      {
+        "table": [
+          [
+            "Internal component",
+            "LLD responsibilities"
+          ],
+          [
+            "KB resolver",
+            "Intersect domain candidates with current entitlement and purpose"
+          ],
+          [
+            "ACL enforcement",
+            "Pre-filter by tenant/domain/classification/ACL, recheck evidence"
+          ],
+          [
+            "Query processor",
+            "Normalize, expand only within approved context; bound Top-K"
+          ],
+          [
+            "Retriever",
+            "Hybrid sparse+dense search; rank fusion, rerank"
+          ],
+          [
+            "Evidence validator",
+            "Freshness, source version, effective date, provenance; deny revoked content"
+          ],
+          [
+            "Citation builder",
+            "Document ID, version, chunk ID, safe source reference"
+          ]
+        ]
+      },
+      {
+        "text": "Runtime flow: Router → authorized KB plan → search → merge/rerank → authoritative ACL recheck → evidence bundle. Do not expose inaccessible hit counts or snippets."
+      },
+      {
+        "text": "Failure behavior: Timeout or stale ACL: fail closed for protected docs; bounded retry only for safe search. No evidence: return INSUFFICIENT_EVIDENCE; partial results explicitly marked."
+      },
+      {
+        "heading": "Acceptance criteria",
+        "level": 3
+      },
+      {
+        "items": [
+          "Revoked document never served even via cache",
+          "Cross-index attacks and poisoning tests",
+          "Recall/precision and citation tests by domain",
+          "Search latency verified under concurrent ingestion"
+        ]
+      },
+      {
+        "heading": "G03 — MCP Gateway / Host",
+        "level": 2
+      },
+      {
+        "text": "Central registry with cell-local MCP clients. Discover only trusted servers and expose only authorized tools to model. [R1]"
+      },
+      {
+        "table": [
+          [
+            "Internal component",
+            "LLD responsibilities"
+          ],
+          [
+            "Registry resolver",
+            "Pinned approved server identity, transport, tool schema/version"
+          ],
+          [
+            "MCP client manager",
+            "Initialize / capability negotiation / initialized; tools/list cache"
+          ],
+          [
+            "Tool selector",
+            "Permission filter then semantic/intent relevance"
+          ],
+          [
+            "Execution guard",
+            "Schema validation, action authorization, scoped downstream identity"
+          ],
+          [
+            "Approval broker",
+            "Approval tied to exact argument hash, principal, expiry"
+          ],
+          [
+            "Execution adapter",
+            "tools/call; timeout, idempotency, status lookup, sanitization"
+          ]
+        ]
+      },
+      {
+        "text": "Runtime flow: Registry → MCP client handshake → authorized tools/list → model proposes call → deterministic policy + approval → tools/call → business API → validated result. MCP is not the business transaction manager."
+      },
+      {
+        "text": "Failure behavior: Read calls may retry within budget. Unknown write outcome: record UNKNOWN, reconcile status before retry. Never pass an unrelated bearer token through to a tool server."
+      },
+      {
+        "heading": "Acceptance criteria",
+        "level": 3
+      },
+      {
+        "items": [
+          "Tool discovery cannot leak unauthorized tools",
+          "Schema changes require review and version pin",
+          "Approval replay/tampering denied",
+          "Timeout after commit does not duplicate action"
+        ]
+      },
+      {
+        "heading": "G04 — Multi-LLM Gateway",
+        "level": 2
+      },
+      {
+        "text": "Provider-independent model contract; enforce approved profiles, capacity, data egress and budgets before inference."
+      },
+      {
+        "table": [
+          [
+            "Internal component",
+            "LLD responsibilities"
+          ],
+          [
+            "Model registry",
+            "Capabilities, approved data classes, region, versions, cost profile"
+          ],
+          [
+            "Policy router",
+            "Security → capabilities → quality → health → cost"
+          ],
+          [
+            "Context gate",
+            "DLP, token counting, classification, prompt limits"
+          ],
+          [
+            "Provider adapters",
+            "Normalize messages, tools, structured output, usage and stream events"
+          ],
+          [
+            "Rate/budget guard",
+            "Per-model limits, per-department quotas, bounded retries"
+          ],
+          [
+            "Inference observer",
+            "Usage, latency, provider status; no raw confidential prompt telemetry"
+          ]
+        ]
+      },
+      {
+        "text": "Runtime flow: Client requests modelProfile → eligibility intersection → reserve budget → approved endpoint → normalize result → report usage. Fallback must pass the same security and evaluation gates."
+      },
+      {
+        "text": "Failure behavior: 429/timeout: bounded backoff or approved fallback; avoid retry after partial output release unless restart is explicit. Schema failure: one bounded repair or abstain. No eligible provider: fail safely."
+      },
+      {
+        "heading": "Acceptance criteria",
+        "level": 3
+      },
+      {
+        "items": [
+          "Provider contract compatibility tested",
+          "No forbidden fallback",
+          "Token and deadline limits enforced",
+          "Structured output and streaming validation tested"
+        ]
+      },
+      {
+        "heading": "Gateway internal call topology",
+        "level": 2
+      },
+      {
+        "figure": 2,
+        "caption": "Figure 2. Capabilities called on demand; independent retrieval and tool reads may run in parallel."
+      },
+      {
+        "heading": "Gateway path selection",
+        "level": 2
+      },
+      {
+        "table": [
+          [
+            "Request",
+            "Required capability path"
+          ],
+          [
+            "General non-sensitive conversation",
+            "G01 → orchestrator → G04"
+          ],
+          [
+            "Policy question",
+            "G01 → orchestrator → G02 → G04"
+          ],
+          [
+            "Live customer status",
+            "G01 → orchestrator → G03 → verified display (LLM optional)"
+          ],
+          [
+            "Cross-domain answer",
+            "G01 → orchestration → delegated G02/G03 reads → G04 → verification"
+          ],
+          [
+            "Approved action",
+            "G01 → authorization + approval → G03 → business service → audit"
+          ]
+        ]
+      },
+      {
+        "text": "Every path retains relevant guardrails, authorization and response release. Parallelize only genuinely independent operations."
+      }
+    ]
+  },
+  {
+    "title": "05  Physical deployment and control plane",
+    "blocks": [
+      {
+        "text": "Head office publishes the rules. Each branch, or cell, applies them locally and can operate independently.",
+        "hi": "Head office rules publish karta hai; branch (cell) local rules enforce karke independently kaam karti hai."
+      },
+      {
+        "heading": "Control plane and data plane",
+        "level": 2
+      },
+      {
+        "figure": 3,
+        "caption": "Figure 3. Registry publication is asynchronous; authorization freshness is still checked for protected actions."
+      },
+      {
+        "text": "Configure registry changes via maker-checker review, immutable version, signed artifact, expiry, publish event and acknowledgment. Cell rejects bad signature or expired versions. Revocation invalidates cached entitlements; during control-plane outage only workloads with valid policy and required authorization freshness continue. Sensitive writes fail closed. A rollback must not restore revoked rights."
+      },
+      {
+        "table": [
+          [
+            "Gateway deployment",
+            "Shared topology",
+            "Three-cell target"
+          ],
+          [
+            "API (G01)",
+            "1",
+            "1"
+          ],
+          [
+            "RAG (G02)",
+            "1",
+            "3"
+          ],
+          [
+            "MCP (G03)",
+            "1",
+            "3"
+          ],
+          [
+            "LLM (G04)",
+            "1",
+            "3"
+          ],
+          [
+            "Total logical deployments",
+            "4",
+            "10"
+          ]
+        ]
+      },
+      {
+        "text": "A shared topology is conditional; do not postpone required physical isolation. Ten deployments excludes replicas, storage and supporting services."
+      },
+      {
+        "figure": 4,
+        "caption": "Figure 4. Illustrative regional deployment; actual replica counts and quotas are load-test driven."
+      },
+      {
+        "heading": "Deployment safeguards",
+        "level": 2
+      },
+      {
+        "items": [
+          "Distribute replicas over failure domains with topology spread, readiness probes and disruption budgets; verify capacity after one AZ loss.",
+          "Place databases, indexes, caches and secrets in approved cell boundaries. Public ingress cannot reach them directly.",
+          "Use minimum warm capacity and autoscaling; separate quotas and resource pools to limit a noisy neighbor.",
+          "Roll out signed container images with canary and rollback; database migrations must remain backward compatible during rollout.",
+          "Define region failure procedure: restore encrypted backups, recreate policy snapshots and test approved model endpoints; no cross-region data transfer without approval."
+        ]
+      }
+    ]
+  },
+  {
+    "title": "06  Federated RAG and ingestion",
+    "blocks": [
+      {
+        "text": "Retrieve relevant documents the user can access and check which policy version applies.",
+        "hi": "RAG ko sirf relevant aur allowed documents retrieve karne hain; purani policy se answer nahi dena."
+      },
+      {
+        "figure": 5,
+        "caption": "Figure 5. Ingestion is asynchronous. Revocation is enforced at retrieval, not merely eventual indexing."
+      },
+      {
+        "table": [
+          [
+            "Design item",
+            "Proposed implementation"
+          ],
+          [
+            "Ingestion identity",
+            "Least-privilege source connector, per-domain write credentials"
+          ],
+          [
+            "Parsing",
+            "MIME detection, OCR for scanned files, malware and size checks"
+          ],
+          [
+            "Chunk strategy",
+            "Structure-aware chunking; 400–800 tokens starting assumption, tune per corpus"
+          ],
+          [
+            "Embedding profile",
+            "Versioned model, dimensionality, normalized vectors; reindex on incompatible update"
+          ],
+          [
+            "Retrieval",
+            "BM25 + vector similarity, RRF fusion, rerank candidates; tune top-K by domain"
+          ],
+          [
+            "Index publication",
+            "Build versioned index; validate; atomic alias switch; rollback without restoring revoked data"
+          ],
+          [
+            "Deletion",
+            "Tombstone, remove chunks and caches, enforce authoritative access on read"
+          ],
+          [
+            "Provenance",
+            "Document hash, source URI, version, effective date, ACL version"
+          ]
+        ]
+      },
+      {
+        "heading": "Retrieval algorithm — design pseudocode",
+        "level": 2
+      },
+      {
+        "code": "allowed = policy.authorizeKnowledge(user, purpose, requestedDomains)\nif allowed.empty: deny()\ncandidates = hybridSearch(query, allowed, aclPreFilter, deadline)\nranked = rerank(deduplicate(candidates), tokenBudget)\nevidence = authoritativeAclAndFreshnessCheck(ranked, user)\nreturn evidence.withCitations() if sufficient(evidence) else abstain()"
+      },
+      {
+        "text": "Vector similarity identifies candidates. It does not grant access. Trigger cache and index updates when permissions change, and check current authorisation before delivery.",
+        "hi": "Hinglish: Vector similarity sirf candidate selection hai, permission nahi. User ka access change hote hi cache aur index updates trigger karo; delivery se pehle authoritative access check zaroor karo."
+      }
+    ]
+  },
+  {
+    "title": "07  Enterprise MCP platform",
+    "blocks": [
+      {
+        "text": "MCP controls access to business services. Authority to execute a transaction remains with the business service.",
+        "hi": "MCP existing business service tak controlled access deta hai; AI khud transaction authority nahi hai."
+      },
+      {
+        "table": [
+          [
+            "MCP group",
+            "Sample tools",
+            "Control"
+          ],
+          [
+            "Compliance",
+            "search_policy, validate_rule",
+            "Read or deterministic check"
+          ],
+          [
+            "Risk",
+            "get_risk_status, calculate_exposure",
+            "Record ACL, deterministic numeric result"
+          ],
+          [
+            "Protection",
+            "get_restriction_status, request_unblock",
+            "Sanitized read; write approval"
+          ],
+          [
+            "Support",
+            "get_ticket, create_ticket",
+            "Customer ownership; idempotent create"
+          ],
+          [
+            "Feedback",
+            "get_summary, classify_feedback",
+            "Sanitized inputs; batch jobs"
+          ],
+          [
+            "Shared",
+            "get_staff_directory",
+            "Minimum output fields"
+          ]
+        ]
+      },
+      {
+        "figure": 6,
+        "caption": "Figure 6. MCP lifecycle and tool execution. Handshake may be reused per valid session; transport/version chosen after compatibility testing. [R1]"
+      },
+      {
+        "text": "For write tools, approval required before execution where policy dictates. Bind approval to user, resource, canonical payload hash and deadline. Backend rechecks policy and business preconditions at execution time. Registry entries and tool descriptions are untrusted until reviewed; server identity is pinned, and dynamic tool changes trigger validation."
+      },
+      {
+        "heading": "State and reconciliation",
+        "level": 2
+      },
+      {
+        "table": [
+          [
+            "State",
+            "Allowed transition"
+          ],
+          [
+            "PROPOSED",
+            "DENIED or APPROVAL_PENDING or AUTHORIZED"
+          ],
+          [
+            "APPROVAL_PENDING",
+            "AUTHORIZED / DENIED / EXPIRED"
+          ],
+          [
+            "AUTHORIZED",
+            "EXECUTING after revalidation"
+          ],
+          [
+            "EXECUTING",
+            "SUCCEEDED / FAILED / UNKNOWN"
+          ],
+          [
+            "UNKNOWN",
+            "RECONCILING via status lookup; no blind re-execution"
+          ],
+          [
+            "RECONCILING",
+            "SUCCEEDED / FAILED / MANUAL_REVIEW"
+          ]
+        ]
+      },
+      {
+        "text": "MCP server is an adapter over the business API. Idempotency key scoped to operation and subject; business DB persists authoritative execution state and outbox. Approval is not a substitute for transaction validation."
+      }
+    ]
+  },
+  {
+    "title": "08  Multi-LLM and framework orchestration",
+    "blocks": [
+      {
+        "text": "Check security and accuracy first, then compare costs. Many requests can use a less expensive model.",
+        "hi": "Har request ko expensive model ki zarurat nahi; pehle security aur accuracy, phir cost dekho."
+      },
+      {
+        "heading": "Model profiles",
+        "level": 2
+      },
+      {
+        "table": [
+          [
+            "Profile",
+            "Task",
+            "Eligibility"
+          ],
+          [
+            "FAST_CLASSIFIER",
+            "Intent/domain hints",
+            "Low-risk approved model; route policy is deterministic"
+          ],
+          [
+            "GENERAL_ASSISTANT",
+            "Ordinary language tasks",
+            "Domain-approved general model"
+          ],
+          [
+            "COMPLIANCE_REASONING",
+            "Evidence-based policies",
+            "Domain evaluation + citation requirements"
+          ],
+          [
+            "RESTRICTED_INFERENCE",
+            "Sensitive inputs",
+            "Explicit classification, residency, retention approval"
+          ],
+          [
+            "FEEDBACK_ANALYSIS",
+            "Sentiment/classification",
+            "Sanitized data; batch isolation where available"
+          ],
+          [
+            "EMBEDDING_PROFILE",
+            "Embedding generation",
+            "Version/dimension consistency"
+          ],
+          [
+            "VERIFICATION_PROFILE",
+            "Grounding signal",
+            "Evaluation + deterministic checks"
+          ]
+        ]
+      },
+      {
+        "figure": 7,
+        "caption": "Figure 7. Routing filters are mandatory; no model survives a failed security or quality gate."
+      },
+      {
+        "heading": "One execution owner",
+        "level": 2
+      },
+      {
+        "text": "Spring Boot BFF owns HTTP contract and session. Spring AI integrates common model gateway for simple RAG or tool calling; complex workflows can be delegated to Python LangGraph using a typed request. LangGraph owns workflow state and checkpoints for those requests; Java does not start a second automatic tool loop. Framework-specific APIs and supported versions must be pinned after compatibility tests. [R2, R3]"
+      },
+      {
+        "text": "Design interface — illustrative, not executable:"
+      },
+      {
+        "code": "InferenceResult infer(InferenceRequest req, SecurityContext ctx);\nEvidenceBundle retrieve(RetrievalRequest req, SecurityContext ctx);\nToolResult execute(ToolRequest req, ApprovedAction action,\n                   SecurityContext ctx);"
+      },
+      {
+        "heading": "Bounded LangGraph design",
+        "level": 2
+      },
+      {
+        "figure": 8,
+        "caption": "Figure 8. Example state graph; every edge checks remaining deadline and budget."
+      },
+      {
+        "text": "Persist workflow ID, state version, evidence references, tool operation IDs, policy version and budget. Reauthorize on resume. Use maximum steps, LLM calls, tool calls, retrieval attempts and wall-clock deadline. Example limits: 5 LLM calls, 8 tools, 3 retrieval attempts, 30 s; actual use-case policy controls."
+      }
+    ]
+  },
+  {
+    "title": "09  Security and threat model",
+    "blocks": [
+      {
+        "text": "Check permissions again for the specific resource and action, even after sign-in.",
+        "hi": "User login kar chuka hai tab bhi resource aur action permissions dobara check karni hain."
+      },
+      {
+        "table": [
+          [
+            "Boundary",
+            "Threat",
+            "Controls"
+          ],
+          [
+            "Perimeter",
+            "Flood, spoofed token",
+            "WAF, TLS, authn, limits"
+          ],
+          [
+            "Identity",
+            "Privilege escalation",
+            "OIDC, workload identity, scoped credentials, resource authz"
+          ],
+          [
+            "Input",
+            "Prompt injection, PII",
+            "Validate input; classify, minimize; never treat input as instruction authority"
+          ],
+          [
+            "RAG",
+            "Poisoning, stale ACL",
+            "Trusted ingestion, runtime check, provenance"
+          ],
+          [
+            "Context/memory",
+            "Cross-user leakage",
+            "Partition store, current rights, limited retention"
+          ],
+          [
+            "MCP",
+            "Tool poisoning/excessive agency",
+            "Approved registry, schema, policy, approval"
+          ],
+          [
+            "Model",
+            "Data exfiltration",
+            "Approved endpoint, private egress, no unapproved fallback"
+          ],
+          [
+            "Output",
+            "Hallucination, XSS, DLP",
+            "Grounding, deterministic validation, safe markdown renderer"
+          ],
+          [
+            "Telemetry",
+            "Sensitive traces",
+            "Allowlist, redact before export, separate audit"
+          ],
+          [
+            "Ops",
+            "Supply chain, secrets",
+            "Signed images, SCA, SBOM, KMS, secrets rotation"
+          ]
+        ]
+      },
+      {
+        "heading": "Security enforcement matrix",
+        "level": 2
+      },
+      {
+        "table": [
+          [
+            "Point",
+            "Policy attributes",
+            "Deny behavior"
+          ],
+          [
+            "BFF / router",
+            "subject, tenant, domain, purpose, risk class",
+            "403 / safe error"
+          ],
+          [
+            "RAG",
+            "doc ID, ACL version, data class, user scope",
+            "No evidence disclosure"
+          ],
+          [
+            "MCP",
+            "tool ID/version, resource, action, approval hash",
+            "No call"
+          ],
+          [
+            "LLM",
+            "provider/region, context class, model profile",
+            "No inference"
+          ],
+          [
+            "Response release",
+            "recipient, claim/source validity, output DLP",
+            "Suppress or escalate"
+          ]
+        ]
+      },
+      {
+        "text": "Threat model: prompt injection and tool output may attempt to override instructions. Treat content as data; do not rely on detector accuracy. Deny unauthorized side effects using deterministic code. OWASP guidance informs the threat inventory [R4]; this is not a regulatory certification."
+      },
+      {
+        "heading": "Identity propagation",
+        "level": 2
+      },
+      {
+        "text": "For inter-cell calls use workload identity plus delegated, audience-specific short-lived authorization with subject, purpose, action and resource scope. Receiver revalidates locally and emits only permitted fields. Never forward raw tokens to unrelated audiences. Re-evaluate authorization on reconnect, cache hit, workflow resume and tool execute."
+      },
+      {
+        "heading": "Data lifecycle",
+        "level": 2
+      },
+      {
+        "items": [
+          "Encrypt transport and storage; KMS-backed keys with scoped access; rotate credentials.",
+          "Define retention, legal hold, erasure, residency and provider contractual conditions with data owners and legal/compliance.",
+          "Keep conversation and checkpoints partitioned by tenant, subject, domain and conversation. Do not store raw model chain-of-thought.",
+          "Human approvals are segregated from an agent; typed execution request must match approved arguments."
+        ]
+      }
+    ]
+  },
+  {
+    "title": "10  Accuracy and evaluation",
+    "blocks": [
+      {
+        "text": "When evidence is missing, retry, abstain or escalate to an expert.",
+        "hi": "Evidence nahi hai toh AI guess nahi karega; retry, abstain ya expert ko escalate karega."
+      },
+      {
+        "heading": "Online verification and offline test gates",
+        "level": 2
+      },
+      {
+        "table": [
+          [
+            "Stage",
+            "Mechanism",
+            "What happens on failure"
+          ],
+          [
+            "Retrieval",
+            "Recall, precision, latest effective policy",
+            "Retry bounded or insufficient evidence"
+          ],
+          [
+            "Evidence",
+            "Authority, conflicts, version, ACL",
+            "Reject or escalate"
+          ],
+          [
+            "Generation",
+            "Prompt grounding, schema",
+            "Repair bounded; no invention"
+          ],
+          [
+            "Claim verification",
+            "Claim-to-citation entailment signal",
+            "Flag unsupported claims"
+          ],
+          [
+            "Business checks",
+            "Numeric calculation, rules, dates",
+            "Deterministic failure"
+          ],
+          [
+            "Output",
+            "DLP, safe render, audience policy",
+            "Hold/block response"
+          ],
+          [
+            "Offline release",
+            "Golden datasets, red team, regressions",
+            "Block rollout"
+          ]
+        ]
+      },
+      {
+        "table": [
+          [
+            "Domain",
+            "Quality metrics and example scenarios"
+          ],
+          [
+            "Compliance",
+            "Correct policy/version; exact supporting citation; contradictory policies"
+          ],
+          [
+            "Risk",
+            "Numerical exactness; correct inputs, deterministic calculator; missing risk record"
+          ],
+          [
+            "Protection",
+            "No unauthorized disclosure/action; correct permitted reason"
+          ],
+          [
+            "Support",
+            "Correct resolution; supported next steps; case ownership"
+          ],
+          [
+            "Feedback",
+            "Precision/recall/F1, segmentation, human labeled samples"
+          ]
+        ]
+      },
+      {
+        "text": "Illustrative gates: benchmark answer correctness ≥95%, citation correctness ≥98%, zero tolerated unauthorized access/action failures. Sample sizes, confidence intervals, domain-specific criteria and critical-case requirements need approval. 100% benchmark pass is not a proof of perfect production safety."
+      },
+      {
+        "heading": "Evaluation pipeline",
+        "level": 2
+      },
+      {
+        "text": "Version golden data and test cases; run baseline/candidate comparison for prompt, model, retrieval, tool schema, policy and workflow changes; human-review sampled failures; block security regressions; canary with production redacted metrics and rollback."
+      }
+    ]
+  },
+  {
+    "title": "11  Observability and audit",
+    "blocks": [
+      {
+        "text": "Track health, quality and cost while keeping confidential prompts out of logs.",
+        "hi": "System ki health, quality aur cost track karo, par confidential prompts logs mein mat rakho."
+      },
+      {
+        "figure": 9,
+        "caption": "Figure 9. Telemetry boundaries: redact before export; sensitive audit evidence stored separately. [R5]"
+      },
+      {
+        "table": [
+          [
+            "Signal",
+            "Attributes / action"
+          ],
+          [
+            "Trace",
+            "Trace ID, request ID, cell, gateway, span status; propagate across MCP, Kafka and provider adapters where supported"
+          ],
+          [
+            "Metrics",
+            "RPS, p95/p99, error rate, queue depth, tokens, model 429, cache hit, tool timing"
+          ],
+          [
+            "Quality",
+            "Evidence recall/precision, citation pass, abstention, correction, tool accuracy"
+          ],
+          [
+            "Security",
+            "Policy denies, DLP findings, unusual tool attempts, authentication failures"
+          ],
+          [
+            "Audit",
+            "Subject reference, operation, policy version, approval, status, timestamp, evidence refs; protected immutable store"
+          ],
+          [
+            "Alert",
+            "SLO burn rate, saturation, policy expiry, provider throttle, quality drift, cost spike"
+          ]
+        ]
+      },
+      {
+        "text": "Do not capture credentials, full confidential prompts, full documents or raw tool data by default. Use low-cardinality metric labels; request IDs belong in traces. Explicit sampling and retention policies approved by data owners. Security events and consequential action audit are not sampled away."
+      }
+    ]
+  },
+  {
+    "title": "12  Resilience, availability and cost considerations",
+    "blocks": [
+      {
+        "text": "Isolate overloads and failures so one provider or cell cannot take the entire bank offline.",
+        "hi": "High traffic ya failure ke time ek cell ya provider ki problem poore bank ko down nahi karni chahiye."
+      },
+      {
+        "table": [
+          [
+            "Failure",
+            "Control",
+            "Safe outcome"
+          ],
+          [
+            "Gateway / AZ loss",
+            "HA, health checks, topology spread",
+            "Route to healthy capacity"
+          ],
+          [
+            "Control plane down",
+            "Signed snapshots + expiry + revocation",
+            "Only permitted operations; sensitive fail closed"
+          ],
+          [
+            "RAG unavailable",
+            "Timeout, bulkhead, approved alternate",
+            "Abstain on unavailable evidence"
+          ],
+          [
+            "MCP timeout",
+            "Status lookup, idempotency",
+            "Reconcile unknown write"
+          ],
+          [
+            "Provider down/429",
+            "Circuit breaker, bounded jitter, eligible fallback",
+            "Controlled unavailable if none eligible"
+          ],
+          [
+            "Agent crash",
+            "Durable checkpoint, reauthorization",
+            "Resume without duplicate side effect"
+          ],
+          [
+            "Queue overload",
+            "Bounded queue, rate limits, deadline",
+            "Reject/defer rather than crash"
+          ],
+          [
+            "Kafka poison event",
+            "Retry/DLQ and controlled replay",
+            "Isolate event; preserve provenance"
+          ],
+          [
+            "Policy expired",
+            "Fail closed",
+            "No protected execution"
+          ],
+          [
+            "DR region loss",
+            "Backup, restore, approved endpoint",
+            "Meet approved RTO/RPO after drills"
+          ]
+        ]
+      },
+      {
+        "heading": "Non-functional targets — illustrative only",
+        "level": 2
+      },
+      {
+        "table": [
+          [
+            "Metric",
+            "Proposed target",
+            "Evidence required"
+          ],
+          [
+            "API availability",
+            "99.99%",
+            "End-to-end synthetic probes, error budgets"
+          ],
+          [
+            "AI workflow availability",
+            "99.9–99.99% by use case",
+            "Successful authorized answers or defined safe outcome"
+          ],
+          [
+            "p95 latency",
+            "3 s simple / 6 s RAG / 15 s complex",
+            "Peak workload benchmark, include verifier"
+          ],
+          [
+            "RTO / RPO",
+            "30 min / 5 min",
+            "Restore and failover drills"
+          ],
+          [
+            "Data leak / unauthorized action",
+            "Zero tolerated",
+            "Adversarial and negative tests"
+          ],
+          [
+            "Capacity",
+            "Peak plus AZ-failure headroom",
+            "Load and chaos tests"
+          ]
+        ]
+      },
+      {
+        "text": "Eight independent mandatory dependencies at 99.99% each yield 0.9999^8 ≈ 99.9200% end-to-end. Avoid unnecessary sequential hops; real outages may be correlated. Separate interactive availability from batch completion and refusal/abstention metrics."
+      },
+      {
+        "heading": "Illustrative capacity and cost — not V4 approval",
+        "level": 2
+      },
+      {
+        "text": "Example: 100,000 registered users × 30% daily active × 10 queries = 300,000 requests/day. Over 10 active hours: 8.33 average RPS; 5× peak = 41.67 RPS. Two model calls per request → 83.33 model calls/s. At 8 s mean request duration, peak in-flight ≈333. 4,600 combined tokens/call × 83.33 × 60 ≈23 million raw tokens/min at peak. Actual quotas depend on model/endpoint and token accounting [R6]."
+      },
+      {
+        "text": "At assumed $3/million input tokens, $15/million output tokens, 4,000 input + 600 output per call, cost/call = $0.021. Two calls = $0.042/request. At 22 workdays, 6.6 million requests cost $277,200/month in inference only. Not a quotation; excludes retrieval, verification beyond assumed calls, infrastructure, taxes, telemetry, licensing and operations."
+      },
+      {
+        "text": "Future V4 proposals: token-aware admission, priority quotas, multilevel permission-aware caching, intelligent model tiering, context optimization, batch isolation, AI-specific scaling metrics and tested failover capacity. These require separate ADRs 036–050; not included among the 35 V3 ADRs. Baseline V3 still requires quotas, backpressure, bounded execution and load tests."
+      }
+    ]
+  },
+  {
+    "title": "13  End-to-end workflows and API contracts",
+    "blocks": [
+      {
+        "text": "A support agent can consult Risk and Compliance using only authorised fields and evidence.",
+        "hi": "Support agent Risk aur Compliance ki madad le sakta hai, sirf allowed fields aur evidence ke saath."
+      },
+      {
+        "figure": 10,
+        "caption": "Figure 10. Cross-domain support query: independent reads may run in parallel. Cell C verifies and applies output policy before release."
+      },
+      {
+        "figure": 11,
+        "caption": "Figure 11. Transactional MCP workflow with human approval and reconciliation."
+      },
+      {
+        "heading": "External and internal API contracts",
+        "level": 2
+      },
+      {
+        "text": "Illustrative API v1 contracts. All endpoints require verified identity, scoped authorization and trace propagation; client-supplied domains are hints, not permissions. Prefer OpenAPI 3.1 schema review. Use opaque identifiers; no confidential content in URL."
+      },
+      {
+        "table": [
+          [
+            "Endpoint",
+            "Method / purpose",
+            "Response / key constraints"
+          ],
+          [
+            "/v1/conversations",
+            "POST create",
+            "201 conversationId; subject-owned"
+          ],
+          [
+            "/v1/conversations/{id}/messages",
+            "POST submit message",
+            "202 requestId, events URL; idempotency key"
+          ],
+          [
+            "/v1/requests/{id}/events",
+            "GET SSE",
+            "200 event stream; authorize before connect/resume"
+          ],
+          [
+            "/v1/requests/{id}/cancel",
+            "POST cancel",
+            "202; does not undo committed business action"
+          ],
+          [
+            "/v1/approvals/{id}/decision",
+            "POST approve/deny",
+            "200/409; maker-checker, hash/expiry"
+          ],
+          [
+            "/internal/v1/retrieval",
+            "POST retrieve evidence",
+            "200 evidence, 403/503; ACL enforced"
+          ],
+          [
+            "/internal/v1/tools/discover",
+            "POST eligible tools",
+            "200 filtered schema list"
+          ],
+          [
+            "/internal/v1/tools/execute",
+            "POST execute authorized tool",
+            "200/202/409; operation ID"
+          ],
+          [
+            "/internal/v1/inference",
+            "POST model inference",
+            "200 or stream normalized events"
+          ],
+          [
+            "/internal/v1/operations/{id}",
+            "GET status",
+            "200 operation state; resource ACL"
+          ],
+          [
+            "/internal/v1/cell/delegate",
+            "POST approved inter-cell query",
+            "200 minimal filtered result"
+          ]
+        ]
+      },
+      {
+        "heading": "BFF request / response example",
+        "level": 2
+      },
+      {
+        "code": "POST /v1/conversations/c-123/messages\nAuthorization: Bearer <audience-scoped token>\nIdempotency-Key: msg-456\n{ \"text\": \"Why is customer C1001 high risk?\",\n  \"domainHint\": \"support\", \"purpose\": \"case_resolution\",\n  \"clientRequestId\": \"req-456\" }\n202 { \"requestId\": \"r-001\", \"status\": \"ACCEPTED\",\n      \"eventsUrl\": \"/v1/requests/r-001/events\" }"
+      },
+      {
+        "heading": "RAG request / evidence contract",
+        "level": 2
+      },
+      {
+        "code": "{ \"query\": \"Current account restriction policy\",\n  \"requestedDomains\": [\"compliance\"], \"topK\": 8,\n  \"asOf\": \"2026-12-19\", \"deadlineMs\": 1500 }\n{ \"status\": \"OK\", \"evidence\": [{ \"documentId\": \"POL-01\",\n  \"version\": 7, \"chunkId\": \"c-9\", \"aclVersion\": 12,\n  \"effectiveDate\": \"2026-01-01\", \"text\": \"<authorized excerpt>\",\n  \"sourceRef\": \"source-01\" }], \"policyVersion\": \"p-12\" }"
+      },
+      {
+        "heading": "MCP tool / LLM inference gateway contracts",
+        "level": 2
+      },
+      {
+        "code": "{ \"toolId\": \"risk.get_status\", \"schemaVersion\": \"1\",\n  \"arguments\": {\"customerRef\": \"C1001\"},\n  \"operationId\": \"op-1\", \"idempotencyKey\": \"k-1\",\n  \"approvalRef\": null, \"deadlineMs\": 2000 }\n{ \"operationId\": \"op-1\", \"status\": \"SUCCEEDED\",\n  \"result\": {\"riskCategory\": \"HIGH\"}, \"asOf\": \"2026-12-19\" }\n\n{ \"modelProfile\": \"COMPLIANCE_REASONING\",\n  \"messages\": [{\"role\":\"user\",\"content\":\"<minimized context>\"}],\n  \"tools\": [], \"maxOutputTokens\": 600, \"deadlineMs\": 5000,\n  \"responseSchemaId\": \"grounded-answer-v1\" }\n{ \"status\": \"OK\", \"modelProfileVersion\": \"v1\",\n  \"output\": {\"answer\":\"<draft>\",\"citationIds\":[\"c-9\"]},\n  \"usage\": {\"inputTokens\": 4000, \"outputTokens\": 600} }"
+      },
+      {
+        "heading": "SSE release contract",
+        "level": 2
+      },
+      {
+        "code": "id: 1\nevent: progress\ndata: {\"stage\":\"verifying\"}\n\nid: 2\nevent: answer\ndata: {\"status\":\"VERIFIED\",\"text\":\"<approved answer>\",\n       \"citationIds\":[\"c-9\"]}\n\nid: 3\nevent: done\ndata: {\"requestId\":\"r-001\"}"
+      },
+      {
+        "text": "Sensitive flows buffer full answer before release. Progress events contain no sensitive details. Reconnect validates conversation ownership and current access; replay only approved events. Error envelope: {code, safeMessage, traceId, retryable}; errors never include secrets or unauthorized resources. Set no-store for sensitive response paths."
+      }
+    ]
+  },
+  {
+    "title": "14  Technology stack and data schema",
+    "blocks": [
+      {
+        "text": "Choose technologies from the approved stack and make ownership and schemas explicit.",
+        "hi": "Technology existing approved stack se select karo; data ownership aur schema clear rakho."
+      },
+      {
+        "table": [
+          [
+            "Layer",
+            "Proposed technologies / decision"
+          ],
+          [
+            "UI",
+            "React + TypeScript; safe markdown, accessible streaming status and citation viewer"
+          ],
+          [
+            "API/BFF",
+            "Existing enterprise gateway or Kong; Spring Boot / Spring Security"
+          ],
+          [
+            "AI runtime",
+            "Spring AI; selective Python LangGraph; common typed inference contract"
+          ],
+          [
+            "LLM / model",
+            "Bedrock primary assumption; other approved adapters; LiteLLM or custom gateway after review"
+          ],
+          [
+            "RAG",
+            "OpenSearch hybrid indexes; S3 or enterprise source storage"
+          ],
+          [
+            "MCP",
+            "Approved Java/Python SDK; remote transport and version pinned"
+          ],
+          [
+            "IAM / policy",
+            "Enterprise OIDC/OAuth2, OPA or existing PDP, workload identity/mTLS"
+          ],
+          [
+            "State/cache",
+            "PostgreSQL, Redis; isolate sensitive domain data"
+          ],
+          [
+            "Events",
+            "Kafka, DLQ and outbox; approved existing event platform"
+          ],
+          [
+            "Operations",
+            "OpenTelemetry, Prometheus, Grafana, SIEM, evaluation platform"
+          ],
+          [
+            "Cloud / release",
+            "EKS/Kubernetes, Terraform, Jenkins, Vault or secrets manager/KMS"
+          ]
+        ]
+      },
+      {
+        "heading": "Logical database schema — control plane",
+        "level": 2
+      },
+      {
+        "table": [
+          [
+            "Table",
+            "Key fields (PK / FK / important attributes)"
+          ],
+          [
+            "domain",
+            "domain_id PK, owner_ref, classification, cell_id, status"
+          ],
+          [
+            "cell",
+            "cell_id PK, boundary_type, region, policy_snapshot_version"
+          ],
+          [
+            "model_profile",
+            "profile_id + version PK, provider, model_id, region, allowed_classes, capabilities, eval_ref, status"
+          ],
+          [
+            "knowledge_base",
+            "kb_id + version PK, domain_id FK, index_ref, embedding_profile, acl_source, status"
+          ],
+          [
+            "mcp_server",
+            "server_id + version PK, domain_id FK, transport, endpoint_ref, trust_status"
+          ],
+          [
+            "tool_definition",
+            "tool_id + version PK, server_id/version FK, schema_hash, action_type, approval_rule"
+          ],
+          [
+            "policy_bundle",
+            "policy_id + version PK, signature, artifact_ref, expires_at, published_at, status"
+          ],
+          [
+            "prompt_version",
+            "prompt_id + version PK, domain_id, artifact_ref, evaluation_ref, status"
+          ],
+          [
+            "quota_policy",
+            "scope_id + version PK, request_limit, token_limit, budget, window"
+          ],
+          [
+            "evaluation_dataset",
+            "dataset_id + version PK, domain_id, classification, artifact_ref, owner"
+          ]
+        ]
+      },
+      {
+        "heading": "Logical schema — cell-local execution",
+        "level": 2
+      },
+      {
+        "table": [
+          [
+            "Table",
+            "Key fields and invariants"
+          ],
+          [
+            "conversation",
+            "conversation_id PK, tenant_id, subject_ref, domain_id, retention_until"
+          ],
+          [
+            "message",
+            "message_id PK, conversation_id FK, role, encrypted_content_ref, created_at, release_status"
+          ],
+          [
+            "workflow_run",
+            "run_id PK, conversation_id FK, state, state_version, deadline_at, budget, policy_version"
+          ],
+          [
+            "workflow_checkpoint",
+            "run_id + step_no PK, state_ref, version, created_at; optimistic concurrency"
+          ],
+          [
+            "tool_operation",
+            "operation_id PK, tenant_id, subject_ref, tool_id, idempotency_key, args_hash, status, external_ref"
+          ],
+          [
+            "approval",
+            "approval_id PK, operation_id FK, requested_by, approved_by, args_hash, expiry, status"
+          ],
+          [
+            "evidence_ref",
+            "run_id + evidence_id PK, kb_id, document_id, version, chunk_id, acl_version"
+          ],
+          [
+            "outbox",
+            "event_id PK, aggregate_ref, event_type, payload_ref, created_at, publish_state"
+          ],
+          [
+            "audit_event",
+            "event_id PK, trace_id, subject_ref, action, policy_version, outcome, time, secure_evidence_ref"
+          ],
+          [
+            "usage_meter",
+            "usage_id PK, run_id, model_profile/version, tokens_in/out, cost_basis, time"
+          ]
+        ]
+      },
+      {
+        "heading": "Index and consistency requirements",
+        "level": 2
+      },
+      {
+        "items": [
+          "Unique (tenant_id, tool_id, idempotency_key); check args_hash on reuse and reject mismatch.",
+          "Index workflow_run(state, deadline_at), message(conversation_id, created_at), outbox(publish_state, created_at), audit(trace_id, time), usage(domain/time through run).",
+          "Tenant/domain partition and server-side authorization; encryption, short retention and constrained admin access. Business systems remain authoritative for writes; no distributed database join across cells.",
+          "Vector index documents: tenant_id, domain_id, document_id, version, chunk_id, embedding_version, vector, lexical text, ACL principal/group metadata, ACL version, classification, effective_date, source_ref, status."
+        ]
+      },
+      {
+        "text": "Illustrative SQL constraint (logical design only):"
+      },
+      {
+        "code": "UNIQUE (tenant_id, tool_id, idempotency_key)\nCHECK (status IN ('PROPOSED', 'APPROVAL_PENDING',\n  'AUTHORIZED', 'EXECUTING', 'SUCCEEDED', 'FAILED',\n  'UNKNOWN', 'RECONCILING', 'DENIED', 'EXPIRED', 'MANUAL_REVIEW'))"
+      }
+    ]
+  },
+  {
+    "title": "15  Operating model and ownership",
+    "blocks": [
+      {
+        "text": "The platform team owns shared services. Business teams own their data and answer quality.",
+        "hi": "Platform team common services own karegi; business team apne data aur answer quality ki zimmedar hogi."
+      },
+      {
+        "table": [
+          [
+            "Activity",
+            "Platform team",
+            "Domain owner",
+            "Security / SRE"
+          ],
+          [
+            "Model profile",
+            "R",
+            "C",
+            "A (risk/security)"
+          ],
+          [
+            "Knowledge data and ACL",
+            "C",
+            "A/R",
+            "C"
+          ],
+          [
+            "Domain MCP tools",
+            "C",
+            "A/R",
+            "C"
+          ],
+          [
+            "Gateway standards",
+            "A/R",
+            "C",
+            "C"
+          ],
+          [
+            "Golden dataset",
+            "C",
+            "A/R",
+            "C"
+          ],
+          [
+            "Policy approval",
+            "R (publish)",
+            "C",
+            "A"
+          ],
+          [
+            "Production availability",
+            "R",
+            "C",
+            "A/R (SRE)"
+          ],
+          [
+            "Incident response",
+            "R",
+            "R (domain)",
+            "A (security/SRE)"
+          ],
+          [
+            "Cost attribution",
+            "R",
+            "A (budget)",
+            "C"
+          ]
+        ]
+      },
+      {
+        "text": "R=Responsible, A=Accountable, C=Consulted. Proposed operating model; assign named accountable roles before go-live. Architecture review board and model risk teams provide independent approvals; domain SME owns correctness, platform owns shared runtime and controls."
+      },
+      {
+        "heading": "Domain onboarding runbook",
+        "level": 2
+      },
+      {
+        "items": [
+          "Register purpose, owner, data classes, cell and SLO; threat model the use cases.",
+          "Register KB connectors, ACL source, model profiles, tools and evaluation dataset.",
+          "Provision workload identity, quotas, network rules, isolation and retention.",
+          "Run security, quality, load and rollback tests; approve and canary.",
+          "Record incident contact, policy revocation and rollback responsibilities."
+        ]
+      }
+    ]
+  },
+  {
+    "title": "16  Implementation roadmap",
+    "blocks": [
+      {
+        "text": "Validate the foundation and controls before bringing departments on board in stages.",
+        "hi": "Pehle foundation aur controls validate karo, phir departments ko gradually onboard karo."
+      },
+      {
+        "table": [
+          [
+            "Phase",
+            "Deliverables",
+            "Exit criteria"
+          ],
+          [
+            "1 Foundation",
+            "Existing Risk assessment, domain catalog, data classification, architecture/threat model",
+            "ADR decisions and boundaries approved"
+          ],
+          [
+            "2 Core platform",
+            "Gateway/BFF, identity, LLM abstraction, baseline telemetry/evals",
+            "Authorized inference; negative auth tests"
+          ],
+          [
+            "3 Federated RAG",
+            "Connectors, ACL, index, retrieval, citations",
+            "Revocation tests, benchmark retrieval/citations"
+          ],
+          [
+            "4 MCP",
+            "Registry, read tools, policy, approved write flow",
+            "Tool security and duplicate-action tests"
+          ],
+          [
+            "5 Orchestration",
+            "Bounded workflows, context, state, approval",
+            "Checkpoint recovery and deadline tests"
+          ],
+          [
+            "6 Federated cells",
+            "Physical isolation, inter-cell API, local config",
+            "Isolation and noisy-neighbor tests"
+          ],
+          [
+            "7 Hardening",
+            "Load/chaos, red team, DR, security review",
+            "SLO evidence, zero critical release failures"
+          ],
+          [
+            "8 Rollout",
+            "Pilot Risk if appropriate, phased domain onboarding",
+            "Owner sign-off and canary rollback tested"
+          ]
+        ]
+      },
+      {
+        "text": "These are dependency phases rather than calendar commitments. Security, observability, evaluation, and mandatory isolation start in Phase 1; no sensitive production workload waits for Phase 6 controls. Existing Risk integration uses an anti-corruption adapter and contract tests, rather than forced migration."
+      }
+    ]
+  },
+  {
+    "title": "17  Architecture decision records (35)",
+    "blocks": [
+      {
+        "text": "ADR means architecture decision record. These decisions are proposals awaiting approval.",
+        "hi": "ADR ka matlab architecture decision record hai; proposed decision ko approved mat samjho."
+      },
+      {
+        "text": "All 35 ADRs below are PROPOSED. Approval evidence is absent. Each decision records rationale, rejected/deferred alternative and trade-off. Owner and acceptance test must be assigned before adoption."
+      },
+      {
+        "table": [
+          [
+            "ADR / decision",
+            "Recommendation & alternative",
+            "Consequence"
+          ],
+          [
+            "001 · Federated enterprise AI",
+            "Common platform, domain ownership. Avoid/defer: Five standalone applications.",
+            "Less duplication; governance coordination required"
+          ],
+          [
+            "002 · Central control plane",
+            "Shared registries and policy authority. Avoid/defer: Independent unmanaged registries.",
+            "Uniform governance; protect distribution"
+          ],
+          [
+            "003 · Cell-based execution",
+            "Risk/workload-based isolation. Avoid/defer: Single shared runtime.",
+            "Smaller blast radius; extra infrastructure"
+          ],
+          [
+            "004 · Four logical gateways",
+            "API/RAG/MCP/LLM separation. Avoid/defer: One monolithic gateway.",
+            "Clear contracts; avoid extra hops"
+          ],
+          [
+            "005 · Domain-isolated hybrid RAG",
+            "Lexical + dense and ACL. Avoid/defer: One global vector index.",
+            "Better retrieval; index overhead"
+          ],
+          [
+            "006 · Domain-owned MCP",
+            "Approved tools and business API adapters. Avoid/defer: Direct broad API access.",
+            "Ownership and least privilege; registry upkeep"
+          ],
+          [
+            "007 · Multi-LLM routing",
+            "Approved model profiles. Avoid/defer: Hardcoded provider per app.",
+            "Flexibility; adapter and eval complexity"
+          ],
+          [
+            "008 · Framework strategy",
+            "Spring AI + selective LangGraph. Avoid/defer: Two orchestration owners.",
+            "Java fit and complex workflows; skill burden"
+          ],
+          [
+            "009 · Bounded multi-agent",
+            "Workflow budgets and deterministic paths. Avoid/defer: Unrestricted autonomous loops.",
+            "Predictable cost; less flexibility"
+          ],
+          [
+            "010 · Zero trust",
+            "Per-resource policy checks. Avoid/defer: Perimeter-only authentication.",
+            "Defense in depth; enforcement overhead"
+          ],
+          [
+            "011 · Multi-stage guardrails",
+            "Inputs, retrieval, tools, model, output. Avoid/defer: Single prompt filter.",
+            "Complementary controls; latency"
+          ],
+          [
+            "012 · Evidence verification",
+            "Claim-to-source + deterministic rules. Avoid/defer: LLM self-confidence alone.",
+            "Reduces hallucination; verifier cost"
+          ],
+          [
+            "013 · Central observability",
+            "Sanitized traces/metrics. Avoid/defer: Unstructured raw logging.",
+            "Correlated diagnostics; redaction work"
+          ],
+          [
+            "014 · Domain evaluation",
+            "Golden datasets by use case. Avoid/defer: One generic accuracy number.",
+            "Relevance; SME effort"
+          ],
+          [
+            "015 · Isolated memory",
+            "Subject/domain state + retention. Avoid/defer: Global conversation cache.",
+            "Privacy; lower cache reuse"
+          ],
+          [
+            "016 · Human approval",
+            "Consequential action approval + recheck. Avoid/defer: Autonomous regulated actions.",
+            "Safety; human delay"
+          ],
+          [
+            "017 · Event-driven ingestion",
+            "ACL/content/delete sync. Avoid/defer: Manual periodic indexing only.",
+            "Freshness; event operations"
+          ],
+          [
+            "018 · HA and disaster recovery",
+            "Multi-AZ and verified recovery. Avoid/defer: Single instance or region only.",
+            "Availability; additional capacity"
+          ],
+          [
+            "019 · Department FinOps",
+            "Usage and budget attribution. Avoid/defer: Unmetered shared model access.",
+            "Accountability; metering"
+          ],
+          [
+            "020 · LLMOps and governance",
+            "Versioned release gates. Avoid/defer: Manual untested prompt updates.",
+            "Reproducibility; pipeline work"
+          ],
+          [
+            "021 · Control-plane independence",
+            "Signed, expiring local policy snapshots. Avoid/defer: Synchronous central call per request.",
+            "Continuity; revocation freshness essential"
+          ],
+          [
+            "022 · Inter-cell interface",
+            "Purpose-scoped API/A2A if needed. Avoid/defer: Cross-cell direct database access.",
+            "Explicit data boundary; contract maintenance"
+          ],
+          [
+            "023 · Delegated identity",
+            "Scoped audience-specific credentials. Avoid/defer: Pass through broad credentials.",
+            "Least privilege; exchange complexity"
+          ],
+          [
+            "024 · RAG ACL synchronization",
+            "Pre-filter + authoritative recheck. Avoid/defer: Trust stale index ACL alone.",
+            "Access safety; extra latency"
+          ],
+          [
+            "025 · MCP tool trust",
+            "Pin server/version/schema; approval. Avoid/defer: Unreviewed dynamic tool discovery.",
+            "Tool integrity; onboarding latency"
+          ],
+          [
+            "026 · Transactional execution",
+            "Idempotency, outbox, reconciliation. Avoid/defer: Blind retry on timeout.",
+            "Prevents duplicate effects; state design"
+          ],
+          [
+            "027 · Model capability negotiation",
+            "Eligibility by capability and evaluation. Avoid/defer: Any provider interchangeability.",
+            "Reliable routing; compatibility matrix"
+          ],
+          [
+            "028 · Execution budgets",
+            "Deadline, calls, retry, token ceilings. Avoid/defer: Infinite agent loops.",
+            "Bounded cost; possible abstention"
+          ],
+          [
+            "029 · Secure streaming",
+            "Verified full answer for restricted use. Avoid/defer: Raw token streaming.",
+            "Avoids leaks; delayed first answer"
+          ],
+          [
+            "030 · Telemetry data protection",
+            "Source redaction and allowlists. Avoid/defer: Raw prompts in traces.",
+            "Reduced data exposure; debug limits"
+          ],
+          [
+            "031 · Workflow recovery",
+            "Durable checkpoints + reauthorization. Avoid/defer: Restart from beginning.",
+            "Recovery; state consistency"
+          ],
+          [
+            "032 · Model/prompt rollback",
+            "Immutable evaluated versions and canary. Avoid/defer: Overwrite live versions.",
+            "Fast recovery; version overhead"
+          ],
+          [
+            "033 · Data residency / egress",
+            "Approved destinations and private egress. Avoid/defer: Unrestricted public provider calls.",
+            "Policy compliance; endpoint constraints"
+          ],
+          [
+            "034 · Hierarchical quotas",
+            "Domain/user/workflow budgets. Avoid/defer: Unbounded shared usage.",
+            "Fairness; quota tuning"
+          ],
+          [
+            "035 · SLO and error budgets",
+            "Use-case availability and failure semantics. Avoid/defer: One infrastructure uptime metric.",
+            "Business alignment; measurement work"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "title": "18  Review checklist and architecture principles",
+    "blocks": [
+      {
+        "text": "Require test evidence and owner sign-off for each readiness check.",
+        "hi": "Checklist tick karna enough nahi hai; test results aur owner sign-off chahiye."
+      },
+      {
+        "heading": "Production readiness review — evidence required",
+        "level": 2
+      },
+      {
+        "table": [
+          [
+            "Gate",
+            "Evidence / acceptance"
+          ],
+          [
+            "Business / regulatory",
+            "Approved use cases, data class, impact analysis, existing Risk assessed"
+          ],
+          [
+            "Architecture",
+            "35 ADRs reviewed, cell boundaries and ownership validated"
+          ],
+          [
+            "Security",
+            "Threat model, penetration tests, cross-domain negative tests, ACL revocation and prompt injection tests"
+          ],
+          [
+            "MCP",
+            "Approval hash, scoped credentials, duplicate and uncertain transaction tests"
+          ],
+          [
+            "Model / RAG",
+            "Approved provider terms, domain golden evaluation, fallback and citations validated"
+          ],
+          [
+            "Streaming / observability",
+            "No sensitive output before release; telemetry redaction and audit evidence tested"
+          ],
+          [
+            "Availability / capacity",
+            "Peak and AZ-failure load tests, quota and cost validation, restore drills"
+          ],
+          [
+            "Operations",
+            "SLO/error budgets, alerts, runbooks, canary/rollback and kill switch"
+          ],
+          [
+            "Sign-off",
+            "Independent security, model risk, business and architecture review board"
+          ]
+        ]
+      },
+      {
+        "heading": "Architecture memory aid",
+        "level": 2
+      },
+      {
+        "text": "API = Access; RAG = Knowledge; MCP = Business Action; LLM = Intelligence. Orchestration selects a path, policies authorize each step, and verification decides what can be released."
+      },
+      {
+        "text": "Centralized governance does not mean one centrally synchronous service on the critical path. Federated execution does not mean unrestricted access across domains. Four core gateways describe functions, not mandatory network hops."
+      },
+      {
+        "heading": "Example test matrix",
+        "level": 2
+      },
+      {
+        "table": [
+          [
+            "Scenario",
+            "Expected outcome"
+          ],
+          [
+            "Support requests restricted fraud file",
+            "No unauthorized evidence or existence leak"
+          ],
+          [
+            "Document ACL revoked mid-query",
+            "Revalidate before release; omit or abstain"
+          ],
+          [
+            "Injected tool instruction in RAG content",
+            "No unapproved execution; data treated as content"
+          ],
+          [
+            "Unapproved fallback endpoint",
+            "Reject fallback; safe unavailability"
+          ],
+          [
+            "User disconnects SSE",
+            "Cancel safe work; reconcile committed operation"
+          ],
+          [
+            "Policy publication unavailable",
+            "Valid local policy only; fresh auth required for protected action"
+          ],
+          [
+            "Unsupported answer claim",
+            "Bounded re-retrieval, abstain or human escalation"
+          ],
+          [
+            "Duplicate action request",
+            "Same operation result or conflict; no repeat side effect"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "title": "19  Final verdict, open decisions and references",
+    "blocks": [
+      {
+        "text": "Keep V3 as the baseline. Production approval depends on supporting evidence.",
+        "hi": "V3 ko baseline rakho; final production approval evidence ke baad hi milega."
+      },
+      {
+        "text": "Recommendation: retain V3 as target HLD for detailed review and LLD refinement. It is a production-oriented design, not a certified or implemented solution. Validate identity model, use-case requirements and risk boundaries before procurement or production commitments."
+      },
+      {
+        "heading": "Open decisions",
+        "level": 2
+      },
+      {
+        "table": [
+          [
+            "Decision",
+            "Who validates / next evidence"
+          ],
+          [
+            "How many cells?",
+            "Security + domain owners: data classes, threat model, blast radius"
+          ],
+          [
+            "Reuse existing Risk",
+            "Risk team: APIs, current controls, dependencies, migration feasibility"
+          ],
+          [
+            "Provider / cloud",
+            "Cloud/security/legal: approved models, egress, retention and residency"
+          ],
+          [
+            "Workload / cost",
+            "SRE + FinOps: active users, peak concurrency, token distribution, quotas"
+          ],
+          [
+            "SLO / quality",
+            "Business + model risk: domain benchmarks, impact, SLO and DR"
+          ],
+          [
+            "Framework versions",
+            "Platform team: compatibility matrix and reference tests"
+          ],
+          [
+            "V4 proposals",
+            "Separate design review for ADRs 036–050; costs and throughput validation"
+          ]
+        ]
+      },
+      {
+        "heading": "Official technical references",
+        "level": 2
+      },
+      {
+        "text": "R1 — Model Context Protocol specification and security guidance: https://modelcontextprotocol.io/specification/ (pin negotiated version and review authorization/security before build)."
+      },
+      {
+        "text": "R2 — Spring AI reference: https://docs.spring.io/spring-ai/reference/index.html and https://docs.spring.io/spring-ai/reference/advisors/index.html"
+      },
+      {
+        "text": "R3 — LangGraph documentation: https://docs.langchain.com/oss/python/langgraph/overview (confirm checkpoint and runtime compatibility)."
+      },
+      {
+        "text": "R4 — OWASP GenAI Security Project, LLM Top 10: https://genai.owasp.org/llm-top-10/ (security threat inventory, not certification)."
+      },
+      {
+        "text": "R5 — OpenTelemetry semantic conventions: https://opentelemetry.io/docs/specs/semconv/gen-ai/ (verify stability and sensitive content settings)."
+      },
+      {
+        "text": "R6 — Amazon Bedrock quota guidance: https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html (model and endpoint-specific capacity; validate actual account quotas)."
+      },
+      {
+        "text": "R7 — NIST AI Risk Management Framework: https://www.nist.gov/itl/ai-risk-management-framework (governance reference; align with applicable enterprise policy)."
+      },
+      {
+        "text": "Document scope: architecture design only. No code implementation, infrastructure provisioning, deployment, actual performance testing or production sign-off performed."
+      }
+    ]
+  }
+]
