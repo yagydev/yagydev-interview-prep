@@ -47,8 +47,8 @@ function Sampling() {
 const CALC = { m01: <Sampling />, m05: <Capacity />, m11: <KvCache /> };
 
 const LB = {
-  en: { all: 'All 11 modules', crumb: 'Interview bank', filter: 'Filter questions in this module', arch: 'Solution architect answer', story: 'Story', use: 'Use case', nf: 'Module not found', back: 'Back to the interview bank', idxT: 'GenAI and agentic AI architect interview bank', mc: 'Masterclass', expand: 'Expand all', collapse: 'Collapse all', qs: 'questions' },
-  hi: { all: 'Saare 11 modules', crumb: 'Interview bank', filter: 'Is module ke sawal filter kijiye', arch: 'Solution architect ka jawab', story: 'Kahani', use: 'Use case', nf: 'Module nahi mila', back: 'Interview bank par wapas', idxT: 'GenAI aur agentic AI architect interview bank', mc: 'Masterclass', expand: 'Sab kholiye', collapse: 'Sab band kijiye', qs: 'sawal' }
+  en: { all: 'All 11 modules', crumb: 'Interview bank', filter: 'Filter the question bank below', arch: 'Solution architect answer', story: 'Story', use: 'Use case', nf: 'Module not found', back: 'Back to the interview bank', idxT: 'AI solution architect interview masterclass', mc: 'Masterclass', expand: 'Expand all', collapse: 'Collapse all', qs: 'questions' },
+  hi: { all: 'Saare 11 modules', crumb: 'Interview bank', filter: 'Neeche ke sawal filter kijiye', arch: 'Solution architect ka jawab', story: 'Kahani', use: 'Use case', nf: 'Module nahi mila', back: 'Interview bank par wapas', idxT: 'AI solution architect interview ki taiyaari', mc: 'Masterclass', expand: 'Sab kholiye', collapse: 'Sab band kijiye', qs: 'sawal' }
 };
 const mt = (m, lang) => (lang === 'hi' && m.hi ? m.hi.t : m.title);
 const mb = (m, lang) => (lang === 'hi' && m.hi ? m.hi.b : m.blurb);
@@ -74,14 +74,34 @@ export function InterviewIndex() {
     <h1 className="page">{L.idxT}</h1>
 
     <p className="lead">{lang === 'en'
-      ? ibModules.length + ' modules and ' + total + ' questions with answers, taken from real interview rounds for Senior AI Engineer, GenAI Solution Architect and Principal AI Architect roles. Each answer has the short version, then a solution architect answer, a short story and a use case, so you can say the trade-off aloud and back it with an example.'
-      : ibModules.length + ' modules aur ' + total + ' sawal jawab ke saath, Senior AI Engineer, GenAI Solution Architect aur Principal AI Architect roles ke real interview rounds se. Har jawab mein pehle chhota version, phir solution architect ka jawab, ek chhoti kahani aur ek use case hai, taaki aap trade-off bol sakein aur example se uska saath de sakein.'}</p>
+      ? `Practise ${ibModules.length} AI solution architect mock rounds alongside ${total} answered questions. Start with the client problem on each card. Ask one clarifying question, sketch the flow and defend your design when the interviewer changes a constraint.`
+      : `${ibModules.length} AI solution architect mock rounds aur ${total} sawaal-jawaab se practice karein. Har card ki client problem se shuru karein. Ek sawaal poochkar requirement clear karein, flow banayein aur constraint badalne par apna decision samjhaayein.`}</p>
     <p className="ib-note">{lang === 'en'
-      ? 'Questions that ask about your own projects are answered as an approach to follow, not as experience you must claim. Two questions in the RAG bank were unreadable in the source and are marked unavailable instead of invented. The stories and use cases are illustrative scenarios, not real client cases.'
-      : 'Jo sawal aapke apne projects ke baare mein hain, unke jawab ek approach ki tarah diye gaye hain, aise anubhav ki tarah nahi jo aapko claim karna ho. RAG bank ke do sawal source mein padhne layak nahi the, isliye unhe gadhne ke bajay unavailable likha gaya hai. Kahaniyan aur use cases illustrative scenarios hain, asli client cases nahi.'}</p>
-    {ibModules.map(m => <article key={m.id} className="track-card"><Link to={'/masterclass/interview/' + m.id}><strong>{m.num} · {mt(m, lang)} →</strong><span>{mb(m, lang)}</span></Link></article>)}
+      ? 'The cases and capacity figures are illustrative. Use your own project experience in interviews. Two unreadable source questions in the RAG bank remain marked unavailable.'
+      : 'Cases aur capacity numbers examples hain. Interview mein apne project ka experience batayein. RAG bank mein do unreadable source questions unavailable mark kiye hain.'}</p>
+    {ibModules.map(m => <article key={m.id} className="track-card"><Link to={'/masterclass/interview/' + m.id}><strong>{m.num} · {mt(m, lang)} →</strong><span>{mb(m, lang)}</span><span className="ib-prompt">{m.round[lang].question}</span></Link></article>)}
   </main></div>;
 }
+function ArchitectRound({ round, hi }) {
+  return <section className="ib-round" lang={hi ? 'hi-Latn' : 'en'}>
+    <strong>{hi ? 'AI solution architect · Mock interview' : 'AI solution architect · Mock round'}</strong>
+    <h2>{round.question}</h2>
+    <details>
+      <summary>{hi ? 'Whiteboard flow aur jawab dekhein' : 'Show whiteboard flow and model answer'}</summary>
+      <p className="ib-path">{round.flow}</p>
+      <p>{round.answer}</p>
+    </details>
+    <details>
+      <summary>{hi ? 'Agla sawaal' : 'Interviewer follow-up'}</summary>
+      <p><b>{round.probe}</b></p>
+      <details>
+        <summary>{hi ? 'Jawab dekhein' : 'Reveal response'}</summary>
+        <p>{round.reply}</p>
+      </details>
+    </details>
+  </section>;
+}
+
 export function InterviewPage() {
   const { id } = useParams(); const i = ibModules.findIndex(m => m.id === id); const m = ibModules[i];
   const [lang] = useLang(); const L = LB[lang];
@@ -98,6 +118,7 @@ export function InterviewPage() {
     <h1 className="page">{m.num} · {mt(m, lang)}</h1>
 
     <p className="lead">{mb(m, lang)}</p>
+    <ArchitectRound key={id} round={m.round[lang]} hi={hi} />
     <div className="ib-bar">
       <input className="ib-filter" type="search" placeholder={L.filter} aria-label={L.filter} value={q} onChange={e => setQ(e.target.value)} />
       <button type="button" className="ib-expand" aria-pressed={all} onClick={() => { setAll(!all); setOpen(null); }}>{all ? L.collapse : L.expand}</button>

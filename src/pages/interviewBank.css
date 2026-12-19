@@ -33,3 +33,26 @@
 .ib-x>div{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:9px 13px;background:var(--panel2)}
 .ib-x h4{margin:0 0 3px;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--c)}.ib-x p{margin:0}
 .ib-arch{--c:var(--y)}.ib-story{--c:var(--or)}.ib-use{--c:var(--cy)}
+
+.ib-layout .track-card .ib-prompt, .ib-round strong {
+  color: var(--mc-heading);
+  font-weight: 700;
+}
+.ib-layout .track-card .ib-prompt {
+  display: block;
+  padding-top: 10px;
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.ib-round {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(14px, 3vw, 24px);
+  margin: 18px 0;
+  line-height: 1.6;
+}
+.ib-round h2 { margin: 6px 0 14px; font-size: 1.25rem; line-height: 1.4 }
+.ib-round details { border-top: 1px solid var(--line); padding: 10px 0 }
+.ib-round summary { cursor: pointer; font-weight: 600 }
+.ib-round .ib-path { background: var(--bg); border-left: 3px solid var(--y); padding: 12px }

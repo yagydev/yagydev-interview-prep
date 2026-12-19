@@ -1,0 +1,178 @@
+{
+  "m01": {
+    "en": {
+      "question": "A policy assistant quotes a retired rule. How would you restore trust?",
+      "flow": "Authenticate → filter by access and effective date → hybrid search → rerank → verify citations",
+      "answer": "I’d ask whether the analyst wants today’s rule or the rule on the transaction date. I’d keep effective intervals and publication versions with every clause. Exact search catches policy IDs, while embeddings cover paraphrases. I’d only show a conclusion when the cited passage supports it. Otherwise I’d return the relevant clauses for review.",
+      "probe": "The right clause appears in the top five. Why is the answer still wrong?",
+      "reply": "I’d replay the final prompt. A reranker may have dropped the clause, or truncation may have removed its exception. I’d compare recall before and after packing, then run the generator with the correct passage alone. I’d gate release on exception cases and measure how often analysts have to correct an answer."
+    },
+    "hi": {
+      "question": "Policy assistant purana rule bata raha hai. Bharosa kaise wapas laayenge?",
+      "flow": "Identity check → access aur effective date filter → hybrid search → rerank → citation check",
+      "answer": "Pehle poochunga ki analyst ko aaj ka rule chahiye ya transaction date ka. Har clause ke saath valid dates aur publication version rakhunga. Exact search policy ID pakdegi aur embeddings alag wording. Conclusion tabhi dikhaunga jab cited passage use support kare. Warna clauses review ke liye dunga.",
+      "probe": "Sahi clause top five mein hai phir bhi jawab galat kyun?",
+      "reply": "Final prompt replay karunga. Reranker ne clause hata diya hoga ya truncation mein exception kat gaya hoga. Packing se pehle aur baad recall compare karunga, phir sirf sahi passage se generation test karunga. Release se pehle exception cases aur analyst corrections check karunga."
+    }
+  },
+  "m02": {
+    "en": {
+      "question": "A returns agent issued two refunds after a timeout. Where should autonomy end?",
+      "flow": "Read order → propose refund → check policy → approve exact amount → execute once per key → reconcile",
+      "answer": "I’d let the model interpret the request and propose an action. A workflow checks eligibility, binds approval to the order, amount and currency, and records a durable operation ID before dispatch. The payment service must enforce that ID on retries. Changing the amount requires fresh approval.",
+      "probe": "The provider accepts no idempotency key. Can you guarantee one refund?",
+      "reply": "A local lock stops competing workers but cannot tell us whether the remote write committed. I’d mark the operation pending, query by merchant reference or reconcile the settlement file, and route unresolved cases to an operator. I’d monitor pending age and duplicate payouts."
+    },
+    "hi": {
+      "question": "Timeout ke baad agent ne do refunds kar diye. Agent ko kitni freedom denge?",
+      "flow": "Order padho → refund propose karo → policy check → exact amount approval → operation ID se payment → reconcile",
+      "answer": "Model request samjhe aur action suggest kare. Workflow eligibility check kare, approval ko order, amount aur currency se baandhe aur dispatch se pehle operation ID save kare. Payment service retry par wahi ID enforce kare. Amount badle toh dobara approval lo.",
+      "probe": "Provider idempotency key nahi leta. Ek hi refund ki guarantee doge?",
+      "reply": "Local lock do workers ko rokta hai par remote payment hua ya nahi yeh nahi batata. Operation pending rakhunga, merchant reference ya settlement file se reconcile karunga aur unresolved case operator ko dunga. Pending age aur duplicate payouts track karunga."
+    }
+  },
+  "m03": {
+    "en": {
+      "question": "A claims reviewer pauses a LangGraph workflow overnight. How should it resume?",
+      "flow": "Extract fields → validate → checkpoint → human review → revalidate → commit",
+      "answer": "I’d persist the claim ID, document hash, extracted values, graph version and review status under a tenant-scoped thread. The interrupt sits before any external write. On resume I’d recheck reviewer permission and document version. A changed scan invalidates the previous extraction and approval.",
+      "probe": "The engineering manager wants to auto-approve confident extractions. What would you tell the director?",
+      "reply": "I’d estimate the cost of a wrong amount versus manual review. I’d calibrate confidence on labelled claims by scan quality, then shadow the routing policy. Start with low-impact cases and sample accepted claims for silent errors. A rising false-accept rate sends the affected cohort back to review."
+    },
+    "hi": {
+      "question": "Claims reviewer ne LangGraph workflow raat bhar pause kiya. Resume kaise karoge?",
+      "flow": "Fields nikalo → validate → checkpoint → human review → dobara check → commit",
+      "answer": "Tenant ke thread mein claim ID, document hash, extracted values, graph version aur review status save karunga. External write se pehle interrupt hoga. Resume par reviewer permission aur document version dobara check karunga. Scan badle toh purani extraction aur approval invalid honge.",
+      "probe": "Engineering manager confident extractions auto-approve karna chahta hai. Director ko kya bataoge?",
+      "reply": "Galat amount ka loss aur manual review ka cost compare karunga. Labelled claims par scan quality ke hisaab se confidence calibrate karke routing shadow mode mein test karunga. Low-impact cases se shuru karke accepted claims sample karunga. False accepts badhein toh us group ko review mein bhejunga."
+    }
+  },
+  "m04": {
+    "en": {
+      "question": "A parts catalogue misses exact SKUs and local nicknames. Would you fine-tune?",
+      "flow": "Normalise SKU → lexical and vector retrieval → merge ranks → rerank → validate compatibility",
+      "answer": "I’d split the failures into identifier misses and vocabulary gaps. Preserve punctuation-sensitive IDs in an exact field. Use a bi-encoder for descriptions and a cross-encoder on a shortlist. Compare approximate search with exact vector search on a sample before changing embeddings. LoRA on the generator cannot recover a missing candidate.",
+      "probe": "A new encoder wins offline. How do you migrate without downtime?",
+      "reply": "I’d build a separate index with the new encoder, replay catalogue updates and shadow queries with matching query encoders. Compare recall by language and p95 latency. Switch the encoder and index together and retain the old pair until rollback risk is acceptable."
+    },
+    "hi": {
+      "question": "Parts catalogue exact SKU aur local naam miss karta hai. Fine-tune karoge?",
+      "flow": "SKU normalize karo → lexical aur vector search → ranks jodo → rerank → compatibility check",
+      "answer": "ID misses aur vocabulary gaps alag karunga. Punctuation wale IDs exact field mein rakhunga. Descriptions ke liye bi-encoder aur shortlist par cross-encoder lagaunga. Embeddings badalne se pehle sample par approximate aur exact vector search compare karunga. Generator ka LoRA missing candidate wapas nahi la sakta.",
+      "probe": "Naya encoder offline jeeta. Downtime ke bina migrate kaise karoge?",
+      "reply": "Naya index banaunga, catalogue updates replay karunga aur matching query encoder se shadow traffic chalaunga. Language-wise recall aur p95 latency compare karunga. Encoder aur index saath switch karunga aur rollback ke liye purana pair ready rakhunga."
+    }
+  },
+  "m05": {
+    "en": {
+      "question": "Five thousand staff use a shared knowledge base. How do you isolate departments at peak?",
+      "flow": "Verify identity → resolve entitlements → filter candidates → recheck sources → generate → audit",
+      "answer": "I’d clarify whether 5,000 means active users or simultaneous requests. One question every 30 seconds per active user implies about 167 requests/s. At 2,000 input tokens each that is roughly 333,000 input tokens/s before retries. I’d load-test selective access filters and apply per-department quotas so one team cannot consume the full budget.",
+      "probe": "Access is revoked while an answer is cached. What prevents disclosure?",
+      "reply": "I’d check current permissions on all source IDs before serving a cached answer. Partition by tenant and entitlement version, invalidate affected entries on revocation, and deny the read if permission state is unavailable. Test with a warm cache and a revoked account."
+    },
+    "hi": {
+      "question": "Paanch hazaar staff shared knowledge base use karte hain. Peak par departments alag kaise rakhoge?",
+      "flow": "Identity verify → permissions nikalo → candidates filter → sources dobara check → generate → audit",
+      "answer": "Pehle poochunga ki 5,000 active users hain ya ek saath requests. Har active user 30 second mein ek sawaal kare toh kareeb 167 requests/s hongi. Har sawaal ke 2,000 input tokens par retries se pehle lagbhag 333,000 input tokens/s chahiye. Selective access filters load-test karunga aur department quotas lagaunga.",
+      "probe": "Cached answer banne ke baad access revoke hua. Leak kaise rokoge?",
+      "reply": "Cache hit par bhi saare source IDs ki current permissions check karunga. Tenant aur entitlement version se cache alag rakhunga, revocation par affected entries hataunga aur permission state na mile toh read rokunga. Warm cache aur revoked account se test karunga."
+    }
+  },
+  "m06": {
+    "en": {
+      "question": "A fraud desk can review only 100 alerts per hour. How would you select them?",
+      "flow": "Score events → deduplicate → rank expected loss → keep top 100 → analyst feedback",
+      "answer": "I’d first clarify whether reviews run hourly or continuously. For an hourly batch of n unique alerts I’d maintain a size-100 min-heap, replacing the minimum when a higher score arrives. That costs O(n log 100) time and O(100) heap space. I’d rank by calibrated risk times preventable loss and compare against the existing rules at the same review budget.",
+      "probe": "Precision at 100 improves. Could the business still lose money?",
+      "reply": "Yes. The model could select many low-value incidents and miss a few costly ones. I’d track prevented loss net of review effort, validate on a later time window and sample below the cutoff to estimate misses. Deduplication state needs its own storage budget."
+    },
+    "hi": {
+      "question": "Fraud desk har ghante sirf 100 alerts review kar sakti hai. Kaise chunoge?",
+      "flow": "Events score karo → duplicates hatao → expected loss se rank → top 100 → analyst feedback",
+      "answer": "Pehle hourly batch ya continuous review clarify karunga. Hourly batch ke n unique alerts ke liye size-100 min-heap rakhunga. Higher score aaye toh minimum replace karunga. Time O(n log 100) aur heap space O(100) hai. Calibrated risk ko preventable loss se multiply karke same review budget par existing rules se compare karunga.",
+      "probe": "Precision at 100 badhi. Phir bhi loss ho sakta hai?",
+      "reply": "Haan. Model chhote incidents pakad kar kuch mehange cases miss kar sakta hai. Review cost ghata kar prevented loss maapunga, later time window par validate karunga aur cutoff ke neeche sample lunga. Deduplication state ka storage budget alag hoga."
+    }
+  },
+  "m07": {
+    "en": {
+      "question": "A support bot needs three manuals to diagnose a fault. When is agentic RAG worth it?",
+      "flow": "Classify fault → retrieve manuals → check evidence gaps → bounded lookup → cite or escalate",
+      "answer": "I’d start with a fixed plan for known fault codes. Look up the device revision, fault table and repair bulletin in parallel once the model number is verified. Use a planner only when an earlier result determines the next source. Give it a read-only catalogue, a lookup budget and a stop rule when no new evidence appears.",
+      "probe": "The agent answers more questions but costs twice as much. Would you ship?",
+      "reply": "I’d compare cost per correctly resolved ticket, including human escalations and reopened tickets. Run both paths on the same faults and inspect the incremental wins. If gains concentrate in cross-manual cases, route only those to the planner and cap the remaining requests at one retrieval pass."
+    },
+    "hi": {
+      "question": "Support bot ko fault samajhne ke liye teen manuals chahiye. Agentic RAG kab chunoge?",
+      "flow": "Fault classify → manuals lao → evidence gaps check → limited lookup → cite ya escalate",
+      "answer": "Known fault codes ke liye fixed plan se shuru karunga. Model number verify hone par device revision, fault table aur repair bulletin parallel launga. Planner tab use karunga jab pehle result se agla source decide ho. Read-only catalogue, lookup budget aur naya evidence na milne par stop rule dunga.",
+      "probe": "Agent zyada sawaal solve karta hai par cost double hai. Ship karoge?",
+      "reply": "Human escalation aur reopened tickets jod kar har sahi resolution ka cost compare karunga. Same faults par dono paths chala kar extra wins dekhunga. Faayda cross-manual cases mein ho toh sirf unhe planner ko bhejunga aur baaki ko ek retrieval pass dunga."
+    }
+  },
+  "m08": {
+    "en": {
+      "question": "After a release, median latency holds but p99 triples. What do you do first?",
+      "flow": "Segment traces → compare release cohorts → isolate queue or compute → contain → replay",
+      "answer": "I’d protect the service by pausing rollout and shifting traffic to a warm baseline if the latency objective is breached. Compare matched prompt lengths by tenant and route. If queue age rises while decode speed stays flat, inspect admission and batch scheduling. If retrieval slows only on large tables, isolate that path before scaling GPUs.",
+      "probe": "The dashboard excludes timeouts. How does that change the diagnosis?",
+      "reply": "The slowest requests are missing. I’d count all admitted requests, record deadline expirations separately and measure the fraction that complete correctly within budget. Replay arrivals at the observed rate so a slow server cannot quietly reduce the test load."
+    },
+    "hi": {
+      "question": "Release ke baad median same hai par p99 teen guna hai. Pehla kadam kya hoga?",
+      "flow": "Traces baanto → release groups compare → queue ya compute isolate → impact roko → replay",
+      "answer": "Rollout pause karunga aur latency target toote toh traffic warm baseline par bhejunga. Tenant aur route ke hisaab se same prompt lengths compare karunga. Queue age badhe par decode speed stable ho toh admission aur batching dekhunga. Sirf large tables slow hon toh GPU badhane se pehle retrieval isolate karunga.",
+      "probe": "Dashboard timeouts chhod deta hai. Diagnosis kaise badlega?",
+      "reply": "Sabse slow requests missing hain. Saari admitted requests ginunga, deadline expirations alag record karunga aur budget mein sahi complete hone ka fraction maapunga. Observed arrival rate par load replay karunga taaki slow server se test load khud kam na ho."
+    }
+  },
+  "m09": {
+    "en": {
+      "question": "A buyer needs renewal dates across 25 contracts and amendments. How do you handle conflicts?",
+      "flow": "Inventory files → link amendments → extract cited fields → apply precedence → review conflicts",
+      "answer": "I’d build one evidence row per assertion with contract ID, clause, effective period, page and quoted text. A signed amendment may replace only one field. Apply an approved precedence rule at field level, retain superseded values for audit and flag unresolved conflicts. A summary only runs after the coverage check accounts for all 25 files.",
+      "probe": "Two documents agree but a third scan is unreadable. Can you report a confirmed date?",
+      "reply": "I’d label the date provisional if the missing page could change it. Show the supporting pages and request a rescan. I’d measure field accuracy and unresolved coverage separately so dropping difficult documents cannot improve the headline result."
+    },
+    "hi": {
+      "question": "Buyer ko 25 contracts aur amendments ki renewal dates chahiye. Conflict kaise sambhaloge?",
+      "flow": "Files gino → amendments jodo → cited fields nikalo → precedence lagao → conflicts review karo",
+      "answer": "Har claim ki evidence row mein contract ID, clause, effective period, page aur original text rakhunga. Signed amendment sirf ek field badal sakta hai. Approved precedence rule field level par lagaunga, purani values audit ke liye rakhunga aur unresolved conflicts flag karunga. Summary se pehle sabhi 25 files ka status check hoga.",
+      "probe": "Do documents agree karte hain par teesra scan unreadable hai. Date confirm karoge?",
+      "reply": "Missing page date badal sakta hai toh provisional label dunga. Supporting pages dikha kar rescan maangunga. Field accuracy aur unresolved coverage alag maapunga taaki difficult documents hata kar result achha na dikhe."
+    }
+  },
+  "m10": {
+    "en": {
+      "question": "A retailer wants purchase orders from scanned catalogues and sparse demand. Where does AI fit?",
+      "flow": "Extract tables → verify units → forecast demand → optimise quantities → buyer approval",
+      "answer": "I’d preserve page coordinates for price, pack size and lead time, then validate units against the item master. For intermittent demand I’d compare a simple baseline with a method that estimates nonzero order size and intervals separately. A constrained optimiser chooses quantities under budget, minimum order and storage limits. The buyer sees the source cells before approval.",
+      "probe": "Forecast error falls but stockouts rise. What did you miss?",
+      "reply": "Sales can understate demand while stock is unavailable. I’d flag censored periods, check lead-time changes and backtest the replenishment policy over rolling windows. Compare fill rate and holding cost by SKU class. A low average error can hide failures on critical parts."
+    },
+    "hi": {
+      "question": "Retailer scanned catalogues aur kabhi-kabhi aane wali demand se purchase orders chahta hai. AI kahan lagayenge?",
+      "flow": "Tables nikalo → units check → demand forecast → quantity optimise → buyer approval",
+      "answer": "Price, pack size aur lead time ke page coordinates rakhunga aur item master se units check karunga. Sparse demand mein simple baseline ko aise method se compare karunga jo nonzero order size aur gaps alag estimate kare. Optimiser budget, minimum order aur storage limits mein quantity chunega. Approval se pehle buyer source cells dekhega.",
+      "probe": "Forecast error ghata par stockouts badhe. Kya miss hua?",
+      "reply": "Stock khatam ho toh sales actual demand se kam dikh sakti hain. Aise periods flag karunga, lead time changes dekhunga aur rolling windows mein replenishment policy backtest karunga. SKU class ke hisaab se fill rate aur holding cost compare karunga. Average error critical parts ki kami chhupa sakta hai."
+    }
+  },
+  "m11": {
+    "en": {
+      "question": "A GPU fleet serves chat and overnight summaries. How would you size and isolate it?",
+      "flow": "Classify traffic → reserve chat capacity → schedule by token budget → stream → reclaim KV blocks",
+      "answer": "I’d measure prefill and decode throughput using the expected mix. At 20 chat requests/s and 200 generated tokens each, demand is 4,000 output tokens/s. If a replica sustains 1,000 at the chat latency target, four cover steady demand and five cover one failure at that rate. I’d check memory and prompt throughput separately before lending spare slots to summaries.",
+      "probe": "Traffic doubles before a new replica can load. What protects chat?",
+      "reply": "I’d pause new summaries, bound prefill chunks and reject requests that cannot meet their deadline. Existing summaries may still occupy KV blocks, so measure drain time. If bursts regularly outlast the queue budget, compare warm reserve cost with rejected chat volume and test recovery with one replica unavailable."
+    },
+    "hi": {
+      "question": "GPU fleet chat aur raat ki summaries chalati hai. Sizing aur isolation kaise karoge?",
+      "flow": "Traffic classify → chat capacity reserve → token budget se schedule → stream → KV blocks free",
+      "answer": "Expected mix par prefill aur decode throughput maapunga. 20 chat requests/s aur har jawab ke 200 tokens se 4,000 output tokens/s chahiye. Chat latency target par ek replica 1,000 de toh steady load ke liye chaar aur ek failure cover karne ke liye paanch chahiye. Summaries ko spare slots dene se pehle memory aur prompt throughput alag check karunga.",
+      "probe": "Naya replica load hone se pehle traffic double hua. Chat kaise bachaoge?",
+      "reply": "Nayi summaries pause karunga, prefill chunks limit karunga aur deadline miss karne wali requests jaldi reject karunga. Running summaries KV blocks rok sakti hain isliye drain time maapunga. Bursts queue budget se lambe hon toh warm reserve cost ko rejected chats se compare karunga aur ek replica band karke recovery test karunga."
+    }
+  }
+}
