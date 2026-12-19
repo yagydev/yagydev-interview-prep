@@ -1117,3 +1117,26 @@ section.oneline{max-width:none}
 .mcp-caption ol{padding-inline-start:1.45rem;margin:8px 0}
 .mcp-caption li{margin-block:6px;padding-inline-start:4px}
 .mcp-caption li::marker{font-weight:700}
+
+.mcp-toolbar {
+  position: sticky;
+  top: var(--mcp-header, 58px);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  margin-bottom: 14px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.mcp-toolbar .crumb { margin: 0; min-width: 0; }
+.mcp-toolbar .il-tabs { margin: 0 0 0 auto; flex-wrap: nowrap; }
+.mcp-lab .il-sec {
+  /* The document already reserves 80px of scroll padding. */
+  scroll-margin-top: max(0px, calc(var(--mcp-header, 58px) + var(--mcp-bar, 57px) + 12px - 80px));
+}
+@media (max-width: 520px) {
+  .mcp-toolbar .il-tabs button { padding-inline: 9px; font-size: 14px; }
+  .mcp-toolbar .crumb { font-size: 12px; overflow-wrap: anywhere; }
+}

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Slider, Sec, Code, Note, Dia, fmt } from './InferenceLab.jsx';
 import { Tabs, Table } from './GatewayLab.jsx';
@@ -234,16 +234,36 @@ function Project({ st, save }) {
 const TOC = [['proto', 'FC vs MCP vs A2A'], ['tools', 'Tool design'], ['authz', 'Authorisation'], ['oauth', 'OAuth'], ['threat', 'Threats'], ['arch', 'Architecture'], ['scale', 'Scale'], ['fail', 'Failures'], ['eval', 'Evaluation'], ['obs', 'Audit'], ['qa', 'Interview'], ['lab', 'Quiz and project']];
 
 export default function McpLab() {
+  const lab = useRef(null);
+  const toolbar = useRef(null);
+  useLayoutEffect(() => {
+    // The site header can wrap onto multiple lines on narrow screens.
+    const header = document.querySelector('header.top');
+    const bar = toolbar.current;
+    const root = lab.current;
+    const measure = () => {
+      root.style.setProperty('--mcp-header', (header?.offsetHeight ?? 0) + 'px');
+      root.style.setProperty('--mcp-bar', bar.offsetHeight + 'px');
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(measure);
+    if (header) observer.observe(header);
+    observer.observe(bar);
+    return () => observer.disconnect();
+  }, []);
   const [hi, setHi] = useState(initHi); const H = makeH(hi); const D = hi ? DH : D0;
   const [st, setSt] = useState(load);
   const save = p => { const n = { ...st, ...p }; setSt(n); try { localStorage.setItem(KEY, JSON.stringify(n)); } catch {} };
   const go = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  return <LangCtx.Provider value={hi}><WalkCtx.Provider value="mcp"><div className="wrap il">
-    <div className="crumb"><Link to="/">{H("Home")}</Link>{' '}{H("› MCP security lab")}</div>
+  return <LangCtx.Provider value={hi}><WalkCtx.Provider value="mcp"><div className="wrap il mcp-lab" ref={lab}>
+    <div className="mcp-toolbar" ref={toolbar}>
+      <div className="crumb"><Link to="/">{H("Home")}</Link>{' '}{H("› MCP security lab")}</div>
+      <LangToggle hi={hi} setHi={setHi} />
+    </div>
     <header className="il-hero"><small>{H("MCP Module 10 · Senior UI Architect → Principal AI Solution Architect")}</small><h1 className="page">{H("Enterprise MCP security, governance and scalability: an interactive lab")}</h1>
       <p className="lead">{H("The model proposes. The host governs. MCP standardises. The server authorises. The business service executes. Audit proves what happened. Break each layer yourself.")}</p>
       <p className="il-mute">{H("Protocol baseline: MCP specification revision 2025-11-25. Examples, numbers and SLOs are illustrative; code is not execution-tested. Check each reference against your deployed versions.")}</p>
-      <LangToggle hi={hi} setHi={setHi} />
       <nav className="il-toc" aria-label={H("Sections")}>{TOC.map(([id, t]) => <button key={id} type="button" onClick={() => go(id)}>{H(t)}</button>)}</nav></header>
     <Sec id="proto" n="1" title={H("Function calling vs MCP vs A2A")} lead={H("Three AI apps share Account, Transaction and Compliance services. If every team builds its own integration, contracts, security and tests get duplicated. These three solve different problems.")}><StoryDiagram id="three" /><Which /></Sec>
     <Sec id="tools" n="2" title={H("Design tools for the model, not for the REST API")} lead={H("Fifty CRUD endpoints as fifty tools means overlapping names, wrong selections and wasted context tokens.")}><Contract /></Sec>
