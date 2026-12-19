@@ -1231,3 +1231,9 @@ section.oneline{max-width:none}
 .gl-lab{color:var(--mute,#8a96a3)}
 .gl-empty{padding:28px;border:1px dashed var(--line,#2b3440);border-radius:12px;text-align:center}
 @media(max-width:640px){.gl-grid{grid-template-columns:1fr}.gl-az{position:static}.gl-sec,.gl-term{scroll-margin-top:90px}.gl-box{max-width:none}}
+.tj-more{margin-top:6px;padding:5px 10px;border-radius:999px;border:1px dashed var(--y,#ffd166);background:transparent;color:var(--y,#ffd166);font:inherit;font-size:13px;cursor:pointer;text-align:left}
+.tj-more:hover{background:rgba(255,209,102,.1)}
+.tj-deep{margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(125,184,170,.08);border-left:3px solid var(--y,#ffd166)}
+.tj-deep h4{margin:8px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute,#8a96a3)}.tj-deep h4:first-child{margin-top:0}
+.tj-deep p{margin:4px 0;line-height:1.6;font-size:15px}
+.tj-cards:has(.tj-deep){grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}

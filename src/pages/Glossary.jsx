@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { useHinglish } from '../useLang.js';
 import { jargonModules, jargonCount } from '../data/jargon.js';
+import { JARGON_DEEP } from '../data/jargonDeep.js';
 import { JARGON_STORIES } from '../data/jargonStories.js';
 import { glossary, patterns, termId } from '../data.js';
 
@@ -40,8 +41,11 @@ const KEY = 'jargon-known-v1';
 const readKnown = () => { try { return new Set(JSON.parse(localStorage.getItem(KEY)) || []); } catch { return new Set(); } };
 const kid = (n, term) => n + ':' + term;
 
-function TermCard({ r, n, hi, known, toggle, test }) {
+function TermCard({ r, n, hi, known, toggle, test, allDetail }) {
   const [shown, setShown] = useState(false);
+  const [more, setMore] = useState(false);
+  const d = JARGON_DEEP[kid(n, r.term)];
+  const showMore = !!d && (more || allDetail);
   const hidden = test && !shown;
   return (
     <article className={'tj-card' + (known ? ' is-known' : '') + (hidden ? ' is-hidden' : '')}>
@@ -56,6 +60,21 @@ function TermCard({ r, n, hi, known, toggle, test }) {
         {hi && <p className="tj-hi">{r.hi}</p>}
         <p className="tj-en">{r.en}</p>
         <p className="tj-ex"><span>{hi ? 'Example' : 'Example'}</span>{r.ex}</p>
+        {d && !hidden && (
+          <button type="button" className="tj-more" aria-expanded={showMore} onClick={(e) => { e.stopPropagation(); setMore((v) => !v); }}>
+            {showMore ? (hi ? '▾ Kam dikhao' : '▾ Show less') : (hi ? '▸ Detail mein samjho + asli example' : '▸ Explain in detail + real example')}
+          </button>
+        )}
+        {showMore && !hidden && (
+          <div className="tj-deep">
+            <h4>{hi ? 'Detail mein' : 'In detail'}</h4>
+            {hi && <p className="tj-hi">{d.hi}</p>}
+            <p>{d.en}</p>
+            <h4>{hi ? 'Asli example' : 'Real example'}</h4>
+            {hi && <p className="tj-hi">{d.exHi}</p>}
+            <p>{d.exEn}</p>
+          </div>
+        )}
         {hidden && <em className="tj-tap">{hi ? 'Pehle khud batao, phir tap karo' : 'Say it first, then tap to reveal'}</em>}
       </div>
     </article>
@@ -67,6 +86,7 @@ function Jargon({ f, hi }) {
   const { hash } = useLocation();
   const [known, setKnown] = useState(readKnown);
   const [test, setTest] = useState(false);
+  const [detail, setDetail] = useState(false);
   const [open, setOpen] = useState({});
   const toggle = (id) => setKnown((k) => {
     const n = new Set(k); n.has(id) ? n.delete(id) : n.add(id);
@@ -100,6 +120,7 @@ function Jargon({ f, hi }) {
           <i style={{ '--p': pct + '%' }} aria-hidden="true" />
         </div>
         <button type="button" aria-pressed={test} onClick={() => setTest((t) => !t)}>{hi ? 'Khud ko test karo' : 'Test yourself'}</button>
+        <button type="button" aria-pressed={detail} onClick={() => setDetail((v) => !v)}>{hi ? 'Detailed view' : 'Detailed view'}</button>
         <button type="button" onClick={() => setOpen(allOpen ? {} : Object.fromEntries(jargonModules.map((m) => [m.id, true])))}>{allOpen ? (hi ? 'Sab band karo' : 'Collapse all') : (hi ? 'Sab kholo' : 'Expand all')}</button>
         {total > 0 && <button type="button" onClick={() => { setKnown(new Set()); try { localStorage.removeItem(KEY); } catch { /* ignore */ } }}>{hi ? 'Progress reset' : 'Reset progress'}</button>}
       </div>
@@ -148,7 +169,7 @@ function Jargon({ f, hi }) {
                 </div>
               )}
               <div className="tj-cards">
-                {m.rows.map((r) => <TermCard key={r.term} r={r} n={m.n} hi={hi} known={known.has(kid(m.n, r.term))} toggle={toggle} test={test} />)}
+                {m.rows.map((r) => <TermCard key={r.term} r={r} n={m.n} hi={hi} known={known.has(kid(m.n, r.term))} toggle={toggle} test={test} allDetail={detail} />)}
               </div>
               <p className="gl-next">
                 {m.n > 1 ? <a href={'#tj-' + (m.n - 1)} onClick={go('tj-' + (m.n - 1))}>← {hi ? 'Pichhla' : 'Previous'}: {jargonModules[m.n - 2].title}</a> : <span />}
