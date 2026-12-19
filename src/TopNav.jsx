@@ -40,6 +40,7 @@ export const MENU = [
   ] },
   { id: 'design', label: 'System design', items: [
     ['/patterns', 'Design patterns', '47 patterns in 9 parts, each with a flowchart'],
+    ['/design-patterns', 'OO design patterns', 'Strategy, Singleton, Factory and Abstract Factory with code'],
     ['/trail', 'Story trail', 'All 47 patterns as one connected journey'],
     ['/story', 'The KisaanMela story', 'Every topic told as one product growing up'],
   ] },

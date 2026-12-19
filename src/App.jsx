@@ -1,5 +1,6 @@
 import ApprovalLab from './pages/ApprovalLab.jsx';
 import GuardrailLab from './pages/GuardrailLab.jsx';
+import DesignPatterns from './pages/DesignPatterns.jsx';
 import ObsLab from './pages/ObsLab.jsx';
 import MemoryLab from './pages/MemoryLab.jsx';
 import ToolLab from './pages/ToolLab.jsx';
@@ -92,6 +93,7 @@ export default function App() {
         <Route path="/kit/:id" element={<KitPage />} />
         <Route path="/story" element={<StoryIndex />} />
         <Route path="/story/:id" element={<StoryChapter />} />
+        <Route path="/design-patterns" element={<DesignPatterns />} />
         <Route path="/patterns" element={<PatternsHome />} />
         <Route path="/patterns/part/:k" element={<PatternsPart />} />
         <Route path="/patterns/:n" element={<PatternPage />} />
