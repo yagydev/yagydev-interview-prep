@@ -1,3 +1,4 @@
+import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useLang } from '../useLang.js';
 import { Link, useParams } from 'react-router-dom';
 import { ClassPanel } from './Masterclass.jsx';
@@ -12,7 +13,7 @@ const LABELS = {
 export function FrontendIndex() {
   const [learned] = useLearnedKit(); const [lang] = useLang(); const L = LABELS[lang];
   return <div className="mc-layout mc-wide"><ClassPanel learned={learned} /><main>
-    <div className="crumb"><Link to="/masterclass">Masterclass</Link> › Frontend and AI</div>
+    <Breadcrumb><Link to="/masterclass">Masterclass</Link> › Frontend and AI</Breadcrumb>
     <h1 className="page">Frontend and AI architecture masterclass</h1>
     <p className="lead">{lang === 'en' ? '24 topics from JavaScript internals to agentic AI frontends and system design cases, each written for an AI solution architect, in English and Hinglish.' : '24 topics, JavaScript internals se agentic AI frontends aur system design cases tak, har ek AI solution architect ke nazariye se, English aur Hinglish me.'}</p>
     <p className="lead">{L.lead}</p>
@@ -29,7 +30,7 @@ export function FrontendPage() {
   if (!t) return <div className="wrap"><h1 className="page">Topic not found</h1><Link to="/masterclass">Masterclass</Link></div>;
   const c = t[lang]; const prev = mcTopics[i - 1], next = mcTopics[i + 1];
   return <div className="mc-layout mc-wide"><ClassPanel learned={learned} /><main className="mc" key={id}>
-    <div className="crumb"><Link to="/masterclass">Masterclass</Link> › <Link to="/masterclass/frontend">Frontend and AI</Link> › {t.group}</div>
+    <Breadcrumb><Link to="/masterclass">Masterclass</Link> › <Link to="/masterclass/frontend">Frontend and AI</Link> › {t.group}</Breadcrumb>
     <h1 className="page"><small className="fn">{t.n}</small> {t.title}</h1>
     <p className="oneline">{lang === 'en' ? t.sum : t.hsum}</p>
     <div className="mctools"><a className="refbtn" href={t.ref} target="_blank" rel="noreferrer">{L.ref} ↗ <small>{new URL(t.ref).hostname}</small></a></div>

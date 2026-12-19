@@ -1,3 +1,4 @@
+import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useHinglish } from '../useLang.js';
 import cases from '../data/a2aCases.json';
 import { useState } from 'react';
@@ -48,7 +49,7 @@ export default function A2ALab() {
   const hi = useHinglish();
   const t = (en,h) => hi ? h : en;
   return <div className="wrap il" lang={hi ? 'hi-Latn' : 'en'} style={{overflowWrap:'anywhere'}}>
-    <div className="crumb"><Link to="/">Home</Link> › Agent-to-agent delegation lab</div>
+    <Breadcrumb><Link to="/">Home</Link> › Agent-to-agent delegation lab</Breadcrumb>
     <header className="il-hero">
       <small>AI06 · AI System Design Masterclass · Principal Architect</small>
       <h1 className="page">Agent-to-Agent Delegation (A2A)</h1>

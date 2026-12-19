@@ -1,3 +1,4 @@
+import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useHinglish } from '../useLang.js';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -333,7 +334,7 @@ export default function ObsLab() {
   const ET = [['PromQL', D.CODE.promql, 'text'], ['Kafka consumer', D.CODE.kafka, 'java'], ['SQL', D.CODE.sql, 'sql'], ['Event', D.CODE.event, 'json']];
   const LT = [['Manifest', D.CODE.manifest, 'json'], ['Gate', D.CODE.gate, 'python']];
   return <div className="wrap il" lang={hi ? 'hi-Latn' : 'en'}>
-    <div className="crumb"><Link to="/">Home</Link> › AI observability and LLMOps lab</div>
+    <Breadcrumb><Link to="/">Home</Link> › AI observability and LLMOps lab</Breadcrumb>
     <header className="il-hero"><small>AI11 · AI System Design Masterclass · Principal Architect</small><h1 className="page">{T('Enterprise AI Observability, Evaluation and LLMOps: Farhan\'s green dashboard, an interactive lab', 'Enterprise AI Observability, Evaluation aur LLMOps: Farhan ka green dashboard, interactive lab')}</h1>
       <p className="lead">{T('When every service is healthy and the answers are still wrong. Learn traces, metrics, evaluation, the usage ledger, release gates and failure design for a banking copilot.', 'Jab har service healthy ho aur jawab phir bhi galat hon. Banking copilot ke liye traces, metrics, evaluation, usage ledger, release gates aur failure design seekho.')}</p>
       <p className="il-mute">{T('A reference design with illustrative numbers, thresholds and prices, not a deployed or tested system. Code is a sketch. This lab is my own explanation of the AI11 note.', 'Reference design jisme numbers, thresholds aur prices illustrative hain, deployed ya tested system nahi. Code sketch hai. Yeh lab AI11 note ki meri apni vyakhya hai.')} <Link to="/lab/guardrails">{T('Previous: AI10 guardrails lab', 'Pichla: AI10 guardrails lab')}</Link></p>

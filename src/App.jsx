@@ -1,3 +1,4 @@
+import { BreadcrumbTarget } from './Breadcrumb.jsx';
 import { LanguageProvider } from './useLang.js';
 import PaymentLab from './pages/PaymentLab.jsx';
 import ApprovalLab from './pages/ApprovalLab.jsx';
@@ -7,7 +8,7 @@ import MemoryLab from './pages/MemoryLab.jsx';
 import ToolLab from './pages/ToolLab.jsx';
 import A2ALab from './pages/A2ALab.jsx';
 import { Navigate } from 'react-router-dom';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import Architect from './pages/Architect.jsx';
 import Home from './pages/Home.jsx';
@@ -50,10 +51,12 @@ function ScrollManager() {
 }
 
 export default function App() {
+  const [trail, setTrail] = useState(null);
   return (
     <LanguageProvider>
       <ScrollManager />
-      <TopBar />
+      <TopBar trailRef={setTrail} />
+      <BreadcrumbTarget.Provider value={trail}>
       <Routes>
         <Route path="/ai-architect/:lesson?" element={<Architect />} />
         <Route path="/" element={<Home />} />
@@ -106,6 +109,7 @@ export default function App() {
         <Route path="/search" element={<Search />} />
         <Route path="*" element={<div className="wrap"><h1 className="page">Page not found</h1><p><Link to="/">Go home</Link></p></div>} />
       </Routes>
+      </BreadcrumbTarget.Provider>
       <FrameworksPanel />
       <EdgeTab />
       <HotDialog />

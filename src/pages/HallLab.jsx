@@ -1,3 +1,4 @@
+import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useHinglish } from '../useLang.js';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -289,7 +290,7 @@ export default function HallLab() {
   const go = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const T = (en, h) => tr(hi, en, h);
   return <div className="wrap il" lang={hi ? 'hi-Latn' : 'en'}>
-    <div className="crumb"><Link to="/">Home</Link> › Hallucination-resistant assistant lab</div>
+    <Breadcrumb><Link to="/">Home</Link> › Hallucination-resistant assistant lab</Breadcrumb>
     <header className="il-hero"><small>AI03 · AI System Design Masterclass</small><h1 className="page">{T('Design a hallucination-resistant AI assistant: an interactive lab', 'Hallucination-resistant AI assistant design karo: interactive lab')}</h1>
       <p className="lead">{T('The goal is not an assistant that answers everything. It is an assistant that gives an authorised, evidence-backed, verified and auditable answer, or abstains safely. Break each layer and watch what reaches the user.', 'Goal aisa assistant nahi jo sab kuch answer kare. Goal hai authorised, evidence-backed, verified aur auditable answer dena, ya safely abstain karna. Har layer todke dekho ki user tak kya pahunchta hai.')}</p>
       <p className="il-mute">{T('All banking policies, thresholds, customer data, costs and targets are illustrative, not real bank policies or measured results. Code is reference pseudocode, untested. Hallucination resistance does not guarantee zero hallucinations. Companion to the gateway and RAG labs.', 'Saari banking policies, thresholds, customer data, costs aur targets illustrative hain, real bank policies ya measured results nahi. Code reference pseudocode hai, untested. Hallucination resistance zero hallucinations ki guarantee nahi. Gateway aur RAG labs ka companion.')}</p>

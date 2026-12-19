@@ -1,3 +1,4 @@
+import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useLang } from '../useLang.js';
 import { useState, useMemo, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -69,7 +70,7 @@ export function InterviewIndex() {
   const [lang] = useLang(); const L = LB[lang];
   const total = ibModules.reduce((a, m) => a + m.sections.reduce((b, s) => b + s.rows.filter(r => !/^Not available/.test(r[1])).length, 0), 0);
   return <div className="ib-layout"><Side lang={lang} /><main>
-    <div className="crumb"><Link to="/masterclass">{L.mc}</Link> › {L.crumb}</div>
+    <Breadcrumb><Link to="/masterclass">{L.mc}</Link> › {L.crumb}</Breadcrumb>
     <h1 className="page">{L.idxT}</h1>
 
     <p className="lead">{lang === 'en'
@@ -93,7 +94,7 @@ export function InterviewPage() {
   const txt = r => (hi && r.hi ? r.hi : [r[0], r[1]]);
   const xs = r => (hi && r.hx ? r.hx : r.x);
   return <div className="ib-layout"><Side id={id} lang={lang} /><main>
-    <div className="crumb"><Link to="/masterclass">{L.mc}</Link> › <Link to="/masterclass/interview">{L.crumb}</Link> › {m.num}</div>
+    <Breadcrumb><Link to="/masterclass">{L.mc}</Link> › <Link to="/masterclass/interview">{L.crumb}</Link> › {m.num}</Breadcrumb>
     <h1 className="page">{m.num} · {mt(m, lang)}</h1>
 
     <p className="lead">{mb(m, lang)}</p>

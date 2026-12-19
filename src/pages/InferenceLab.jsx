@@ -1,3 +1,4 @@
+import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useHinglish } from '../useLang.js';
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -305,7 +306,7 @@ export default function InferenceLab() {
   const go = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   return (
     <LangCtx.Provider value={hi}><WalkCtx.Provider value="inference"><div className="wrap il">
-      <div className="crumb"><Link to="/">{H("Home")}</Link>{' '}{H("› Inference lab")}</div>
+      <Breadcrumb><Link to="/">{H("Home")}</Link>{' '}{H("› Inference lab")}</Breadcrumb>
       <header className="il-hero"><small>{H("P01.03 · Foundation → Principal Architect")}</small><h1 className="page">{H("LLM inference internals: an interactive lab")}</h1>
         <p className="lead">{H("From a user prompt to the last streamed token: tokens, attention, sampling, prefill and decode, the KV cache, GPU memory, batching, cost and capacity. Every number is yours to change.")}</p>
         <p className="il-mute">{H("All banking examples, token IDs, prices and performance numbers are fictional or illustrative. Code is a study skeleton, not production code.")}</p>

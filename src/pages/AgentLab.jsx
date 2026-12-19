@@ -1,3 +1,4 @@
+import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useHinglish } from '../useLang.js';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -212,7 +213,7 @@ export default function AgentLab() {
   const go = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const T = (en, h) => tr(hi, en, h);
   return <div className="wrap il" lang={hi ? 'hi-Latn' : 'en'}>
-    <div className="crumb"><Link to="/">Home</Link> › Multi-agent orchestration lab</div>
+    <Breadcrumb><Link to="/">Home</Link> › Multi-agent orchestration lab</Breadcrumb>
     <header className="il-hero"><small>AI05 · AI System Design Masterclass · Principal Architect</small><h1 className="page">{T('Multi-Agent Orchestration Platform: Rohan\'s risk assessment, an interactive lab', 'Multi-Agent Orchestration Platform: Rohan ka risk assessment, interactive lab')}</h1>
       <p className="lead">{T('One manager, specialist agents, a task graph, checkpoints, budgets, human approval and verification. Learn how a bank coordinates AI agents safely, and when not to use them at all.', 'Ek manager, specialist agents, task graph, checkpoints, budgets, human approval aur verification. Seekho ki bank AI agents ko safely kaise coordinate karta hai, aur kab unhe use hi nahi karna.')}</p>
       <p className="il-mute">{T('A reference design with illustrative numbers and prices, not a deployed or tested system. Code is a sketch. This lab is my own explanation of the AI05 note.', 'Reference design jisme numbers aur prices illustrative hain, deployed ya tested system nahi. Code sketch hai. Yeh lab AI05 note ki meri apni vyakhya hai.')} <Link to="/lab/mcp-platform">{T('Previous: AI04 MCP platform lab', 'Pichla: AI04 MCP platform lab')}</Link></p>

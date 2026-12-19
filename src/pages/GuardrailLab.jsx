@@ -1,3 +1,4 @@
+import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useHinglish } from '../useLang.js';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -193,9 +194,9 @@ export default function GuardrailLab() {
       lang={hi ? 'hi-Latn' : 'en'}
       style={{ overflowWrap: 'anywhere' }}
     >
-      <div className="crumb">
+      <Breadcrumb>
         <Link to="/">Home</Link> › Enterprise AI guardrails
-      </div>
+      </Breadcrumb>
       <header className="il-hero">
         <small>AI10 · AI System Design Masterclass · Principal Architect</small>
         <h1 className="page">Enterprise AI Guardrails and Safety Platform</h1>

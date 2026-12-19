@@ -1,3 +1,4 @@
+import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useHinglish } from '../useLang.js';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -239,7 +240,7 @@ export default function GatewayLab() {
   const save = p => { const n = { ...st, ...p }; setSt(n); try { localStorage.setItem(KEY, JSON.stringify(n)); } catch {} };
   const go = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   return <LangCtx.Provider value={hi}><WalkCtx.Provider value="gateway"><div className="wrap il">
-    <div className="crumb"><Link to="/">{H("Home")}</Link>{' '}{H("› Multi-LLM gateway lab")}</div>
+    <Breadcrumb><Link to="/">{H("Home")}</Link>{' '}{H("› Multi-LLM gateway lab")}</Breadcrumb>
     <header className="il-hero"><small>{H("AI01 · Senior UI Architect → Principal AI Solution Architect")}</small><h1 className="page">{H("Design an enterprise Multi-LLM gateway: an interactive lab")}</h1>
       <p className="lead">{H("A banking copilot, five AI apps, four providers and one CTO complaint. Route requests, break providers, run out of budget and size a platform for one lakh users, then explain it in two minutes.")}</p>
       <p className="il-mute">{H("The architecture is proposed. Prices, quality scores, capacity numbers and deployments are fictional or illustrative, not measured. Code is conceptual and has not been compiled against a pinned SDK.")}</p>

@@ -1,3 +1,4 @@
+import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useHinglish } from '../useLang.js';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -275,10 +276,10 @@ export default function PaymentLab() {
       lang={hi ? 'hi-Latn' : 'en'}
       style={{ overflowWrap: 'anywhere' }}
     >
-      <div className="crumb">
+      <Breadcrumb>
         <Link to="/">Home</Link> ›{' '}
         <Link to="/lab/transactions">Distributed transactions</Link> › Payments
-      </div>
+      </Breadcrumb>
       <header className="il-hero">
         <small>PAY · System design · Principal Architect</small>
         <h1 className="page">Enterprise Resilient Banking Payment System</h1>

@@ -1,3 +1,4 @@
+import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useHinglish } from '../useLang.js';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -91,7 +92,7 @@ export default function PythonLab() {
     setDone(checked ? [...done, id] : done.filter(x => x !== id));
   }
   return <div className="wrap il py-lab" lang={hi ? 'hi-Latn' : 'en'}>
-    <div className="crumb"><Link to="/">Home</Link> › <Link to="/book/43-python-ai-orchestration">Chapter 43</Link> › Python lab</div>
+    <Breadcrumb><Link to="/">Home</Link> › <Link to="/book/43-python-ai-orchestration">Chapter 43</Link> › Python lab</Breadcrumb>
     <header className="il-hero">
       <small>PY01–PY25 · {t('Chapter 43', 'Chapter 43')}</small>
       <h1 className="page">Python AI orchestration</h1>

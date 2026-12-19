@@ -1,3 +1,4 @@
+import { Breadcrumb } from '../Breadcrumb.jsx';
 import Guide,{guides} from './McpGuide.jsx';
 import {Lab,hasLab} from './McpTrack.jsx';
 import {ClassHome,ClassPanel,Foundations,lessons} from './Masterclass.jsx';
@@ -137,7 +138,7 @@ export function KitPage({masterclass=false}) {
   if (masterclass && !id) return <ClassHome learned={learned} toggle={toggle} save={save} error={error}/>;
   if (id === PIC.id) return (
     <div className="wrap two"><KitSide /><main>
-      <div className="crumb"><Link to="/kit">Interview kit</Link> › Visual revision</div>
+      <Breadcrumb><Link to="/kit">Interview kit</Link> › Visual revision</Breadcrumb>
       <h1 className="page">{PIC.title}</h1>
       <AiPictures />
     </main></div>
@@ -155,7 +156,7 @@ export function KitPage({masterclass=false}) {
   const deep = KIT_REFS[k.id]?.deep;
   return (
     <div className={inClass?'mc-layout':'wrap two'}>{inClass?<ClassPanel id={id} learned={learned}/>:<KitSide />}<main key={id}>
-      <div className="crumb">{inClass?<Link to="/masterclass">Masterclass</Link>:<Link to="/kit">Interview kit</Link>} › {k.group}</div>
+      <Breadcrumb>{inClass?<Link to="/masterclass">Masterclass</Link>:<Link to="/kit">Interview kit</Link>} › {k.group}</Breadcrumb>
       <h1 className="page">{k.title}</h1>
       <div className="meta">{n >= 8 ? n + ' questions · ' : ''}{mins} min read
         <button type="button" className={'learn' + (isL ? ' on' : '')} aria-pressed={isL} onClick={() => toggle(k.id)}>{isL ? '✓ Done' : 'Mark as done'}</button></div>

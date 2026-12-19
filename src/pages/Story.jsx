@@ -1,3 +1,4 @@
+import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useParams } from 'react-router-dom';
 import Markdown from '../Markdown.jsx';
@@ -141,7 +142,7 @@ export function StoryChapter() {
 
   return (
     <div className="wrap two"><Side read={read} /><main className="st" style={{ '--ac': act?.color || 'var(--y)' }}>
-      <div className="crumb"><Link to="/story">KisaanMela story</Link> › {c.num ? 'Chapter ' + c.num : c.title}</div>
+      <Breadcrumb><Link to="/story">KisaanMela story</Link> › {c.num ? 'Chapter ' + c.num : c.title}</Breadcrumb>
       <header className="st-head">
         <div>
           {act && <p className="st-act-l">{act.name}</p>}

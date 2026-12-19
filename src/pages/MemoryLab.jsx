@@ -1,3 +1,4 @@
+import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useHinglish } from '../useLang.js';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -340,9 +341,9 @@ export default function MemoryLab() {
   const t = (en, h) => (hi ? h : en);
   return (
     <div className="wrap il" lang={hi ? 'hi-Latn' : 'en'} style={{ overflowWrap: 'anywhere' }}>
-      <div className="crumb">
+      <Breadcrumb>
         <Link to="/">Home</Link> › Conversation memory and context
-      </div>
+      </Breadcrumb>
       <header className="il-hero">
         <small>AI08 · AI System Design Masterclass · Principal Architect</small>
         <h1 className="page">Conversation Memory and Context Management</h1>

@@ -1,3 +1,4 @@
+import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useNavigate, useParams } from 'react-router-dom';
 import ChapterBody, { heads } from '../ChapterBody.jsx';
@@ -132,7 +133,7 @@ export function BookChapter() {
   const [lang] = useLang(); const bx = c.num ? bookX[c.num] : null; const hi = !!bx && lang === 'hi';
   return (
     <div className="wrap two"><BookSide /><main>
-      <div className="crumb"><Link to="/book">Book</Link> › {c.num ? 'Chapter ' + c.num : c.title}</div>
+      <Breadcrumb><Link to="/book">Book</Link> › {c.num ? 'Chapter ' + c.num : c.title}</Breadcrumb>
       <div className="chead">
         {c.num && <span className="cnum">{c.num}</span>}
         <div><h1 className="page">{c.title}</h1>

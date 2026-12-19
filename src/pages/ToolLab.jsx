@@ -1,3 +1,4 @@
+import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useHinglish } from '../useLang.js';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -55,7 +56,7 @@ export default function ToolLab() {
   const hi = useHinglish();
   const t = (en,h) => hi ? h : en;
   return <div className="wrap il" lang={hi ? 'hi-Latn' : 'en'} style={{overflowWrap:'anywhere'}}>
-    <div className="crumb"><Link to="/">Home</Link> › Tool selection and evaluation</div>
+    <Breadcrumb><Link to="/">Home</Link> › Tool selection and evaluation</Breadcrumb>
     <header className="il-hero">
       <small>AI07 · AI System Design Masterclass · Principal Architect</small>
       <h1 className="page">Tool Selection and Evaluation Engine</h1>

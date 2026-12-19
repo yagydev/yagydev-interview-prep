@@ -1,3 +1,4 @@
+import { Breadcrumb } from '../Breadcrumb.jsx';
 import { Review, Practice } from './DesignReview.jsx';
 import { reviews } from '../data/designReviews.js';
 import { useEffect, useState } from 'react';
@@ -142,7 +143,7 @@ export function PatternsPart() {
   if (!g) return <div className="wrap"><h1 className="page">Part not found</h1><Link to="/patterns">All parts</Link></div>;
   return (
     <div className="wrap two"><Side k={k} /><main>
-      <div className="crumb"><Link to="/patterns">Patterns</Link> › Part {k + 1}</div>
+      <Breadcrumb><Link to="/patterns">Patterns</Link> › Part {k + 1}</Breadcrumb>
       <h1 className="page">Part {k + 1} · {g.name}</h1>
       <LearningPathsLink />
       <p className="lead">{g.pats.length} patterns. Jump to one:</p>
@@ -157,7 +158,7 @@ export function PatternPage() {
   const prev = byN(n - 1), next = byN(n + 1);
   return (
     <div className="wrap two"><Side k={p.gi} /><main>
-      <div className="crumb"><Link to="/patterns">Patterns</Link> › <Link to={'/patterns/part/' + (p.gi + 1)}>Part {p.gi + 1}</Link> › {p.name}</div>
+      <Breadcrumb><Link to="/patterns">Patterns</Link> › <Link to={'/patterns/part/' + (p.gi + 1)}>Part {p.gi + 1}</Link> › {p.name}</Breadcrumb>
       <PathwayHint href={'/patterns/' + n} />
       <Card p={p} single />
       <nav className="pager">

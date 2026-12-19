@@ -1,3 +1,4 @@
+import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { SPRINT } from '../data/sprint.js';
@@ -161,7 +162,7 @@ export function SprintDay() {
   const prev = SPRINT[day.n - 2], next = SPRINT[day.n]; const deep = DEEP[day.n];
   return (
     <div className="wrap sprint">
-      <div className="crumb"><Link to="/sprint">15-day sprint</Link> › Day {day.n}</div>
+      <Breadcrumb><Link to="/sprint">15-day sprint</Link> › Day {day.n}</Breadcrumb>
       <div className="sp-dh" style={{ '--dc': day.color }}>
         <span className="sp-big">{day.emoji}</span>
         <div><small>Day {day.n} of 15</small><h1 className="page">{day.theme}</h1><p><b>Goal:</b> {day.goal}</p><p className="sp-lens">🏛️ <b>Architect lens:</b> {day.lens}</p></div>

@@ -1,3 +1,4 @@
+import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useHinglish } from '../useLang.js';
 import { useState, useReducer } from 'react';
 import { Link } from 'react-router-dom';
@@ -293,9 +294,9 @@ export default function ApprovalLab() {
   const t = (en, h) => (hi ? h : en);
   return (
     <div className="wrap il" lang={hi ? 'hi-Latn' : 'en'} style={{ overflowWrap: 'anywhere' }}>
-      <div className="crumb">
+      <Breadcrumb>
         <Link to="/">Home</Link> › Human-in-the-loop and AI approvals
-      </div>
+      </Breadcrumb>
       <header className="il-hero">
         <small>AI09 · AI System Design Masterclass · Principal Architect</small>
         <h1 className="page">Human-in-the-Loop and AI Approval Workflows</h1>

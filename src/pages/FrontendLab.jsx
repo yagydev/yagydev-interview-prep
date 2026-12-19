@@ -1,3 +1,4 @@
+import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useHinglish } from '../useLang.js';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -52,7 +53,7 @@ export default function FrontendLab() {
   const all = mcTopics.flatMap(t => (hi ? t.hi : t.en).qa.map(q => [t.n + ' · ' + t.title, q[0], q[1]])).filter(r => r.join(' ').toLowerCase().includes(fq.toLowerCase()));
   const [oq, setOq] = useState(-1);
   return <div className="wrap il" lang={hi ? 'hi-Latn' : 'en'}>
-    <div className="crumb"><Link to="/">Home</Link> › Frontend and AI lab</div>
+    <Breadcrumb><Link to="/">Home</Link> › Frontend and AI lab</Breadcrumb>
     <header className="il-hero"><small>{T('Frontend masterclass · 24 topics', 'Frontend masterclass · 24 topics')}</small><h1 className="page">{T('Frontend and AI architecture: Anaya\'s two-second freeze, an interactive lab', 'Frontend aur AI architecture: Anaya ka do second ka freeze, interactive lab')}</h1>
       <p className="lead">{T('All 24 frontend topics, from JavaScript internals to agentic AI interfaces. Each has a story, a flow diagram, a simulator you can break, key ideas, pitfalls, a self-check and interview questions.', 'Saare 24 frontend topics, JavaScript internals se agentic AI interfaces tak. Har topic mein kahani, flow diagram, simulator jise aap tod sakte ho, mukhya ideas, galtiyan, self-check aur interview sawaal.')}</p>
       <p className="il-mute">{T('Anaya and the bank are an invented story. Timings, sizes and scores in the simulators are illustrative teaching numbers, not benchmarks. Built on the site\'s', 'Anaya aur bank ek banayi hui kahani hain. Simulators ke timings, sizes aur scores illustrative teaching numbers hain, benchmarks nahi. Is site ke')} <Link to="/masterclass/frontend">{T('Frontend masterclass', 'Frontend masterclass')}</Link>.</p>

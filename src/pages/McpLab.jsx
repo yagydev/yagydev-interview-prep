@@ -1,3 +1,4 @@
+import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useHinglish } from '../useLang.js';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -240,7 +241,7 @@ export default function McpLab() {
   const save = p => { const n = { ...st, ...p }; setSt(n); try { localStorage.setItem(KEY, JSON.stringify(n)); } catch {} };
   const go = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   return <LangCtx.Provider value={hi}><WalkCtx.Provider value="mcp"><div className="wrap il">
-    <div className="crumb"><Link to="/">{H("Home")}</Link>{' '}{H("› MCP security lab")}</div>
+    <Breadcrumb><Link to="/">{H("Home")}</Link>{' '}{H("› MCP security lab")}</Breadcrumb>
     <header className="il-hero"><small>{H("MCP Module 10 · Senior UI Architect → Principal AI Solution Architect")}</small><h1 className="page">{H("Enterprise MCP security, governance and scalability: an interactive lab")}</h1>
       <p className="lead">{H("The model proposes. The host governs. MCP standardises. The server authorises. The business service executes. Audit proves what happened. Break each layer yourself.")}</p>
       <p className="il-mute">{H("Protocol baseline: MCP specification revision 2025-11-25. Examples, numbers and SLOs are illustrative; code is not execution-tested. Check each reference against your deployed versions.")}</p>

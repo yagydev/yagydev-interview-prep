@@ -1,5 +1,5 @@
 .mc-layout{display:grid;grid-template-columns:275px minmax(0,1fr);gap:clamp(24px,3vw,48px);padding:32px var(--gutter) 90px;max-width:none;margin:auto;align-items:start}
-.mc-side{position:sticky;top:84px;max-height:calc(100dvh - 105px);overflow:auto;padding-right:14px;border-right:1px solid var(--line)}
+.mc-side{position:sticky;top:calc(var(--site-header, 114px) + 12px);max-height:calc(100dvh - var(--site-header, 114px) - 30px);overflow:auto;padding-right:14px;border-right:1px solid var(--line)}
 :is(.mc-side,.mc-drawer) nav a{display:block;padding:10px 12px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.45}
 :is(.mc-side,.mc-drawer) nav a:hover{background:var(--panel2)}
 :is(.mc-side,.mc-drawer) nav a[aria-current=page]{background:var(--mc-selected);color:var(--y)}
@@ -84,7 +84,7 @@
   .mc-layout :is(.mcp2-node,.mcp2-fork b,.mcp2-chart span) {background:var(--panel2)}
   .mc-layout .mcp2 :is(.mcp2-chart .hit,button[aria-pressed=true]) {background:var(--mc-selected)}
   @media (min-width:1200px) {
-    .mc-layout .kq-bar {position:sticky;top:78px;border-bottom:1px solid var(--line)}
+    .mc-layout .kq-bar {position:sticky;top:calc(var(--site-header, 114px) + 12px);border-bottom:1px solid var(--line)}
   }
 }
 

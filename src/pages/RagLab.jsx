@@ -1,3 +1,4 @@
+import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useHinglish } from '../useLang.js';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -261,7 +262,7 @@ export default function RagLab() {
   const go = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const T = (en, h) => tr(hi, en, h);
   return <div className="wrap il" lang={hi ? 'hi-Latn' : 'en'}>
-    <div className="crumb"><Link to="/">Home</Link> › RAG lab</div>
+    <Breadcrumb><Link to="/">Home</Link> › RAG lab</Breadcrumb>
     <header className="il-hero"><small>AI02 · AI System Design Masterclass</small><h1 className="page">{T('Design an enterprise RAG platform: an interactive lab', 'Enterprise RAG platform design karo: interactive lab')}</h1>
       <p className="lead">{T('Employees need the current, approved, cited policy, not a generic model answer. Build the two pipelines, break permissions, version a policy and size the platform.', 'Employees ko current, approved aur cited policy chahiye, generic model answer nahi. Do pipelines banao, permissions tod ke dekho, policy ko version karo aur platform ka size nikalo.')}</p>
       <p className="il-mute">{T('All banking data, policy IDs, prices and workloads are illustrative. Code is an architectural skeleton, not tested production code. Companion to the Multi-LLM gateway lab.', 'Saara banking data, policy IDs, prices aur workloads illustrative hain. Code architectural skeleton hai, tested production code nahi. Multi-LLM gateway lab ka companion.')}</p>

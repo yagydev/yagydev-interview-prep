@@ -1,3 +1,4 @@
+import { DefaultTrail } from './Breadcrumb.jsx';
 import { useLang } from './useLang.js';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
@@ -53,7 +54,7 @@ const isOn = (path, to) => {
 };
 const groupOn = (path, g) => g.items.some(([to]) => isOn(path, to));
 
-export function TopBar() {
+export function TopBar({ trailRef }) {
   const [lang, setLang] = useLang();
   const hi = lang === 'hi';
   const label = group => hi ? ({ learn: 'Seekho', practise: 'Practice karo' }[group.id] || group.label) : group.label;
@@ -62,6 +63,15 @@ export function TopBar() {
   const [q, setQ] = useState(new URLSearchParams(loc.search).get('q') || '');
   const [open, setOpen] = useState(null);
   const ref = useRef(null);
+  useEffect(() => {
+    const header = ref.current;
+    const measure = () => document.documentElement.style.setProperty('--site-header', header.offsetHeight + 'px');
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
   useEffect(() => { if (!loc.pathname.startsWith('/search')) setQ(''); setOpen(null); }, [loc.pathname]);
   useEffect(() => {
     const down = e => { if (ref.current && !ref.current.contains(e.target)) setOpen(null); };
@@ -87,15 +97,21 @@ export function TopBar() {
       <form role="search" onSubmit={e => { e.preventDefault(); if (q.trim()) nav('/search?q=' + encodeURIComponent(q.trim())); }}>
         <input className="search" type="search" value={q} onChange={e => setQ(e.target.value)} placeholder={search} aria-label={search} />
       </form>
+      {open === 'all' && <div className="mnav" id="mnav">
+        {MENU.map(g => g.to ? directLink(g) : <section key={g.id}><h3>{label(g)}</h3>{list(g)}</section>)}
+        <section><h3>Reference</h3><ul>{DIRECT.map(([to, t]) => <li key={to}><Link to={to} className={isOn(loc.pathname, to) ? 'cur' : ''}><b>{t}</b><span>Every technical term in plain words</span></Link></li>)}</ul></section>
+      </div>}
+    </div>
+    <div className="page-tools">
+      <div className="crumb">
+        <span ref={trailRef} />
+        <span className="default-trail"><DefaultTrail /></span>
+      </div>
       <div className="langtog app-language" role="group" aria-label="Language">
         {['en', 'hi'].map(code => <button type="button" key={code}
           className={lang === code ? 'on' : ''} aria-pressed={lang === code}
           onClick={() => setLang(code)}>{code === 'en' ? 'English' : 'Hinglish'}</button>)}
       </div>
-      {open === 'all' && <div className="mnav" id="mnav">
-        {MENU.map(g => g.to ? directLink(g) : <section key={g.id}><h3>{label(g)}</h3>{list(g)}</section>)}
-        <section><h3>Reference</h3><ul>{DIRECT.map(([to, t]) => <li key={to}><Link to={to} className={isOn(loc.pathname, to) ? 'cur' : ''}><b>{t}</b><span>Every technical term in plain words</span></Link></li>)}</ul></section>
-      </div>}
     </div></header>
   );
 }
