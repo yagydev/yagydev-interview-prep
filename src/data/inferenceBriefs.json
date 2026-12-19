@@ -1,0 +1,645 @@
+{
+  "story": {
+    "en": [
+      "Meera has a rejection code and a policy manual. She needs an explanation before settlement closes.",
+      "Turn verified evidence into a short answer with traceable claims.",
+      "Keep decisions in the trade service so a fluent mistake cannot change settlement."
+    ],
+    "hi": [
+      "Meera ke paas rejection code aur policy manual hain. Settlement band hone se pehle wajah chahiye.",
+      "Verified evidence se chhota jawab banao jiska har claim trace ho sake.",
+      "Faisla trade service mein rakho taaki galat explanation se settlement na badle."
+    ],
+    "items": [
+      {
+        "en": "Two trades can share a rejection code. Look up the authorised trade ID and event time so the explanation refers to the right incident.",
+        "hi": "Do trades ka code same ho sakta hai. Authorised trade ID aur event time check karo taaki sahi incident explain ho.",
+        "name": "Trade service"
+      },
+      {
+        "en": "A model may associate a code with several causes. Its learned language patterns help translate jargon. Require a source for the actual cause.",
+        "hi": "Model ek code ki kai wajah bata sakta hai. Learned patterns jargon samjhate hain. Actual wajah ke liye source maango.",
+        "name": "Model weights"
+      },
+      {
+        "en": "If the API times out, show that the reason is unverified and offer a manual lookup. A plausible guess could send operations to the wrong team.",
+        "hi": "API timeout par bolo ki wajah verify nahi hui aur manual lookup do. Andaaza operations ko galat team tak bhej sakta hai.",
+        "name": "Missing evidence"
+      }
+    ]
+  },
+  "modes": {
+    "en": [
+      "Yesterday’s policy changed and analysts also want shorter answers. Which change needs new weights?",
+      "Separate learned behaviour from evidence supplied at request time.",
+      "Refresh policy independently and evaluate formatting on a fixed set of trades before funding a tuning run."
+    ],
+    "hi": [
+      "Kal policy badli aur analysts ko chhote jawab bhi chahiye. Kis change ke liye weights badlein?",
+      "Learned behaviour aur request ke waqt milne wale evidence ko alag rakho.",
+      "Policy alag refresh karo. Tuning par kharch se pehle fixed trades par format test karo."
+    ],
+    "items": [
+      {
+        "en": "When existing models lack a core language capability, pretraining learns patterns across a corpus. Benchmark an existing model first because training also commits you to data governance and evaluation.",
+        "hi": "Agar basic language capability missing hai toh pretraining corpus se patterns sikhati hai. Pehle existing model benchmark karo kyunki training ke saath data governance aur evaluation bhi sambhalne hain."
+      },
+      {
+        "en": "If the model repeatedly misses a stable reporting convention despite examples, tune on reviewed reports. Test unseen cases for regressions before replacing the baseline.",
+        "hi": "Examples ke baad bhi report format baar baar galat ho toh reviewed reports par tune karo. Baseline badalne se pehle unseen cases par regression check karo."
+      },
+      {
+        "en": "Each new trade needs an answer immediately. Run a pinned model on that trade’s evidence so you can replay failures against the same version.",
+        "hi": "Har trade ka jawab turant chahiye. Fixed model version ko us trade ka evidence do taaki failure usi version par replay kar sako."
+      },
+      {
+        "en": "The policy in force on the trade date may differ from today’s. Retrieve permitted passages by effective date and cite the version so an auditor can reproduce the explanation.",
+        "hi": "Trade date aur aaj ki policy alag ho sakti hain. Effective date se allowed passages nikaalo aur version cite karo taaki auditor explanation verify kar sake."
+      }
+    ]
+  },
+  "journey": {
+    "en": [
+      "Meera sees a spinner. Which team owns the delay?",
+      "Carry a trace ID and remaining deadline across every hop.",
+      "Separate retrieval, queue, GPU and delivery time before buying more capacity."
+    ],
+    "hi": [
+      "Meera ko spinner dikh raha hai. Delay kis team ke paas hai?",
+      "Har hop par trace ID aur bacha hua deadline budget bhejo.",
+      "Capacity khareedne se pehle retrieval, queue, GPU aur delivery time alag maapo."
+    ],
+    "items": [
+      {
+        "en": "A pasted ID can belong to another desk. Bind the request to the signed-in employee and check trade access before fetching evidence.",
+        "hi": "Pasted ID doosri desk ki ho sakti hai. Evidence laane se pehle signed-in employee ka trade access check karo."
+      },
+      {
+        "en": "Conflicting records can mislead the model. Label trade facts and policy versions separately so discrepancies can be flagged before generation.",
+        "hi": "Records takra sakte hain. Trade facts aur policy versions ko alag label karo taaki generation se pehle mismatch pakad sako."
+      },
+      {
+        "en": "An approved model may be unavailable in this region. Apply residency and quota rules before routing so failover stays within policy.",
+        "hi": "Approved model region mein unavailable ho sakta hai. Routing se pehle residency aur quota check karo taaki failover policy ke andar rahe."
+      },
+      {
+        "en": "Requests can expire while queued. Reject work that cannot meet its deadline so scarce GPU slots serve viable requests.",
+        "hi": "Queue mein deadline nikal sakti hai. Jo request time par nahi hogi use jaldi reject karo taaki GPU slots bachein."
+      },
+      {
+        "en": "Character counts hide long inputs. Count with the deployed tokenizer and reserve output space so the request fits before dispatch.",
+        "hi": "Character count se token load chhup jaata hai. Deployed tokenizer se gino aur output space bachao taaki dispatch se pehle fit check ho."
+      },
+      {
+        "en": "A long manual can delay every active stream. Chunk prefill where supported and compare first-token delay against gaps in ongoing streams.",
+        "hi": "Lamba manual active streams rok sakta hai. Supported engine par prefill chunks mein chalao aur first-token delay ko stream gaps ke saath compare karo."
+      },
+      {
+        "en": "A runaway explanation occupies a slot. Enforce a token cap and propagate cancellation so the engine can reclaim cache blocks.",
+        "hi": "Lamba jawab slot rokta hai. Token cap lagao aur cancel signal engine tak bhejo taaki cache blocks free hon."
+      },
+      {
+        "en": "A partial claim can appear before its citation. Buffer claims requiring verification until checked, accepting extra delay to prevent exposing unverified reasons.",
+        "hi": "Citation se pehle claim dikh sakta hai. Sensitive claims ko verify hone tak buffer karo. Thoda delay galat wajah dikhne se bachata hai."
+      },
+      {
+        "en": "A broken stream can look successful after HTTP 200. Return a terminal event with finish reason so clients can detect incomplete answers.",
+        "hi": "HTTP 200 ke baad bhi stream toot sakti hai. Finish reason ke saath terminal event do taaki client adhura jawab pehchaane."
+      },
+      {
+        "en": "An analyst may act on a fragment. Display completion state and evidence links together so Meera can check the source before escalation.",
+        "hi": "Analyst adhura jawab use kar sakti hai. Completion state aur evidence links saath dikhao taaki Meera escalation se pehle source check kare."
+      }
+    ]
+  },
+  "tokens": {
+    "en": [
+      "A long chat pushes the rejection event outside the model window.",
+      "Allocate a finite context budget to instructions, evidence, question and output.",
+      "Drop redundant history first and fail explicitly if mandatory evidence cannot fit."
+    ],
+    "hi": [
+      "Lambi chat rejection event ko context se bahar kar deti hai.",
+      "Instructions, evidence, sawaal aur output ko fixed token budget do.",
+      "Pehle duplicate history hatao. Zaroori evidence fit na ho toh clearly batao."
+    ],
+    "items": [
+      {
+        "en": "TRD-1024 may split into several pieces. The tokenizer maps pieces to vocabulary IDs. Pin its version to the model to prevent incorrect counts and lookups.",
+        "hi": "TRD-1024 kai pieces mein toot sakta hai. Tokenizer pieces ko IDs deta hai. Sahi count aur lookup ke liye model ke saath tokenizer version fix karo.",
+        "name": "Vocabulary & IDs"
+      },
+      {
+        "en": "IDs have no meaningful numeric distance. A learned lookup supplies token vectors for the transformer. Use a compatible retrieval encoder for document similarity.",
+        "hi": "ID ke beech ka numeric gap meaning nahi batata. Learned lookup transformer ko vectors deta hai. Document similarity ke liye compatible retrieval encoder use karo.",
+        "name": "Embeddings"
+      },
+      {
+        "en": "“Approve then cancel” and its reverse share words. Position mechanisms such as rotary transforms on queries and keys help attention distinguish order.",
+        "hi": "“Approve phir cancel” ka order ulatne se meaning badalta hai. Query aur key par rotary transforms attention ko order samajhne mein madad dete hain.",
+        "name": "Position"
+      },
+      {
+        "en": "Old turns can drown out the current question. Preserve system constraints and the exact question, then summarise old turns while retaining open references.",
+        "hi": "Purani chat naya sawaal daba sakti hai. System rules aur exact sawaal rakho, purani chat summarize karte waqt pending references bachao.",
+        "name": "Instructions & history"
+      },
+      {
+        "en": "Duplicate passages compete with tool facts. Reserve the response allowance up front, pin the trade event and add ranked passages until the remaining budget runs out.",
+        "hi": "Duplicate passages tool facts ki jagah lete hain. Pehle output space aur trade event rakho, phir bache budget mein ranked passages jodo.",
+        "name": "Evidence & output"
+      }
+    ]
+  },
+  "attn": {
+    "en": [
+      "Two trades appear in one prompt. The model needs to connect a reason to the correct ID.",
+      "Mix information from eligible token positions at each layer.",
+      "Test with swapped IDs and verify the cited event externally. Attention scores alone cannot prove attribution."
+    ],
+    "hi": [
+      "Prompt mein do trades hain. Wajah ko sahi ID se jodna hai.",
+      "Har layer mein allowed token positions ki information mix karo.",
+      "IDs swap karke test karo aur cited event bahar verify karo. Attention score attribution ka proof nahi hai."
+    ],
+    "items": [
+      {
+        "en": "A token needs context from earlier positions. Its query scores candidate keys by dot product so relevance can change with the current position.",
+        "hi": "Token ko pehle ka context chahiye. Query candidate keys se dot product leti hai taaki current position ke saath relevance badal sake.",
+        "name": "Query & key"
+      },
+      {
+        "en": "Large dot products can saturate softmax. Divide by the square root of key dimension before normalising so small differences do not overwhelm the mixture.",
+        "hi": "Bade dot products softmax ko saturate kar sakte hain. Normalise karne se pehle key dimension ke square root se divide karo taaki chhote differences haavi na hon.",
+        "name": "Scale & softmax"
+      },
+      {
+        "en": "Parallel prompt processing could leak later tokens into earlier states. Mask future scores before softmax so cached states remain valid when the sequence grows.",
+        "hi": "Parallel prompt mein aage ke tokens pehle ki states mein leak ho sakte hain. Softmax se pehle future scores mask karo taaki sequence badhne par cache valid rahe.",
+        "name": "Causal mask"
+      },
+      {
+        "en": "One relevance pattern may miss other dependencies. Each head mixes value vectors by its weights and the output projection combines heads, at extra compute cost.",
+        "hi": "Ek pattern se kuch relations chhoot sakte hain. Har head apne weights se values mix karta hai aur output projection heads jodti hai. Ismein extra compute lagta hai.",
+        "name": "Values & heads"
+      }
+    ]
+  },
+  "sampling": {
+    "en": [
+      "Two runs give different rejection reasons despite identical evidence.",
+      "Control token selection separately from evidence validation.",
+      "Use a constrained reason field and check it against the API before allowing free-form explanation."
+    ],
+    "hi": [
+      "Same evidence par do runs alag wajah dete hain.",
+      "Token selection aur evidence validation alag sambhalo.",
+      "Reason field ko allowed values tak rakho aur explanation se pehle API se match karo."
+    ],
+    "items": [
+      {
+        "en": "Raw scores are unbounded. Softmax converts them into a distribution for selection. A likely token can still describe a false event.",
+        "hi": "Raw scores bounded nahi hain. Softmax selection ke liye distribution banata hai. Likely token bhi galat event bata sakta hai.",
+        "name": "Logits & softmax"
+      },
+      {
+        "en": "Variable wording complicates comparison. Lower positive temperature sharpens probabilities. Greedy picks the maximum, though near ties can flip across runtimes.",
+        "hi": "Badalti wording compare karna mushkil hai. Kam positive temperature distribution sharpen karta hai. Greedy maximum leta hai, par near ties runtime se badal sakti hain.",
+        "name": "Temperature & greedy"
+      },
+      {
+        "en": "Rare continuations cause drift. Keep the k highest scores to bound candidate count. A fixed cutoff can discard useful alternatives in uncertain contexts.",
+        "hi": "Rare continuations se jawab bhatakta hai. Top k scores rakhne se count bound hota hai. Uncertain context mein useful alternatives kat sakte hain.",
+        "name": "Top-k"
+      },
+      {
+        "en": "Confidence varies across tokens. Keep the smallest ranked set reaching probability mass p and renormalise so confident steps sample fewer options.",
+        "hi": "Har token par confidence alag hai. Probability mass p tak ka smallest ranked set rakho aur renormalise karo taaki confident step par kam options hon.",
+        "name": "Top-p"
+      }
+    ]
+  },
+  "latency": {
+    "en": [
+      "The first words arrive quickly but Meera waits too long for the reason.",
+      "Split the user deadline into upstream work, first token and remaining generation.",
+      "Set separate targets for first useful evidence and a complete answer so a fast greeting cannot hide a slow investigation."
+    ],
+    "hi": [
+      "Pehle shabd jaldi aate hain par wajah der se milti hai.",
+      "Deadline ko upstream work, first token aur baaki generation mein baanto.",
+      "Pehle useful evidence aur complete answer ke targets alag rakho taaki fast greeting delay na chhupaye."
+    ],
+    "items": [
+      {
+        "en": "Long prompts delay first output. Measure client time to first token alongside queue wait and prompt processing. Trim retrieval only if prefill dominates and evidence recall holds.",
+        "hi": "Lamba prompt first output rokta hai. Client TTFT ke saath queue wait aur prompt processing maapo. Prefill dominant ho aur evidence recall bana rahe tabhi retrieval ghatao.",
+        "name": "TTFT & prefill"
+      },
+      {
+        "en": "Streaming reveals progress while generation continues. At 50 tokens/s, 201 tokens need about four seconds after the first. Shorten output to reduce completion time.",
+        "hi": "Streaming progress dikhati hai. 50 tokens/s par 201 tokens ke liye pehle token ke baad kareeb chaar second lagenge. Completion jaldi chahiye toh output chhota karo.",
+        "name": "Decode & streaming"
+      },
+      {
+        "en": "Serial lookups add their durations. Run independent reads together under one deadline. Distinguish a normal stop from a token cap so a clipped answer stays marked incomplete.",
+        "hi": "Serial lookups ka time judta hai. Independent reads ek deadline mein saath chalao. Normal stop aur token cap alag dikhao taaki kata jawab incomplete rahe.",
+        "name": "Tools & stopping"
+      }
+    ]
+  },
+  "memory": {
+    "en": [
+      "Weights fit on one GPU, yet the server crashes during the closing rush.",
+      "Budget device memory for weights, live KV states, workspaces and allocator overhead.",
+      "Admit by estimated live tokens and measure peak usage on mixed lengths before promising concurrency."
+    ],
+    "hi": [
+      "Weights ek GPU par fit hain phir bhi closing rush mein crash hota hai.",
+      "Weights, live KV states, workspace aur allocator overhead ka memory budget banao.",
+      "Concurrency promise karne se pehle live tokens se admission control karo aur mixed lengths par peak maapo."
+    ],
+    "items": [
+      {
+        "en": "A 7B model at two bytes per weight needs about 14 GB before overhead. Lower precision can free cache space. Recheck rare rejection codes for accuracy loss.",
+        "hi": "7B model ko do bytes per weight par overhead se pehle kareeb 14 GB chahiye. Kam precision cache space bachati hai. Rare codes par accuracy phir check karo.",
+        "name": "Weights & precision"
+      },
+      {
+        "en": "Each retained token stores keys and values. Estimate bytes per token as 2 × layers × KV heads × head dimension × bytes per element for full attention. Count KV heads to account for shared keys.",
+        "hi": "Har retained token ki key aur value store hoti hai. Full attention mein bytes per token ka estimate 2 × layers × KV heads × head dimension × bytes hai. Shared keys ke liye KV heads gino.",
+        "name": "KV geometry"
+      },
+      {
+        "en": "Long replies keep growing the cache. Sum retained tokens across active requests and reserve room for decode and temporary buffers to prevent mid-stream exhaustion.",
+        "hi": "Lambe replies cache badhate hain. Active requests ke retained tokens jodo aur decode aur temporary buffers ki jagah bachao taaki stream beech mein na ruke.",
+        "name": "Active context"
+      },
+      {
+        "en": "Adding FLOPs may leave decode unchanged when weight reads saturate memory bandwidth. Profile bytes moved and compute utilisation separately during prefill and decode.",
+        "hi": "Weight reads bandwidth bhar dein toh extra FLOPs se decode tez nahi hoga. Prefill aur decode mein bytes moved aur compute utilisation alag profile karo.",
+        "name": "HBM & compute"
+      },
+      {
+        "en": "KV reuse saves work within a sequence. Exact prefix reuse skips shared prompt work. A response cache can replay stale facts, so scope by access and data version or bypass it for live trades.",
+        "hi": "KV reuse ek sequence ka kaam bachata hai. Exact prefix shared prompt ka kaam bachata hai. Response cache purana fact de sakta hai, isliye access aur version se scope karo ya live trades par bypass karo.",
+        "name": "Cache scope"
+      }
+    ]
+  },
+  "batching": {
+    "en": [
+      "One long audit report blocks several quick trade checks.",
+      "Schedule requests so GPU work is shared while short requests keep progressing.",
+      "Compare completed requests per second at a fixed p95 latency target and check the oldest waiting request."
+    ],
+    "hi": [
+      "Ek lambi audit report kai quick checks rok deti hai.",
+      "GPU ka kaam share karo aur short requests ko progress dete raho.",
+      "Fixed p95 latency target par completed requests per second aur sabse purani waiting request check karo."
+    ],
+    "items": [
+      {
+        "en": "Doubling in-flight requests can just double waiting. Increase load gradually and stop when completion rate flattens while queue age rises.",
+        "hi": "In-flight requests double karne se sirf wait double ho sakta hai. Load dheere badhao aur completion rate flat aur queue age badhne par ruko.",
+        "name": "Concurrency & throughput"
+      },
+      {
+        "en": "A fixed group is simple for similar offline reports. With mixed lengths, finished slots sit idle until the longest report ends.",
+        "hi": "Similar offline reports ke liye fixed group simple hai. Mixed lengths mein longest report tak finished slots khaali rehte hain.",
+        "name": "Static batch"
+      },
+      {
+        "en": "Refill released slots between decode steps to reduce idle time. Limit new prefill work per step so active streams keep their cadence.",
+        "hi": "Decode steps ke beech free slots bharo taaki idle time ghate. Har step ka naya prefill limit karo taaki active streams na atkein.",
+        "name": "Continuous batch"
+      },
+      {
+        "en": "Short-job priority may starve audits. Reserve capacity by class or raise priority with age and test both queues during a burst.",
+        "hi": "Short jobs ko priority dene se audit atak sakta hai. Class ke hisaab se capacity rakho ya wait ke saath priority badhao. Burst mein dono queues test karo.",
+        "name": "Fairness"
+      }
+    ]
+  },
+  "cost": {
+    "en": [
+      "Finance budgets per investigation while providers bill per model call.",
+      "Translate business traffic into calls, tokens, concurrency and replicas.",
+      "Track cost per verified resolution so retries and failed answers remain visible in the bill."
+    ],
+    "hi": [
+      "Finance investigation ka budget banati hai aur provider har model call ka bill leta hai.",
+      "Business traffic ko calls, tokens, concurrency aur replicas mein badlo.",
+      "Har verified resolution ka cost maapo taaki retries aur failures ka kharch dikhe."
+    ],
+    "items": [
+      {
+        "en": "A short answer can hide a huge prompt. Multiply each token count by its own unit rate and sum all calls, including billed retries.",
+        "hi": "Chhote jawab ke peeche bada prompt ho sakta hai. Input aur output ko alag rates se multiply karo aur billed retries samet saari calls jodo.",
+        "name": "Input & output"
+      },
+      {
+        "en": "Registered users exaggerate simultaneous load. Multiply active users by questions per minute and mean calls per question, then divide by 60 for calls per second.",
+        "hi": "Registered users se simultaneous load zyada lagta hai. Active users × sawaal per minute × average calls per sawaal ko 60 se divide karke calls per second nikaalo.",
+        "name": "Demand"
+      },
+      {
+        "en": "For a stable service at 20 calls/s and three seconds mean residence, expect 60 calls in flight including queueing. Use burst tests to size beyond this average.",
+        "hi": "Stable service mein 20 calls/s aur teen second average residence par queue samet 60 calls in flight hongi. Average se aage sizing ke liye burst test karo.",
+        "name": "Little’s law"
+      },
+      {
+        "en": "Divide peak output tokens/s by sustainable replica throughput for the same prompt mix and round up. Check prefill and KV limits separately and repeat with one replica down.",
+        "hi": "Peak output tokens/s ko same prompt mix ki sustainable replica speed se divide karke round up karo. Prefill aur KV limits alag check karo aur ek replica band karke repeat karo.",
+        "name": "Replicas & headroom"
+      }
+    ]
+  },
+  "optim": {
+    "en": [
+      "The team wants a faster model but has no evidence about the bottleneck.",
+      "Match one intervention to a measured constraint.",
+      "Replay the same workload before and after each change and reject gains that break evidence accuracy or tail latency."
+    ],
+    "hi": [
+      "Team ko faster model chahiye par bottleneck ka proof nahi hai.",
+      "Measured constraint ke liye ek intervention chuno.",
+      "Har change se pehle aur baad same workload replay karo. Evidence accuracy ya tail latency bigde toh change roko."
+    ],
+    "items": [
+      {
+        "en": "Retain prior projections to avoid recomputation. Compare decode time at long context against the extra bytes per active sequence.",
+        "hi": "Purane projections rakho taaki repeat compute bache. Long context ka decode time aur per sequence extra bytes compare karo."
+      },
+      {
+        "en": "Reuse an exact authorised system prefix across calls. Measure saved prefill tokens because changing timestamps near the start can destroy reuse.",
+        "hi": "Exact authorised system prefix reuse karo. Saved prefill tokens maapo kyunki shuru ka timestamp badalte hi reuse toot sakta hai."
+      },
+      {
+        "en": "Insert waiting work as sequences finish to lift utilisation. Watch inter-token gaps during prompt bursts.",
+        "hi": "Sequence khatam hote hi waiting work daalo taaki utilisation badhe. Prompt burst mein token gaps dekho."
+      },
+      {
+        "en": "Pack weights into fewer bits to reduce reads. Benchmark on the target hardware since unpacking may erase the speedup.",
+        "hi": "Kam bits mein weights pack karo taaki reads ghatein. Target hardware par test karo kyunki unpacking speedup mita sakti hai."
+      },
+      {
+        "en": "Allocate KV blocks as sequences grow to avoid reserving maximum length per request. Compare unused block space with lookup overhead.",
+        "hi": "Sequence badhne par KV blocks do taaki maximum length reserve na karni pade. Unused space aur lookup overhead compare karo."
+      },
+      {
+        "en": "A cheaper draft proposes several tokens for target verification together. Measure accepted tokens per round because rejected drafts waste compute.",
+        "hi": "Sasta draft kai tokens propose karta hai aur target saath verify karta hai. Har round mein accepted tokens maapo kyunki rejected draft compute leta hai."
+      },
+      {
+        "en": "Split layer operations across devices to fit large matrices. Profile collective communication before crossing a slow link.",
+        "hi": "Badi matrices fit karne ke liye layer operations devices mein baanto. Slow link use karne se pehle communication profile karo."
+      },
+      {
+        "en": "Place successive layer groups on separate devices. Overlap microbatches to keep stages busy and measure idle bubbles at low traffic.",
+        "hi": "Layer groups alag devices par rakho. Microbatches overlap karke stages busy rakho aur low traffic mein idle gaps maapo."
+      },
+      {
+        "en": "Route independent requests to warm model copies to handle bursts. Test losing one copy at peak load.",
+        "hi": "Burst sambhalne ke liye independent requests warm model copies ko do. Peak load par ek copy hata kar test karo."
+      },
+      {
+        "en": "Separate prompt and generation pools to isolate long prefills. Include KV transfer time when comparing tail latency.",
+        "hi": "Lambe prefill ka asar rokne ke liye prompt aur generation pools alag karo. Tail latency mein KV transfer time jodo."
+      },
+      {
+        "en": "Remove repeated passages to cut input work. Confirm the correct policy clause survives on ambiguous trades.",
+        "hi": "Input work ghatane ke liye repeated passages hatao. Ambiguous trades par sahi policy clause bachna check karo."
+      },
+      {
+        "en": "Send simple lookups to a smaller model and escalate ambiguous cases. Include escalation calls when measuring savings.",
+        "hi": "Simple lookup chhote model ko do aur ambiguous case escalate karo. Savings mein escalation calls ka cost bhi gino."
+      }
+    ]
+  },
+  "fail": {
+    "en": [
+      "A partial outage at settlement time can turn one slow call into a retry storm.",
+      "Classify the failure and choose a bounded recovery path.",
+      "Preserve a read-only evidence view when generation fails so analysts can keep working without trusting partial text."
+    ],
+    "hi": [
+      "Settlement time par ek slow call se retries ki baarish ho sakti hai.",
+      "Failure classify karo aur recovery ki limit rakho.",
+      "Generation fail ho toh read-only evidence dikhao taaki analyst adhure text par depend na kare."
+    ],
+    "items": [
+      {
+        "en": "Compare queue and prefill spans. Scaling replicas helps saturation while a single oversized prompt needs a smaller evidence set.",
+        "hi": "Queue aur prefill spans compare karo. Saturation mein replicas badhao, ek bade prompt ke liye evidence set ghatao."
+      },
+      {
+        "en": "Compare engine token timestamps with client arrivals. Proxy buffering can mimic a slow GPU and needs a delivery fix.",
+        "hi": "Engine aur client ke token time compare karo. Proxy buffering slow GPU jaisi lag sakti hai aur delivery fix maangti hai."
+      },
+      {
+        "en": "Record live tokens at failure. Reserve decode headroom before admitting another long prompt so existing streams can finish.",
+        "hi": "Failure par live tokens record karo. Naye long prompt se pehle decode space rakho taaki active streams finish hon."
+      },
+      {
+        "en": "Respect Retry-After when it fits the deadline. Add jitter to spread retries and avoid another simultaneous spike.",
+        "hi": "Deadline allow kare toh Retry-After maano. Jitter se retries failao taaki dobara ek saath spike na aaye."
+      },
+      {
+        "en": "Use a circuit breaker to stop repeated calls to an unhealthy pool. Probe recovery with limited traffic before reopening.",
+        "hi": "Unhealthy pool ko repeated calls se bachane ke liye circuit breaker lagao. Reopen karne se pehle limited traffic se test karo."
+      },
+      {
+        "en": "Mark the response incomplete. Restart under a new answer ID if resume is unsupported so two generations never get stitched together.",
+        "hi": "Jawab incomplete mark karo. Resume support na ho toh nayi answer ID lo taaki do generations mix na hon."
+      },
+      {
+        "en": "Compare event timestamps with cached evidence. Invalidate by trade version so an old rejection cannot override a later correction.",
+        "hi": "Event time aur cached evidence compare karo. Trade version se invalidate karo taaki purana rejection nayi correction na dabaye."
+      },
+      {
+        "en": "Group calls by investigation ID. A loop can amplify cost even with tiny prompts, so cap total calls and tokens per investigation.",
+        "hi": "Investigation ID se calls group karo. Chhote prompts bhi loop mein mehange hain, isliye total calls aur tokens limit karo."
+      },
+      {
+        "en": "Isolate slow lookups in a bounded pool to protect unrelated requests. Check pool saturation before increasing timeouts.",
+        "hi": "Slow lookups bounded pool mein rakho taaki doosri requests bachein. Timeout badhane se pehle pool saturation dekho."
+      },
+      {
+        "en": "Forward disconnects through the gateway to the scheduler. Verify active token counts fall so abandoned work stops competing with live users.",
+        "hi": "Disconnect scheduler tak bhejo. Active token count girna check karo taaki abandoned work live users se compete na kare."
+      },
+      {
+        "en": "Resolve the allowed provider set before failover. With no eligible target, return a controlled error to prevent an unauthorised transfer.",
+        "hi": "Failover se pehle allowed providers chuno. Eligible target na mile toh controlled error do taaki unauthorised transfer na ho."
+      },
+      {
+        "en": "Compare canary and baseline on matched trades. Roll back the version bundle when citation accuracy falls even if latency improves.",
+        "hi": "Same trades par canary aur baseline compare karo. Citation accuracy gire toh version bundle rollback karo chahe latency sudhre."
+      }
+    ]
+  },
+  "host": {
+    "en": [
+      "A managed endpoint speeds launch but the bank still owns access, evidence quality and recovery.",
+      "Define contracts from the analyst’s browser to the serving engine.",
+      "Choose a hosting model using measured peak load, data boundaries and the team’s ability to operate it overnight."
+    ],
+    "hi": [
+      "Managed endpoint launch tez karta hai par access, evidence quality aur recovery bank ki zimmedari hai.",
+      "Analyst ke browser se serving engine tak contracts define karo.",
+      "Peak load, data boundaries aur night support ki capability dekhkar hosting chuno."
+    ],
+    "items": [
+      {
+        "en": "Uncertain traffic makes idle GPUs costly. Buy metered capacity if region and retention requirements are met. Load-test quota ceilings before launch.",
+        "hi": "Uncertain traffic mein idle GPUs mehenge hain. Region aur retention match hon toh metered capacity lo. Launch se pehle quota test karo.",
+        "name": "Managed API"
+      },
+      {
+        "en": "Custom runtime needs can rule out a hosted endpoint. Own engine versions and GPU placement, budgeting for warm spares, patching and rollback drills.",
+        "hi": "Custom runtime ke liye khud engine version aur GPU placement sambhalo. Warm spares, patching aur rollback drills ka budget bhi rakho.",
+        "name": "Self-hosting"
+      },
+      {
+        "en": "Client bursts can overload memory. The gateway enforces tenant limits and routing. The engine admits work against actual cache availability because request sizes vary.",
+        "hi": "Burst memory bhar sakta hai. Gateway tenant limits aur routing sambhale. Request sizes alag hain isliye engine actual cache space dekhkar admission de.",
+        "name": "Gateway & engine"
+      },
+      {
+        "en": "A model could invent a tool argument. Validate the requested trade against the caller in the service and expose a read-only lookup to limit impact.",
+        "hi": "Model tool argument bana sakta hai. Service mein caller ka trade access verify karo aur impact limit karne ke liye read-only lookup do.",
+        "name": "Spring AI"
+      },
+      {
+        "en": "Network retries may duplicate text. Sequence events by answer ID, ignore duplicates and enable final actions only after a verified completion event.",
+        "hi": "Network retry text repeat kar sakti hai. Answer ID se events order karo, duplicates hatao aur verified completion ke baad hi final actions enable karo.",
+        "name": "React & SSE"
+      }
+    ]
+  },
+  "qa": {
+    "en": [
+      "An interviewer asks why this design survives the closing rush.",
+      "State a constraint, defend one design choice and name a failure signal.",
+      "Give a threshold that would change the decision so the interviewer can challenge your assumptions."
+    ],
+    "hi": [
+      "Interviewer poochta hai ki closing rush mein design kaise chalega.",
+      "Constraint batao, ek choice defend karo aur failure signal do.",
+      "Woh threshold batao jahan decision badlega taaki interviewer assumption test kar sake."
+    ],
+    "items": [
+      {
+        "en": "If the trade changes, refresh its evidence and replay the same model to isolate data changes.",
+        "hi": "Trade badle toh evidence refresh karke same model replay karo taaki data change alag dikhe."
+      },
+      {
+        "en": "When only policy dates change, version the index to avoid a training cycle for each amendment.",
+        "hi": "Sirf policy dates badlein toh index version karo taaki har amendment par training na ho."
+      },
+      {
+        "en": "Double only the prompt length to isolate first-token cost from generation time.",
+        "hi": "Sirf prompt length double karo taaki first-token cost generation time se alag dikhe."
+      },
+      {
+        "en": "Price the saved computation in bytes per live token to explain why cache capacity limits admission.",
+        "hi": "Saved compute ke saath per live token bytes batao taaki admission limit samajh aaye."
+      },
+      {
+        "en": "Trace one successful case through every retry to expose hidden billed calls.",
+        "hi": "Ek successful case ki har retry trace karo taaki hidden billed calls dikhein."
+      },
+      {
+        "en": "If retrieval dominates the trace, tune the index before adding GPU replicas.",
+        "hi": "Trace mein retrieval sabse slow ho toh GPU badhane se pehle index tune karo."
+      },
+      {
+        "en": "Turn user count into peak calls per second so a traffic assumption can be load-tested.",
+        "hi": "Users ko peak calls per second mein badlo taaki traffic assumption test ho sake."
+      },
+      {
+        "en": "Put identity checks before routing and memory checks near the GPU because each needs different state.",
+        "hi": "Identity routing se pehle aur memory GPU ke paas check karo kyunki dono ko alag state chahiye."
+      },
+      {
+        "en": "Replay near ties across versions to show why greedy output alone cannot guarantee reproducibility.",
+        "hi": "Versions par near ties replay karo taaki greedy ki reproducibility limit dikhe."
+      },
+      {
+        "en": "Mix long and short requests to reveal idle slots hidden by a uniform benchmark.",
+        "hi": "Long aur short requests mix karo taaki uniform benchmark ke hidden idle slots dikhein."
+      },
+      {
+        "en": "Compare rare-code accuracy before accepting a smaller model footprint.",
+        "hi": "Memory savings accept karne se pehle rare-code accuracy compare karo."
+      },
+      {
+        "en": "Reject an oversized request early to protect many active streams from a worker restart.",
+        "hi": "Oversized request jaldi reject karo taaki worker restart se active streams bachein."
+      },
+      {
+        "en": "Set a shared deadline across tool rounds so individually healthy calls cannot exhaust the user’s time budget.",
+        "hi": "Tool rounds ko shared deadline do taaki healthy calls milkar user ka budget na khaayein."
+      },
+      {
+        "en": "Test a valid ID from a different desk to prove authorisation happens before retrieval.",
+        "hi": "Doosri desk ki valid ID se test karo taaki retrieval se pehle authorisation prove ho."
+      },
+      {
+        "en": "Report throughput at the agreed latency target so slow completions cannot inflate useful capacity.",
+        "hi": "Agreed latency target par throughput do taaki slow completions useful capacity ko badha kar na dikhayein."
+      }
+    ]
+  },
+  "lab": {
+    "en": [
+      "The design looks sound on a whiteboard. What would justify a pilot?",
+      "Use the quiz to locate gaps and the exercises to collect repeatable evidence.",
+      "Record workload, baseline, observed result and rollback criterion beside each diagram so another team can repeat the decision."
+    ],
+    "hi": [
+      "Whiteboard par design theek hai. Pilot ke liye kya proof chahiye?",
+      "Quiz se gaps pakdo aur exercises se repeatable evidence jodo.",
+      "Har diagram ke saath workload, baseline, result aur rollback criterion likho taaki doosri team decision repeat kar sake."
+    ],
+    "items": [
+      {
+        "en": "Compare the same intent across languages to catch context overflow hidden by English-only tests.",
+        "hi": "Same intent languages mein compare karo taaki English-only test ka hidden overflow mile."
+      },
+      {
+        "en": "Hold the prompt fixed and count unsupported reasons to separate wording variation from factual errors.",
+        "hi": "Prompt fix karke unsupported reasons gino taaki wording change aur factual error alag dikhein."
+      },
+      {
+        "en": "Compare the estimate with peak allocation to reveal runtime overhead before setting concurrency.",
+        "hi": "Estimate aur peak allocation compare karo taaki concurrency set karne se pehle overhead dikhe."
+      },
+      {
+        "en": "Keep first-token time fixed to isolate the extra wait caused by a longer answer.",
+        "hi": "First-token time fix karo taaki lambe answer ka extra wait alag dikhe."
+      },
+      {
+        "en": "Try an unauthorised trade and assert zero model calls to prove rejection happens early.",
+        "hi": "Unauthorised trade par zero model calls check karo taaki early rejection prove ho."
+      },
+      {
+        "en": "Disconnect before completion and verify the UI marks partial text to prevent accidental use.",
+        "hi": "Completion se pehle disconnect karo aur partial label check karo taaki adhura text use na ho."
+      },
+      {
+        "en": "Separate cold starts from warm runs so the steady-state baseline can be reproduced.",
+        "hi": "Cold start aur warm runs alag rakho taaki steady-state baseline repeat ho sake."
+      },
+      {
+        "en": "Count attempts during a simulated outage to confirm recovery stays within the retry budget.",
+        "hi": "Simulated outage mein attempts gino taaki retry budget verify ho."
+      },
+      {
+        "en": "Remove one replica at peak and recalculate capacity to expose the first overloaded component.",
+        "hi": "Peak par ek replica hata kar capacity dobara gino taaki pehla overloaded component mile."
+      }
+    ]
+  }
+}

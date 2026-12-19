@@ -3,6 +3,7 @@ import { useHinglish } from '../useLang.js';
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Flow from '../Flow.jsx';
+import { ArchitectBrief, Decision } from './InferenceBrief.jsx';
 import LangQA from './LangQA.jsx';
 import * as HI from '../data/labsHinglish.js';
 import * as D0 from '../data/inferenceLab.js';
@@ -20,7 +21,7 @@ export function Slider({ label, v, set, min, max, step = 1, unit = '', note }) {
 }
 export function Sec({ id, n, title, lead, children }) {
   const lab = useContext(WalkCtx);
-  return <section className="il-sec" id={id}><h2 className="sec">{n}. {title}</h2>{lead && <p className="il-lead">{lead}</p>}{lab && <FlowWalk lab={lab} id={id} />}{children}</section>;
+  return <section className="il-sec" id={id}><h2 className="sec">{n}. {title}</h2>{lead && <p className="il-lead">{lead}</p>}{lab === 'inference' && <ArchitectBrief id={id} />}{lab && <FlowWalk lab={lab} id={id} />}{children}</section>;
 }
 export const Code = ({ c, lang }) => <pre className="il-code" aria-label={lang + ' example'}><code>{c}</code></pre>;
 export const Note = ({ children }) => <p className="il-note">⚠️ {children}</p>;
@@ -32,7 +33,7 @@ function Modes() {
   const rows = [['Training', H("Large dataset"), H("Yes"), H("Foundation capabilities"), H("Learns billions of numeric parameters. Months of GPU time.")], ['Fine-tuning', H("Domain or task examples"), H("Yes: selected or all parameters"), H("Adapted model"), H("Shifts behaviour and style, not a live database.")], ['Inference', H("New prompt and context"), H("Normally no"), H("Predictions or generated response"), H("Executes the frozen model. This whole lab is about this.")], ['RAG', H("Retrieved facts"), H("No"), H("Context-grounded generation"), H("Brings current, authorised facts into the prompt.")]];
   const [i, setI] = useState(2); const r = rows[i];
   return <div className="il-card"><div className="il-tabs" role="tablist">{rows.map((x, k) => <button key={x[0]} role="tab" aria-selected={k === i} className={k === i ? 'on' : ''} onClick={() => setI(k)}>{x[0]}</button>)}</div>
-    <dl className="il-dl"><dt>{H("Input")}</dt><dd>{r[1]}</dd><dt>{H("Weights change?")}</dt><dd className={r[2] === 'No' || r[2] === 'Normally no' ? 'good' : 'warn'}>{r[2]}</dd><dt>{H("Outcome")}</dt><dd>{r[3]}</dd><dt>{H("In one line")}</dt><dd>{r[4]}</dd></dl>
+    <dl className="il-dl"><dt>{H("Input")}</dt><dd>{r[1]}</dd><dt>{H("Weights change?")}</dt><dd className={r[2] === 'No' || r[2] === 'Normally no' ? 'good' : 'warn'}>{r[2]}</dd><dt>{H("Outcome")}</dt><dd>{r[3]}</dd><dt>{H("In one line")}</dt><dd>{r[4]}</dd></dl><Decision id="modes" index={i} />
     <p className="il-note">{H("A 7B model has about seven billion numeric parameters, not seven billion stored facts. Actual trade status comes from an approved API; policy from RAG; the LLM only explains.")}</p></div>;
 }
 
@@ -45,7 +46,7 @@ function Journey() {
   const cur = STEPS[i][1];
   return <div className="il-card">
     <div className="il-pipe">{nodes.map(([k, t], x) => <div key={k} className={'il-node' + (cur === k ? ' on' : '')}><span>{x + 1}</span>{t}</div>)}</div>
-    <div className="il-step"><small>Step {i + 1} of {STEPS.length}</small><h3>{STEPS[i][0]}</h3><p>{STEPS[i][2]}</p></div>
+    <div className="il-step"><small>Step {i + 1} of {STEPS.length}</small><h3>{STEPS[i][0]}</h3><p>{STEPS[i][2]}</p><Decision id="journey" index={i} /></div>
     <div className="il-bar"><button type="button" onClick={() => setI(Math.max(0, i - 1))} disabled={!i}>{H("◀ Back")}</button><button type="button" className="pri" onClick={() => setPlay(!play)}>{play ? H("⏸ Pause") : H("▶ Play")}</button><button type="button" onClick={() => setI(Math.min(STEPS.length - 1, i + 1))} disabled={i === STEPS.length - 1}>{H("Next ▶")}</button><input aria-label={H("Step")} type="range" min="0" max={STEPS.length - 1} value={i} onChange={e => setI(+e.target.value)} /></div>
   </div>;
 }
@@ -254,15 +255,15 @@ function Cost() {
 /* 10 · optimisation, failures */
 function Optim() {
   const H = useH(); const { OPT } = useD();
-  const tags = ['All', ...new Set(OPT.map(r => r[3]))]; const [f, setF] = useState('All');
-  return <div className="il-card"><div className="il-tabs">{tags.map(t => <button key={t} className={t === f ? 'on' : ''} onClick={() => setF(t)}>{t === 'All' ? H('All') : t}</button>)}</div>
-    <div className="il-tbl"><div className="il-th"><b>{H("Technique")}</b><b>{H("Problem solved")}</b><b>{H("Trade-off")}</b></div>{OPT.filter(r => f === 'All' || r[3] === f).map(r => <div key={r[0]}><b>{r[0]}</b><span>{r[1]}</span><span>{r[2]}</span></div>)}</div>
+  const tags = ['All', ...new Set(OPT.map(r => r[3]))]; const [filterIndex, setFilterIndex] = useState(0); const f = tags[filterIndex];
+  return <div className="il-card"><div className="il-tabs">{tags.map((t, index) => <button key={t} className={t === f ? 'on' : ''} onClick={() => setFilterIndex(index)}>{t === 'All' ? H('All') : t}</button>)}</div>
+    <div className="il-tbl"><div className="il-th"><b>{H("Technique")}</b><b>{H("Problem solved")}</b><b>{H("Trade-off")}</b></div>{OPT.filter(r => f === 'All' || r[3] === f).map(r => <div key={r[0]}><b>{r[0]}</b><span>{r[1]}</span><span>{r[2]}</span><Decision id="optim" index={OPT.indexOf(r)} /></div>)}</div>
     <p className="il-note">{H("Speculative decoding: a junior analyst drafts, the senior verifies. A draft mechanism proposes tokens and the target model verifies or corrects them. Correct implementations can preserve the target distribution, but not every speculative technique is equivalent.")}</p></div>;
 }
 function Fail() {
   const H = useH(); const { FAIL } = useD();
   const [o, setO] = useState(0);
-  return <div className="il-card il-fail">{FAIL.map((r, i) => <div key={r[0]} className={i === o ? 'open' : ''}><button type="button" aria-expanded={i === o} onClick={() => setO(i === o ? -1 : i)}><b>{r[0]}</b><span>{r[1]}</span></button>{i === o && <p><b>{H("Resolution:")}</b> {r[2]}<br /><b>{H("Signal to watch:")}</b> {r[3]}</p>}</div>)}
+  return <div className="il-card il-fail">{FAIL.map((r, i) => <div key={r[0]} className={i === o ? 'open' : ''}><button type="button" aria-expanded={i === o} onClick={() => setO(i === o ? -1 : i)}><b>{r[0]}</b><span>{r[1]}</span></button>{i === o && <p><b>{H("Resolution:")}</b> {r[2]}<br /><b>{H("Signal to watch:")}</b> {r[3]}<Decision id="fail" index={i} /></p>}</div>)}
     <p className="il-note">{H("Fallback only before user-visible output, within deadline, permissions, capacity and retry budget. Never repeat irreversible tool actions. Audit every attempt without logging confidential prompts unnecessarily.")}</p></div>;
 }
 
@@ -294,7 +295,7 @@ function Assign({ st, save }) {
   const { ASSIGN } = useD();
   const d = st.assign || []; const toggle = i => save({ assign: d.includes(i) ? d.filter(x => x !== i) : [...d, i] });
   return <div className="il-card"><div className="il-meter"><i style={{ width: 100 * d.length / ASSIGN.length + '%' }} /></div><p className="il-mute">{d.length} / {ASSIGN.length} {H("done · saved in this browser")}</p>
-    {ASSIGN.map((a, i) => <label key={i} className={'il-chk' + (d.includes(i) ? ' on' : '')}><input type="checkbox" checked={d.includes(i)} onChange={() => toggle(i)} /><span>{a}</span></label>)}</div>;
+    {ASSIGN.map((a, i) => <label key={i} className={'il-chk' + (d.includes(i) ? ' on' : '')}><input type="checkbox" checked={d.includes(i)} onChange={() => toggle(i)} /><span>{a}<Decision id="lab" index={i} /></span></label>)}</div>;
 }
 
 const TOC = [['story', 'Story'], ['modes', 'Training vs inference'], ['journey', 'Request journey'], ['tokens', 'Tokens'], ['attn', 'Attention'], ['sampling', 'Sampling'], ['latency', 'Latency'], ['memory', 'Memory'], ['batching', 'Batching'], ['cost', 'Cost and capacity'], ['optim', 'Optimisation'], ['fail', 'Failures'], ['host', 'Serving'], ['qa', 'Interview'], ['lab', 'Quiz and labs']];
@@ -310,6 +311,7 @@ export default function InferenceLab() {
       <header className="il-hero"><small>{H("P01.03 · Foundation → Principal Architect")}</small><h1 className="page">{H("LLM inference internals: an interactive lab")}</h1>
         <p className="lead">{H("From a user prompt to the last streamed token: tokens, attention, sampling, prefill and decode, the KV cache, GPU memory, batching, cost and capacity. Every number is yours to change.")}</p>
         <p className="il-mute">{H("All banking examples, token IDs, prices and performance numbers are fictional or illustrative. Code is a study skeleton, not production code.")}</p>
+        <p className="il-note">{hi ? 'Settlement close hone mein das minute hain. Meera poochti hai, “TRD-1024 reject kyun hua?” Aisa system design karo jo peak load mein bhi verified wajah aur policy clause dikhaye. Evidence missing ho toh manual review ka raasta do.' : 'Ten minutes before settlement closes, Meera asks, “Why was TRD-1024 rejected?” Design a service that returns the verified reason and policy clause even at peak load. If evidence is missing, give her a path to manual review.'}</p>
       <nav className="il-toc" aria-label={H("Sections")}>{TOC.map(([id, t]) => <button key={id} type="button" onClick={() => go(id)}>{H(t)}</button>)}</nav></header>
 
       <Sec id="story" n="1" title={H("What is inference? The banking analyst")} lead={H("A trained analyst is asked: “Why did trade TRD-1024 fail?” They answer from what they learned plus the evidence they are handed. That is inference: running an already-trained model on new input. Weights do not change.")}>
@@ -349,7 +351,7 @@ export default function InferenceLab() {
         <div className="il-grid2"><div><h3>{H("Java / Spring AI skeleton")}</h3><Code c={CODE.java} lang="Java" /><p className="il-mute">{H("Pin the Spring AI version, enforce authorisation, deadlines, tool and output validation outside the prompt. Not compiled or deployed.")}</p></div>
           <div><h3>{H("SSE contract and React sketch")}</h3><Code c={CODE.sse} lang="SSE" /><Code c={CODE.react} lang="TypeScript" /><p className="il-mute">{H("One network chunk is not one token or event. Keep partial state and explicit retry; use complete-output validation for restricted data.")}</p></div></div></Sec>
 
-      <Sec id="qa" n="14" title={H("Principal architect interview answers")} lead={H("Open a question, press the timer and answer out loud before you read.")}><LangQA lang={hi ? 'hi' : 'en'} en={QA} hi={HI.INFERENCE.qa} twoEn={"“I design an inference architecture by separating business orchestration, model routing and actual model serving. A request becomes tokens; the transformer processes the input during prefill, initialises its KV cache and generates tokens during decode. The engine schedules concurrent requests and manages GPU memory. The gateway enforces policy, quotas, budgets and controlled fallback. I measure first-token latency, throughput, end-to-end latency, quality and cost per successful business task, and I size infrastructure from benchmarks, not registered users.”"} twoHi={HI.INFERENCE.two} /></Sec>
+      <Sec id="qa" n="14" title={H("Principal architect interview answers")} lead={H("Open a question, press the timer and answer out loud before you read.")}><LangQA renderExtra={i => <Decision id="qa" index={i} />} lang={hi ? 'hi' : 'en'} en={QA} hi={HI.INFERENCE.qa} twoEn={"“I design an inference architecture by separating business orchestration, model routing and actual model serving. A request becomes tokens; the transformer processes the input during prefill, initialises its KV cache and generates tokens during decode. The engine schedules concurrent requests and manages GPU memory. The gateway enforces policy, quotas, budgets and controlled fallback. I measure first-token latency, throughput, end-to-end latency, quality and cost per successful business task, and I size infrastructure from benchmarks, not registered users.”"} twoHi={HI.INFERENCE.two} /></Sec>
 
       <Sec id="lab" n="15" title={H("Quick check, hands-on assignments and cheat sheet")}><h3>{H("Quick check")}</h3><Quiz st={st} save={save} /><h3>{H("Hands-on assignments")}</h3><Assign st={st} save={save} />
         <h3>{H("Whiteboard cheat sheet")}</h3><Dia code={FLOWS.cheat} id="cheat" />

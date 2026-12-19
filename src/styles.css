@@ -1153,3 +1153,10 @@ section.oneline{max-width:none}
   .top .menu-btn { grid-column: 2; grid-row: 1; min-height: 38px; }
   .top .mnav { grid-column: 1 / -1; }
 }
+
+.inf-brief dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:16px; margin:0 }
+.inf-brief dt, .inf-decision strong { color:var(--mc-heading); font-weight:700 }
+.inf-brief dd { margin:4px 0 0; line-height:1.55 }
+.inf-brief .il-tabs { margin:16px 0 0 }
+.inf-decision { display:block; margin-top:8px; line-height:1.6; font-size:0.94rem; color:var(--ink) }
+.il-tbl .inf-decision { grid-column:1/-1; margin:0; padding-top:6px; border-top:1px solid var(--line) }
