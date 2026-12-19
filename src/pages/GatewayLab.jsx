@@ -56,6 +56,81 @@ function Reqs({ st, save }) {
 }
 
 /* 4 · planes */
+function GatewayIncident({ hi }) {
+  const [scenario, choose] = useState(0);
+  const outcomes = hi
+    ? [
+        [
+          'Private endpoint band',
+          'Approved local model par retry',
+          'Bedrock private endpoint se pehla token aane se pehle timeout hua. Case local model ki context limit mein hai aur deadline mein waqt bacha hai. Gateway access aur budget dobara check karke approved local model ko ek retry bhejta hai. Meera ko usi screen par poora summary milta hai.',
+        ],
+        [
+          'Dono private routes band',
+          'Manual review ka raasta',
+          'Public model healthy aur sasta hai, par is case ke liye allowed nahi hai. Gateway request rokta hai. Meera ko original case notes aur manual review ka option milta hai. Audit mein reason dikhta hai ki koi approved route available nahi tha.',
+        ],
+        [
+          'Aadha jawab mila',
+          'Adhura summary pehchaano',
+          'Meera ko “Customer ne payment...” dikha aur stream toot gayi. Doosre model ka jawab usi line mein jodne se meaning badal sakta hai. Host draft ko incomplete mark karta hai. Meera naya attempt shuru kare toh policy phir check hogi aur naya jawab alag dikhega.',
+        ],
+      ]
+    : [
+        [
+          'Private endpoint down',
+          'Retry on the approved local model',
+          'The private Bedrock endpoint times out before sending any text. The case fits the local model’s context window and time remains. The gateway rechecks access and budget, then makes one retry on the approved local model. Meera receives a complete summary in the same app.',
+        ],
+        [
+          'Both private routes down',
+          'Offer manual review',
+          'A public model is healthy and cheaper, but the case policy excludes it. The gateway stops the request. Meera can still open the original notes and review the dispute manually. The audit record explains that no approved route was available.',
+        ],
+        [
+          'Stream breaks halfway',
+          'Flag the unfinished summary',
+          'Meera sees “The customer made a payment…” and the stream drops. Appending a different model’s continuation could change the meaning. The host marks the draft incomplete. If Meera starts again, the new attempt goes through policy checks and appears separately.',
+        ],
+      ];
+  return (
+    <div className="il-card" lang={hi ? 'hi-Latn' : 'en'}>
+      <h3>{hi ? 'Meera ki screen par kya hoga?' : 'What will Meera see?'}</h3>
+      <p>
+        {hi
+          ? 'Is case ke liye sirf Bedrock private endpoint aur bank ka local model approved hain. Failure badal kar dekho ki gateway ka decision kaise badalta hai.'
+          : 'For this case, the bank approves only its private Bedrock endpoint and its local model. Change the failure to see which action the gateway can take.'}
+      </p>
+      <div
+        className="il-tabs"
+        role="group"
+        aria-label={hi ? 'Failure chuno' : 'Choose a failure'}
+      >
+        {outcomes.map(([name], i) => (
+          <button
+            key={i}
+            type="button"
+            aria-pressed={scenario === i}
+            className={scenario === i ? 'on' : ''}
+            onClick={() => choose(i)}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+      <div aria-live="polite">
+        <strong>{outcomes[scenario][1]}</strong>
+        <p>{outcomes[scenario][2]}</p>
+      </div>
+      <p className="il-note">
+        {hi
+          ? 'Kya solve hua? Ab paanchon apps ek hi policy se decide karti hain ki retry kab karni hai aur kab rukna hai. Support team trace ID se dekh sakti hai ki kaunsa model chuna gaya aur kyun.'
+          : 'What changed? All five apps now share one rule for when to retry and when to stop. Support can use a trace ID to explain which model handled the case and why.'}
+      </p>
+    </div>
+  );
+}
+
 function Planes() {
   const H = useH(); const D = useD();
   const [i, setI] = useState(0); const x = D.PLANE[i];
@@ -249,7 +324,17 @@ export default function GatewayLab() {
     <Sec id="story" n="1" title={H("The story: Banking Copilot’s production problem")} lead={H("Six months in, the CTO hears about rising cost, outages, scattered API keys, sensitive data risk and no central visibility. “I want a centralised AI platform where applications consume different LLMs without independently managing integration, security, routing, cost and failover.”")}><Story /></Sec>
     <Sec id="who" n="2" title={H("LLM gateway, MCP gateway or API gateway?")} lead={H("Three gateways, one orchestrator. Test yourself.")}><Dia code={D.FLOWS.three} id="three" /><Which /></Sec>
     <Sec id="req" n="3" title={H("Requirements")}><Reqs st={st} save={save} /></Sec>
-    <Sec id="hld" n="4" title={H("High-level design: control plane and data plane")} lead={H("The data plane serves every request through identity, classification, quota, routing, adapters and stream checks. The control plane supplies the rules.")}><Dia code={D.FLOWS.hld} id="hld" cap={H("Separate administrative privileges from inference credentials. Redis serves fast counters and caches; spend enforcement needs a durable ledger or carefully designed atomic reservation.")} /><Planes /></Sec>
+    <Sec id="hld" n="4" title={H("High-level design: control plane and data plane")}
+      lead={hi
+        ? 'Shaam ke 4:55 hain. Meera ko customer ki disputed payment ka summary chahiye. Bank ki paanch AI apps apne provider aur retries khud sambhaalti hain. Aaj private endpoint band hai. Ek app ruk gayi, doosri public model par retry karne waali hai. Customer ki details bank ke bahar bheje bina Meera ki madad kaise karein?'
+        : 'It’s 4:55 p.m. Meera needs a summary of a disputed payment. Five banking apps each manage their own providers and retries. When the private endpoint goes down, one app freezes and another is about to retry on a public model. How can Meera keep working without sending customer details outside the bank?'}
+    >
+      <Dia code={D.FLOWS.hld} id="hld" cap={hi
+        ? 'Solid arrows par request, response aur storage ka flow dekho. Dotted arrows bataate hain ki rules kahan se aate hain. Chaar provider branches mein se ek baar mein sirf ek route chuna jaata hai.'
+        : 'Solid arrows show requests, responses and storage interactions. Dotted arrows show where the rules come from. Follow just one provider branch per attempt.'} />
+      <GatewayIncident hi={hi} />
+      <Planes />
+    </Sec>
     <Sec id="route" n="5" title={H("Model routing lab")} lead={H("The most important component. Change the request, flip a deployment to down, and watch hard filters remove models before any ranking happens.")}><Router /><Dia code={D.FLOWS.route} id="route" cap={H("Rank only eligible deployments. Consider a policy-versioned alias and controlled rollouts.")} /></Sec>
     <Sec id="lld" n="6" title={H("Low-level design")} lead={H("Patterns, strategies and Java sketches.")}><Dia code={D.FLOWS.lld} id="lld" /><Lld /></Sec>
     <Sec id="api" n="7" title={H("The unified inference API")}><Contract /></Sec>

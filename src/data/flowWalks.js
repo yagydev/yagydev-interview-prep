@@ -64,21 +64,25 @@ export const WALKS = {
   "hld": {
    "en": {
     "steps": [
-     "Traffic arrives through WAF, load balancer and API gateway, then reaches the AI host.",
-     "The host calls the gateway data plane: identity, PII and data classification, quota and token budget, routing and fallback, provider bulkheads and circuit breakers.",
-     "The control plane (policies, model registry, prices, budgets) is edited by admins and pushed to the data plane, never edited on the request path.",
-     "Every step emits usage and trace events to the telemetry and evaluation pipeline."
+     "Start at React. Meera clicks “Summarise dispute”. The web firewall screens the incoming traffic, the load balancer picks a healthy instance and the API gateway forwards the request. The AI host collects the case notes Meera can access and asks for a summary.",
+     "Follow the solid arrows inside the data plane. Identity checks establish which employee and application are calling. Classification detects customer identifiers and marks the case confidential. Being allowed to read a case does not give Meera permission to send it to every model.",
+     "At the quota box, Redis tracks fast counters across all five apps. The gateway reserves the estimated spend against the durable ledger before dispatch. Otherwise two apps could both see the same remaining balance and spend it twice.",
+     "Read the dotted arrows sideways. The control plane publishes approved deployments, access rules, prices and rollout decisions. The data plane applies those rules to this request. An administrator can withdraw a model once instead of asking five teams to patch their apps.",
+     "At the provider fork, the router filters by data policy, region and capability before comparing cost or speed. The four branches are choices. Only the selected adapter translates and sends the request. Separate connection pools contain a slowdown, and a circuit breaker pauses calls to a failing provider.",
+     "Follow the return arrow through stream normalisation and output checks. The host gets a consistent sequence of updates whichever provider answered. The gateway reconciles usage and records the route, policy version and outcome under a trace ID so support can explain the decision without logging the customer’s notes."
     ],
-    "call": "Keep the data plane stateless and fast; keep the control plane consistent and audited. Their failure modes must be independent."
+    "call": "Keep case retrieval and the user experience in the host. Give the gateway authority over every model call, including retries. Test this boundary by disabling approved endpoints and checking that no confidential request reaches an unapproved destination."
    },
    "hi": {
     "steps": [
-     "Traffic WAF, load balancer aur API gateway se hokar AI host tak pahunchta hai.",
-     "Host gateway data plane ko call karta hai: identity, PII aur data classification, quota aur token budget, routing aur fallback, provider bulkheads aur circuit breakers.",
-     "Control plane (policies, model registry, prices, budgets) admins badalte hain aur data plane ko push hota hai, request path par kabhi edit nahi hota.",
-     "Har step usage aur trace events telemetry aur evaluation pipeline ko bhejta hai."
+     "React se shuru karo. Meera “Summarise dispute” par click karti hai. Web firewall incoming traffic check karta hai, load balancer healthy instance chunta hai aur API gateway request aage bhejta hai. AI host sirf wahi case notes laata hai jo Meera dekh sakti hai aur summary maangta hai.",
+     "Data plane ke solid arrows follow karo. Identity check se pata chalta hai kaunsa employee aur kaunsi app call kar rahe hain. Customer IDs dekh kar classification step case ko confidential mark karta hai. Meera case padh sakti hai, par har model ko woh file bhejne ki permission alag baat hai.",
+     "Quota box par Redis paanchon apps ke counters tezi se track karta hai. Call bhejne se pehle gateway durable ledger mein estimated kharcha reserve karta hai. Warna do apps ek hi bacha hua balance dekh kar dono usse kharch kar sakti hain.",
+     "Dotted arrows ko side se padho. Control plane approved deployments, access rules, prices aur rollout decisions publish karta hai. Data plane isi request par woh rules lagaata hai. Kal kisi model ki approval hate toh admin ek jagah change karega. Paanch teams ko alag release nahi karni padegi.",
+     "Chaar provider branches chaar options hain. Router pehle data policy, region aur capability check karta hai, phir cost aur speed dekhta hai. Sirf chuna hua adapter request ko provider ke format mein bhejta hai. Alag connection pools se ek slow provider doosron ke slots nahi rokta. Baar-baar failure aaye toh circuit breaker us provider ko calls kuch der rok deta hai.",
+     "Ab return arrow follow karo. Gateway provider ke alag stream formats ko ek jaisa banaata hai aur output check karta hai. Host ko har baar ek hi format mein updates milte hain. Gateway actual usage ka hisaab milaata hai aur trace ID ke saath route, policy version aur result record karta hai. Support team customer notes log kiye bina decision samjha sakti hai."
     ],
-    "call": "Data plane ko stateless aur tez rakho; control plane ko consistent aur audited. Dono ke failure modes alag hone chahiye."
+    "call": "Case notes laana aur screen sambhaalna host ka kaam hai. Har model call aur retry par gateway ke rules lagne chahiye. Test mein approved endpoints band karke dekho ki confidential request kisi unapproved destination tak na pahunche."
    }
   },
   "route": {
