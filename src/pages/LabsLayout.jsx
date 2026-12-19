@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from 'react';
+import { Fragment, Suspense, useEffect, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { LAB_NAV } from '../data/labsNav.js';
 
@@ -6,7 +6,7 @@ const rd = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } 
 const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
 export default function LabsLayout() {
-  return <SectionLayout groups={LAB_NAV} title="Labs" picker="Lab" storageKey="labs-side"><Outlet /></SectionLayout>;
+  return <SectionLayout groups={LAB_NAV} title="Labs" picker="Lab" storageKey="labs-side"><Suspense fallback={<div className="wrap" role="status"><p className="il-mute">Loading…</p></div>}><Outlet /></Suspense></SectionLayout>;
 }
 
 export function SectionLayout({ groups, title, picker, sectionPicker, storageKey, children }) {

@@ -1,52 +1,92 @@
-import Problem from './pages/Problem.jsx';
 import { BreadcrumbTarget } from './Breadcrumb.jsx';
 import { LanguageProvider } from './useLang.js';
-import PaymentLab from './pages/PaymentLab.jsx';
-import ControlPlaneLab from './pages/ControlPlaneLab.jsx';
-import ApprovalLab from './pages/ApprovalLab.jsx';
-import GuardrailLab from './pages/GuardrailLab.jsx';
-import ObsLab from './pages/ObsLab.jsx';
-import MemoryLab from './pages/MemoryLab.jsx';
-import ToolLab from './pages/ToolLab.jsx';
-import A2ALab from './pages/A2ALab.jsx';
 import { Navigate } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { Routes, Route, Link, useLocation } from 'react-router-dom';
-import Architect from './pages/Architect.jsx';
-import Home from './pages/Home.jsx';
-import { BookIndex, BookChapter } from './pages/Book.jsx';
-import { StoryIndex, StoryChapter } from './pages/Story.jsx';
-import { PatternsHome, PatternsPart, PatternPage, PatternsOO, PatternsResilience, Trail } from './pages/Patterns.jsx';
-import Glossary from './pages/Glossary.jsx';
-import Search from './pages/Search.jsx';
-import Posters from './pages/Posters.jsx';
-import MyProject from './pages/MyProject.jsx';
-import { KitIndex, KitPage } from './pages/Kit.jsx';
-import { InterviewIndex, InterviewPage } from './pages/InterviewBank.jsx';
-import { FrontendIndex, FrontendPage } from './pages/FrontendMasterclass.jsx';
-import { SprintHome, SprintDay } from './pages/Sprint.jsx';
-import InferenceLab from './pages/InferenceLab.jsx';
-import GatewayLab from './pages/GatewayLab.jsx';
-import McpLab from './pages/McpLab.jsx';
-import RagLab from './pages/RagLab.jsx';
-import HallLab from './pages/HallLab.jsx';
-import LabsLayout from './pages/LabsLayout.jsx';
-import TxnLab from './pages/TxnLab.jsx';
-import McpPlatformLab from './pages/McpPlatformLab.jsx';
-import PythonLab from './pages/PythonLab.jsx';
-import FrontendLab from './pages/FrontendLab.jsx';
-import AgentLab from './pages/AgentLab.jsx';
-import { LearningPathsPage } from './pages/LearningPaths.jsx';
-import FrameworksPanel, { EdgeTab } from './FrameworksPanel.jsx';
 import { TopBar, SiteFooter } from './TopNav.jsx';
-import { HotDialog } from './HotTopics.jsx';
+
+// overlays pull in the whole book/deep-dive data, so they load after first paint
+const FrameworksPanel = lazy(() => import('./FrameworksPanel.jsx'));
+const EdgeTab = lazy(() => import('./FrameworksPanel.jsx').then((m) => ({ default: m.EdgeTab })));
+const HotDialog = lazy(() => import('./HotTopics.jsx').then((m) => ({ default: m.HotDialog })));
+const LabsLayout = lazy(() => import('./pages/LabsLayout.jsx'));
+const Problem = lazy(() => import('./pages/Problem.jsx'));
+const PaymentLab = lazy(() => import('./pages/PaymentLab.jsx'));
+const ControlPlaneLab = lazy(() => import('./pages/ControlPlaneLab.jsx'));
+const ApprovalLab = lazy(() => import('./pages/ApprovalLab.jsx'));
+const GuardrailLab = lazy(() => import('./pages/GuardrailLab.jsx'));
+const ObsLab = lazy(() => import('./pages/ObsLab.jsx'));
+const MemoryLab = lazy(() => import('./pages/MemoryLab.jsx'));
+const ToolLab = lazy(() => import('./pages/ToolLab.jsx'));
+const A2ALab = lazy(() => import('./pages/A2ALab.jsx'));
+const Architect = lazy(() => import('./pages/Architect.jsx'));
+const Home = lazy(() => import('./pages/Home.jsx'));
+const BookIndex = lazy(() => import('./pages/Book.jsx').then((m) => ({ default: m.BookIndex })));
+const BookChapter = lazy(() => import('./pages/Book.jsx').then((m) => ({ default: m.BookChapter })));
+const StoryIndex = lazy(() => import('./pages/Story.jsx').then((m) => ({ default: m.StoryIndex })));
+const StoryChapter = lazy(() => import('./pages/Story.jsx').then((m) => ({ default: m.StoryChapter })));
+const PatternsHome = lazy(() => import('./pages/Patterns.jsx').then((m) => ({ default: m.PatternsHome })));
+const PatternsPart = lazy(() => import('./pages/Patterns.jsx').then((m) => ({ default: m.PatternsPart })));
+const PatternPage = lazy(() => import('./pages/Patterns.jsx').then((m) => ({ default: m.PatternPage })));
+const PatternsOO = lazy(() => import('./pages/Patterns.jsx').then((m) => ({ default: m.PatternsOO })));
+const PatternsResilience = lazy(() => import('./pages/Patterns.jsx').then((m) => ({ default: m.PatternsResilience })));
+const Trail = lazy(() => import('./pages/Patterns.jsx').then((m) => ({ default: m.Trail })));
+const Glossary = lazy(() => import('./pages/Glossary.jsx'));
+const Search = lazy(() => import('./pages/Search.jsx'));
+const Posters = lazy(() => import('./pages/Posters.jsx'));
+const MyProject = lazy(() => import('./pages/MyProject.jsx'));
+const KitIndex = lazy(() => import('./pages/Kit.jsx').then((m) => ({ default: m.KitIndex })));
+const KitPage = lazy(() => import('./pages/Kit.jsx').then((m) => ({ default: m.KitPage })));
+const InterviewIndex = lazy(() => import('./pages/InterviewBank.jsx').then((m) => ({ default: m.InterviewIndex })));
+const InterviewPage = lazy(() => import('./pages/InterviewBank.jsx').then((m) => ({ default: m.InterviewPage })));
+const FrontendIndex = lazy(() => import('./pages/FrontendMasterclass.jsx').then((m) => ({ default: m.FrontendIndex })));
+const FrontendPage = lazy(() => import('./pages/FrontendMasterclass.jsx').then((m) => ({ default: m.FrontendPage })));
+const SprintHome = lazy(() => import('./pages/Sprint.jsx').then((m) => ({ default: m.SprintHome })));
+const SprintDay = lazy(() => import('./pages/Sprint.jsx').then((m) => ({ default: m.SprintDay })));
+const InferenceLab = lazy(() => import('./pages/InferenceLab.jsx'));
+const GatewayLab = lazy(() => import('./pages/GatewayLab.jsx'));
+const McpLab = lazy(() => import('./pages/McpLab.jsx'));
+const RagLab = lazy(() => import('./pages/RagLab.jsx'));
+const HallLab = lazy(() => import('./pages/HallLab.jsx'));
+const TxnLab = lazy(() => import('./pages/TxnLab.jsx'));
+const McpPlatformLab = lazy(() => import('./pages/McpPlatformLab.jsx'));
+const PythonLab = lazy(() => import('./pages/PythonLab.jsx'));
+const FrontendLab = lazy(() => import('./pages/FrontendLab.jsx'));
+const AgentLab = lazy(() => import('./pages/AgentLab.jsx'));
+const LearningPathsPage = lazy(() => import('./pages/LearningPaths.jsx').then((m) => ({ default: m.LearningPathsPage })));
+
+function PageFallback() {
+  return <div className="wrap" role="status" aria-live="polite"><p className="il-mute">Loading…</p></div>;
+}
+
+function Overlays() {
+  const { search } = useLocation();
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    if (ready) return;
+    if (search) { setReady(true); return; }
+    const idle = window.requestIdleCallback;
+    const h = idle ? idle(() => setReady(true), { timeout: 2500 }) : setTimeout(() => setReady(true), 1500);
+    return () => (idle ? cancelIdleCallback(h) : clearTimeout(h));
+  }, [search, ready]);
+  if (!ready) return null;
+  return <Suspense fallback={null}><FrameworksPanel /><EdgeTab /><HotDialog /></Suspense>;
+}
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
     if (hash) {
-      const go = () => document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
+      // lazy pages mount later: keep looking for the anchor for up to ~5 s
+      const id = decodeURIComponent(hash.slice(1));
+      let tries = 0, timer = 0;
+      const go = () => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView();
+        else if (tries++ < 50) timer = setTimeout(go, 100);
+      };
       requestAnimationFrame(() => requestAnimationFrame(go));
+      return () => clearTimeout(timer);
     } else window.scrollTo(0, 0);
   }, [pathname, hash]);
   return null;
@@ -59,6 +99,7 @@ export default function App() {
       <ScrollManager />
       <TopBar trailRef={setTrail} />
       <BreadcrumbTarget.Provider value={trail}>
+      <Suspense fallback={<PageFallback />}>
       <Routes>
         <Route path="/problem/control-plane" element={<ControlPlaneLab />} />
         <Route path="/lab/control-plane" element={<Navigate to="/problem/control-plane" replace />} />
@@ -114,10 +155,9 @@ export default function App() {
         <Route path="/search" element={<Search />} />
         <Route path="*" element={<div className="wrap"><h1 className="page">Page not found</h1><p><Link to="/">Go home</Link></p></div>} />
       </Routes>
+      </Suspense>
       </BreadcrumbTarget.Provider>
-      <FrameworksPanel />
-      <EdgeTab />
-      <HotDialog />
+      <Overlays />
       <SiteFooter />
     </LanguageProvider>
   );
