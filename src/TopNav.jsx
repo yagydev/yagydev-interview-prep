@@ -67,14 +67,23 @@ export function TopBar({ trailRef }) {
   const [q, setQ] = useState(new URLSearchParams(loc.search).get('q') || '');
   const [open, setOpen] = useState(null);
   const ref = useRef(null);
+  const searchRef = useRef(null);
   useEffect(() => {
     const header = ref.current;
-    const measure = () => document.documentElement.style.setProperty('--site-header', header.offsetHeight + 'px');
+    const measure = () => {
+      // On phones the breadcrumb row scrolls away; only the first row stays stuck, so --site-header is the visible height.
+      const tools = header.querySelector('.page-tools');
+      const th = window.matchMedia('(max-width:700px)').matches && tools ? tools.offsetHeight : 0;
+      const root = document.documentElement.style;
+      root.setProperty('--tools-h', th + 'px');
+      root.setProperty('--site-header', (header.offsetHeight - th) + 'px');
+    };
     measure();
-    if (typeof ResizeObserver === 'undefined') return;
+    window.addEventListener('resize', measure);
+    if (typeof ResizeObserver === 'undefined') return () => window.removeEventListener('resize', measure);
     const observer = new ResizeObserver(measure);
     observer.observe(header);
-    return () => observer.disconnect();
+    return () => { observer.disconnect(); window.removeEventListener('resize', measure); };
   }, []);
   useEffect(() => { if (!loc.pathname.startsWith('/search')) setQ(''); setOpen(null); }, [loc.pathname]);
   useEffect(() => {
@@ -86,10 +95,20 @@ export function TopBar({ trailRef }) {
   const row = ([to, t, d]) => <li key={to}><Link to={to} className={isOn(loc.pathname, to) ? 'cur' : ''} aria-current={isOn(loc.pathname, to) ? 'page' : undefined}><b>{t}</b><span>{d}</span></Link></li>;
   const directLink = g => <NavLink key={g.id} to={g.to} onClick={() => setOpen(null)}
     className={({ isActive }) => isActive ? 'active cur' : ''}>{label(g)}</NavLink>;
+  const langToggle = (labelText, cls = '') => (
+    <div className={'langtog app-language' + cls} role="group" aria-label={labelText}>
+      {['en', 'hi'].map(code => <button type="button" key={code}
+        className={lang === code ? 'on' : ''} aria-pressed={lang === code}
+        onClick={() => setLang(code)}>{code === 'en' ? 'English' : 'Hinglish'}</button>)}
+    </div>
+  );
   const list = g => <ul>{g.items.map(row)}</ul>;
   return (
-    <header className="top" ref={ref}><div className="in">
+    <header className={'top' + (open === 'all' ? ' menu-open' : '')} ref={ref}><div className="in">
       <Link to="/" className="brand"><i />Interview Prep</Link>
+      <button type="button" className="search-btn" aria-label={search} onClick={() => { setOpen('all'); setTimeout(() => searchRef.current && searchRef.current.focus(), 60); }}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
+      </button>
       <button type="button" className="menu-btn" aria-expanded={open === 'all'} aria-controls="mnav" onClick={() => setOpen(open === 'all' ? null : 'all')}>{open === 'all' ? 'Close' : 'Menu'}</button>
       <nav className="nav" aria-label="Main">
         {MENU.map(g => g.to ? directLink(g) : <div className="grp-wrap" key={g.id}>
@@ -99,10 +118,11 @@ export function TopBar({ trailRef }) {
         {DIRECT.map(([to, t]) => <NavLink key={to} to={to} className={({ isActive }) => (isActive ? 'active' : '')}>{t}</NavLink>)}
       </nav>
       <form role="search" onSubmit={e => { e.preventDefault(); if (q.trim()) nav('/search?q=' + encodeURIComponent(q.trim())); }}>
-        <input className="search" type="search" value={q} onChange={e => setQ(e.target.value)} placeholder={search} aria-label={search} />
+        <input ref={searchRef} className="search" type="search" value={q} onChange={e => setQ(e.target.value)} placeholder={search} aria-label={search} />
       </form>
       {open === 'all' && <div className="mnav" id="mnav">
         {MENU.map(g => g.to ? directLink(g) : <section key={g.id}><h3>{label(g)}</h3>{list(g)}</section>)}
+        <section className="mnav-lang"><h3>{hi ? 'Bhasha' : 'Language'}</h3>{langToggle('Language (menu)', ' in-menu')}</section>
         <section><h3>Reference</h3><ul>{DIRECT.map(([to, t]) => <li key={to}><Link to={to} className={isOn(loc.pathname, to) ? 'cur' : ''}><b>{t}</b><span>Every technical term in plain words</span></Link></li>)}</ul></section>
       </div>}
     </div>
@@ -111,11 +131,7 @@ export function TopBar({ trailRef }) {
         <span ref={trailRef} />
         <span className="default-trail"><DefaultTrail /></span>
       </div>
-      <div className="langtog app-language" role="group" aria-label="Language">
-        {['en', 'hi'].map(code => <button type="button" key={code}
-          className={lang === code ? 'on' : ''} aria-pressed={lang === code}
-          onClick={() => setLang(code)}>{code === 'en' ? 'English' : 'Hinglish'}</button>)}
-      </div>
+      {langToggle('Language')}
     </div></header>
   );
 }

@@ -2,8 +2,11 @@ import { BreadcrumbTarget } from './Breadcrumb.jsx';
 import { LanguageProvider } from './useLang.js';
 import { Navigate } from 'react-router-dom';
 import { Suspense, lazy, useEffect, useState } from 'react';
-import { Routes, Route, Link, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import { TopBar, SiteFooter } from './TopNav.jsx';
+import ErrorBoundary from './ErrorBoundary.jsx';
+import NotFound from './NotFound.jsx';
+import RouteA11y from './RouteA11y.jsx';
 
 // overlays pull in the whole book/deep-dive data, so they load after first paint
 const FrameworksPanel = lazy(() => import('./FrameworksPanel.jsx'));
@@ -92,13 +95,22 @@ function ScrollManager() {
   return null;
 }
 
+function RoutedBoundary({ children }) {
+  const { pathname } = useLocation();
+  return <ErrorBoundary resetKey={pathname}>{children}</ErrorBoundary>;
+}
+
 export default function App() {
   const [trail, setTrail] = useState(null);
   return (
     <LanguageProvider>
+      <a className="skip-link" href="#main">Skip to main content</a>
       <ScrollManager />
       <TopBar trailRef={setTrail} />
       <BreadcrumbTarget.Provider value={trail}>
+      <RouteA11y />
+      <div data-route-root>
+      <RoutedBoundary>
       <Suspense fallback={<PageFallback />}>
       <Routes>
         <Route path="/problem/control-plane" element={<ControlPlaneLab />} />
@@ -153,9 +165,11 @@ export default function App() {
         <Route path="/trail" element={<Trail />} />
         <Route path="/glossary" element={<Glossary />} />
         <Route path="/search" element={<Search />} />
-        <Route path="*" element={<div className="wrap"><h1 className="page">Page not found</h1><p><Link to="/">Go home</Link></p></div>} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
       </Suspense>
+      </RoutedBoundary>
+      </div>
       </BreadcrumbTarget.Provider>
       <Overlays />
       <SiteFooter />
