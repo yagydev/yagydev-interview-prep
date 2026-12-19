@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Slider, Sec, Code, Note, Dia, fmt } from './InferenceLab.jsx';
 import * as D0 from '../data/gatewayLab.js';
+import { WalkCtx } from '../labsI18n.jsx';
 import { LangCtx, LangToggle, initHi, makeH, useH, useHi, translateNs } from '../labsI18n.jsx';
 const DH = translateNs(D0, ['FLOWS', 'CODE', 'DEPS', 'QA', 'TWO_MIN', 'REFS', 'ROADMAP']);
 const D = D0;
@@ -236,7 +237,7 @@ export default function GatewayLab() {
   const [st, setSt] = useState(load);
   const save = p => { const n = { ...st, ...p }; setSt(n); try { localStorage.setItem(KEY, JSON.stringify(n)); } catch {} };
   const go = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  return <LangCtx.Provider value={hi}><div className="wrap il">
+  return <LangCtx.Provider value={hi}><WalkCtx.Provider value="gateway"><div className="wrap il">
     <div className="crumb"><Link to="/">{H("Home")}</Link>{' '}{H("› Multi-LLM gateway lab")}</div>
     <header className="il-hero"><small>{H("AI01 · Senior UI Architect → Principal AI Solution Architect")}</small><h1 className="page">{H("Design an enterprise Multi-LLM gateway: an interactive lab")}</h1>
       <p className="lead">{H("A banking copilot, five AI apps, four providers and one CTO complaint. Route requests, break providers, run out of budget and size a platform for one lakh users, then explain it in two minutes.")}</p>
@@ -269,5 +270,5 @@ export default function GatewayLab() {
       <p className="il-remember"><b>{H("Final mental model:")}</b>{' '}{H("a Multi-LLM Gateway is not just about integrating many models. It centrally governs model access, intelligent routing, cost, reliability and security.")}</p>
       <div className="il-refs"><b>{H("Official references")}</b>{' '}{H("(verify version and applicability before implementation)")}<ul>{D.REFS.map(([t, u]) => <li key={u}><a href={u} target="_blank" rel="noreferrer">{t}</a></li>)}</ul></div>
       <div className="il-refs"><b>{H("AI system design roadmap")}</b><ul>{D.ROADMAP.map(x => <li key={x}>{x}</li>)}</ul></div></Sec>
-  </div></LangCtx.Provider>;
+  </div></WalkCtx.Provider></LangCtx.Provider>;
 }

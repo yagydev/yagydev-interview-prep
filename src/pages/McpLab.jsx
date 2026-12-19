@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Slider, Sec, Code, Note, Dia, fmt } from './InferenceLab.jsx';
 import { Tabs, Table } from './GatewayLab.jsx';
 import * as D0 from '../data/mcpLab.js';
+import { WalkCtx } from '../labsI18n.jsx';
 import { LangCtx, LangToggle, initHi, makeH, useH, useHi, translateNs } from '../labsI18n.jsx';
 const DH = translateNs(D0, ['FLOWS', 'CODE', 'QA', 'TWO_MIN', 'REFS', 'TOOLJSON', 'JAVA', 'AUDIT', 'SPANS_X']);
 const D = D0;
@@ -215,7 +216,7 @@ export default function McpLab() {
   const [st, setSt] = useState(load);
   const save = p => { const n = { ...st, ...p }; setSt(n); try { localStorage.setItem(KEY, JSON.stringify(n)); } catch {} };
   const go = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  return <LangCtx.Provider value={hi}><div className="wrap il">
+  return <LangCtx.Provider value={hi}><WalkCtx.Provider value="mcp"><div className="wrap il">
     <div className="crumb"><Link to="/">{H("Home")}</Link>{' '}{H("› MCP security lab")}</div>
     <header className="il-hero"><small>{H("MCP Module 10 · Senior UI Architect → Principal AI Solution Architect")}</small><h1 className="page">{H("Enterprise MCP security, governance and scalability: an interactive lab")}</h1>
       <p className="lead">{H("The model proposes. The host governs. MCP standardises. The server authorises. The business service executes. Audit proves what happened. Break each layer yourself.")}</p>
@@ -236,5 +237,5 @@ export default function McpLab() {
     <Sec id="lab" n="12" title={H("Quiz, project and final mental model")}><h3>{H("Quick check")}</h3><Quiz st={st} save={save} /><h3>{H("Hands-on project")}</h3><Project st={st} save={save} />
       <p className="il-remember"><b>{H("Final mental model:")}</b>{' '}{H("Model proposes. Host governs. MCP standardises. Server authorises. Business service executes. Audit proves what happened. Adapt gateway, orchestration style, transport and SLOs to your trust boundaries, workloads and organisational policy.")}</p>
       <div className="il-refs"><b>{H("References")}</b>{' '}{H("(not re-verified; match guidance to your deployed versions)")}<ul>{D.REFS.map(([t, u]) => <li key={u}><a href={u} target="_blank" rel="noreferrer">{t}</a></li>)}</ul></div></Sec>
-  </div></LangCtx.Provider>;
+  </div></WalkCtx.Provider></LangCtx.Provider>;
 }

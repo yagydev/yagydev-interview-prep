@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Flow from '../Flow.jsx';
 import LangQA from './LangQA.jsx';
 import * as HI from '../data/labsHinglish.js';
 import * as D0 from '../data/inferenceLab.js';
-import { LangCtx, LangToggle, initHi, makeH, useH, useHi, translateNs } from '../labsI18n.jsx';
+import { LangCtx, LangToggle, WalkCtx, FlowWalk, initHi, makeH, useH, useHi, translateNs } from '../labsI18n.jsx';
 const { FLOWS, QA, CODE, REFS } = D0;
 const DH = translateNs(D0, ['FLOWS', 'CODE', 'QA', 'REFS']);
 const useD = () => (useHi() ? DH : D0);
@@ -17,7 +17,8 @@ export function Slider({ label, v, set, min, max, step = 1, unit = '', note }) {
   return <label className="il-sl"><span>{label}: <b>{fmt(v, 3)}{unit}</b></span><input type="range" min={min} max={max} step={step} value={v} onChange={e => set(+e.target.value)} />{note && <small>{note}</small>}</label>;
 }
 export function Sec({ id, n, title, lead, children }) {
-  return <section className="il-sec" id={id}><h2 className="sec">{n}. {title}</h2>{lead && <p className="il-lead">{lead}</p>}{children}</section>;
+  const lab = useContext(WalkCtx);
+  return <section className="il-sec" id={id}><h2 className="sec">{n}. {title}</h2>{lead && <p className="il-lead">{lead}</p>}{lab && <FlowWalk lab={lab} id={id} />}{children}</section>;
 }
 export const Code = ({ c, lang }) => <pre className="il-code" aria-label={lang + ' example'}><code>{c}</code></pre>;
 export const Note = ({ children }) => <p className="il-note">⚠️ {children}</p>;
@@ -302,7 +303,7 @@ export default function InferenceLab() {
   const save = p => { const n = { ...st, ...p }; setSt(n); try { localStorage.setItem(KEY, JSON.stringify(n)); } catch {} };
   const go = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   return (
-    <LangCtx.Provider value={hi}><div className="wrap il">
+    <LangCtx.Provider value={hi}><WalkCtx.Provider value="inference"><div className="wrap il">
       <div className="crumb"><Link to="/">{H("Home")}</Link>{' '}{H("› Inference lab")}</div>
       <header className="il-hero"><small>{H("P01.03 · Foundation → Principal Architect")}</small><h1 className="page">{H("LLM inference internals: an interactive lab")}</h1>
         <p className="lead">{H("From a user prompt to the last streamed token: tokens, attention, sampling, prefill and decode, the KV cache, GPU memory, batching, cost and capacity. Every number is yours to change.")}</p>
@@ -354,6 +355,6 @@ export default function InferenceLab() {
         <p className="il-remember"><b>{H("Remember:")}</b> training = learn · inference = execute · tokeniser = encode · attention = context · prefill = process prompt · decode = generate · KV cache = reuse · GPU = compute · batching = share execution · quantisation = smaller representation · gateway = govern.</p>
         <p className="il-lead"><b>{H("Takeaway:")}</b>{' '}{H("tokens → model weights → compute → KV cache → latency → throughput → cost → quality. The architecture succeeds only when the measured business outcome and security controls meet requirements.")}</p>
         <div className="il-refs"><b>{H("Official references")}</b><ul>{REFS.map(([t, u]) => <li key={u}><a href={u} target="_blank" rel="noreferrer">{t}</a></li>)}</ul></div></Sec>
-    </div></LangCtx.Provider>
+    </div></WalkCtx.Provider></LangCtx.Provider>
   );
 }

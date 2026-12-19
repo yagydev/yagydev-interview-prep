@@ -1107,3 +1107,7 @@ section.oneline{max-width:none}
 .review-practice option{background:white;color:#182532}
 
 @media(min-width:980px){.two.side-hidden{grid-template-columns:44px minmax(0,1fr)}}
+
+.il-walk{margin:10px 0 14px;border:1px solid var(--line);border-left:3px solid var(--y);border-radius:10px;background:var(--panel2);padding:2px 14px 10px}
+.il-walk summary{cursor:pointer;font-weight:700;padding:10px 0;list-style:none}.il-walk summary::-webkit-details-marker{display:none}.il-walk summary::before{content:"▸ ";color:var(--y)}.il-walk[open] summary::before{content:"▾ "}
+.il-walk ol{margin:0 0 8px;padding-left:22px;line-height:1.65}.il-walk li{margin:4px 0}.il-walkcall{margin:6px 0 0;padding:8px 12px;border-radius:8px;background:var(--bg);line-height:1.6}
