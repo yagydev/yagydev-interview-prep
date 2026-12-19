@@ -1,5 +1,4 @@
 import { paymentTopics } from './paymentLab.js';
-import { controlPlaneTopics } from './controlPlaneLab.js';
 import python from './book-topics/t43.json';
 import { approvalTopics } from './approvalLab.js';
 import { guardrailTopics } from './guardrailLab.js';
@@ -715,11 +714,5 @@ export const LAB_NAV = [
   tag: 'PAY',
   name: 'Resilient banking payments',
   secs: paymentTopics.map(({ id, title }) => [id, title])
- },
- {
-  to: '/lab/control-plane',
-  tag: 'V5.02',
-  name: 'Centralized AI control plane',
-  secs: controlPlaneTopics.map(({ id, title }) => [id, title])
  }
 ];

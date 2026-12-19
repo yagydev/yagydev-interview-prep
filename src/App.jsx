@@ -60,6 +60,8 @@ export default function App() {
       <TopBar trailRef={setTrail} />
       <BreadcrumbTarget.Provider value={trail}>
       <Routes>
+        <Route path="/problem/control-plane" element={<ControlPlaneLab />} />
+        <Route path="/lab/control-plane" element={<Navigate to="/problem/control-plane" replace />} />
         <Route path="/problem/:chapter?" element={<Problem />} />
         <Route path="/ai-architect/:lesson?" element={<Architect />} />
         <Route path="/" element={<Home />} />
@@ -70,7 +72,6 @@ export default function App() {
           <Route path="/lab/hallucination" element={<HallLab />} />
           <Route path="/lab/mcp" element={<McpLab />} />
           <Route path="/lab/payments" element={<PaymentLab />} />
-          <Route path="/lab/control-plane" element={<ControlPlaneLab />} />
           <Route path="/lab/transactions" element={<TxnLab />} />
           <Route path="/lab/mcp-platform" element={<McpPlatformLab />} />
           <Route path="/lab/python" element={<PythonLab />} />

@@ -11,7 +11,6 @@ export const LABS = [
     ['/lab/hallucination', 'Hallucination-resistant assistant lab', 'AI03 interactive (Hinglish + English): evidence gate, claim verification, abstention, streaming and evaluation'],
     ['/lab/mcp', 'MCP security lab', 'MCP.10 interactive: authorisation layers, OAuth, threats, payment timeout, scale and audit'],
     ['/lab/payments', 'Resilient banking payments lab', 'PAY · Ledger recovery, idempotency, outbox, failover and capacity'],
-    ['/lab/control-plane', 'Centralized AI control plane lab', 'V5.02 · Registries, policy, signed config, quota leases and failure modes'],
     ['/lab/transactions', 'Distributed transactions lab', 'SD53 interactive (Hinglish + English): Saga, idempotency, outbox, circuit breaker and reconciliation, told as a story'],
     ['/lab/mcp-platform', 'Enterprise MCP platform lab', 'AI04 interactive (Hinglish + English): gateway, registry, discovery, approval, idempotency and capacity for a banking copilot'],
     ['/lab/multi-agent', 'Multi-agent orchestration lab', 'AI05 interactive (Hinglish + English): supervisor, DAG, checkpoints, budgets, approval and cost for a banking copilot'],
@@ -37,6 +36,7 @@ export const MENU = [
   { id: 'labs', label: 'Labs', to: '/lab', items: LABS },
   { id: 'problem', label: 'Problem', to: '/problem', items: [
     ['/problem', 'Enterprise AI Platform V3', 'Banking Copilot architecture design'],
+    ['/problem/control-plane', 'V5.02 Centralized AI control plane', 'Registries, policy, signed config, quota leases and failure modes'],
   ] },
   { id: 'practise', label: 'Practise', items: [
     ['/masterclass/interview', 'Interview question bank', '247 real questions with architect answers, stories and use cases'],

@@ -5,6 +5,7 @@ import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useHinglish } from '../useLang.js';
 import sections from '../data/platformV3.json';
 import walks from '../data/platformWalks.json';
+import { controlPlaneTopics } from '../data/controlPlaneLab.js';
 import './problem.css';
 
 const url = (i) => (i ? '/problem/' + i : '/problem');
@@ -29,7 +30,13 @@ const tableTitles = {
   'Design item': 'Ingestion design',
 };
 function chapterGroups(lang) {
-  return sections.map(({ title, blocks }, i) => {
+  const cp = {
+    tag: 'V5.02',
+    name: 'Centralized AI control plane',
+    to: '/problem/control-plane',
+    secs: controlPlaneTopics.map(({ id, title }) => [id, title]),
+  };
+  return [...sections.map(({ title, blocks }, i) => {
     const secs =
       i === 0
         ? [
@@ -63,9 +70,9 @@ function chapterGroups(lang) {
       to: url(i),
       secs,
     };
-  });
+  }), cp];
 }
-const navigation = { en: chapterGroups('en'), hi: chapterGroups('hi') };
+export const navigation = { en: chapterGroups('en'), hi: chapterGroups('hi') };
 
 function DiagramIndex({ hi }) {
   const lang = hi ? 'hi' : 'en';
@@ -280,6 +287,9 @@ export default function Problem() {
                   </Link>
                   <Link to="/problem/17">
                     {hi ? '35 faisle' : '35 decision records'} →
+                  </Link>
+                  <Link to="/problem/control-plane">
+                    V5.02 Centralized control plane →
                   </Link>
                 </div>
                 <DiagramIndex hi={hi} />

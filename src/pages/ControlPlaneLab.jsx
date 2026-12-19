@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Reading } from './LabReading.jsx';
 import { Sec, Slider } from './InferenceLab.jsx';
+import { SectionLayout } from './LabsLayout.jsx';
+import { navigation } from './Problem.jsx';
 import { controlPlaneTopics } from '../data/controlPlaneLab.js';
 import { CP_WALKS } from '../data/controlPlaneWalks.js';
 
@@ -231,12 +233,19 @@ export default function ControlPlaneLab() {
   const hi = useHinglish();
   const t = (en, h) => (hi ? h : en);
   return (
+    <SectionLayout
+      groups={navigation[hi ? 'hi' : 'en']}
+      storageKey="problem-side"
+      title="Problem"
+      picker={hi ? 'Chapter chunein' : 'Choose a chapter'}
+      sectionPicker={hi ? 'Section chunein' : 'Choose a section'}
+    >
     <div className="wrap il" lang={hi ? 'hi-Latn' : 'en'} style={{ overflowWrap: 'anywhere' }}>
       <Breadcrumb>
-        <Link to="/">Home</Link> › <Link to="/lab/gateway">Gateways</Link> › Control plane
+        <Link to="/">Home</Link> › <Link to="/problem">Problem</Link> › V5.02 Control plane
       </Breadcrumb>
       <header className="il-hero">
-        <small>V5.02 · System design · Principal Architect</small>
+        <small>V5.02 · <Link to="/problem">{t('Enterprise AI Platform V3', 'Enterprise AI Platform V3')}</Link> · Principal Architect</small>
         <h1 className="page">Centralized AI Control Plane Architecture</h1>
         <p className="lead">
           {t(
@@ -253,7 +262,7 @@ export default function ControlPlaneLab() {
         <nav className="il-toc" aria-label={t('Sections', 'Sections')}>
           {jumps.map((n) => (
             <button type="button" key={n} onClick={() => document.getElementById('cp-' + n)?.scrollIntoView()}>
-              {n}. {controlPlaneTopics[n - 1].title.split(' — ')[0]}
+              {n}. {controlPlaneTopics[n - 1].title.split(' — ').filter((x) => !/^V5\.02/.test(x))[0]}
             </button>
           ))}
         </nav>
@@ -269,5 +278,6 @@ export default function ControlPlaneLab() {
         );
       })}
     </div>
+    </SectionLayout>
   );
 }
