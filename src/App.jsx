@@ -12,7 +12,7 @@ import Architect from './pages/Architect.jsx';
 import Home from './pages/Home.jsx';
 import { BookIndex, BookChapter } from './pages/Book.jsx';
 import { StoryIndex, StoryChapter } from './pages/Story.jsx';
-import { PatternsHome, PatternsPart, PatternPage, PatternsOO, Trail } from './pages/Patterns.jsx';
+import { PatternsHome, PatternsPart, PatternPage, PatternsOO, PatternsResilience, Trail } from './pages/Patterns.jsx';
 import Glossary from './pages/Glossary.jsx';
 import Search from './pages/Search.jsx';
 import Posters from './pages/Posters.jsx';
@@ -97,6 +97,7 @@ export default function App() {
         <Route path="/design-patterns" element={<Navigate to="/patterns/oo" replace />} />
         <Route path="/patterns" element={<PatternsHome />} />
         <Route path="/patterns/oo" element={<PatternsOO />} />
+        <Route path="/patterns/resilience" element={<PatternsResilience />} />
         <Route path="/patterns/part/:k" element={<PatternsPart />} />
         <Route path="/patterns/:n" element={<PatternPage />} />
         <Route path="/trail" element={<Trail />} />

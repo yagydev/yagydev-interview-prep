@@ -2,6 +2,7 @@ import { Review, Practice } from './DesignReview.jsx';
 import { reviews } from '../data/designReviews.js';
 import { useEffect, useState } from 'react';
 import DesignPatterns, { OO_SECS } from './DesignPatterns.jsx';
+import ResiliencePatterns, { RES_SECS } from './ResiliencePatterns.jsx';
 import { Link, NavLink, useLocation, useParams } from 'react-router-dom';
 import { parts, patterns, byN, glossary, trail, termId, IMG } from '../data.js';
 import { LearningPathsLink, PathwayHint } from './LearningPaths.jsx';
@@ -16,9 +17,9 @@ function Side({ k }) {
   const [hidden, setHidden] = useState(() => rd('pat-side-hidden', false));
   const [open, setOpen] = useState(() => rd('pat-side-open', {}));
   const isOpen = i => open[i] ?? (k === undefined || k === i);
-  const OO = 9, allOpen = [...parts.keys(), OO].every(i => isOpen(i));
+  const OO = 9, RES = 10, allOpen = [...parts.keys(), OO, RES].every(i => isOpen(i));
   const toggle = i => setOpen(o => { const n = { ...o, [i]: !isOpen(i) }; wr('pat-side-open', n); return n; });
-  const setAll = v => { const n = Object.fromEntries([...parts.keys(), OO].map(i => [i, v])); wr('pat-side-open', n); setOpen(n); };
+  const setAll = v => { const n = Object.fromEntries([...parts.keys(), OO, RES].map(i => [i, v])); wr('pat-side-open', n); setOpen(n); };
   const hide = () => setHidden(h => { wr('pat-side-hidden', !h); return !h; });
   // the part you are reading is always expanded
   useEffect(() => { if (k !== undefined) setOpen(o => o[k] === false ? { ...o, [k]: true } : o); }, [k]);
@@ -46,6 +47,13 @@ function Side({ k }) {
             <Link to="/patterns/oo"><span>10</span>Object-oriented design patterns</Link><small>{OO_SECS.length}</small>
           </div>
           {isOpen(OO) && <ul className="labs-secs">{OO_SECS.map(([id, t]) => <li key={id}><Link to={'/patterns/oo#' + id} onClick={e => { if (k === OO) { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }}>{t}</Link></li>)}</ul>}
+        </section>
+        <section className="labs-grp">
+          <div className={'labs-gh' + (k === RES ? ' on' : '')}>
+            <button type="button" className="labs-chev" aria-expanded={isOpen(RES)} aria-label={(isOpen(RES) ? 'Collapse ' : 'Expand ') + 'Payment resilience patterns'} onClick={() => toggle(RES)}>{isOpen(RES) ? '\u25be' : '\u25b8'}</button>
+            <Link to="/patterns/resilience"><span>11</span>Payment resilience patterns</Link><small>{RES_SECS.length}</small>
+          </div>
+          {isOpen(RES) && <ul className="labs-secs">{RES_SECS.map(([id, t]) => <li key={id}><Link to={'/patterns/resilience#' + id} onClick={e => { if (k === RES) { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }}>{t}</Link></li>)}</ul>}
         </section>
       </>}
     </aside>
@@ -106,6 +114,12 @@ export function PatternsOO() {
   const { hash } = useLocation();
   useEffect(() => { if (hash) setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView(), 100); }, [hash]);
   return <div className="wrap two"><Side k={9} /><main><DesignPatterns /></main></div>;
+}
+
+export function PatternsResilience() {
+  const { hash } = useLocation();
+  useEffect(() => { if (hash) setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView(), 100); }, [hash]);
+  return <div className="wrap two"><Side k={10} /><main><ResiliencePatterns /></main></div>;
 }
 
 export function PatternsHome() {
