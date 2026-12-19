@@ -2,8 +2,8 @@
   display: grid;
   grid-template-columns: 260px minmax(0, 1fr);
   gap: 32px;
-  max-width: 1450px;
-  margin: 16px auto;
+  max-width: none;
+  margin: 16px 0;
   align-items: start;
 }
 .problem-reader nav {
@@ -166,7 +166,6 @@
 }
 .pw-guide li {
   padding: 6px 0 10px 8px;
-  max-width: 86ch;
 }
 .pw-guide li::marker {
   color: var(--y);
