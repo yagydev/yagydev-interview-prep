@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Sec, Code, Dia, fmt } from './InferenceLab.jsx';
 import { Table } from './GatewayLab.jsx';
 
+export const OO_SECS = [['strategy', 'Strategy'], ['singleton', 'Singleton'], ['factory', 'Factory (Factory Method)'], ['abstract-factory', 'Abstract Factory'], ['compare', 'Side by side and quiz'], ['arch', 'Link to architecture patterns']];
 const LK = 'labs-lang';
 const initHi = () => { try { return localStorage.getItem(LK) !== 'en'; } catch { return true; } };
 const tr = (hi, en, h) => hi ? h : en;
@@ -313,12 +314,12 @@ export default function DesignPatterns() {
   const [hi, setHi] = useState(initHi);
   const set = v => { setHi(v); try { localStorage.setItem(LK, v ? 'hi' : 'en'); } catch { /* ignore */ } };
   const l = hi ? 1 : 0;
-  return <main className="il-wrap" lang={hi ? 'hi-Latn' : 'en'}>
-    <header className="il-hero"><p className="il-mute">{tr(hi, 'Object-oriented design patterns', 'Object-oriented design patterns')}</p>
+  return <div className="il-wrap" lang={hi ? 'hi-Latn' : 'en'}>
+    <header className="il-hero"><p className="il-mute">{tr(hi, 'Part 10 · Object-oriented design patterns', 'Part 10 · Object-oriented design patterns')}</p>
       <h1>{tr(hi, 'Strategy, Singleton, Factory and Abstract Factory', 'Strategy, Singleton, Factory aur Abstract Factory')}</h1>
       <p>{tr(hi, 'Four patterns every interview asks about, each with a story, a class diagram, Java and Python code, a live simulator, pitfalls and interview answers.', 'Chaar patterns jo har interview mein poochhe jaate hain: har ek mein kahani, class diagram, Java aur Python code, live simulator, galtiyan aur interview jawab.')}</p>
       <div className="il-tabs" role="group" aria-label="Language"><button type="button" className={!hi ? 'on' : ''} onClick={() => set(false)}>English</button><button type="button" className={hi ? 'on' : ''} onClick={() => set(true)}>Hinglish</button></div>
-      <p className="il-mute"><Link to="/patterns">{tr(hi, 'Architecture patterns (47)', 'Architecture patterns (47)')}</Link></p></header>
+      <p className="il-mute"><Link to="/patterns">{tr(hi, 'All 47 architecture patterns', 'Saare 47 architecture patterns')}</Link></p></header>
     <nav className="il-toc" aria-label="Contents">{P.map((x, i) => <button key={x.id} type="button" onClick={() => document.getElementById(x.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>{i + 1}. {x.name}</button>)}</nav>
     {P.map((p, k) => { const Sim = SIMS[p.id]; return <Sec key={p.id} id={p.id} n={k + 1} title={p.name + ' · ' + p.tag} lead={p.intent[l]}>
       <div className="il-story"><b>{tr(hi, 'Story', 'Kahani')}</b><p>{p.story[1 - l]}</p></div>
@@ -342,5 +343,5 @@ export default function DesignPatterns() {
     <Sec id="arch" n={6} title={tr(hi, 'The architecture patterns you listed', 'Aapki list ke architecture patterns')} lead={tr(hi, 'Outbox, Saga, CQRS and Event sourcing are already on this site as full pattern pages. Here is how they connect to the four above.', 'Outbox, Saga, CQRS aur Event sourcing is site par pehle se poore pattern pages hain. Yeh unka upar ke chaar se jod hai.')}>
       <ul className="il-ul">{EXISTING.map(e => <li key={e[0]}><Link to={'/patterns/' + e[0]}>{e[1]}</Link>: {hi ? e[3] : e[2]}</li>)}</ul>
     </Sec>
-  </main>;
+  </div>;
 }

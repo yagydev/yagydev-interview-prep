@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { LAB_NAV as ALL_NAV } from '../data/labsNav.js';
+import { LAB_NAV } from '../data/labsNav.js';
 
 const rd = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
@@ -8,9 +8,6 @@ const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch
 export default function LabsLayout() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  // the design-patterns page has its own sidebar with only its topics; the labs sidebar leaves it out
-  const dp = pathname === '/design-patterns';
-  const LAB_NAV = ALL_NAV.filter(l => (l.to === '/design-patterns') === dp);
   const [collapsed, setCollapsed] = useState(() => rd('labs-side-collapsed', false));
   const [open, setOpen] = useState(() => rd('labs-side-open', {}));
   const [cur, setCur] = useState('');
@@ -33,17 +30,14 @@ export default function LabsLayout() {
     if (pathname === to) { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); history.replaceState(null, '', to + '#' + id); }
   };
   return <div className={'labs-shell' + (collapsed ? ' is-collapsed' : '')}>
-    <label className="labs-picker">{dp ? 'Topic' : 'Lab'}
-      {dp ? <select value="" onChange={e => document.getElementById(e.target.value)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
-        <option value="" disabled>Jump to a topic</option>
-        {LAB_NAV[0].secs.map(([id, t]) => <option key={id} value={id}>{t}</option>)}
-      </select> : <select value={pathname} onChange={e => navigate(e.target.value)}>
+    <label className="labs-picker">Lab
+      <select value={pathname} onChange={e => navigate(e.target.value)}>
         {LAB_NAV.map(lab => <option key={lab.to} value={lab.to}>{lab.tag} · {lab.name}</option>)}
-      </select>}
+      </select>
     </label>
-    <aside className="side labs-side" aria-label={dp ? 'Design patterns' : 'Labs'}>
+    <aside className="side labs-side" aria-label="Labs">
       <div className="labs-bar">
-        {!collapsed && <strong>{dp ? 'Design patterns' : 'Labs'}</strong>}
+        {!collapsed && <strong>Labs</strong>}
         {!collapsed && <button type="button" className="labs-all" onClick={() => setAll(!allOpen)}>{allOpen ? 'Collapse all' : 'Expand all'}</button>}
         <button type="button" className="labs-hide" aria-expanded={!collapsed} aria-label={collapsed ? 'Expand the labs sidebar' : 'Collapse the labs sidebar'} title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} onClick={toggleSide}>{collapsed ? '»' : '«'}</button>
       </div>

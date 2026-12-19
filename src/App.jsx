@@ -1,6 +1,5 @@
 import ApprovalLab from './pages/ApprovalLab.jsx';
 import GuardrailLab from './pages/GuardrailLab.jsx';
-import DesignPatterns from './pages/DesignPatterns.jsx';
 import ObsLab from './pages/ObsLab.jsx';
 import MemoryLab from './pages/MemoryLab.jsx';
 import ToolLab from './pages/ToolLab.jsx';
@@ -12,7 +11,7 @@ import Architect from './pages/Architect.jsx';
 import Home from './pages/Home.jsx';
 import { BookIndex, BookChapter } from './pages/Book.jsx';
 import { StoryIndex, StoryChapter } from './pages/Story.jsx';
-import { PatternsHome, PatternsPart, PatternPage, Trail } from './pages/Patterns.jsx';
+import { PatternsHome, PatternsPart, PatternPage, PatternsOO, Trail } from './pages/Patterns.jsx';
 import Glossary from './pages/Glossary.jsx';
 import Search from './pages/Search.jsx';
 import Posters from './pages/Posters.jsx';
@@ -70,7 +69,6 @@ export default function App() {
           <Route path="/lab/approvals" element={<ApprovalLab />} />
           <Route path="/lab/guardrails" element={<GuardrailLab />} />
           <Route path="/lab/observability" element={<ObsLab />} />
-          <Route path="/design-patterns" element={<DesignPatterns />} />
           <Route path="/lab/memory" element={<MemoryLab />} />
           <Route path="/lab/tool-selection" element={<ToolLab />} />
           <Route path="/lab/a2a" element={<A2ALab />} />
@@ -94,7 +92,9 @@ export default function App() {
         <Route path="/kit/:id" element={<KitPage />} />
         <Route path="/story" element={<StoryIndex />} />
         <Route path="/story/:id" element={<StoryChapter />} />
+        <Route path="/design-patterns" element={<Navigate to="/patterns/oo" replace />} />
         <Route path="/patterns" element={<PatternsHome />} />
+        <Route path="/patterns/oo" element={<PatternsOO />} />
         <Route path="/patterns/part/:k" element={<PatternsPart />} />
         <Route path="/patterns/:n" element={<PatternPage />} />
         <Route path="/trail" element={<Trail />} />

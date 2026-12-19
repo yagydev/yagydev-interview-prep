@@ -1,7 +1,8 @@
 import { Review, Practice } from './DesignReview.jsx';
 import { reviews } from '../data/designReviews.js';
 import { useEffect, useState } from 'react';
-import { Link, NavLink, useParams } from 'react-router-dom';
+import DesignPatterns, { OO_SECS } from './DesignPatterns.jsx';
+import { Link, NavLink, useLocation, useParams } from 'react-router-dom';
 import { parts, patterns, byN, glossary, trail, termId, IMG } from '../data.js';
 import { LearningPathsLink, PathwayHint } from './LearningPaths.jsx';
 import PatternLab from './PatternLab.jsx';
@@ -15,9 +16,9 @@ function Side({ k }) {
   const [hidden, setHidden] = useState(() => rd('pat-side-hidden', false));
   const [open, setOpen] = useState(() => rd('pat-side-open', {}));
   const isOpen = i => open[i] ?? (k === undefined || k === i);
-  const allOpen = parts.every((_, i) => isOpen(i));
+  const OO = 9, allOpen = [...parts.keys(), OO].every(i => isOpen(i));
   const toggle = i => setOpen(o => { const n = { ...o, [i]: !isOpen(i) }; wr('pat-side-open', n); return n; });
-  const setAll = v => { const n = Object.fromEntries(parts.map((_, i) => [i, v])); wr('pat-side-open', n); setOpen(n); };
+  const setAll = v => { const n = Object.fromEntries([...parts.keys(), OO].map(i => [i, v])); wr('pat-side-open', n); setOpen(n); };
   const hide = () => setHidden(h => { wr('pat-side-hidden', !h); return !h; });
   // the part you are reading is always expanded
   useEffect(() => { if (k !== undefined) setOpen(o => o[k] === false ? { ...o, [k]: true } : o); }, [k]);
@@ -32,7 +33,6 @@ function Side({ k }) {
       {!hidden && <>
         <NavLink to="/patterns" end>All parts</NavLink>
         <NavLink to="/trail">Story trail</NavLink>
-        <NavLink to="/design-patterns">OO design patterns</NavLink>
         {parts.map((g, i) => <section key={g.name} className="labs-grp">
           <div className="labs-gh">
             <button type="button" className="labs-chev" aria-expanded={isOpen(i)} aria-label={(isOpen(i) ? 'Collapse ' : 'Expand ') + g.name} onClick={() => toggle(i)}>{isOpen(i) ? '\u25be' : '\u25b8'}</button>
@@ -40,6 +40,13 @@ function Side({ k }) {
           </div>
           {isOpen(i) && <ul className="labs-secs">{g.pats.map(p => <li key={p.n}><NavLink to={'/patterns/' + p.n}><span>{p.n}</span>{p.name}</NavLink></li>)}</ul>}
         </section>)}
+        <section className="labs-grp">
+          <div className={'labs-gh' + (k === OO ? ' on' : '')}>
+            <button type="button" className="labs-chev" aria-expanded={isOpen(OO)} aria-label={(isOpen(OO) ? 'Collapse ' : 'Expand ') + 'Object-oriented design patterns'} onClick={() => toggle(OO)}>{isOpen(OO) ? '\u25be' : '\u25b8'}</button>
+            <Link to="/patterns/oo"><span>10</span>Object-oriented design patterns</Link><small>{OO_SECS.length}</small>
+          </div>
+          {isOpen(OO) && <ul className="labs-secs">{OO_SECS.map(([id, t]) => <li key={id}><Link to={'/patterns/oo#' + id} onClick={e => { if (k === OO) { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }}>{t}</Link></li>)}</ul>}
+        </section>
       </>}
     </aside>
   );
@@ -93,6 +100,12 @@ export function Card({ p, single }) {
       <div className="tools"><Link to="/trail">See it in the story trail</Link><Link to={'/patterns/part/' + (p.gi + 1)}>Part {p.gi + 1} · {parts[p.gi].name}</Link><Link to="/patterns">All parts</Link></div>
     </article>
   );
+}
+
+export function PatternsOO() {
+  const { hash } = useLocation();
+  useEffect(() => { if (hash) setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView(), 100); }, [hash]);
+  return <div className="wrap two"><Side k={9} /><main><DesignPatterns /></main></div>;
 }
 
 export function PatternsHome() {

@@ -707,10 +707,4 @@ export const LAB_NAV = [
   tag: 'AI11',
   name: 'AI observability and LLMOps',
   secs: [["story", "The problem: green dashboards, wrong answers"], ["basics", "Traditional versus AI observability, and the six signals"], ["slo", "Requirements, SLOs and evidence"], ["hld", "The four planes of the platform"], ["trace", "Request lifecycle and distributed tracing"], ["otel", "OpenTelemetry and GenAI conventions"], ["metrics", "Metrics, logs and audit"], ["ai", "Tracing LLM calls, agents and RAG"], ["proto", "Observing MCP and A2A"], ["kafka", "Kafka telemetry and an idempotent ledger"], ["lld", "Platform LLD, schema and APIs"], ["code", "Implementation sketches"], ["eval", "Evaluation: offline, online, judges and statistics"], ["release", "Versioning and LLMOps release gates"], ["cost", "Token tracking and cost attribution"], ["cap", "Capacity planning and sampling at scale"], ["sec", "Security, privacy and governance"], ["fail", "Failure scenarios and disaster recovery"], ["inc", "Production incident: release v18"], ["adr", "Twenty proposed ADRs"], ["qa", "Principal architect interview"], ["lab", "Quiz, assignments and one-page revision"]]
- },
- {
-  to: '/design-patterns',
-  tag: 'DP',
-  name: 'OO design patterns',
-  secs: [["strategy", "Strategy"], ["singleton", "Singleton"], ["factory", "Factory (Factory Method)"], ["abstract-factory", "Abstract Factory"], ["compare", "Side by side and quiz"], ["arch", "Link to architecture patterns"]]
  }];
