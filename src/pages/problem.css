@@ -181,3 +181,130 @@
   gap: 18px;
   justify-content: space-between;
 }
+.ps-hint {
+  color: var(--mute);
+  margin-bottom: 0;
+}
+.problem-reader .ps-player {
+  margin-top: 10px;
+}
+.ps-stage {
+  position: relative;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.problem-reader .ps-stage img {
+  margin: 0;
+}
+.ps-target {
+  position: absolute;
+  cursor: pointer;
+  background: none;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+}
+.ps-target:hover,
+.ps-target:focus-visible {
+  z-index: 2;
+  box-shadow: inset 0 0 0 3px #217aa0;
+}
+.ps-target[aria-current] {
+  background: #ffbb0029;
+  box-shadow:
+    inset 0 0 0 3px #b74800,
+    0 0 0 2px #ffdc70,
+    0 0 0 2000px #10204330;
+}
+.ps-panel {
+  margin: 12px 0;
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.ps-buttons,
+.ps-scrub,
+.ps-detail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ps-buttons button,
+.ps-buttons select {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  padding: 6px 12px;
+  border-radius: 9px;
+  min-height: 42px;
+}
+.ps-buttons .ps-play {
+  background: var(--y);
+  color: #101e23;
+  font-weight: 700;
+  min-width: 105px;
+}
+.ps-buttons select {
+  margin-left: auto;
+}
+.ps-buttons button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.ps-buttons button:hover:not(:disabled) {
+  border-color: var(--y);
+}
+.ps-scrub {
+  margin: 10px 0;
+  font-variant-numeric: tabular-nums;
+}
+.ps-scrub input {
+  flex: 1;
+  accent-color: var(--y);
+  cursor: pointer;
+  height: 26px;
+}
+.ps-detail {
+  gap: 16px;
+  min-height: 126px;
+}
+.ps-detail svg {
+  display: block;
+  width: min(100%, 320px);
+  max-height: 115px;
+  border-radius: 6px;
+  background: white;
+  overflow: hidden;
+}
+.ps-detail div {
+  flex: 1 1 280px;
+}
+.ps-panel details {
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.ps-panel summary {
+  cursor: pointer;
+  color: var(--y);
+}
+@media (max-width: 600px) {
+  .ps-panel {
+    padding: 10px;
+  }
+  .ps-buttons button,
+  .ps-buttons select {
+    font-size: 14px;
+    padding: 5px 8px;
+    flex: auto;
+  }
+  .ps-detail svg {
+    margin: auto;
+    max-height: 90px;
+  }
+}

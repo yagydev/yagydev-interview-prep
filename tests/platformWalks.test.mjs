@@ -29,3 +29,31 @@ test('each platform figure has its original dimensions and a bilingual guide', (
     }
   }
 });
+
+const frames = JSON.parse(read('src/data/platformFrames.json'));
+test('each guide step has bilingual narration and highlights within the source image', () => {
+  assert.deepEqual(Object.keys(frames), Object.keys(guides));
+  for (const [id, guide] of Object.entries(guides)) {
+    const steps = new Set();
+    for (const {
+      step,
+      box: [x, y, w, h],
+      en,
+      hi,
+    } of frames[id]) {
+      assert.ok(guide.steps[step - 1], id);
+      steps.add(step);
+      assert.ok(
+        x >= 0 &&
+          y >= 0 &&
+          w > 0 &&
+          h > 0 &&
+          x + w <= guide.width &&
+          y + h <= guide.height,
+        id,
+      );
+      assert.ok(en.trim() && hi.trim() && en !== hi, id);
+    }
+    assert.equal(steps.size, guide.steps.length, id);
+  }
+});

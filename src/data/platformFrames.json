@@ -1,0 +1,1157 @@
+{
+  "1": [
+    {
+      "step": 1,
+      "box": [
+        217,
+        26,
+        328,
+        103
+      ],
+      "en": "Meera opens the shared portal to find out why a caller’s account is frozen.",
+      "hi": "Meera shared portal mein caller ka account freeze hone ki wajah poochti hai."
+    },
+    {
+      "step": 1,
+      "box": [
+        183,
+        170,
+        396,
+        102
+      ],
+      "en": "DNS locates the bank. The firewall screens the request, the balancer finds a healthy instance and G01 applies entry limits.",
+      "hi": "DNS bank ka address laata hai. Firewall request check karta hai, balancer healthy instance chunta hai aur G01 limits lagaata hai."
+    },
+    {
+      "step": 2,
+      "box": [
+        174,
+        313,
+        414,
+        102
+      ],
+      "en": "The BFF checks that this conversation belongs to Meera before attaching her session.",
+      "hi": "BFF session jodne se pehle dekhta hai ki conversation Meera ki hai."
+    },
+    {
+      "step": 5,
+      "box": [
+        793,
+        313,
+        459,
+        102
+      ],
+      "en": "In the background, administrators have published signed access rules and quotas. The router uses that approved version.",
+      "hi": "Background mein admins signed rules aur quotas publish kar chuke hain. Router wahi approved version use karta hai."
+    },
+    {
+      "step": 5,
+      "box": [
+        585,
+        478,
+        554,
+        103
+      ],
+      "en": "A separate ingestion pipeline has already indexed the circular with its permissions. The caller need not wait for indexing.",
+      "hi": "Alag ingestion pipeline circular ko permissions ke saath pehle hi index kar chuki hai. Caller ko indexing ka wait nahi karna."
+    },
+    {
+      "step": 2,
+      "box": [
+        212,
+        478,
+        338,
+        103
+      ],
+      "en": "The router reads the purpose of the call. Support owns this conversation, so it selects C.",
+      "hi": "Router call ka purpose dekhta hai. Yeh Support ki conversation hai, isliye C chunta hai."
+    },
+    {
+      "step": 3,
+      "box": [
+        1119,
+        755,
+        439,
+        190
+      ],
+      "en": "Cell C starts the workflow under Support permissions and asks only for the facts Meera needs.",
+      "hi": "Cell C Support permissions mein workflow shuru karta hai aur sirf zaroori facts maangta hai."
+    },
+    {
+      "step": 4,
+      "box": [
+        642,
+        755,
+        440,
+        190
+      ],
+      "en": "Under a governed request, A retrieves an allowed clause through G02 and reads risk status through G03. C can ask G04 to draft from those facts.",
+      "hi": "Governed request par A mein G02 allowed clause aur G03 risk status laata hai. C in facts se G04 ko draft banaane de sakta hai."
+    },
+    {
+      "step": 3,
+      "box": [
+        69,
+        755,
+        439,
+        190
+      ],
+      "en": "This is a boundary check. Protection’s Cell B receives no request. Its investigation notes stay private.",
+      "hi": "Yahan boundary dekho. Protection ke Cell B ko request nahi gayi. Investigation notes private rahe."
+    },
+    {
+      "step": 6,
+      "box": [
+        625,
+        1001,
+        475,
+        102
+      ],
+      "en": "C verifies the draft against the clause and checks for sensitive details before release.",
+      "hi": "C draft ko clause se milaata hai aur release se pehle sensitive details check karta hai."
+    },
+    {
+      "step": 6,
+      "box": [
+        821,
+        1166,
+        661,
+        103
+      ],
+      "en": "The audit trail records the release decision and a trace reference without copying the case file.",
+      "hi": "Audit mein case file copy kiye bina release decision aur trace reference jaate hain."
+    },
+    {
+      "step": 6,
+      "box": [
+        357,
+        1166,
+        432,
+        103
+      ],
+      "en": "Meera sees the verified next step. If evidence is insufficient, she gets a review path instead.",
+      "hi": "Meera ko verified agla step milta hai. Evidence kam ho toh review ka raasta dikhta hai."
+    }
+  ],
+  "2": [
+    {
+      "step": 1,
+      "box": [
+        943,
+        26,
+        259,
+        98
+      ],
+      "en": "Meera asks whether an exception applies today. The orchestrator separates the rule from the live account facts.",
+      "hi": "Meera poochti hai ki aaj exception milega kya. Orchestrator rule aur live facts alag karta hai."
+    },
+    {
+      "step": 1,
+      "box": [
+        27,
+        189,
+        414,
+        97
+      ],
+      "en": "Local policy checks both Meera and the service acting for her. The workflow gets read access only.",
+      "hi": "Local policy Meera aur uski taraf se call karne waali service dono check karti hai. Sirf read access mila."
+    },
+    {
+      "step": 2,
+      "box": [
+        469,
+        187,
+        351,
+        102
+      ],
+      "en": "G02 starts the policy search. It applies document permissions before ranking candidates.",
+      "hi": "G02 policy search shuru karta hai. Ranking se pehle document permissions lagaata hai."
+    },
+    {
+      "step": 2,
+      "box": [
+        519,
+        330,
+        252,
+        98
+      ],
+      "en": "The isolated index returns the exception clause with its version so the reviewer can check it.",
+      "hi": "Isolated index exception clause ke saath version deta hai taaki reviewer check kar sake."
+    },
+    {
+      "step": 3,
+      "box": [
+        846,
+        187,
+        453,
+        102
+      ],
+      "en": "In parallel G03 discovers an approved account lookup and checks its arguments.",
+      "hi": "Saath hi G03 approved account lookup dhoondh kar arguments check karta hai."
+    },
+    {
+      "step": 3,
+      "box": [
+        909,
+        330,
+        327,
+        98
+      ],
+      "en": "The business API reports a status change this morning. Yesterday’s handbook could never supply that fact.",
+      "hi": "Business API aaj subah ka status change bataati hai. Kal ki handbook mein yeh fact nahi milta."
+    },
+    {
+      "step": 4,
+      "box": [
+        1325,
+        187,
+        360,
+        102
+      ],
+      "en": "With both results ready, G04 selects a model allowed to see the limited evidence.",
+      "hi": "Dono results milne par G04 woh model chunta hai jise yeh limited evidence dikha sakte hain."
+    },
+    {
+      "step": 4,
+      "box": [
+        1356,
+        330,
+        298,
+        98
+      ],
+      "en": "An approved endpoint drafts an explanation. The draft returns through the adapter to the orchestrator.",
+      "hi": "Approved endpoint explanation ka draft adapter ke through orchestrator ko lautaata hai."
+    },
+    {
+      "step": 5,
+      "box": [
+        1715,
+        189,
+        261,
+        97
+      ],
+      "en": "The verifier checks the clause and current status together before Meera receives an eligibility answer.",
+      "hi": "Verifier clause aur current status dono milaata hai, phir Meera ko eligibility ka jawab milta hai."
+    }
+  ],
+  "3": [
+    {
+      "step": 1,
+      "box": [
+        267,
+        26,
+        524,
+        98
+      ],
+      "en": "A tool now returns extra personal details. An administrator proposes suspension and a second reviewer checks the impact.",
+      "hi": "Tool ab extra personal details deta hai. Admin suspension propose karta hai aur doosra reviewer impact dekhta hai."
+    },
+    {
+      "step": 2,
+      "box": [
+        236,
+        162,
+        587,
+        132
+      ],
+      "en": "The registry marks the affected tool unavailable while keeping unrelated models and knowledge bases active.",
+      "hi": "Registry affected tool ko unavailable mark karti hai. Baaki models aur knowledge bases chalte rehte hain."
+    },
+    {
+      "step": 3,
+      "box": [
+        342,
+        333,
+        374,
+        102
+      ],
+      "en": "A signed revision goes out with expiry and revocation information. Follow the three dashed delivery paths.",
+      "hi": "Expiry aur revocation ke saath signed revision publish hua. Ab teen dashed delivery paths dekho."
+    },
+    {
+      "step": 4,
+      "box": [
+        24,
+        474,
+        320,
+        102
+      ],
+      "en": "A verifies the signature and applies the revision at its local policy enforcement point.",
+      "hi": "A signature verify karke local policy enforcement point par revision lagaata hai."
+    },
+    {
+      "step": 4,
+      "box": [
+        369,
+        474,
+        320,
+        102
+      ],
+      "en": "B acknowledges independently. A successful update in A tells us nothing about B’s version.",
+      "hi": "B alag acknowledgement deta hai. A ka update successful hone se B ka version confirm nahi hota."
+    },
+    {
+      "step": 4,
+      "box": [
+        714,
+        474,
+        321,
+        102
+      ],
+      "en": "C has lost connectivity. When it cannot establish fresh permission, it blocks the protected tool call.",
+      "hi": "C ka connection gaya. Fresh permission confirm na ho toh woh protected tool call rok deta hai."
+    },
+    {
+      "step": 5,
+      "box": [
+        213,
+        614,
+        633,
+        98
+      ],
+      "en": "Ravi sees two acknowledgements and one missing version. He investigates C before declaring rollout complete.",
+      "hi": "Ravi ko do acknowledgements mile aur ek version missing hai. Rollout complete bolne se pehle woh C check karta hai."
+    }
+  ],
+  "4": [
+    {
+      "step": 1,
+      "box": [
+        362,
+        26,
+        437,
+        98
+      ],
+      "en": "Salary-day traffic reaches 900 requests per second. Ingress checks which replicas are ready.",
+      "hi": "Salary day par 900 requests per second aa rahi hain. Ingress ready replicas check karta hai."
+    },
+    {
+      "step": 2,
+      "box": [
+        773,
+        201,
+        320,
+        132
+      ],
+      "en": "AZ 1 loses power. Its 300 requests per second need a new destination within the same cell.",
+      "hi": "AZ 1 ki power gayi. Uski 300 requests per second ko isi cell mein doosra destination chahiye."
+    },
+    {
+      "step": 2,
+      "box": [
+        420,
+        201,
+        320,
+        132
+      ],
+      "en": "AZ 2 takes half the displaced load. Its BFF and gateway replicas now handle 450 requests per second.",
+      "hi": "AZ 2 extra load ka aadha leta hai. BFF aur gateway replicas ab 450 requests per second sambhaalte hain."
+    },
+    {
+      "step": 2,
+      "box": [
+        68,
+        201,
+        320,
+        132
+      ],
+      "en": "AZ 3 also reaches 450. Ravi checks queue delay to see whether the extra capacity really holds.",
+      "hi": "AZ 3 bhi 450 par pahunchta hai. Ravi queue delay se check karta hai ki extra load sambhal raha hai ya nahi."
+    },
+    {
+      "step": 3,
+      "box": [
+        336,
+        371,
+        489,
+        103
+      ],
+      "en": "Meera reconnects. The surviving worker recovers her case from durable state and rechecks access before serving cached results.",
+      "hi": "Meera reconnect karti hai. Worker durable state se case laata hai aur cached result dene se pehle access check karta hai."
+    },
+    {
+      "step": 4,
+      "box": [
+        312,
+        512,
+        536,
+        98
+      ],
+      "en": "The region survived, so this standby path stays idle. A regional loss would require restoring encrypted backups and reconciling pending work.",
+      "hi": "Region chal raha hai isliye standby path idle hai. Poora region jaaye toh encrypted backup restore karke pending kaam reconcile karna hoga."
+    }
+  ],
+  "5": [
+    {
+      "step": 1,
+      "box": [
+        190,
+        26,
+        479,
+        98
+      ],
+      "en": "Compliance replaces a circular in SharePoint and withdraws Support’s access to its appendix.",
+      "hi": "Compliance SharePoint par circular badalti hai aur appendix se Support ka access hataati hai."
+    },
+    {
+      "step": 1,
+      "box": [
+        222,
+        165,
+        415,
+        102
+      ],
+      "en": "The connector captures two events. New content needs indexing, but revocation must take effect sooner.",
+      "hi": "Connector do events pakadta hai. Naya content index hona hai par access pehle rokna hai."
+    },
+    {
+      "step": 5,
+      "box": [
+        337,
+        442,
+        434,
+        97
+      ],
+      "en": "Follow the short branch first. Suppress the old appendix and invalidate cached answers while the new document is processing.",
+      "hi": "Pehle short branch dekho. Naya document process hote waqt purana appendix block karo aur cached answers hatao."
+    },
+    {
+      "step": 2,
+      "box": [
+        176,
+        330,
+        284,
+        98
+      ],
+      "en": "On the other branch Kafka buffers the update. A broken file can wait in the dead-letter queue without blocking other circulars.",
+      "hi": "Doosri branch par Kafka update queue karta hai. Kharaab file dead-letter queue mein ruk sakti hai, baaki circulars chalte hain."
+    },
+    {
+      "step": 3,
+      "box": [
+        25,
+        554,
+        489,
+        97
+      ],
+      "en": "OCR reads the scan. The team checks a faint decimal and classifies the text before sending it further.",
+      "hi": "OCR scan padhta hai. Team halka decimal verify karti hai aur text ko aage bhejne se pehle classify karti hai."
+    },
+    {
+      "step": 4,
+      "box": [
+        55,
+        692,
+        428,
+        98
+      ],
+      "en": "The clause and its exception stay together with a stable ID, access metadata and page number.",
+      "hi": "Clause aur exception ko stable ID, permissions aur page number ke saath rakha jaata hai."
+    },
+    {
+      "step": 4,
+      "box": [
+        76,
+        831,
+        396,
+        97
+      ],
+      "en": "An approved encoder turns each chunk into a vector so a paraphrased question can find it.",
+      "hi": "Approved encoder chunk ko vector banaata hai taaki alag wording ka sawaal bhi use dhoondh sake."
+    },
+    {
+      "step": 4,
+      "box": [
+        56,
+        969,
+        456,
+        98
+      ],
+      "en": "A test query checks the replacement and the withdrawn appendix. Only then does the search alias switch versions.",
+      "hi": "Test query replacement aur withdrawn appendix check karti hai. Uske baad hi search alias naya version chunta hai."
+    },
+    {
+      "step": 5,
+      "box": [
+        208,
+        1108,
+        434,
+        97
+      ],
+      "en": "Meera searches again. Hybrid retrieval finds the new clause, and a current permission check keeps the appendix out.",
+      "hi": "Meera phir search karti hai. Hybrid retrieval naya clause laati hai aur current permission check appendix rokta hai."
+    }
+  ],
+  "6": [
+    {
+      "step": 1,
+      "box": [
+        239,
+        105,
+        416,
+        56
+      ],
+      "en": "Meera needs customer C1001’s risk status. The orchestrator asks the host which tools she may use.",
+      "hi": "Meera ko C1001 ka risk status chahiye. Orchestrator host se uske allowed tools poochta hai."
+    },
+    {
+      "step": 2,
+      "box": [
+        633,
+        178,
+        413,
+        56
+      ],
+      "en": "The host’s client proposes a protocol version and capabilities for the new session.",
+      "hi": "Host ka client naye session ke liye protocol version aur capabilities propose karta hai."
+    },
+    {
+      "step": 2,
+      "box": [
+        635,
+        252,
+        415,
+        56
+      ],
+      "en": "The server replies with its supported capabilities. The client checks compatibility before proceeding.",
+      "hi": "Server supported capabilities lautaata hai. Client aage badhne se pehle compatibility dekhta hai."
+    },
+    {
+      "step": 2,
+      "box": [
+        632,
+        326,
+        415,
+        56
+      ],
+      "en": "The client signals readiness. This handshake grants no account access.",
+      "hi": "Client ready hone ka signal deta hai. Is handshake se account ka access nahi milta."
+    },
+    {
+      "step": 3,
+      "box": [
+        633,
+        399,
+        414,
+        56
+      ],
+      "en": "The host requests the available tool catalogue for this connection.",
+      "hi": "Host is connection ke available tools ki list maangta hai."
+    },
+    {
+      "step": 3,
+      "box": [
+        635,
+        473,
+        415,
+        56
+      ],
+      "en": "The server returns schemas. The host checks names and argument shapes against reviewed versions.",
+      "hi": "Server schemas deta hai. Host names aur arguments ko reviewed versions se milaata hai."
+    },
+    {
+      "step": 3,
+      "box": [
+        242,
+        547,
+        416,
+        56
+      ],
+      "en": "Only the status lookup reaches the planner. The account-change tool remains hidden.",
+      "hi": "Planner ko sirf status lookup milta hai. Account change tool hidden rehta hai."
+    },
+    {
+      "step": 4,
+      "box": [
+        240,
+        620,
+        414,
+        56
+      ],
+      "en": "The orchestrator proposes risk.get_status for C1001 with the case purpose attached.",
+      "hi": "Orchestrator case purpose ke saath C1001 ke liye risk.get_status propose karta hai."
+    },
+    {
+      "step": 4,
+      "box": [
+        632,
+        694,
+        415,
+        56
+      ],
+      "en": "The host rechecks permissions and arguments before sending tools/call. A revoked permission stops here.",
+      "hi": "Host tools/call se pehle permissions aur arguments phir check karta hai. Revoked permission yahin rukti hai."
+    },
+    {
+      "step": 4,
+      "box": [
+        1024,
+        768,
+        416,
+        56
+      ],
+      "en": "The server asks the business API to validate identity and access to this particular case.",
+      "hi": "Server business API se identity aur isi case ka access validate karwaata hai."
+    },
+    {
+      "step": 5,
+      "box": [
+        1028,
+        841,
+        414,
+        56
+      ],
+      "en": "The business API supplies the authoritative status and observation time.",
+      "hi": "Business API authoritative status aur observation time deti hai."
+    },
+    {
+      "step": 5,
+      "box": [
+        635,
+        915,
+        415,
+        56
+      ],
+      "en": "The server packages the response as a tool result. The host checks it against the expected schema.",
+      "hi": "Server tool result banaata hai. Host expected schema se response check karta hai."
+    },
+    {
+      "step": 5,
+      "box": [
+        242,
+        989,
+        416,
+        56
+      ],
+      "en": "The orchestrator receives only permitted fields. Meera can explain the next step without exposing internal notes.",
+      "hi": "Orchestrator ko sirf allowed fields milte hain. Meera private notes dikhaaye bina agla step samjha sakti hai."
+    }
+  ],
+  "7": [
+    {
+      "step": 1,
+      "box": [
+        238,
+        26,
+        383,
+        103
+      ],
+      "en": "Meera requests a cited summary. The framework sends a common contract with a deadline and expected output format.",
+      "hi": "Meera citation waali summary maangti hai. Framework common contract mein deadline aur output format bhejta hai."
+    },
+    {
+      "step": 2,
+      "box": [
+        200,
+        167,
+        459,
+        102
+      ],
+      "en": "The cheapest candidate cannot satisfy the appendix’s residency rule. Remove it before comparing prices.",
+      "hi": "Sabse sasta candidate appendix ka residency rule pass nahi karta. Price comparison se pehle use hatao."
+    },
+    {
+      "step": 3,
+      "box": [
+        225,
+        308,
+        409,
+        98
+      ],
+      "en": "The prompt needs 7,500 tokens plus 1,000 for output. An 8,192-token deployment cannot fit both.",
+      "hi": "Prompt 7,500 aur output 1,000 tokens maangte hain. 8,192-token deployment mein dono fit nahi hote."
+    },
+    {
+      "step": 4,
+      "box": [
+        261,
+        444,
+        337,
+        98
+      ],
+      "en": "Ravi checks that the remaining version passed the bank’s tests for exceptions and citations.",
+      "hi": "Ravi dekhta hai bache version ne bank ke exception aur citation tests pass kiye hain."
+    },
+    {
+      "step": 4,
+      "box": [
+        258,
+        580,
+        343,
+        98
+      ],
+      "en": "The endpoint is healthy. The gateway confirms available quota and reserves the estimated spend.",
+      "hi": "Endpoint healthy hai. Gateway quota confirm karke estimated kharcha reserve karta hai."
+    },
+    {
+      "step": 5,
+      "box": [
+        261,
+        717,
+        337,
+        102
+      ],
+      "en": "Only eligible profiles can compete on cost and latency. In this example the private route qualifies.",
+      "hi": "Cost aur latency par sirf eligible profiles compare hote hain. Is example mein private route qualify karta hai."
+    },
+    {
+      "step": 5,
+      "box": [
+        24,
+        858,
+        262,
+        97
+      ],
+      "en": "Bedrock is an alternative adapter. In this example its configured deployment failed the location check, so it receives no prompt.",
+      "hi": "Bedrock ek alternative adapter hai. Is example mein configured deployment location check fail hua, isliye use prompt nahi mila."
+    },
+    {
+      "step": 5,
+      "box": [
+        312,
+        858,
+        235,
+        97
+      ],
+      "en": "The example Azure deployment has the smaller context window. The router preserves the evidence and skips this branch.",
+      "hi": "Example Azure deployment ki context window chhoti hai. Router evidence bacha kar yeh branch skip karta hai."
+    },
+    {
+      "step": 5,
+      "box": [
+        573,
+        858,
+        325,
+        97
+      ],
+      "en": "The private adapter translates the request and returns a standard response. Only one provider saw the appendix.",
+      "hi": "Private adapter request translate karke standard response lautaata hai. Appendix sirf ek provider ko mila."
+    }
+  ],
+  "8": [
+    {
+      "step": 1,
+      "box": [
+        289,
+        26,
+        330,
+        98
+      ],
+      "en": "Meera opens a blocked-card case. Load her permissions, the case ID and the remaining deadline.",
+      "hi": "Meera blocked card ka case kholti hai. Permissions, case ID aur bacha deadline budget load karo."
+    },
+    {
+      "step": 1,
+      "box": [
+        352,
+        165,
+        204,
+        97
+      ],
+      "en": "“Why is it blocked?” is a read. The planner identifies the card and selects the left branch.",
+      "hi": "“Block kyun hai?” ek read hai. Planner card identify karke left branch chunta hai."
+    },
+    {
+      "step": 2,
+      "box": [
+        66,
+        325,
+        479,
+        98
+      ],
+      "en": "Retrieve the allowed policy and read the current status from the card service.",
+      "hi": "Allowed policy lao aur card service se current status padho."
+    },
+    {
+      "step": 2,
+      "box": [
+        25,
+        549,
+        274,
+        97
+      ],
+      "en": "Pack the clause, status and source IDs together. Leave out unrelated accounts.",
+      "hi": "Clause, status aur source IDs saath rakho. Baaki accounts hata do."
+    },
+    {
+      "step": 2,
+      "box": [
+        49,
+        709,
+        246,
+        98
+      ],
+      "en": "The model drafts an explanation but claims a reason that the cited clause does not support.",
+      "hi": "Model explanation likhta hai par aisi wajah deta hai jiska proof cited clause mein nahi hai."
+    },
+    {
+      "step": 4,
+      "box": [
+        246,
+        848,
+        216,
+        97
+      ],
+      "en": "Verification catches the unsupported claim. One retry remains within the time and token limits.",
+      "hi": "Verification unsupported claim pakadti hai. Time aur token limits mein ek retry bachi hai."
+    },
+    {
+      "step": 4,
+      "box": [
+        298,
+        420,
+        245,
+        428
+      ],
+      "en": "Follow the dashed arrow back to retrieval. Fetch the missing clause and rebuild the draft. This retry cannot change the account.",
+      "hi": "Dashed arrow se retrieval par lauto. Missing clause laa kar draft phir banao. Is retry se account change nahi hota."
+    },
+    {
+      "step": 5,
+      "box": [
+        163,
+        986,
+        382,
+        98
+      ],
+      "en": "After verification the explanation reaches Meera. If the second check failed, the case would go to review.",
+      "hi": "Verification ke baad explanation Meera ko milta hai. Doosra check fail hota toh case review mein jaata."
+    },
+    {
+      "step": 1,
+      "box": [
+        352,
+        165,
+        204,
+        97
+      ],
+      "en": "A new message says “Unblock it.” This changes the intent. Start a fresh authorisation decision for the write branch.",
+      "hi": "Naya message hai “Unblock karo.” Intent badal gaya. Write branch ke liye nayi permission check karo."
+    },
+    {
+      "step": 3,
+      "box": [
+        385,
+        437,
+        435,
+        97
+      ],
+      "en": "An independent reviewer approves the exact card action. The business service checks eligibility and executes it.",
+      "hi": "Independent reviewer exact card action approve karta hai. Business service eligibility dekh kar action chalaati hai."
+    },
+    {
+      "step": 4,
+      "box": [
+        246,
+        848,
+        216,
+        97
+      ],
+      "en": "Verify the service receipt and redact sensitive fields. A draft sentence cannot prove the card was unblocked.",
+      "hi": "Service receipt verify karo aur sensitive fields hatao. Draft sentence se card unblock hone ka proof nahi milta."
+    },
+    {
+      "step": 5,
+      "box": [
+        163,
+        986,
+        382,
+        98
+      ],
+      "en": "Meera sees the confirmed outcome. An uncertain outcome would require reconciliation before any new write.",
+      "hi": "Meera ko confirmed result dikhta hai. Uncertain result par nayi write se pehle reconciliation chahiye."
+    }
+  ],
+  "9": [
+    {
+      "step": 1,
+      "box": [
+        470,
+        26,
+        522,
+        98
+      ],
+      "en": "Meera reports a ten-second wait. Ravi follows one trace ID from the BFF through workers and gateways.",
+      "hi": "Meera das second ka wait bataati hai. Ravi BFF se workers aur gateways tak ek trace ID follow karta hai."
+    },
+    {
+      "step": 2,
+      "box": [
+        494,
+        162,
+        474,
+        98
+      ],
+      "en": "OpenTelemetry records spans for queueing and execution, metrics for trends and logs for individual events.",
+      "hi": "OpenTelemetry queue aur execution ke spans, trends ke metrics aur events ke logs record karta hai."
+    },
+    {
+      "step": 2,
+      "box": [
+        484,
+        299,
+        493,
+        97
+      ],
+      "en": "Before export, remove customer text and credentials. Keep only approved fields such as duration and outcome.",
+      "hi": "Export se pehle customer text aur credentials hatao. Sirf duration aur outcome jaise approved fields rakho."
+    },
+    {
+      "step": 3,
+      "box": [
+        456,
+        435,
+        550,
+        97
+      ],
+      "en": "The cell collector batches safe signals. The central collector distributes them to four consumers in parallel.",
+      "hi": "Cell collector safe signals batch karta hai. Central collector unhe chaar consumers ko parallel bhejta hai."
+    },
+    {
+      "step": 4,
+      "box": [
+        25,
+        571,
+        314,
+        102
+      ],
+      "en": "Grafana shows rising queue time across many requests. Prometheus metrics confirm this was not just Meera’s case.",
+      "hi": "Grafana par kai requests ka queue time badha hai. Prometheus metrics se pata chala problem sirf Meera ki nahi."
+    },
+    {
+      "step": 4,
+      "box": [
+        366,
+        571,
+        360,
+        102
+      ],
+      "en": "The trace shows eight seconds waiting for a tool. Ravi investigates the worker pool first.",
+      "hi": "Trace mein aath second tool ke wait mein lage. Ravi pehle worker pool check karta hai."
+    },
+    {
+      "step": 5,
+      "box": [
+        755,
+        573,
+        322,
+        98
+      ],
+      "en": "Security reviewers correlate denials in the SIEM. Restricted audit retains decision evidence separately.",
+      "hi": "Security reviewers SIEM mein denials jodte hain. Restricted audit decision ka evidence alag rakhta hai."
+    },
+    {
+      "step": 5,
+      "box": [
+        1108,
+        573,
+        261,
+        98
+      ],
+      "en": "FinOps checks whether retries raised cost per resolved case. Quality reviewers check whether slow calls lost evidence.",
+      "hi": "FinOps dekhta hai retry se per case cost badhi kya. Quality team dekhti hai slow calls mein evidence chhoota kya."
+    }
+  ],
+  "10": [
+    {
+      "step": 1,
+      "box": [
+        194,
+        107,
+        340,
+        56
+      ],
+      "en": "Meera asks about a review. The BFF verifies the case and sends the authorised request to Support’s Cell C.",
+      "hi": "Meera review ke baare mein poochti hai. BFF case verify karke request Support ke Cell C ko bhejta hai."
+    },
+    {
+      "step": 2,
+      "box": [
+        511,
+        182,
+        340,
+        56
+      ],
+      "en": "C delegates a narrow question to A. Which policy clause applies on this date?",
+      "hi": "C ne A se limited sawaal poochha. Is date par kaunsa policy clause lagta hai?"
+    },
+    {
+      "step": 3,
+      "box": [
+        511,
+        257,
+        657,
+        56
+      ],
+      "en": "C also asks A’s tool gateway for live risk status. The independent reads can overlap.",
+      "hi": "C saath hi A ke tool gateway se live risk status maangta hai. Dono reads parallel chal sakti hain."
+    },
+    {
+      "step": 2,
+      "box": [
+        515,
+        331,
+        338,
+        56
+      ],
+      "en": "A returns a permitted clause with its effective date. The policy alone cannot establish the customer’s status.",
+      "hi": "A allowed clause aur effective date deta hai. Sirf policy se customer status pata nahi chalta."
+    },
+    {
+      "step": 3,
+      "box": [
+        515,
+        406,
+        655,
+        56
+      ],
+      "en": "The tool branch returns a sanitised status. Private investigator notes stay inside A.",
+      "hi": "Tool branch filtered status lautaati hai. Private investigation notes A ke andar rehte hain."
+    },
+    {
+      "step": 4,
+      "box": [
+        511,
+        481,
+        974,
+        56
+      ],
+      "en": "C sends the two permitted results and the selected model profile to the LLM gateway.",
+      "hi": "C dono allowed results aur selected model profile LLM gateway ko bhejta hai."
+    },
+    {
+      "step": 4,
+      "box": [
+        514,
+        556,
+        974,
+        56
+      ],
+      "en": "The gateway returns a draft and usage counts. C checks every claim and removes restricted details.",
+      "hi": "Gateway draft aur usage count deta hai. C har claim check karta hai aur restricted details hataata hai."
+    },
+    {
+      "step": 5,
+      "box": [
+        197,
+        631,
+        340,
+        56
+      ],
+      "en": "The BFF delivers a verified next step with an internal citation. Meera can now explain what the caller should do.",
+      "hi": "BFF verified agla step aur internal citation deta hai. Ab Meera caller ko bata sakti hai ki kya karna hai."
+    }
+  ],
+  "11": [
+    {
+      "step": 1,
+      "box": [
+        239,
+        106,
+        415,
+        56
+      ],
+      "en": "Meera requests a ₹2,000 refund. The orchestrator records the case, amount and beneficiary.",
+      "hi": "Meera ₹2,000 refund maangti hai. Orchestrator case, amount aur beneficiary record karta hai."
+    },
+    {
+      "step": 1,
+      "box": [
+        632,
+        180,
+        415,
+        56
+      ],
+      "en": "The approval service receives the exact action and payload hash so any later edit can be detected.",
+      "hi": "Approval service ko exact action aur payload hash milta hai taaki baad ka edit pakda ja sake."
+    },
+    {
+      "step": 2,
+      "box": [
+        242,
+        255,
+        808,
+        56
+      ],
+      "en": "React shows an independent reviewer the actual amount and destination. A vague “Approve?” would hide the risk.",
+      "hi": "React independent reviewer ko amount aur destination dikhaata hai. Sirf “Approve?” likhne se risk chhup jaata."
+    },
+    {
+      "step": 2,
+      "box": [
+        239,
+        329,
+        808,
+        56
+      ],
+      "en": "The reviewer accepts. The service verifies reviewer authority and expiry before recording the decision.",
+      "hi": "Reviewer ne haan kaha. Service decision record karne se pehle authority aur expiry check karti hai."
+    },
+    {
+      "step": 3,
+      "box": [
+        635,
+        403,
+        415,
+        56
+      ],
+      "en": "A scoped token returns to the orchestrator. It permits only the reviewed ₹2,000 action.",
+      "hi": "Orchestrator ko scoped token milta hai. Sirf reviewed ₹2,000 action allowed hai."
+    },
+    {
+      "step": 3,
+      "box": [
+        632,
+        477,
+        807,
+        56
+      ],
+      "en": "The service receives a stable operation key and posts the refund once. The reply is about to be lost.",
+      "hi": "Service ko stable operation key mili aur refund ek baar post hua. Ab reply raaste mein kho jaayega."
+    },
+    {
+      "step": 4,
+      "box": [
+        636,
+        551,
+        805,
+        56
+      ],
+      "en": "Timeout. Meera sees pending, not failed. A new refund could pay twice.",
+      "hi": "Timeout hua. Meera ko pending dikhta hai. Naya refund bheja toh double payment ho sakti hai."
+    },
+    {
+      "step": 4,
+      "box": [
+        632,
+        626,
+        808,
+        56
+      ],
+      "en": "The orchestrator reads the original operation’s status using the stored reference. No new money moves.",
+      "hi": "Orchestrator saved reference se original operation ka status padhta hai. Naya paisa transfer nahi hota."
+    },
+    {
+      "step": 5,
+      "box": [
+        635,
+        700,
+        808,
+        56
+      ],
+      "en": "The authoritative record confirms one posting. Store the receipt against the original request.",
+      "hi": "Original record ek posting confirm karta hai. Usi request ke saath receipt save karo."
+    },
+    {
+      "step": 5,
+      "box": [
+        243,
+        774,
+        414,
+        56
+      ],
+      "en": "Meera sees the verified refund and audit reference. The second payout was avoided.",
+      "hi": "Meera ko verified refund aur audit reference dikhta hai. Doosri payment bach gayi."
+    }
+  ]
+}

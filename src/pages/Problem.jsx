@@ -1,3 +1,4 @@
+import PlatformSimulation from './PlatformSimulation.jsx';
 import {
   Link,
   Navigate,
@@ -61,19 +62,18 @@ function DiagramWalk({ figure, caption, hi }) {
         </strong>
         {guide.story[lang]}
       </p>
-      <figure>
-        <a href={src} target="_blank" rel="noreferrer">
-          <img
-            width={guide.width}
-            height={guide.height}
-            src={src}
-            alt={caption}
-            aria-describedby={'steps-' + figure}
-          />
-          {hi ? 'Poora diagram kholo' : 'Open full-size diagram'} ↗
-        </a>
-        <figcaption lang="en">{caption}</figcaption>
-      </figure>
+      <p className="ps-hint">
+        {hi
+          ? 'Simulation · Highlight follow karne ke liye Chalao dabao, ya kisi box ya arrow ko chuno.'
+          : 'Simulation · Press Play to follow the highlight, or select a component or message in the diagram.'}
+      </p>
+      <PlatformSimulation
+        figure={figure}
+        guide={guide}
+        src={src}
+        caption={caption}
+        hi={hi}
+      />
       <h3>
         {hi
           ? 'Flow samjho · Har component kya karta hai aur kyun'
