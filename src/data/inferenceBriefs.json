@@ -241,14 +241,14 @@
   },
   "attn": {
     "en": [
-      "Two trades appear in one prompt. The model needs to connect a reason to the correct ID.",
-      "Mix information from eligible token positions at each layer.",
-      "Test with swapped IDs and verify the cited event externally. Attention scores alone cannot prove attribution."
+      "Meera sees two rejected trades in one report. TRD-1024 failed because the account held too few securities. TRD-1025 missed the cutoff. She asks about TRD-1024. If the assistant repeats the last reason it read, Meera will investigate the wrong problem.",
+      "Think of attention as a highlighter that moves as the model writes. When generating the reason, the model can give more weight to the earlier words “TRD-1024” and “too few securities.” It blends information from those words with the rest of the context to help predict the next token.",
+      "The relevant clue might be twenty lines above the question. Attention lets the model use that distant clue even when another reason is closer. To test the assistant, reverse the order of the trades. The answer should still match the TRD-1024 ledger entry."
     ],
     "hi": [
-      "Prompt mein do trades hain. Wajah ko sahi ID se jodna hai.",
-      "Har layer mein allowed token positions ki information mix karo.",
-      "IDs swap karke test karo aur cited event bahar verify karo. Attention score attribution ka proof nahi hai."
+      "Meera ki report mein do trades reject hue. TRD-1024 ke liye account mein securities kam thi. TRD-1025 ki request cutoff ke baad aayi. Meera ne poochha, “TRD-1024 kyun fail hua?” Agar assistant ne aakhri padhi hui wajah bata di, toh Meera securities check karne ke bajay timing ki jaanch karegi.",
+      "Attention ko ek highlighter samjho jo jawab likhte waqt apni jagah badalta hai. Wajah likhte waqt model “TRD-1024” aur “securities kam thi” jaise shabdon ko zyada weight de sakta hai. Yaani agla token chunte waqt in shabdon ki information ka asar zyada hota hai.",
+      "Sahi clue sawaal se 20 lines pehle bhi ho sakta hai. Attention ki madad se model us clue ko bhi use kar sakta hai, chahe cutoff wali baat sawaal ke zyada paas ho. Ab report mein dono trades ka order palat kar poochho. Jawab phir bhi ledger mein TRD-1024 ki wajah se match hona chahiye."
     ],
     "items": [
       {

@@ -18,9 +18,22 @@ export function ArchitectBrief({ id }) {
   const hi = useHi();
   const [index, select] = useState(0);
   const brief = briefs[id];
-  const labels = hi
-    ? ['Dikkat kya hai?', 'Iska role', 'Yeh kyun chunein?']
-    : ['Problem', 'Role', 'Why this choice?'];
+  const labels =
+    id === 'attn'
+      ? hi
+        ? [
+            'Dikkat kya hai?',
+            'Attention kaise kaam karta hai?',
+            'Isse kya faayda hai?',
+          ]
+        : [
+            'What could go wrong?',
+            'How does attention work?',
+            'Why does it help?',
+          ]
+      : hi
+        ? ['Dikkat kya hai?', 'Iska role', 'Yeh kyun chunein?']
+        : ['Problem', 'Role', 'Why this choice?'];
   // Named concepts have their own selector. Other sections use the lab’s existing controls.
   return (
     <div className="il-card inf-brief" lang={hi ? 'hi-Latn' : 'en'}>
