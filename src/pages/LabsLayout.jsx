@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { initHi } from '../labsI18n.jsx';
 import { LAB_NAV } from '../data/labsNav.js';
 
 const rd = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
 export default function LabsLayout() {
+  const [hi, setHi] = useState(initHi);
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [collapsed, setCollapsed] = useState(() => rd('labs-side-collapsed', false));
@@ -49,6 +51,6 @@ export default function LabsLayout() {
         {isOpen && <ul className="labs-secs">{l.secs.map(([id, t], i) => <li key={id}><Link to={l.to + '#' + id} onClick={e => jump(e, l.to, id)} className={on && cur === id ? 'active' : ''} aria-current={on && cur === id ? 'location' : undefined}><span>{i + 1}</span>{t}</Link></li>)}</ul>}
       </section>; })}
     </aside>
-    <div className="labs-main"><Outlet /></div>
+    <div className="labs-main"><Outlet context={{ hi, setHi }} /></div>
   </div>;
 }

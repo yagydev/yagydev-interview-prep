@@ -1,3 +1,4 @@
+import LabToolbar, { useLabLanguage } from './LabToolbar.jsx';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Reading, Scenario } from './LabReading.jsx';
@@ -184,13 +185,7 @@ const groups = [
   [38, 'Interview'],
 ];
 export default function GuardrailLab() {
-  const [hi, setHi] = useState(() => {
-    try {
-      return localStorage.getItem('labs-lang') !== 'en';
-    } catch {
-      return true;
-    }
-  });
+  const hi = useLabLanguage();
   const t = (en, h) => (hi ? h : en);
   return (
     <div
@@ -198,30 +193,12 @@ export default function GuardrailLab() {
       lang={hi ? 'hi-Latn' : 'en'}
       style={{ overflowWrap: 'anywhere' }}
     >
-      <div className="crumb">
+      <LabToolbar>
         <Link to="/">Home</Link> › Enterprise AI guardrails
-      </div>
+      </LabToolbar>
       <header className="il-hero">
         <small>AI10 · AI System Design Masterclass · Principal Architect</small>
         <h1 className="page">Enterprise AI Guardrails and Safety Platform</h1>
-        <div className="il-tabs" role="group" aria-label="Language">
-          {['Hinglish', 'English'].map((label, i) => (
-            <button
-              type="button"
-              key={label}
-              className={hi === !i ? 'on' : ''}
-              aria-pressed={hi === !i}
-              onClick={() => {
-                setHi(!i);
-                try {
-                  localStorage.setItem('labs-lang', i ? 'en' : 'hi');
-                } catch {}
-              }}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
         <p className="lead">
           {t(
             'Trace a banking request through access checks, detection and release. Test a missed alert or a service outage.',

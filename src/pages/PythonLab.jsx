@@ -1,3 +1,4 @@
+import LabToolbar, { useLabLanguage } from './LabToolbar.jsx';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Sec, Code, Dia, Slider } from './InferenceLab.jsx';
@@ -81,7 +82,7 @@ function PythonTopic({topic, hi, t, done, toggle}) {
 }
 
 export default function PythonLab() {
-  const [hi, setHi] = useState(() => saved('labs-lang') !== 'en');
+  const hi = useLabLanguage();
   const [done, setDone] = useState(() => topics.filter(x => saved('python-lab-' + x.id) === '1').map(x => x.id));
   const t = (en, h) => hi ? h : en;
   function toggle(id) {
@@ -90,14 +91,10 @@ export default function PythonLab() {
     setDone(checked ? [...done, id] : done.filter(x => x !== id));
   }
   return <div className="wrap il py-lab" lang={hi ? 'hi-Latn' : 'en'}>
-    <div className="crumb"><Link to="/">Home</Link> › <Link to="/book/43-python-ai-orchestration">Chapter 43</Link> › Python lab</div>
+    <LabToolbar><Link to="/">Home</Link> › <Link to="/book/43-python-ai-orchestration">Chapter 43</Link> › Python lab</LabToolbar>
     <header className="il-hero">
       <small>PY01–PY25 · {t('Chapter 43', 'Chapter 43')}</small>
       <h1 className="page">Python AI orchestration</h1>
-      <div className="il-tabs" role="group" aria-label="Language">
-        {['Hinglish','English'].map((label,i) => <button key={label} type="button" aria-pressed={hi === !i} className={hi === !i ? 'on' : ''}
-          onClick={() => { setHi(!i); store('labs-lang', i ? 'en' : 'hi'); }}>{label}</button>)}
-      </div>
       <p className="lead">{t('Follow a settlement investigation from its first Python request to a production rollout. Change inputs to see where the workflow branches and why.', 'Settlement investigation ko pehli Python request se production rollout tak dekho. Inputs badal kar samjho ki workflow kahan aur kyun badalta hai.')}</p>
       <p className="il-mute">{t('The cases and numbers are illustrative. Simulations run locally. Python snippets are for practice.', 'Cases aur numbers examples hain. Simulations browser mein chalte hain. Python snippets practice ke liye hain.')}</p>
       <p>{t('Assignments completed', 'Poori hui exercises')} · {done.length}/{topics.length}</p>

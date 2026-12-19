@@ -1,3 +1,4 @@
+import LabToolbar, { useLabLanguage } from './LabToolbar.jsx';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Sec, Code, Dia } from './InferenceLab.jsx';
@@ -7,9 +8,8 @@ import { ALL as DEEP } from '../data/frontendDeep.js';
 import * as A from './FrontendSimsA.jsx';
 import * as B from './FrontendSimsB.jsx';
 
-const KEY = 'frontend-lab-v1', LK = 'labs-lang';
+const KEY = 'frontend-lab-v1';
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
-const initHi = () => { try { return localStorage.getItem(LK) !== 'en'; } catch { return true; } };
 const tr = A.tr;
 const SIM = { F01: A.F01, F02: A.F02, F03: A.F03, F04: A.F04, F05: A.F05, F06: A.F06, F07: A.F07, F08: A.F08, F09: A.F09, F10: A.F10, F11: A.F11, F12: A.F12, F13: B.F13, F14: B.F14, F15: B.F15, F16: B.F16, F17: B.F17, F18: B.F18, F19: B.F19, F20: B.F20, F21: B.F21, F22: B.F22, F23: B.F23, F24: B.F24 };
 
@@ -44,8 +44,7 @@ function Topic({ t, hi, st, save }) {
 const TOC = [['f01', 'JavaScript'], ['f04', 'React'], ['f08', 'State'], ['f09', 'Rendering'], ['f14', 'GenAI'], ['f15', 'Agents'], ['f16', 'Performance'], ['f17', 'Security'], ['f22', 'CI/CD'], ['f24', 'Case studies'], ['all', 'All questions']];
 
 export default function FrontendLab() {
-  const [st, setSt] = useState(load); const [hi, setHiS] = useState(initHi); const [fq, setFq] = useState('');
-  const setHi = v => { setHiS(v); try { localStorage.setItem(LK, v ? 'hi' : 'en'); } catch {} };
+  const [st, setSt] = useState(load); const hi = useLabLanguage(); const [fq, setFq] = useState('');
   const save = p => { const n = { ...st, ...p }; setSt(n); try { localStorage.setItem(KEY, JSON.stringify(n)); } catch {} };
   const go = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const T = (en, h) => tr(hi, en, h);
@@ -53,9 +52,8 @@ export default function FrontendLab() {
   const all = mcTopics.flatMap(t => (hi ? t.hi : t.en).qa.map(q => [t.n + ' · ' + t.title, q[0], q[1]])).filter(r => r.join(' ').toLowerCase().includes(fq.toLowerCase()));
   const [oq, setOq] = useState(-1);
   return <div className="wrap il" lang={hi ? 'hi-Latn' : 'en'}>
-    <div className="crumb"><Link to="/">Home</Link> › Frontend and AI lab</div>
+    <LabToolbar><Link to="/">Home</Link> › Frontend and AI lab</LabToolbar>
     <header className="il-hero"><small>{T('Frontend masterclass · 24 topics', 'Frontend masterclass · 24 topics')}</small><h1 className="page">{T('Frontend and AI architecture: Anaya\'s two-second freeze, an interactive lab', 'Frontend aur AI architecture: Anaya ka do second ka freeze, interactive lab')}</h1>
-      <div className="il-tabs" role="group" aria-label="Language"><button type="button" aria-pressed={hi} className={hi ? 'on' : ''} onClick={() => setHi(true)}>Hinglish</button><button type="button" aria-pressed={!hi} className={!hi ? 'on' : ''} onClick={() => setHi(false)}>English</button></div>
       <p className="lead">{T('All 24 frontend topics, from JavaScript internals to agentic AI interfaces. Each has a story, a flow diagram, a simulator you can break, key ideas, pitfalls, a self-check and interview questions.', 'Saare 24 frontend topics, JavaScript internals se agentic AI interfaces tak. Har topic mein kahani, flow diagram, simulator jise aap tod sakte ho, mukhya ideas, galtiyan, self-check aur interview sawaal.')}</p>
       <p className="il-mute">{T('Anaya and the bank are an invented story. Timings, sizes and scores in the simulators are illustrative teaching numbers, not benchmarks. Built on the site\'s', 'Anaya aur bank ek banayi hui kahani hain. Simulators ke timings, sizes aur scores illustrative teaching numbers hain, benchmarks nahi. Is site ke')} <Link to="/masterclass/frontend">{T('Frontend masterclass', 'Frontend masterclass')}</Link>.</p>
       <p className="il-mute">{T('Self-check progress', 'Self-check progress')}: {got}/{total}</p><div className="il-meter"><i style={{ width: 100 * got / total + '%' }} /></div>

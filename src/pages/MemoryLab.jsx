@@ -1,3 +1,4 @@
+import LabToolbar, { useLabLanguage } from './LabToolbar.jsx';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Reading, Scenario } from './LabReading.jsx';
@@ -335,40 +336,16 @@ const groups = [
 const activities = { 13: [13], 14: [14], 20: [20], 33: [33], 34: ['capacity', 'history', 'cost'] };
 
 export default function MemoryLab() {
-  const [hi, setHi] = useState(() => {
-    try {
-      return localStorage.getItem('labs-lang') !== 'en';
-    } catch {
-      return true;
-    }
-  });
+  const hi = useLabLanguage();
   const t = (en, h) => (hi ? h : en);
   return (
     <div className="wrap il" lang={hi ? 'hi-Latn' : 'en'} style={{ overflowWrap: 'anywhere' }}>
-      <div className="crumb">
+      <LabToolbar>
         <Link to="/">Home</Link> › Conversation memory and context
-      </div>
+      </LabToolbar>
       <header className="il-hero">
         <small>AI08 · AI System Design Masterclass · Principal Architect</small>
         <h1 className="page">Conversation Memory and Context Management</h1>
-        <div className="il-tabs" role="group" aria-label="Language">
-          {['Hinglish', 'English'].map((label, i) => (
-            <button
-              type="button"
-              key={label}
-              className={hi === !i ? 'on' : ''}
-              aria-pressed={hi === !i}
-              onClick={() => {
-                setHi(!i);
-                try {
-                  localStorage.setItem('labs-lang', i ? 'en' : 'hi');
-                } catch {}
-              }}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
         <p className="lead">
           {t(
             '“Has that approval been completed?” Find yesterday’s case, check access again and verify today’s status. Explore what a banking copilot should remember, retrieve and forget.',

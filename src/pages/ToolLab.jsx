@@ -1,3 +1,4 @@
+import LabToolbar, { useLabLanguage } from './LabToolbar.jsx';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Sec, Slider } from './InferenceLab.jsx';
@@ -51,17 +52,13 @@ function Calculation({ n, t }) {
 }
 
 export default function ToolLab() {
-  const [hi, setHi] = useState(() => { try { return localStorage.getItem('labs-lang') !== 'en'; } catch { return true; } });
+  const hi = useLabLanguage();
   const t = (en,h) => hi ? h : en;
   return <div className="wrap il" lang={hi ? 'hi-Latn' : 'en'} style={{overflowWrap:'anywhere'}}>
-    <div className="crumb"><Link to="/">Home</Link> › Tool selection and evaluation</div>
+    <LabToolbar><Link to="/">Home</Link> › Tool selection and evaluation</LabToolbar>
     <header className="il-hero">
       <small>AI07 · AI System Design Masterclass · Principal Architect</small>
       <h1 className="page">Tool Selection and Evaluation Engine</h1>
-      <div className="il-tabs" role="group" aria-label="Language">
-        {['Hinglish','English'].map((label,i) => <button key={label} type="button" aria-pressed={hi === !i} className={hi === !i ? 'on' : ''}
-          onClick={() => { setHi(!i); try { localStorage.setItem('labs-lang', i ? 'en' : 'hi'); } catch {} }}>{label}</button>)}
-      </div>
       <p className="lead">{t('A customer sees a ₹50,000 debit. The beneficiary is still waiting. Choose from 2,000 tools, check access and verify what happened before answering.', 'Customer ke ₹50,000 kat gaye par beneficiary ko paise nahi mile. 2,000 tools mein se sahi tool chuno, access check karo aur jawab se pehle evidence verify karo.')}</p>
       <p className="il-mute">{t('Fictional bank, illustrative prices and code examples.','Bank fictional hai. Prices aur code examples practice ke liye hain.')} <Link to="/lab/a2a">← AI06 Agent-to-agent delegation</Link></p>
       <nav className="il-toc" aria-label="Parts">{parts.map(({label,topics},i) => <button key={label} type="button"

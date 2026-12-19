@@ -1118,9 +1118,9 @@ section.oneline{max-width:none}
 .mcp-caption li{margin-block:6px;padding-inline-start:4px}
 .mcp-caption li::marker{font-weight:700}
 
-.mcp-toolbar {
+.lab-toolbar {
   position: sticky;
-  top: var(--mcp-header, 58px);
+  top: var(--lab-header, 58px);
   z-index: 6;
   display: flex;
   align-items: center;
@@ -1130,13 +1130,13 @@ section.oneline{max-width:none}
   background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
-.mcp-toolbar .crumb { margin: 0; min-width: 0; }
-.mcp-toolbar .il-tabs { margin: 0 0 0 auto; flex-wrap: nowrap; }
-.mcp-lab .il-sec {
+.lab-toolbar .crumb { margin: 0; min-width: 0; }
+.lab-toolbar .il-tabs { margin: 0 0 0 auto; flex-wrap: nowrap; }
+.labs-main .il-sec {
   /* The document already reserves 80px of scroll padding. */
-  scroll-margin-top: max(0px, calc(var(--mcp-header, 58px) + var(--mcp-bar, 57px) + 12px - 80px));
+  scroll-margin-top: max(0px, calc(var(--lab-header, 58px) + var(--lab-bar, 57px) + 12px - 80px));
 }
 @media (max-width: 520px) {
-  .mcp-toolbar .il-tabs button { padding-inline: 9px; font-size: 14px; }
-  .mcp-toolbar .crumb { font-size: 12px; overflow-wrap: anywhere; }
+  .lab-toolbar .il-tabs button { padding-inline: 9px; font-size: 14px; }
+  .lab-toolbar .crumb { font-size: 12px; overflow-wrap: anywhere; }
 }

@@ -1,3 +1,4 @@
+import LabToolbar, { useLabLanguage } from './LabToolbar.jsx';
 import { useState, useReducer } from 'react';
 import { Link } from 'react-router-dom';
 import { Reading, Scenario } from './LabReading.jsx';
@@ -288,40 +289,16 @@ const groups = [
   [38, 'Interview'],
 ];
 export default function ApprovalLab() {
-  const [hi, setHi] = useState(() => {
-    try {
-      return localStorage.getItem('labs-lang') !== 'en';
-    } catch {
-      return true;
-    }
-  });
+  const hi = useLabLanguage();
   const t = (en, h) => (hi ? h : en);
   return (
     <div className="wrap il" lang={hi ? 'hi-Latn' : 'en'} style={{ overflowWrap: 'anywhere' }}>
-      <div className="crumb">
+      <LabToolbar>
         <Link to="/">Home</Link> › Human-in-the-loop and AI approvals
-      </div>
+      </LabToolbar>
       <header className="il-hero">
         <small>AI09 · AI System Design Masterclass · Principal Architect</small>
         <h1 className="page">Human-in-the-Loop and AI Approval Workflows</h1>
-        <div className="il-tabs" role="group" aria-label="Language">
-          {['Hinglish', 'English'].map((label, i) => (
-            <button
-              type="button"
-              key={label}
-              className={hi === !i ? 'on' : ''}
-              aria-pressed={hi === !i}
-              onClick={() => {
-                setHi(!i);
-                try {
-                  localStorage.setItem('labs-lang', i ? 'en' : 'hi');
-                } catch {}
-              }}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
         <p className="lead">
           {t(
             'A copilot drafts a ₹50 lakh payment. Decide who can approve it, what happens when the amount changes and how to recover a lost response.',

@@ -1,9 +1,10 @@
+import LabToolbar, { useLabLanguage } from './LabToolbar.jsx';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Slider, Sec, Code, Note, Dia, fmt } from './InferenceLab.jsx';
 import * as D0 from '../data/gatewayLab.js';
 import { WalkCtx } from '../labsI18n.jsx';
-import { LangCtx, LangToggle, initHi, makeH, useH, useHi, translateNs } from '../labsI18n.jsx';
+import { LangCtx, makeH, useH, useHi, translateNs } from '../labsI18n.jsx';
 const DH = translateNs(D0, ['FLOWS', 'CODE', 'DEPS', 'QA', 'TWO_MIN', 'REFS', 'ROADMAP']);
 const D = D0;
 const useD = () => (useHi() ? DH : D0);
@@ -233,16 +234,15 @@ function Project({ st, save }) {
 const TOC = [['story', 'Story'], ['who', 'Which gateway'], ['req', 'Requirements'], ['hld', 'HLD'], ['route', 'Routing lab'], ['lld', 'LLD'], ['api', 'API'], ['seq', 'Request journey'], ['stream', 'Streaming'], ['fail', 'Failures'], ['cost', 'Cost and scale'], ['sec', 'Security'], ['data', 'Data and cache'], ['eval', 'Evaluation'], ['tech', 'Trade-offs'], ['qa', 'Interview'], ['lab', 'Quiz and project']];
 
 export default function GatewayLab() {
-  const [hi, setHi] = useState(initHi); const H = makeH(hi); const D = hi ? DH : D0;
+  const hi = useLabLanguage(); const H = makeH(hi); const D = hi ? DH : D0;
   const [st, setSt] = useState(load);
   const save = p => { const n = { ...st, ...p }; setSt(n); try { localStorage.setItem(KEY, JSON.stringify(n)); } catch {} };
   const go = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   return <LangCtx.Provider value={hi}><WalkCtx.Provider value="gateway"><div className="wrap il">
-    <div className="crumb"><Link to="/">{H("Home")}</Link>{' '}{H("› Multi-LLM gateway lab")}</div>
+    <LabToolbar><Link to="/">{H("Home")}</Link>{' '}{H("› Multi-LLM gateway lab")}</LabToolbar>
     <header className="il-hero"><small>{H("AI01 · Senior UI Architect → Principal AI Solution Architect")}</small><h1 className="page">{H("Design an enterprise Multi-LLM gateway: an interactive lab")}</h1>
       <p className="lead">{H("A banking copilot, five AI apps, four providers and one CTO complaint. Route requests, break providers, run out of budget and size a platform for one lakh users, then explain it in two minutes.")}</p>
       <p className="il-mute">{H("The architecture is proposed. Prices, quality scores, capacity numbers and deployments are fictional or illustrative, not measured. Code is conceptual and has not been compiled against a pinned SDK.")}</p>
-      <LangToggle hi={hi} setHi={setHi} />
       <nav className="il-toc" aria-label={H("Sections")}>{TOC.map(([id, t]) => <button key={id} type="button" onClick={() => go(id)}>{H(t)}</button>)}</nav></header>
 
     <Sec id="story" n="1" title={H("The story: Banking Copilot’s production problem")} lead={H("Six months in, the CTO hears about rising cost, outages, scattered API keys, sensitive data risk and no central visibility. “I want a centralised AI platform where applications consume different LLMs without independently managing integration, security, routing, cost and failover.”")}><Story /></Sec>

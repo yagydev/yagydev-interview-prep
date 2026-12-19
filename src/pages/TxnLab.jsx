@@ -1,12 +1,12 @@
+import LabToolbar, { useLabLanguage } from './LabToolbar.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Slider, Sec, Code, Note, Dia, fmt } from './InferenceLab.jsx';
 import { Tabs, Table } from './GatewayLab.jsx';
 import * as D from '../data/txnLab.js';
 
-const KEY = 'txn-lab-v1', LK = 'labs-lang';
+const KEY = 'txn-lab-v1';
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
-const initHi = () => { try { return localStorage.getItem(LK) !== 'en'; } catch { return true; } };
 const Chk = ({ v, set, children }) => <label className="il-tog"><input type="checkbox" checked={v} onChange={e => set(e.target.checked)} /> {children}</label>;
 const tr = (hi, en, h) => hi ? h : en;
 const Story = ({ hi, k }) => { const s = D.STORY[k]; return <div className="il-story"><b>{hi ? s[0] : s[1]}</b><p>{hi ? s[2] : s[3]}</p></div>; };
@@ -180,15 +180,13 @@ function Assign({ st, save, hi }) {
 const TOC = [['story', 'Story'], ['arch', 'Architecture'], ['saga', 'Saga'], ['idem', 'Idempotency'], ['outbox', 'Outbox'], ['cb', 'Circuit breaker'], ['recon', 'Reconciliation'], ['client', 'Lifecycle and client'], ['ops', 'End to end'], ['qa', 'Interview'], ['lab', 'Quiz']];
 
 export default function TxnLab() {
-  const [st, setSt] = useState(load); const [hi, setHiS] = useState(initHi);
-  const setHi = v => { setHiS(v); try { localStorage.setItem(LK, v ? 'hi' : 'en'); } catch {} };
+  const [st, setSt] = useState(load); const hi = useLabLanguage();
   const save = p => { const n = { ...st, ...p }; setSt(n); try { localStorage.setItem(KEY, JSON.stringify(n)); } catch {} };
   const go = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const T = (en, h) => tr(hi, en, h);
   return <div className="wrap il" lang={hi ? 'hi-Latn' : 'en'}>
-    <div className="crumb"><Link to="/">Home</Link> › Distributed transactions lab</div>
+    <LabToolbar><Link to="/">Home</Link> › Distributed transactions lab</LabToolbar>
     <header className="il-hero"><small>SD53 · System Design · Microservices</small><h1 className="page">{T('Distributed transactions: Meera\'s ₹10,000 payment, an interactive lab', 'Distributed transactions: Meera ka ₹10,000 payment, interactive lab')}</h1>
-      <div className="il-tabs" role="group" aria-label="Language"><button type="button" aria-pressed={hi} className={hi ? 'on' : ''} onClick={() => setHi(true)}>Hinglish</button><button type="button" aria-pressed={!hi} className={!hi ? 'on' : ''} onClick={() => setHi(false)}>English</button></div>
       <p className="lead">{T('Follow one payment across Order, Payment, Calculation and Event services. Learn Saga, idempotency, the transactional outbox, circuit breakers and reconciliation by breaking each one yourself.', 'Ek payment ko Order, Payment, Calculation aur Event services ke beech follow karo. Saga, idempotency, transactional outbox, circuit breaker aur reconciliation har ek ko khud todke seekho.')}</p>
       <p className="il-mute">{T('Meera, ShopSetu-style store and all amounts are an invented story. Code is a study sketch, not tested production code. Based on the “System Design: Distributed Transactions” topic in this site\'s masterclass.', 'Meera, store aur saare amounts ek banayi hui kahani hain. Code study sketch hai, tested production code nahi. Is site ke masterclass ke “System Design: Distributed Transactions” topic par based.')} <Link to="/masterclass/53-distributed-transactions">{T('Read the original topic', 'Original topic padho')}</Link></p>
       <nav className="il-toc" aria-label="Sections">{TOC.map(([id, t]) => <button key={id} type="button" onClick={() => go(id)}>{t}</button>)}</nav></header>

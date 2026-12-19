@@ -1,12 +1,12 @@
+import LabToolbar, { useLabLanguage } from './LabToolbar.jsx';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Slider, Sec, Code, Note, Dia, fmt } from './InferenceLab.jsx';
 import { Tabs, Table } from './GatewayLab.jsx';
 import * as D from '../data/obsLab.js';
 
-const KEY = 'obs-lab-v1', LK = 'labs-lang';
+const KEY = 'obs-lab-v1';
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
-const initHi = () => { try { return localStorage.getItem(LK) !== 'en'; } catch { return true; } };
 const Chk = ({ v, set, children }) => <label className="il-tog"><input type="checkbox" checked={v} onChange={e => set(e.target.checked)} /> {children}</label>;
 const tr = (hi, en, h) => hi ? h : en;
 const Story = ({ hi, k }) => { const s = D.STORY[k]; return <div className="il-story"><b>{hi ? s[0] : s[1]}</b><p>{hi ? s[2] : s[3]}</p></div>; };
@@ -324,9 +324,8 @@ function Assign({ st, save, hi }) {
 const TOC = [['story', 'Story'], ['basics', 'Signals'], ['slo', 'SLOs'], ['hld', 'Architecture'], ['trace', 'Tracing'], ['otel', 'OpenTelemetry'], ['metrics', 'Metrics and logs'], ['ai', 'LLM, agent, RAG'], ['proto', 'MCP and A2A'], ['kafka', 'Kafka and ledger'], ['lld', 'LLD and schema'], ['code', 'Code'], ['eval', 'Evaluation'], ['release', 'Release'], ['cost', 'Cost'], ['cap', 'Capacity'], ['sec', 'Security'], ['fail', 'Failures'], ['inc', 'Incident'], ['adr', 'ADRs'], ['qa', 'Interview'], ['lab', 'Quiz']];
 
 export default function ObsLab() {
-  const [st, setSt] = useState(load); const [hi, setHiS] = useState(initHi);
+  const [st, setSt] = useState(load); const hi = useLabLanguage();
   const [ct, setCt] = useState(0), [et, setEt] = useState(0), [lt, setLt] = useState(0);
-  const setHi = v => { setHiS(v); try { localStorage.setItem(LK, v ? 'hi' : 'en'); } catch {} };
   const save = p => { const n = { ...st, ...p }; setSt(n); try { localStorage.setItem(KEY, JSON.stringify(n)); } catch {} };
   const go = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const T = (en, h) => tr(hi, en, h);
@@ -334,9 +333,8 @@ export default function ObsLab() {
   const ET = [['PromQL', D.CODE.promql, 'text'], ['Kafka consumer', D.CODE.kafka, 'java'], ['SQL', D.CODE.sql, 'sql'], ['Event', D.CODE.event, 'json']];
   const LT = [['Manifest', D.CODE.manifest, 'json'], ['Gate', D.CODE.gate, 'python']];
   return <div className="wrap il" lang={hi ? 'hi-Latn' : 'en'}>
-    <div className="crumb"><Link to="/">Home</Link> › AI observability and LLMOps lab</div>
+    <LabToolbar><Link to="/">Home</Link> › AI observability and LLMOps lab</LabToolbar>
     <header className="il-hero"><small>AI11 · AI System Design Masterclass · Principal Architect</small><h1 className="page">{T('Enterprise AI Observability, Evaluation and LLMOps: Farhan\'s green dashboard, an interactive lab', 'Enterprise AI Observability, Evaluation aur LLMOps: Farhan ka green dashboard, interactive lab')}</h1>
-      <div className="il-tabs" role="group" aria-label="Language"><button type="button" aria-pressed={hi} className={hi ? 'on' : ''} onClick={() => setHi(true)}>Hinglish</button><button type="button" aria-pressed={!hi} className={!hi ? 'on' : ''} onClick={() => setHi(false)}>English</button></div>
       <p className="lead">{T('When every service is healthy and the answers are still wrong. Learn traces, metrics, evaluation, the usage ledger, release gates and failure design for a banking copilot.', 'Jab har service healthy ho aur jawab phir bhi galat hon. Banking copilot ke liye traces, metrics, evaluation, usage ledger, release gates aur failure design seekho.')}</p>
       <p className="il-mute">{T('A reference design with illustrative numbers, thresholds and prices, not a deployed or tested system. Code is a sketch. This lab is my own explanation of the AI11 note.', 'Reference design jisme numbers, thresholds aur prices illustrative hain, deployed ya tested system nahi. Code sketch hai. Yeh lab AI11 note ki meri apni vyakhya hai.')} <Link to="/lab/guardrails">{T('Previous: AI10 guardrails lab', 'Pichla: AI10 guardrails lab')}</Link></p>
       <nav className="il-toc" aria-label="Sections">{TOC.map(([id, t]) => <button key={id} type="button" onClick={() => go(id)}>{t}</button>)}</nav></header>

@@ -1,12 +1,12 @@
+import LabToolbar, { useLabLanguage } from './LabToolbar.jsx';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Slider, Sec, Code, Note, Dia, fmt } from './InferenceLab.jsx';
 import { Tabs, Table } from './GatewayLab.jsx';
 import * as D from '../data/mcpPlatformLab.js';
 
-const KEY = 'mcp-platform-lab-v1', LK = 'labs-lang';
+const KEY = 'mcp-platform-lab-v1';
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
-const initHi = () => { try { return localStorage.getItem(LK) !== 'en'; } catch { return true; } };
 const Chk = ({ v, set, children }) => <label className="il-tog"><input type="checkbox" checked={v} onChange={e => set(e.target.checked)} /> {children}</label>;
 const tr = (hi, en, h) => hi ? h : en;
 const Story = ({ hi, k }) => { const s = D.STORY[k]; return <div className="il-story"><b>{hi ? s[0] : s[1]}</b><p>{hi ? s[2] : s[3]}</p></div>; };
@@ -197,17 +197,15 @@ function Assign({ st, save, hi }) {
 const TOC = [['story', 'Story'], ['why', 'Why MCP'], ['basics', 'Fundamentals'], ['proto', 'Protocol'], ['req', 'Requirements'], ['hld', 'Architecture'], ['plane', 'Planes and gateway'], ['disc', 'Registry and discovery'], ['lld', 'Design and data'], ['code', 'Code'], ['front', 'Frontend and agent'], ['sec', 'Security and approval'], ['res', 'Resilience'], ['scale', 'Scale and observability'], ['test', 'Testing and evals'], ['deploy', 'Deploy and ADRs'], ['qa', 'Interview'], ['lab', 'Quiz'] ];
 
 export default function McpPlatformLab() {
-  const [st, setSt] = useState(load); const [hi, setHiS] = useState(initHi);
+  const [st, setSt] = useState(load); const hi = useLabLanguage();
   const [ct, setCt] = useState(0), [ft, setFt] = useState(0), [rt, setRt] = useState(0), [ls, setLs] = useState(0);
-  const setHi = v => { setHiS(v); try { localStorage.setItem(LK, v ? 'hi' : 'en'); } catch {} };
   const save = p => { const n = { ...st, ...p }; setSt(n); try { localStorage.setItem(KEY, JSON.stringify(n)); } catch {} };
   const go = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const T = (en, h) => tr(hi, en, h);
   const [inv, setInv] = useState(0);
   return <div className="wrap il" lang={hi ? 'hi-Latn' : 'en'}>
-    <div className="crumb"><Link to="/">Home</Link> › Enterprise MCP platform lab</div>
+    <LabToolbar><Link to="/">Home</Link> › Enterprise MCP platform lab</LabToolbar>
     <header className="il-hero"><small>AI04 · AI System Design Masterclass · Principal Architect</small><h1 className="page">{T('Design an Enterprise MCP Platform: the Banking Copilot, an interactive lab', 'Enterprise MCP Platform design: Banking Copilot, interactive lab')}</h1>
-      <div className="il-tabs" role="group" aria-label="Language"><button type="button" aria-pressed={hi} className={hi ? 'on' : ''} onClick={() => setHi(true)}>Hinglish</button><button type="button" aria-pressed={!hi} className={!hi ? 'on' : ''} onClick={() => setHi(false)}>English</button></div>
       <p className="lead">{T('One request touches transactions, fraud, compliance and ticketing. Learn how an enterprise connects AI to its systems with MCP, a governed gateway, permission-aware discovery, deterministic authorization, human approval and reconciliation.', 'Ek request transactions, fraud, compliance aur ticketing, sabko chhooti hai. Seekho ki enterprise AI ko apne systems se MCP, governed gateway, permission-aware discovery, deterministic authorization, human approval aur reconciliation ke saath kaise jodta hai.')}</p>
       <p className="il-mute">{T('A reference design with illustrative targets and numbers, not a deployed or tested system. SDK snippets are sketches: pin and verify compatible versions first. This lab is my own explanation of the AI04 note.', 'Reference design jisme targets aur numbers illustrative hain, deployed ya tested system nahi. SDK snippets sketches hain: pehle compatible versions pin aur verify karo. Yeh lab AI04 note ki meri apni vyakhya hai.')}</p>
       <nav className="il-toc" aria-label="Sections">{TOC.map(([id, t]) => <button key={id} type="button" onClick={() => go(id)}>{t}</button>)}</nav></header>

@@ -1,6 +1,6 @@
+import LabToolbar, { useLabLanguage } from './LabToolbar.jsx';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { initHi, LangToggle } from '../labsI18n.jsx';
 import { Reading, Scenario } from './LabReading.jsx';
 import { Sec, Slider } from './InferenceLab.jsx';
 import { paymentTopics } from '../data/paymentLab.js';
@@ -267,7 +267,7 @@ function Capacity({ t }) {
 
 const jumps = [1, 2, 5, 8, 9, 11, 14, 16, 20, 21];
 export default function PaymentLab() {
-  const [hi, setHi] = useState(initHi);
+  const hi = useLabLanguage();
   const t = (en, h) => (hi ? h : en);
   return (
     <div
@@ -275,14 +275,13 @@ export default function PaymentLab() {
       lang={hi ? 'hi-Latn' : 'en'}
       style={{ overflowWrap: 'anywhere' }}
     >
-      <div className="crumb">
+      <LabToolbar>
         <Link to="/">Home</Link> ›{' '}
         <Link to="/lab/transactions">Distributed transactions</Link> › Payments
-      </div>
+      </LabToolbar>
       <header className="il-hero">
         <small>PAY · System design · Principal Architect</small>
         <h1 className="page">Enterprise Resilient Banking Payment System</h1>
-        <LangToggle hi={hi} setHi={setHi} />
         <p className="lead">
           {t(
             'Meera sends ₹50,000 to Ravi. The ledger commits, but her phone times out. How can the bank show her the result without charging her twice?',

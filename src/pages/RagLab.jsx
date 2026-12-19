@@ -1,12 +1,12 @@
+import LabToolbar, { useLabLanguage } from './LabToolbar.jsx';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Slider, Sec, Code, Note, Dia, fmt } from './InferenceLab.jsx';
 import { Tabs, Table } from './GatewayLab.jsx';
 import * as D from '../data/ragLab.js';
 
-const KEY = 'rag-lab-v1', LK = 'labs-lang';
+const KEY = 'rag-lab-v1';
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
-const initHi = () => { try { return localStorage.getItem(LK) !== 'en'; } catch { return true; } };
 const Chk = ({ v, set, children }) => <label className="il-tog"><input type="checkbox" checked={v} onChange={e => set(e.target.checked)} /> {children}</label>;
 const tr = (hi, en, h) => hi ? h : en;
 
@@ -256,15 +256,13 @@ function Assign({ st, save, hi }) {
 const TOC = [['story', 'Story'], ['ingest', 'Ingestion'], ['drive', 'Drive sync'], ['chunk', 'Chunking'], ['embed', 'Embeddings'], ['hybrid', 'Hybrid and rerank'], ['runtime', 'Runtime'], ['design', 'Design'], ['scale', 'Scale and cost'], ['eval', 'Evaluation'], ['sec', 'Security'], ['deploy', 'Deploy'], ['agentic', 'Agentic'], ['road', 'Roadmap'], ['qa', 'Interview'], ['lab', 'Quiz']];
 
 export default function RagLab() {
-  const [st, setSt] = useState(load); const [hi, setHiS] = useState(initHi);
-  const setHi = v => { setHiS(v); try { localStorage.setItem(LK, v ? 'hi' : 'en'); } catch {} };
+  const [st, setSt] = useState(load); const hi = useLabLanguage();
   const save = p => { const n = { ...st, ...p }; setSt(n); try { localStorage.setItem(KEY, JSON.stringify(n)); } catch {} };
   const go = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const T = (en, h) => tr(hi, en, h);
   return <div className="wrap il" lang={hi ? 'hi-Latn' : 'en'}>
-    <div className="crumb"><Link to="/">Home</Link> › RAG lab</div>
+    <LabToolbar><Link to="/">Home</Link> › RAG lab</LabToolbar>
     <header className="il-hero"><small>AI02 · AI System Design Masterclass</small><h1 className="page">{T('Design an enterprise RAG platform: an interactive lab', 'Enterprise RAG platform design karo: interactive lab')}</h1>
-      <div className="il-tabs" role="group" aria-label="Language"><button type="button" aria-pressed={hi} className={hi ? 'on' : ''} onClick={() => setHi(true)}>Hinglish</button><button type="button" aria-pressed={!hi} className={!hi ? 'on' : ''} onClick={() => setHi(false)}>English</button></div>
       <p className="lead">{T('Employees need the current, approved, cited policy, not a generic model answer. Build the two pipelines, break permissions, version a policy and size the platform.', 'Employees ko current, approved aur cited policy chahiye, generic model answer nahi. Do pipelines banao, permissions tod ke dekho, policy ko version karo aur platform ka size nikalo.')}</p>
       <p className="il-mute">{T('All banking data, policy IDs, prices and workloads are illustrative. Code is an architectural skeleton, not tested production code. Companion to the Multi-LLM gateway lab.', 'Saara banking data, policy IDs, prices aur workloads illustrative hain. Code architectural skeleton hai, tested production code nahi. Multi-LLM gateway lab ka companion.')}</p>
       <nav className="il-toc" aria-label="Sections">{TOC.map(([id, t]) => <button key={id} type="button" onClick={() => go(id)}>{t}</button>)}</nav></header>

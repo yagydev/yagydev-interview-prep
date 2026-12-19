@@ -1,3 +1,4 @@
+import LabToolbar, { useLabLanguage } from './LabToolbar.jsx';
 import cases from '../data/a2aCases.json';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -44,17 +45,13 @@ function Exercise({ n, t, hi }) {
 }
 
 export default function A2ALab() {
-  const [hi, setHi] = useState(() => { try { return localStorage.getItem('labs-lang') !== 'en'; } catch { return true; } });
+  const hi = useLabLanguage();
   const t = (en,h) => hi ? h : en;
   return <div className="wrap il" lang={hi ? 'hi-Latn' : 'en'} style={{overflowWrap:'anywhere'}}>
-    <div className="crumb"><Link to="/">Home</Link> › Agent-to-agent delegation lab</div>
+    <LabToolbar><Link to="/">Home</Link> › Agent-to-agent delegation lab</LabToolbar>
     <header className="il-hero">
       <small>AI06 · AI System Design Masterclass · Principal Architect</small>
       <h1 className="page">Agent-to-Agent Delegation (A2A)</h1>
-      <div className="il-tabs" role="group" aria-label="Language">
-        {['Hinglish','English'].map((label,i) => <button key={label} aria-pressed={hi === !i} className={hi === !i ? 'on' : ''}
-          onClick={() => { setHi(!i); try { localStorage.setItem('labs-lang', i ? 'en' : 'hi'); } catch {} }}>{label}</button>)}
-      </div>
       <p className="lead">{t('A $2 million payment is on hold. Delegate the investigation across three teams and verify their evidence before reporting.', '$2 million ka payment hold par hai. Teen teams ko investigation delegate karo aur report se pehle evidence verify karo.')}</p>
       <p className="il-mute">Fictional banking scenario · Illustrative code, costs and design decisions · <Link to="/lab/multi-agent">Previous: AI05 Multi-agent orchestration</Link></p>
       <nav className="il-toc" aria-label="Sections">{sections.map(({id,title}) =>

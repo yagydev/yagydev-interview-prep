@@ -1,12 +1,12 @@
+import LabToolbar, { useLabLanguage } from './LabToolbar.jsx';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Slider, Sec, Code, Note, Dia, fmt } from './InferenceLab.jsx';
 import { Tabs, Table } from './GatewayLab.jsx';
 import * as D from '../data/agentLab.js';
 
-const KEY = 'agent-lab-v1', LK = 'labs-lang';
+const KEY = 'agent-lab-v1';
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
-const initHi = () => { try { return localStorage.getItem(LK) !== 'en'; } catch { return true; } };
 const Chk = ({ v, set, children }) => <label className="il-tog"><input type="checkbox" checked={v} onChange={e => set(e.target.checked)} /> {children}</label>;
 const tr = (hi, en, h) => hi ? h : en;
 const Story = ({ hi, k }) => { const s = D.STORY[k]; return <div className="il-story"><b>{hi ? s[0] : s[1]}</b><p>{hi ? s[2] : s[3]}</p></div>; };
@@ -206,16 +206,14 @@ function Assign({ st, save, hi }) {
 const TOC = [['story', 'Story'], ['single', 'Single or multi'], ['patterns', 'Patterns'], ['hld', 'Architecture'], ['plan', 'Supervisor and DAG'], ['state', 'State and recovery'], ['design', 'Design and data'], ['code', 'Code'], ['stream', 'Kafka and streaming'], ['gov', 'Approval and security'], ['fail', 'Failures'], ['cost', 'Cost and capacity'], ['ops', 'Observability and evals'], ['adr', 'Frameworks and ADRs'], ['qa', 'Interview'], ['lab', 'Quiz']];
 
 export default function AgentLab() {
-  const [st, setSt] = useState(load); const [hi, setHiS] = useState(initHi);
+  const [st, setSt] = useState(load); const hi = useLabLanguage();
   const [ct, setCt] = useState(0), [mt, setMt] = useState(0);
-  const setHi = v => { setHiS(v); try { localStorage.setItem(LK, v ? 'hi' : 'en'); } catch {} };
   const save = p => { const n = { ...st, ...p }; setSt(n); try { localStorage.setItem(KEY, JSON.stringify(n)); } catch {} };
   const go = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const T = (en, h) => tr(hi, en, h);
   return <div className="wrap il" lang={hi ? 'hi-Latn' : 'en'}>
-    <div className="crumb"><Link to="/">Home</Link> › Multi-agent orchestration lab</div>
+    <LabToolbar><Link to="/">Home</Link> › Multi-agent orchestration lab</LabToolbar>
     <header className="il-hero"><small>AI05 · AI System Design Masterclass · Principal Architect</small><h1 className="page">{T('Multi-Agent Orchestration Platform: Rohan\'s risk assessment, an interactive lab', 'Multi-Agent Orchestration Platform: Rohan ka risk assessment, interactive lab')}</h1>
-      <div className="il-tabs" role="group" aria-label="Language"><button type="button" aria-pressed={hi} className={hi ? 'on' : ''} onClick={() => setHi(true)}>Hinglish</button><button type="button" aria-pressed={!hi} className={!hi ? 'on' : ''} onClick={() => setHi(false)}>English</button></div>
       <p className="lead">{T('One manager, specialist agents, a task graph, checkpoints, budgets, human approval and verification. Learn how a bank coordinates AI agents safely, and when not to use them at all.', 'Ek manager, specialist agents, task graph, checkpoints, budgets, human approval aur verification. Seekho ki bank AI agents ko safely kaise coordinate karta hai, aur kab unhe use hi nahi karna.')}</p>
       <p className="il-mute">{T('A reference design with illustrative numbers and prices, not a deployed or tested system. Code is a sketch. This lab is my own explanation of the AI05 note.', 'Reference design jisme numbers aur prices illustrative hain, deployed ya tested system nahi. Code sketch hai. Yeh lab AI05 note ki meri apni vyakhya hai.')} <Link to="/lab/mcp-platform">{T('Previous: AI04 MCP platform lab', 'Pichla: AI04 MCP platform lab')}</Link></p>
       <nav className="il-toc" aria-label="Sections">{TOC.map(([id, t]) => <button key={id} type="button" onClick={() => go(id)}>{t}</button>)}</nav></header>
