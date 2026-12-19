@@ -6,6 +6,7 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import { TopBar, SiteFooter } from './TopNav.jsx';
 import ErrorBoundary from './ErrorBoundary.jsx';
 import NotFound from './NotFound.jsx';
+import ProgressTracker from './ProgressTracker.jsx';
 import RouteA11y from './RouteA11y.jsx';
 
 // overlays pull in the whole book/deep-dive data, so they load after first paint
@@ -110,6 +111,7 @@ export default function App() {
       <TopBar trailRef={setTrail} />
       <BreadcrumbTarget.Provider value={trail}>
       <RouteA11y />
+      <ProgressTracker />
       <div data-route-root>
       <RoutedBoundary>
       <Suspense fallback={<PageFallback />}>

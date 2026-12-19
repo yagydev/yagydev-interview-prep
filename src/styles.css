@@ -1295,3 +1295,12 @@ section.oneline{max-width:none}
 .labs-main .il-toc:not(.keep){display:none}
 .labs-shell.is-collapsed .labs-main .il-toc:not(.keep){display:flex}
 @media(max-width:979px){.labs-picker+.labs-picker{margin-top:8px}}
+
+/* home: your progress */
+.pp{margin:26px 0 8px}.pp-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.pp-head button{padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;font-size:13px}
+.pp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.pp-row{position:relative;display:flex;justify-content:space-between;gap:10px;padding:12px 14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);text-decoration:none}
+.pp-row:hover{border-color:var(--y)}.pp-row b{color:var(--y);font-weight:700}
+.pp-row i{position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:0 0 12px 12px;background:rgba(255,255,255,.1);overflow:hidden}
+.pp-row i::after{content:"";position:absolute;inset:0;width:var(--p,0%);background:var(--y)}

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { book, story, patterns, glossary, parts, IMG } from '../dataCore.js';
+import ProgressPanel from '../ProgressPanel.jsx';
 import { qCount } from '../dataInterviewCount.js';
 
 export default function Home() {
@@ -23,6 +24,7 @@ export default function Home() {
           <div><b>{story.filter(c => c.num).length}</b><span>story chapters</span></div>
           <div><b>{glossary.length}</b><span>terms explained</span></div>
         </div>
+        <ProgressPanel />
         <h2 className="sec">Practise</h2>
         <p className="sec-sub">Questions, role plays and a study plan. Start here if an interview is coming up.</p>
         <div className="cards">
