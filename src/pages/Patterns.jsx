@@ -1,3 +1,5 @@
+import { Review, Practice } from './DesignReview.jsx';
+import { reviews } from '../data/designReviews.js';
 import { useState } from 'react';
 import { Link, NavLink, useParams } from 'react-router-dom';
 import { parts, patterns, byN, glossary, trail, termId, IMG } from '../data.js';
@@ -48,6 +50,7 @@ export function Card({ p, single }) {
         <div><dt>{D.fails}</dt><dd><ul>{d.fails.map((x, i) => <li key={i}>{x}</li>)}</ul></dd></div>
         <div><dt>{D.measure}</dt><dd>{d.measure}</dd></div>
         <div><dt>{D.say}</dt><dd><em>{d.say}</em></dd></div></dl></section>; })()}
+      <Review n={p.n} hi={hi} />
       <dl className="kv">
         <div className="k-prob"><dt>{L.prob}</dt><dd>{t('prob')}</dd></div>
         <div className="k-when"><dt>{L.when}</dt><dd>{t('when')}</dd></div>
@@ -68,14 +71,15 @@ export function Card({ p, single }) {
 
 export function PatternsHome() {
   const [q, setQ] = useState(''); const needle = q.trim().toLowerCase();
-  const found = needle ? patterns.filter(p => (p.name + ' ' + (p.story || '')).toLowerCase().includes(needle)) : [];
+  const found = needle ? patterns.filter(p => [p.name,p.story,...reviews[p.n].en,...reviews[p.n].hi].join(' ').toLowerCase().includes(needle)) : [];
   return (
     <div className="wrap two"><Side /><main>
       <h1 className="page">System design patterns</h1>
       <p className="lead">{patterns.length} patterns in {parts.length} parts. Each one: what it is, in simple words, an everyday analogy, a story to remember it, a flowchart, the architect-level detail, and the terms explained. New here? Start with the <Link to="/trail">story trail</Link>.</p>
       <LearningPathsLink>See the recommended route from a canonical concept page to practice.</LearningPathsLink>
-      <div className="idx-bar"><input className="idx-filter" type="search" placeholder="Find a pattern by name, e.g. cache or saga" aria-label="Find a pattern" value={q} onChange={e => setQ(e.target.value)} /></div>
+      <div className="idx-bar"><input className="idx-filter" type="search" placeholder="Search patterns or cases, e.g. replay or latency" aria-label="Find a pattern" value={q} onChange={e => setQ(e.target.value)} /></div>
       {needle ? (found.length ? <div className="cards">{found.map(p => <Link key={p.n} to={'/patterns/' + p.n}><b>{p.n}. {p.name}</b><span>Part {p.gi + 1} · {parts[p.gi].name}</span></Link>)}</div> : <p className="lead">No pattern matches "{q}".</p>) : <>
+      <Practice />
       <figure><img src={IMG + 'overview.webp'} alt="Where the patterns sit in a typical system" /></figure>
       <div className="cards">{parts.map((g, i) => <Link key={g.name} to={'/patterns/part/' + (i + 1)}><b>Part {i + 1} · {g.name}</b><span>{g.pats.map(p => p.name).join(' · ')}</span></Link>)}</div></>}
     </main></div>
