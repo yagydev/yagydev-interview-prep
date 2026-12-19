@@ -2,6 +2,7 @@ import Problem from './pages/Problem.jsx';
 import { BreadcrumbTarget } from './Breadcrumb.jsx';
 import { LanguageProvider } from './useLang.js';
 import PaymentLab from './pages/PaymentLab.jsx';
+import ControlPlaneLab from './pages/ControlPlaneLab.jsx';
 import ApprovalLab from './pages/ApprovalLab.jsx';
 import GuardrailLab from './pages/GuardrailLab.jsx';
 import ObsLab from './pages/ObsLab.jsx';
@@ -69,6 +70,7 @@ export default function App() {
           <Route path="/lab/hallucination" element={<HallLab />} />
           <Route path="/lab/mcp" element={<McpLab />} />
           <Route path="/lab/payments" element={<PaymentLab />} />
+          <Route path="/lab/control-plane" element={<ControlPlaneLab />} />
           <Route path="/lab/transactions" element={<TxnLab />} />
           <Route path="/lab/mcp-platform" element={<McpPlatformLab />} />
           <Route path="/lab/python" element={<PythonLab />} />
