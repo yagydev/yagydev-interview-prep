@@ -1160,3 +1160,7 @@ section.oneline{max-width:none}
 .inf-brief .il-tabs { margin:16px 0 0 }
 .inf-decision { display:block; margin-top:8px; line-height:1.6; font-size:0.94rem; color:var(--ink) }
 .il-tbl .inf-decision { grid-column:1/-1; margin:0; padding-top:6px; border-top:1px solid var(--line) }
+.inf-scene, .inf-lesson { display:block; max-width:78ch; margin-top:6px }
+.inf-lesson { padding-inline-start:12px; border-inline-start:3px solid var(--y) }
+.inf-task .inf-decision { margin:0 0 18px 32px }
+.inf-task + .inf-task { border-top:1px solid var(--line) }

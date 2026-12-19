@@ -41,7 +41,7 @@ function Modes() {
 function Journey() {
   const H = useH(); const { STEPS } = useD();
   const [i, setI] = useState(0); const [play, setPlay] = useState(false);
-  useEffect(() => { if (!play) return; const h = setInterval(() => setI(x => { if (x >= STEPS.length - 1) { setPlay(false); return x; } return x + 1; }), 1500); return () => clearInterval(h); }, [play]);
+  useEffect(() => { if (!play) return; const h = setInterval(() => setI(x => { if (x >= STEPS.length - 1) { setPlay(false); return x; } return x + 1; }), 30000); return () => clearInterval(h); }, [play]);
   const nodes = [['ui', 'React UI'], ['orch', 'Orchestrator'], ['gw', 'LLM gateway'], ['api', 'Serving API'], ['eng', 'Inference engine'], ['gpu', 'GPU / accelerator']];
   const cur = STEPS[i][1];
   return <div className="il-card">
@@ -295,7 +295,7 @@ function Assign({ st, save }) {
   const { ASSIGN } = useD();
   const d = st.assign || []; const toggle = i => save({ assign: d.includes(i) ? d.filter(x => x !== i) : [...d, i] });
   return <div className="il-card"><div className="il-meter"><i style={{ width: 100 * d.length / ASSIGN.length + '%' }} /></div><p className="il-mute">{d.length} / {ASSIGN.length} {H("done · saved in this browser")}</p>
-    {ASSIGN.map((a, i) => <label key={i} className={'il-chk' + (d.includes(i) ? ' on' : '')}><input type="checkbox" checked={d.includes(i)} onChange={() => toggle(i)} /><span>{a}<Decision id="lab" index={i} /></span></label>)}</div>;
+    {ASSIGN.map((a, i) => <div key={i} className="inf-task"><label className={'il-chk' + (d.includes(i) ? ' on' : '')}><input type="checkbox" checked={d.includes(i)} onChange={() => toggle(i)} /><span>{a}</span></label><Decision id="lab" index={i} /></div>)}</div>;
 }
 
 const TOC = [['story', 'Story'], ['modes', 'Training vs inference'], ['journey', 'Request journey'], ['tokens', 'Tokens'], ['attn', 'Attention'], ['sampling', 'Sampling'], ['latency', 'Latency'], ['memory', 'Memory'], ['batching', 'Batching'], ['cost', 'Cost and capacity'], ['optim', 'Optimisation'], ['fail', 'Failures'], ['host', 'Serving'], ['qa', 'Interview'], ['lab', 'Quiz and labs']];

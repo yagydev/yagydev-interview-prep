@@ -14,17 +14,29 @@
       {
         "en": "Two trades can share a rejection code. Look up the authorised trade ID and event time so the explanation refers to the right incident.",
         "hi": "Do trades ka code same ho sakta hai. Authorised trade ID aur event time check karo taaki sahi incident explain ho.",
-        "name": "Trade service"
+        "name": "Trade service",
+        "story": {
+          "en": "At 4:50 Meera opens two tickets marked R17. One concerns TRD-1024, the other a trade resubmitted a minute later. Searching by code alone brings back the newer event. She notices the wrong desk name just before forwarding it.",
+          "hi": "4:50 par Meera ko R17 ke do tickets mile. Ek TRD-1024 ka tha, doosra ek minute baad dobara bheje gaye trade ka. Sirf code se search kiya toh naya event aa gaya. Forward karne se pehle uski nazar doosri desk ke naam par padi."
+        }
       },
       {
         "en": "A model may associate a code with several causes. Its learned language patterns help translate jargon. Require a source for the actual cause.",
         "hi": "Model ek code ki kai wajah bata sakta hai. Learned patterns jargon samjhate hain. Actual wajah ke liye source maango.",
-        "name": "Model weights"
+        "name": "Model weights",
+        "story": {
+          "en": "“R17 usually means a late instruction,” the assistant says. Meera recognises that wording from a training manual. Her desk uses a different codebook. Think of the weights as an analyst’s experience. Experience helps read a file, but it cannot reveal what arrived in this morning’s inbox.",
+          "hi": "Assistant bola, “R17 aksar late instruction hota hai.” Meera ko training manual ki line yaad aa gayi. Uski desk ki codebook alag thi. Weights ko analyst ka tajurba samjho. Tajurba file padhne mein madad karta hai, par aaj subah inbox mein kya aaya yeh kaise pata chalega?"
+        }
       },
       {
         "en": "If the API times out, show that the reason is unverified and offer a manual lookup. A plausible guess could send operations to the wrong team.",
         "hi": "API timeout par bolo ki wajah verify nahi hui aur manual lookup do. Andaaza operations ko galat team tak bhej sakta hai.",
-        "name": "Missing evidence"
+        "name": "Missing evidence",
+        "story": {
+          "en": "The trade screen shows “Rejected” while the reason service is down. Meera can still call the desk if she knows what is missing. The assistant shows the confirmed status, the last successful check and a link to the event log. Now she knows exactly what to ask for.",
+          "hi": "Screen par “Rejected” hai par reason service band hai. Meera desk ko call kar sakti hai, bas pata ho kya missing hai. Assistant confirmed status, last successful check aur event log ka link dikhata hai. Ab Meera ko pata hai phone par kaunsa record maangna hai."
+        }
       }
     ]
   },
@@ -42,19 +54,35 @@
     "items": [
       {
         "en": "When existing models lack a core language capability, pretraining learns patterns across a corpus. Benchmark an existing model first because training also commits you to data governance and evaluation.",
-        "hi": "Agar basic language capability missing hai toh pretraining corpus se patterns sikhati hai. Pehle existing model benchmark karo kyunki training ke saath data governance aur evaluation bhi sambhalne hain."
+        "hi": "Agar basic language capability missing hai toh pretraining corpus se patterns sikhati hai. Pehle existing model benchmark karo kyunki training ke saath data governance aur evaluation bhi sambhalne hain.",
+        "story": {
+          "en": "A new desk writes shorthand the assistant cannot parse. Ravi suggests building a model from scratch. Meera gives three existing models the same unseen notes. Two understand the shorthand once given a glossary. That small experiment changes the funding conversation.",
+          "hi": "Nayi desk ki shorthand assistant ko samajh nahi aati. Ravi bolta hai, “Apna model banate hain.” Meera teen existing models ko wahi unseen notes deti hai. Glossary milte hi do models samajh jaate hain. Ab budget meeting mein sawaal hi badal gaya."
+        }
       },
       {
         "en": "If the model repeatedly misses a stable reporting convention despite examples, tune on reviewed reports. Test unseen cases for regressions before replacing the baseline.",
-        "hi": "Examples ke baad bhi report format baar baar galat ho toh reviewed reports par tune karo. Baseline badalne se pehle unseen cases par regression check karo."
+        "hi": "Examples ke baad bhi report format baar baar galat ho toh reviewed reports par tune karo. Baseline badalne se pehle unseen cases par regression check karo.",
+        "story": {
+          "en": "Every evening Meera rewrites paragraphs into three fields for the handover. Even with a template, the model buries exceptions in footnotes. Ravi collects corrected examples and sets aside an entire desk’s reports to see whether the learned style transfers to unfamiliar cases.",
+          "hi": "Roz shaam Meera handover ke liye paragraphs ko teen fields mein likhti hai. Template ke baad bhi exceptions footnote mein chali jaati hain. Ravi corrected examples jama karta hai aur ek poori desk ki reports alag rakhta hai. Dekhna hai ki nayi style anjaan cases par bhi chalti hai ya nahi."
+        }
       },
       {
         "en": "Each new trade needs an answer immediately. Run a pinned model on that trade’s evidence so you can replay failures against the same version.",
-        "hi": "Har trade ka jawab turant chahiye. Fixed model version ko us trade ka evidence do taaki failure usi version par replay kar sako."
+        "hi": "Har trade ka jawab turant chahiye. Fixed model version ko us trade ka evidence do taaki failure usi version par replay kar sako.",
+        "story": {
+          "en": "At 4:51 the explanation says “awaiting confirmation.” At 4:53 it says “rejected.” Meera wonders whether the model just learned something. Ravi opens both requests side by side. The model version is identical. A new event in the second prompt changed the answer.",
+          "hi": "4:51 par “confirmation pending” tha, 4:53 par “rejected.” Meera poochti hai, “Do minute mein model ne seekh liya?” Ravi dono requests saath kholta hai. Model version same hai. Doosre prompt mein naya event aaya aur jawab badal gaya."
+        }
       },
       {
         "en": "The policy in force on the trade date may differ from today’s. Retrieve permitted passages by effective date and cite the version so an auditor can reproduce the explanation.",
-        "hi": "Trade date aur aaj ki policy alag ho sakti hain. Effective date se allowed passages nikaalo aur version cite karo taaki auditor explanation verify kar sake."
+        "hi": "Trade date aur aaj ki policy alag ho sakti hain. Effective date se allowed passages nikaalo aur version cite karo taaki auditor explanation verify kar sake.",
+        "story": {
+          "en": "On Monday an auditor asks about Friday’s cutoff. A revised circular came into force on Sunday. Searching for the newest circular would make Friday’s decision look wrong. Meera retrieves the paragraph whose validity window includes Friday and attaches its revision number.",
+          "hi": "Monday ko auditor Friday ka cutoff poochta hai. Sunday se naya circular laga tha. Latest circular uthate toh Friday ka decision galat lagta. Meera woh paragraph nikaalti hai jo Friday ko valid tha aur uska revision number saath lagati hai."
+        }
       }
     ]
   },
@@ -72,43 +100,83 @@
     "items": [
       {
         "en": "A pasted ID can belong to another desk. Bind the request to the signed-in employee and check trade access before fetching evidence.",
-        "hi": "Pasted ID doosri desk ki ho sakti hai. Evidence laane se pehle signed-in employee ka trade access check karo."
+        "hi": "Pasted ID doosri desk ki ho sakti hai. Evidence laane se pehle signed-in employee ka trade access check karo.",
+        "story": {
+          "en": "Meera pastes a trade number from the team chat. A colleague mistyped one digit and the number belongs to another desk. The application knows who signed in, so it can stop here without exposing the other desk’s position in a prompt.",
+          "hi": "Meera team chat se trade number paste karti hai. Colleague ne ek digit galat likhi aur number doosri desk ka nikla. App ko signed-in user pata hai, isliye doosri desk ki position prompt mein daalne se pehle hi request rok sakti hai."
+        }
       },
       {
         "en": "Conflicting records can mislead the model. Label trade facts and policy versions separately so discrepancies can be flagged before generation.",
-        "hi": "Records takra sakte hain. Trade facts aur policy versions ko alag label karo taaki generation se pehle mismatch pakad sako."
+        "hi": "Records takra sakte hain. Trade facts aur policy versions ko alag label karo taaki generation se pehle mismatch pakad sako.",
+        "story": {
+          "en": "The ticket says “late,” but the ledger shows an on-time arrival. Ravi builds a prompt with a separate source and timestamp for each statement. Now the assistant can point out the disagreement instead of merging both statements into a convincing but false story.",
+          "hi": "Ticket mein “late” likha hai par ledger mein entry time par hai. Ravi prompt mein har baat ke saath source aur time lagata hai. Ab assistant dono baatein mila kar galat kahani banane ki jagah seedha dikha sakta hai ki records kahan takra rahe hain."
+        }
       },
       {
         "en": "An approved model may be unavailable in this region. Apply residency and quota rules before routing so failover stays within policy.",
-        "hi": "Approved model region mein unavailable ho sakta hai. Routing se pehle residency aur quota check karo taaki failover policy ke andar rahe."
+        "hi": "Approved model region mein unavailable ho sakta hai. Routing se pehle residency aur quota check karo taaki failover policy ke andar rahe.",
+        "story": {
+          "en": "The closest endpoint is healthy, cheap and outside the desk’s permitted region. A router optimising latency alone would send the request there. The gateway first builds a list of eligible destinations, then compares their queues. A fast endpoint can lose before ranking even begins.",
+          "hi": "Sabse paas ka endpoint healthy aur sasta hai par allowed region ke bahar hai. Sirf speed dekhte toh request wahin jaati. Gateway pehle eligible destinations chunta hai, phir queues compare karta hai. Sabse tez endpoint ranking se pehle hi bahar ho gaya."
+        }
       },
       {
         "en": "Requests can expire while queued. Reject work that cannot meet its deadline so scarce GPU slots serve viable requests.",
-        "hi": "Queue mein deadline nikal sakti hai. Jo request time par nahi hogi use jaldi reject karo taaki GPU slots bachein."
+        "hi": "Queue mein deadline nikal sakti hai. Jo request time par nahi hogi use jaldi reject karo taaki GPU slots bachein.",
+        "story": {
+          "en": "Meera has two seconds left on her request. The queue alone is expected to take three. If the server accepts it, the browser may retry while the first job is still burning GPU time. An early busy response gives the client a chance to offer manual lookup.",
+          "hi": "Meera ki request mein do second bache hain aur queue ka estimate teen second hai. Accept kiya toh pehla kaam GPU par chalega aur browser retry bhi kar dega. Jaldi busy response mile toh client manual lookup ka option de sakta hai."
+        }
       },
       {
         "en": "Character counts hide long inputs. Count with the deployed tokenizer and reserve output space so the request fits before dispatch.",
-        "hi": "Character count se token load chhup jaata hai. Deployed tokenizer se gino aur output space bachao taaki dispatch se pehle fit check ho."
+        "hi": "Character count se token load chhup jaata hai. Deployed tokenizer se gino aur output space bachao taaki dispatch se pehle fit check ho.",
+        "story": {
+          "en": "A short-looking spreadsheet row contains dozens of tiny identifiers. The scheduler counts 920 input tokens against a 1,024-token window. Meera needs 160 tokens for the explanation. The team must recover at least 56 slots before admitting the request, assuming no other overhead.",
+          "hi": "Spreadsheet ki chhoti si row mein bahut saari IDs hain. 1,024 ki window mein input 920 tokens leta hai. Meera ko jawab ke liye 160 chahiye. Aur overhead na ho tab bhi request bhejne se pehle kam se kam 56 slots khaali karne padenge."
+        }
       },
       {
         "en": "A long manual can delay every active stream. Chunk prefill where supported and compare first-token delay against gaps in ongoing streams.",
-        "hi": "Lamba manual active streams rok sakta hai. Supported engine par prefill chunks mein chalao aur first-token delay ko stream gaps ke saath compare karo."
+        "hi": "Lamba manual active streams rok sakta hai. Supported engine par prefill chunks mein chalao aur first-token delay ko stream gaps ke saath compare karo.",
+        "story": {
+          "en": "An audit team uploads a handbook while Meera’s answer is streaming. Her cursor freezes whenever the engine processes a big prompt. Ravi splits that work into smaller pieces so the scheduler can slip existing decode steps between them. The handbook may start answering later.",
+          "hi": "Audit team handbook upload karti hai aur Meera ka chalta jawab ruk jaata hai. Ravi bade prompt ka kaam chhote tukdon mein baantta hai. Ab scheduler beech mein purane answers ke decode steps chala sakta hai. Handbook ka pehla jawab thoda late aa sakta hai."
+        }
       },
       {
         "en": "A runaway explanation occupies a slot. Enforce a token cap and propagate cancellation so the engine can reclaim cache blocks.",
-        "hi": "Lamba jawab slot rokta hai. Token cap lagao aur cancel signal engine tak bhejo taaki cache blocks free hon."
+        "hi": "Lamba jawab slot rokta hai. Token cap lagao aur cancel signal engine tak bhejo taaki cache blocks free hon.",
+        "story": {
+          "en": "The assistant keeps repeating the same policy clause. Each generated token becomes context for the next step, so the repetition consumes time and cache space. Meera presses Stop. Ravi checks the engine trace to see whether generation really ended when the text disappeared.",
+          "hi": "Assistant wahi clause dohrata ja raha hai. Har naya token agle step ka context banta hai, toh repeat mein time aur cache dono lagte hain. Meera Stop dabati hai. Ravi trace dekhta hai ki screen par text rukne ke saath engine bhi ruka ya nahi."
+        }
       },
       {
         "en": "A partial claim can appear before its citation. Buffer claims requiring verification until checked, accepting extra delay to prevent exposing unverified reasons.",
-        "hi": "Citation se pehle claim dikh sakta hai. Sensitive claims ko verify hone tak buffer karo. Thoda delay galat wajah dikhne se bachata hai."
+        "hi": "Citation se pehle claim dikh sakta hai. Sensitive claims ko verify hone tak buffer karo. Thoda delay galat wajah dikhne se bachata hai.",
+        "story": {
+          "en": "The first words read “The trade failed because…” and Meera reaches for the phone. The citation has yet to arrive. The team streams safe progress updates immediately, then releases the reason as a complete sentence once its source has been checked.",
+          "hi": "“Trade fail hua kyunki…” padhte hi Meera phone utha leti hai. Citation abhi aaya bhi nahi. Team progress updates turant dikhati hai, par wajah ka poora sentence tab dikhati hai jab uska source verify ho jaaye."
+        }
       },
       {
         "en": "A broken stream can look successful after HTTP 200. Return a terminal event with finish reason so clients can detect incomplete answers.",
-        "hi": "HTTP 200 ke baad bhi stream toot sakti hai. Finish reason ke saath terminal event do taaki client adhura jawab pehchaane."
+        "hi": "HTTP 200 ke baad bhi stream toot sakti hai. Finish reason ke saath terminal event do taaki client adhura jawab pehchaane.",
+        "story": {
+          "en": "Ravi sees a green success mark in the gateway log. Meera has only half a sentence. The server sent its HTTP headers before the connection dropped. The team starts counting streams with a confirmed ending separately from connections that merely opened.",
+          "hi": "Gateway log mein green success hai par Meera ko aadha sentence mila. Connection tootne se pehle server headers bhej chuka tha. Team ab sirf connection khulne aur poora jawab milne ki ginti alag karti hai."
+        }
       },
       {
         "en": "An analyst may act on a fragment. Display completion state and evidence links together so Meera can check the source before escalation.",
-        "hi": "Analyst adhura jawab use kar sakti hai. Completion state aur evidence links saath dikhao taaki Meera escalation se pehle source check kare."
+        "hi": "Analyst adhura jawab use kar sakti hai. Completion state aur evidence links saath dikhao taaki Meera escalation se pehle source check kare.",
+        "story": {
+          "en": "Meera copies the explanation into a handover. Her supervisor asks which circular supports it. With a source link and revision beside the completed answer, they can inspect the same paragraph without rerunning a model that might phrase it differently.",
+          "hi": "Meera jawab handover mein daalti hai. Supervisor poochta hai, “Kaunse circular mein likha hai?” Complete jawab ke paas link aur revision hain. Dono wahi paragraph khol lete hain. Model dobara chalane par wording badal bhi sakti thi."
+        }
       }
     ]
   },
@@ -127,27 +195,47 @@
       {
         "en": "TRD-1024 may split into several pieces. The tokenizer maps pieces to vocabulary IDs. Pin its version to the model to prevent incorrect counts and lookups.",
         "hi": "TRD-1024 kai pieces mein toot sakta hai. Tokenizer pieces ko IDs deta hai. Sahi count aur lookup ke liye model ke saath tokenizer version fix karo.",
-        "name": "Vocabulary & IDs"
+        "name": "Vocabulary & IDs",
+        "story": {
+          "en": "Meera counts TRD-1024 as one word. Ravi’s toy tokenizer cuts it into TRD, a dash and digits. Each piece occupies a slot. Repeat that ID across a hundred log lines and the estimate based on words starts missing entire pages.",
+          "hi": "Meera TRD-1024 ko ek word ginti hai. Ravi ka demo tokenizer TRD, dash aur digits alag karta hai. Har piece ek slot leta hai. Sau log lines mein wahi ID aaye toh words wala estimate kai pages jitna galat ho sakta hai."
+        }
       },
       {
         "en": "IDs have no meaningful numeric distance. A learned lookup supplies token vectors for the transformer. Use a compatible retrieval encoder for document similarity.",
         "hi": "ID ke beech ka numeric gap meaning nahi batata. Learned lookup transformer ko vectors deta hai. Document similarity ke liye compatible retrieval encoder use karo.",
-        "name": "Embeddings"
+        "name": "Embeddings",
+        "story": {
+          "en": "Meera searches for “payment stuck” and finds a manual titled “Settlement delays.” A retrieval encoder brings related meanings close together. Once the passage enters the prompt, a different lookup gives each token its starting representation inside the model.",
+          "hi": "Meera “payment stuck” search karti hai aur “Settlement delays” manual milta hai. Retrieval encoder milte meanings paas laata hai. Passage prompt mein aane ke baad doosra lookup har token ko model ke andar uska starting vector deta hai."
+        }
       },
       {
         "en": "“Approve then cancel” and its reverse share words. Position mechanisms such as rotary transforms on queries and keys help attention distinguish order.",
         "hi": "“Approve phir cancel” ka order ulatne se meaning badalta hai. Query aur key par rotary transforms attention ko order samajhne mein madad dete hain.",
-        "name": "Position"
+        "name": "Position",
+        "story": {
+          "en": "“Cancel after approval” becomes “approval after cancel” in a copied note. The words match perfectly, yet the sequence changes what happened. Ravi swaps the order in a test prompt and checks whether the explanation reverses the timeline too.",
+          "hi": "Copied note mein “approval ke baad cancel” badal kar “cancel ke baad approval” ho gaya. Words same hain par ghatna badal gayi. Ravi test prompt mein order palat kar dekhta hai ki explanation mein timeline bhi palti ya nahi."
+        }
       },
       {
         "en": "Old turns can drown out the current question. Preserve system constraints and the exact question, then summarise old turns while retaining open references.",
         "hi": "Purani chat naya sawaal daba sakti hai. System rules aur exact sawaal rakho, purani chat summarize karte waqt pending references bachao.",
-        "name": "Instructions & history"
+        "name": "Instructions & history",
+        "story": {
+          "en": "After twenty messages Meera asks, “And the second one?” An aggressive summary kept the outcome but lost the two IDs. Keeping a small ordered list of open trades lets the service resolve “second” without replaying every greeting and status update.",
+          "hi": "Bees messages ke baad Meera poochti hai, “Aur doosra wala?” Summary mein result bacha par dono IDs gayab. Open trades ki ordered list bacha lein toh saari greetings aur updates dobara bheje bina “doosra” samajh aata hai."
+        }
       },
       {
         "en": "Duplicate passages compete with tool facts. Reserve the response allowance up front, pin the trade event and add ranked passages until the remaining budget runs out.",
         "hi": "Duplicate passages tool facts ki jagah lete hain. Pehle output space aur trade event rakho, phir bache budget mein ranked passages jodo.",
-        "name": "Evidence & output"
+        "name": "Evidence & output",
+        "story": {
+          "en": "A 4,096-token window looks generous until three copies of the manual arrive. Ravi reserves 512 for output and 1,024 for instructions, question and facts. That leaves 2,560 for excerpts. A duplicate now has a visible price in displaced evidence.",
+          "hi": "4,096 tokens bahut lagte hain jab tak manual ki teen copies nahi aati. Ravi 512 jawab aur 1,024 instructions, sawaal aur facts ke liye rakhta hai. Excerpts ke liye 2,560 bache. Duplicate rakha toh kisi kaam ke passage ki jagah jaayegi."
+        }
       }
     ]
   },
@@ -166,22 +254,38 @@
       {
         "en": "A token needs context from earlier positions. Its query scores candidate keys by dot product so relevance can change with the current position.",
         "hi": "Token ko pehle ka context chahiye. Query candidate keys se dot product leti hai taaki current position ke saath relevance badal sake.",
-        "name": "Query & key"
+        "name": "Query & key",
+        "story": {
+          "en": "Meera circles “its deadline” in a note covering two trades. Imagine that phrase sending a search request to earlier words. A matching key earns a higher score. The match is learned from context, so even similar-looking trade IDs deserve a mix-up test.",
+          "hi": "Do trades ke note mein Meera “iski deadline” par circle lagati hai. Socho yeh phrase pehle ke words ko search request bhej raha hai. Matching key ko bada score milta hai. Match context se seekha hai, isliye milti IDs se confusion test karo."
+        }
       },
       {
         "en": "Large dot products can saturate softmax. Divide by the square root of key dimension before normalising so small differences do not overwhelm the mixture.",
         "hi": "Bade dot products softmax ko saturate kar sakte hain. Normalise karne se pehle key dimension ke square root se divide karo taaki chhote differences haavi na hon.",
-        "name": "Scale & softmax"
+        "name": "Scale & softmax",
+        "story": {
+          "en": "Ravi gives two positions scores of 80 and 72. Their gap of eight makes the first almost monopolise the weight. With key dimension 64, scaling divides both by eight. The gap becomes one, leaving the second position a meaningful contribution.",
+          "hi": "Ravi do positions ko 80 aur 72 deta hai. Aath ke gap par pehli lagbhag saara weight le leti hai. Key dimension 64 ho toh dono ko aath se divide karte hain. Gap ek reh gaya aur doosri ki baat bhi mixture mein aati hai."
+        }
       },
       {
         "en": "Parallel prompt processing could leak later tokens into earlier states. Mask future scores before softmax so cached states remain valid when the sequence grows.",
         "hi": "Parallel prompt mein aage ke tokens pehle ki states mein leak ho sakte hain. Softmax se pehle future scores mask karo taaki sequence badhne par cache valid rahe.",
-        "name": "Causal mask"
+        "name": "Causal mask",
+        "story": {
+          "en": "Ravi asks Meera to predict the next word while the full sentence sits on her screen. She covers everything to the right with a card. During parallel processing each row needs its own card because each position has a different amount of visible history.",
+          "hi": "Ravi poora sentence dikha kar agla word poochta hai. Meera right side card se dhak leti hai. Parallel processing mein har row ko apna card chahiye kyunki har position se alag length ki history dikhni chahiye."
+        }
       },
       {
         "en": "One relevance pattern may miss other dependencies. Each head mixes value vectors by its weights and the output projection combines heads, at extra compute cost.",
         "hi": "Ek pattern se kuch relations chhoot sakte hain. Har head apne weights se values mix karta hai aur output projection heads jodti hai. Ismein extra compute lagta hai.",
-        "name": "Values & heads"
+        "name": "Values & heads",
+        "story": {
+          "en": "Think of two reviewers reading the same file. One follows dates, another follows references. Their notes are combined before the next review. Heads similarly mix information in parallel, although a trained head need not have one clean human-readable job.",
+          "hi": "Ek hi file par do reviewers socho. Ek dates dekhta hai aur doosra references. Agle review se pehle dono ke notes judte hain. Heads bhi parallel information mix karte hain, par har trained head ka ek fixed human-readable kaam zaroori nahi."
+        }
       }
     ]
   },
@@ -200,22 +304,38 @@
       {
         "en": "Raw scores are unbounded. Softmax converts them into a distribution for selection. A likely token can still describe a false event.",
         "hi": "Raw scores bounded nahi hain. Softmax selection ke liye distribution banata hai. Likely token bhi galat event bata sakta hai.",
-        "name": "Logits & softmax"
+        "name": "Logits & softmax",
+        "story": {
+          "en": "After “the instruction arrived” the model favours “late” over “twice.” Meera opens the ledger and finds two on-time submissions. The score described how naturally a word followed the text. The ledger answered a different question about what actually happened.",
+          "hi": "“Instruction aayi” ke baad model “late” ko “do baar” se zyada score deta hai. Ledger mein do entries time par hain. Score ne bataya kaunsa phrase natural lagta hai. Asal mein hua kya, uska jawab ledger ne diya."
+        }
       },
       {
         "en": "Variable wording complicates comparison. Lower positive temperature sharpens probabilities. Greedy picks the maximum, though near ties can flip across runtimes.",
         "hi": "Badalti wording compare karna mushkil hai. Kam positive temperature distribution sharpen karta hai. Greedy maximum leta hai, par near ties runtime se badal sakti hain.",
-        "name": "Temperature & greedy"
+        "name": "Temperature & greedy",
+        "story": {
+          "en": "Ravi lowers temperature and gets the same wrong answer five times. The leading candidate already had the wrong reason. Sharpening the odds made it harder for alternatives to appear. Meera asks him to fix the evidence before testing consistency again.",
+          "hi": "Temperature ghata kar Ravi ko paanch baar wahi galat jawab mila. Sabse aage pehle se galat wajah thi. Odds sharpen hue toh doosre options aur kam aaye. Meera kehti hai, “Pehle evidence theek karo, phir consistency dekhenge.”"
+        }
       },
       {
         "en": "Rare continuations cause drift. Keep the k highest scores to bound candidate count. A fixed cutoff can discard useful alternatives in uncertain contexts.",
         "hi": "Rare continuations se jawab bhatakta hai. Top k scores rakhne se count bound hota hai. Uncertain context mein useful alternatives kat sakte hain.",
-        "name": "Top-k"
+        "name": "Top-k",
+        "story": {
+          "en": "Five possible endings appear on screen. Ravi sets k to two. Even if Meera samples a thousand times from that same distribution, the third choice cannot appear. This makes a useful demo of how a strict shortlist can hide a valid but uncommon term.",
+          "hi": "Screen par paanch endings hain. Ravi k ko do karta hai. Ab same distribution se hazaar baar sample karein tab bhi teesri nahi aayegi. Meera samajhti hai ki strict shortlist mein rare par sahi term bhi bahar reh sakti hai."
+        }
       },
       {
         "en": "Confidence varies across tokens. Keep the smallest ranked set reaching probability mass p and renormalise so confident steps sample fewer options.",
         "hi": "Har token par confidence alag hai. Probability mass p tak ka smallest ranked set rakho aur renormalise karo taaki confident step par kam options hon.",
-        "name": "Top-p"
+        "name": "Top-p",
+        "story": {
+          "en": "With probabilities 60%, 25%, 10% and 5%, Meera sets p to 80%. The first two together reach 85%, so both survive. On the next step one token alone has 90%. The same setting now leaves just one option.",
+          "hi": "Probabilities 60%, 25%, 10% aur 5% hain. Meera p ko 80% rakhti hai. Pehle do milkar 85% hue toh dono bache. Agle step par ek token hi 90% ka hai. Same setting mein ab bas ek option bacha."
+        }
       }
     ]
   },
@@ -234,17 +354,29 @@
       {
         "en": "Long prompts delay first output. Measure client time to first token alongside queue wait and prompt processing. Trim retrieval only if prefill dominates and evidence recall holds.",
         "hi": "Lamba prompt first output rokta hai. Client TTFT ke saath queue wait aur prompt processing maapo. Prefill dominant ho aur evidence recall bana rahe tabhi retrieval ghatao.",
-        "name": "TTFT & prefill"
+        "name": "TTFT & prefill",
+        "story": {
+          "en": "Meera waits four seconds for the first word. The trace shows three seconds waiting for an available slot and only half a second processing the prompt. Cutting the manual in half could save only part of that half-second. The queue deserves attention first.",
+          "hi": "Pehle word mein chaar second lage. Trace mein teen second slot ka wait aur aadha second prompt processing thi. Manual aadha karne se us aadhe second ka hi kuch hissa bachega. Pehle queue dekhna zyada faydemand hai."
+        }
       },
       {
         "en": "Streaming reveals progress while generation continues. At 50 tokens/s, 201 tokens need about four seconds after the first. Shorten output to reduce completion time.",
         "hi": "Streaming progress dikhati hai. 50 tokens/s par 201 tokens ke liye pehle token ke baad kareeb chaar second lagenge. Completion jaldi chahiye toh output chhota karo.",
-        "name": "Decode & streaming"
+        "name": "Decode & streaming",
+        "story": {
+          "en": "The screen starts typing instantly but puts the reason in the last paragraph. Meera asks for the verdict first and details on demand. Moving the verdict changes when she can act. Omitting unwanted paragraphs also frees the slot sooner.",
+          "hi": "Typing turant shuru hui par wajah last paragraph mein thi. Meera pehle verdict aur details maangne par chahti hai. Verdict aage laane se woh jaldi kaam kar sakti hai. Extra paragraphs hataane se slot bhi jaldi free hota hai."
+        }
       },
       {
         "en": "Serial lookups add their durations. Run independent reads together under one deadline. Distinguish a normal stop from a token cap so a clipped answer stays marked incomplete.",
         "hi": "Serial lookups ka time judta hai. Independent reads ek deadline mein saath chalao. Normal stop aur token cap alag dikhao taaki kata jawab incomplete rahe.",
-        "name": "Tools & stopping"
+        "name": "Tools & stopping",
+        "story": {
+          "en": "Two independent reads take 600 and 800 milliseconds. Ravi runs them together and waits roughly 800 instead of 1,400. Then he notices the policy lookup needs the trade date. If the date is unknown, that dependency changes which calls can overlap.",
+          "hi": "Do independent reads 600 aur 800 milliseconds leti hain. Saath chalaane par 1,400 ki jagah kareeb 800 lage. Phir pata chala policy lookup ko trade date chahiye. Date pehle se na ho toh dono calls saath nahi chala sakte."
+        }
       }
     ]
   },
@@ -263,27 +395,47 @@
       {
         "en": "A 7B model at two bytes per weight needs about 14 GB before overhead. Lower precision can free cache space. Recheck rare rejection codes for accuracy loss.",
         "hi": "7B model ko do bytes per weight par overhead se pehle kareeb 14 GB chahiye. Kam precision cache space bachati hai. Rare codes par accuracy phir check karo.",
-        "name": "Weights & precision"
+        "name": "Weights & precision",
+        "story": {
+          "en": "The team sees 14 GB of weights and a 16 GB card and promises ten sessions. The first load consumes extra space for runtime buffers. By the time Meera opens a long case there is little room left for its growing history.",
+          "hi": "14 GB weights aur 16 GB card dekh kar team ne das sessions bol diye. Load hote hi runtime buffers ne extra jagah le li. Meera ne lamba case khola toh badhti history ke liye bahut kam space bachi."
+        }
       },
       {
         "en": "Each retained token stores keys and values. Estimate bytes per token as 2 × layers × KV heads × head dimension × bytes per element for full attention. Count KV heads to account for shared keys.",
         "hi": "Har retained token ki key aur value store hoti hai. Full attention mein bytes per token ka estimate 2 × layers × KV heads × head dimension × bytes hai. Shared keys ke liye KV heads gino.",
-        "name": "KV geometry"
+        "name": "KV geometry",
+        "story": {
+          "en": "Ravi sketches 32 layers, eight KV heads, 128 dimensions and two bytes per element. Storing both K and V costs 128 KiB per token. A single 8,192-token history therefore occupies one GiB before any allocator overhead.",
+          "hi": "Ravi 32 layers, aath KV heads, 128 dimensions aur do bytes per element likhta hai. K aur V mila kar har token 128 KiB leta hai. Sirf ek 8,192-token history allocator overhead se pehle hi ek GiB le gayi."
+        }
       },
       {
         "en": "Long replies keep growing the cache. Sum retained tokens across active requests and reserve room for decode and temporary buffers to prevent mid-stream exhaustion.",
         "hi": "Lambe replies cache badhate hain. Active requests ke retained tokens jodo aur decode aur temporary buffers ki jagah bachao taaki stream beech mein na ruke.",
-        "name": "Active context"
+        "name": "Active context",
+        "story": {
+          "en": "Two desks each open ten sessions. One sends 100 tokens per session, the other 8,000. The dashboard says both have ten users, yet the second desk holds eighty times as many prompt tokens. Request count alone hides the risk.",
+          "hi": "Dono desks ke das sessions hain. Ek har baar 100 tokens bhejti hai aur doosri 8,000. Dashboard par users barabar hain par doosri desk ke prompt tokens assi guna hain. Sirf request count se risk dikhai nahi diya."
+        }
       },
       {
         "en": "Adding FLOPs may leave decode unchanged when weight reads saturate memory bandwidth. Profile bytes moved and compute utilisation separately during prefill and decode.",
         "hi": "Weight reads bandwidth bhar dein toh extra FLOPs se decode tez nahi hoga. Prefill aur decode mein bytes moved aur compute utilisation alag profile karo.",
-        "name": "HBM & compute"
+        "name": "HBM & compute",
+        "story": {
+          "en": "A faster arithmetic unit sits idle while waiting for weights to arrive. Ravi compares one active stream with a small batch. Sharing each weight read across several sequences can increase total output, even when Meera’s individual stream barely speeds up.",
+          "hi": "Calculation unit tez hai par weights aane ka wait kar rahi hai. Ravi ek stream aur chhota batch compare karta hai. Ek weight read kai sequences mein share ho toh total output badh sakta hai, bhale Meera ki stream lagbhag utni hi tez rahe."
+        }
       },
       {
         "en": "KV reuse saves work within a sequence. Exact prefix reuse skips shared prompt work. A response cache can replay stale facts, so scope by access and data version or bypass it for live trades.",
         "hi": "KV reuse ek sequence ka kaam bachata hai. Exact prefix shared prompt ka kaam bachata hai. Response cache purana fact de sakta hai, isliye access aur version se scope karo ya live trades par bypass karo.",
-        "name": "Cache scope"
+        "name": "Cache scope",
+        "story": {
+          "en": "Meera refreshes after a correction and sees yesterday’s rejection. The service reused a whole answer. Reusing just the unchanged instruction prefix would still let the model process the corrected event. Ravi traces which cache answered before touching the model.",
+          "hi": "Correction ke baad refresh kiya toh kal ka rejection dikha. Service ne poora jawab reuse kiya tha. Sirf same instruction prefix reuse karte toh corrected event phir bhi process hota. Ravi pehle pata lagata hai kaunsa cache hit hua."
+        }
       }
     ]
   },
@@ -302,22 +454,38 @@
       {
         "en": "Doubling in-flight requests can just double waiting. Increase load gradually and stop when completion rate flattens while queue age rises.",
         "hi": "In-flight requests double karne se sirf wait double ho sakta hai. Load dheere badhao aur completion rate flat aur queue age badhne par ruko.",
-        "name": "Concurrency & throughput"
+        "name": "Concurrency & throughput",
+        "story": {
+          "en": "At twenty active requests the server finishes ten per second. At forty it still finishes ten. The extra arrivals have bought a longer wait. Meera asks the team to plot completed work and queue age on the same chart.",
+          "hi": "Bees active requests par server das per second finish karta hai. Chaalis par bhi das hi. Extra requests se bas wait badha. Meera completed work aur queue age ek hi chart par dekhna chahti hai."
+        }
       },
       {
         "en": "A fixed group is simple for similar offline reports. With mixed lengths, finished slots sit idle until the longest report ends.",
         "hi": "Similar offline reports ke liye fixed group simple hai. Mixed lengths mein longest report tak finished slots khaali rehte hain.",
-        "name": "Static batch"
+        "name": "Static batch",
+        "story": {
+          "en": "Four reports start together. Three finish after twenty tokens while one needs two hundred. If the group stays fixed, three seats sit empty for another 180 steps. Overnight the team can reduce waste by grouping similar lengths.",
+          "hi": "Chaar reports saath shuru hui. Teen bees tokens par khatam aur ek ko do sau chahiye. Fixed group mein teen seats 180 steps aur khaali rahengi. Overnight similar length ki reports saath rakh kar waste ghata sakte hain."
+        }
       },
       {
         "en": "Refill released slots between decode steps to reduce idle time. Limit new prefill work per step so active streams keep their cadence.",
         "hi": "Decode steps ke beech free slots bharo taaki idle time ghate. Har step ka naya prefill limit karo taaki active streams na atkein.",
-        "name": "Continuous batch"
+        "name": "Continuous batch",
+        "story": {
+          "en": "A seat opens midway through a long audit run. The scheduler gives it to Meera at the next opportunity. Her question finishes while the audit continues. Admitting a giant manual at that point could delay everyone, so the scheduler also budgets prompt work.",
+          "hi": "Lambe audit ke beech seat khaali hui. Scheduler ne agle mauke par Meera ko de di. Audit chalte hue uska sawaal nipat gaya. Usi waqt bada manual aa jaata toh sab rukte, isliye prompt work ka bhi budget rakha."
+        }
       },
       {
         "en": "Short-job priority may starve audits. Reserve capacity by class or raise priority with age and test both queues during a burst.",
         "hi": "Short jobs ko priority dene se audit atak sakta hai. Class ke hisaab se capacity rakho ya wait ke saath priority badhao. Burst mein dono queues test karo.",
-        "name": "Fairness"
+        "name": "Fairness",
+        "story": {
+          "en": "Every time the audit reaches the front, another urgent trade jumps ahead. By closing time the audit has waited an hour. Ravi adds a rule that increases priority with waiting time, then checks how much this costs the urgent queue.",
+          "hi": "Audit ka number aate hi koi urgent trade aage nikal jaata hai. Closing tak ek ghanta beet gaya. Ravi wait ke saath priority badhata hai aur phir dekhta hai ki urgent queue ka wait kitna badha."
+        }
       }
     ]
   },
@@ -336,22 +504,38 @@
       {
         "en": "A short answer can hide a huge prompt. Multiply each token count by its own unit rate and sum all calls, including billed retries.",
         "hi": "Chhote jawab ke peeche bada prompt ho sakta hai. Input aur output ko alag rates se multiply karo aur billed retries samet saari calls jodo.",
-        "name": "Input & output"
+        "name": "Input & output",
+        "story": {
+          "en": "Meera receives a 40-token answer. Behind it two calls each read 3,000 tokens and generated 40. The invoice counts 6,000 input and 80 output tokens if both calls are billed. A screen capture would miss almost all the work.",
+          "hi": "Meera ko 40-token jawab mila. Peeche do calls ne 3,000 tokens padhe aur 40 banaye. Dono bill hui toh 6,000 input aur 80 output ka charge hai. Screenshot se itna kaam dikhta hi nahi."
+        }
       },
       {
         "en": "Registered users exaggerate simultaneous load. Multiply active users by questions per minute and mean calls per question, then divide by 60 for calls per second.",
         "hi": "Registered users se simultaneous load zyada lagta hai. Active users × sawaal per minute × average calls per sawaal ko 60 se divide karke calls per second nikaalo.",
-        "name": "Demand"
+        "name": "Demand",
+        "story": {
+          "en": "The directory lists 50,000 employees. At close only 600 are active, each asking twice a minute. With three model calls per question the service sees 60 calls per second on average. Meera still wants the busiest minute measured separately.",
+          "hi": "Directory mein 50,000 employees hain. Closing par 600 active hain aur har minute do sawaal poochte hain. Teen calls per sawaal se average 60 calls per second banti hain. Meera busiest minute alag maapna chahti hai."
+        }
       },
       {
         "en": "For a stable service at 20 calls/s and three seconds mean residence, expect 60 calls in flight including queueing. Use burst tests to size beyond this average.",
         "hi": "Stable service mein 20 calls/s aur teen second average residence par queue samet 60 calls in flight hongi. Average se aage sizing ke liye burst test karo.",
-        "name": "Little’s law"
+        "name": "Little’s law",
+        "story": {
+          "en": "A slow dependency doubles average residence from three to six seconds. Traffic stays at twenty calls per second. Once stable, the system now carries about 120 calls instead of sixty. Ravi can explain the extra open connections without blaming new users.",
+          "hi": "Slow dependency se average time teen se chhe second hua. Traffic wahi bees calls per second hai. Stable hone par ab saath mein kareeb 120 calls hain, pehle saath thi. Ravi ko extra connections samjhaane ke liye naye users dhoondhne nahi pade."
+        }
       },
       {
         "en": "Divide peak output tokens/s by sustainable replica throughput for the same prompt mix and round up. Check prefill and KV limits separately and repeat with one replica down.",
         "hi": "Peak output tokens/s ko same prompt mix ki sustainable replica speed se divide karke round up karo. Prefill aur KV limits alag check karo aur ek replica band karke repeat karo.",
-        "name": "Replicas & headroom"
+        "name": "Replicas & headroom",
+        "story": {
+          "en": "Meera needs 2,400 output tokens per second. Each replica sustains 900 at the chosen latency. Three suffice until one disappears and only 1,800 remain. A fourth warm replica covers that specific failure if the workload mix holds.",
+          "hi": "Meera ko 2,400 output tokens per second chahiye. Target latency par har replica 900 deta hai. Teen kaafi hain par ek gaya toh 1,800 bache. Same workload raha toh chautha warm replica is failure ko cover karega."
+        }
       }
     ]
   },
@@ -369,51 +553,99 @@
     "items": [
       {
         "en": "Retain prior projections to avoid recomputation. Compare decode time at long context against the extra bytes per active sequence.",
-        "hi": "Purane projections rakho taaki repeat compute bache. Long context ka decode time aur per sequence extra bytes compare karo."
+        "hi": "Purane projections rakho taaki repeat compute bache. Long context ka decode time aur per sequence extra bytes compare karo.",
+        "story": {
+          "en": "Imagine rereading a 40-page file every time you write one more word. Ravi keeps the earlier keys and values ready so each new query can consult them. The growing file still takes effort to read, even though the notes are already prepared.",
+          "hi": "Har naya word likhne se pehle 40 pages ke notes dobara banaane padte toh? Ravi purani keys aur values ready rakhta hai taaki nayi query unhe dekh sake. Notes banaane ka kaam bacha, par badhti file ko padhna ab bhi padta hai."
+        }
       },
       {
         "en": "Reuse an exact authorised system prefix across calls. Measure saved prefill tokens because changing timestamps near the start can destroy reuse.",
-        "hi": "Exact authorised system prefix reuse karo. Saved prefill tokens maapo kyunki shuru ka timestamp badalte hi reuse toot sakta hai."
+        "hi": "Exact authorised system prefix reuse karo. Saved prefill tokens maapo kyunki shuru ka timestamp badalte hi reuse toot sakta hai.",
+        "story": {
+          "en": "All desks start with the same handbook, yet cache hits are rare. Ravi spots a unique request ID on the first line. Moving that metadata outside the shared text lets identical leading tokens match while each trade’s private evidence stays separate.",
+          "hi": "Sab desks ki handbook same hai phir bhi cache hit kam hain. Ravi ko pehli line par unique request ID dikhti hai. Metadata shared text se bahar rakha toh shuru ke tokens match hue aur har trade ka private evidence alag raha."
+        }
       },
       {
         "en": "Insert waiting work as sequences finish to lift utilisation. Watch inter-token gaps during prompt bursts.",
-        "hi": "Sequence khatam hote hi waiting work daalo taaki utilisation badhe. Prompt burst mein token gaps dekho."
+        "hi": "Sequence khatam hote hi waiting work daalo taaki utilisation badhe. Prompt burst mein token gaps dekho.",
+        "story": {
+          "en": "Ravi watches a trace where short requests wait for a single long summary. He switches schedulers and sees new work enter between generation steps. Meera notices occasional pauses, so he reduces how many incoming prompt tokens can join one iteration.",
+          "hi": "Trace mein short requests ek lambi summary ka wait kar rahi hain. Scheduler badla toh generation steps ke beech naya kaam aane laga. Meera ko kabhi pauses dikhe, isliye Ravi ne ek iteration mein incoming prompt tokens ki limit ghata di."
+        }
       },
       {
         "en": "Pack weights into fewer bits to reduce reads. Benchmark on the target hardware since unpacking may erase the speedup.",
-        "hi": "Kam bits mein weights pack karo taaki reads ghatein. Target hardware par test karo kyunki unpacking speedup mita sakti hai."
+        "hi": "Kam bits mein weights pack karo taaki reads ghatein. Target hardware par test karo kyunki unpacking speedup mita sakti hai.",
+        "story": {
+          "en": "The smaller model fits comfortably, but it confuses R17 with R71 in a rare template. Rounding weights changes internal scores slightly. When two candidates are nearly tied, a small shift can change the winner. Meera adds both codes to the release tests.",
+          "hi": "Chhota model fit ho gaya par rare template mein R17 aur R71 mix hue. Weights round karne se scores thode badalte hain. Dono kareeb hon toh chhota change bhi winner badal deta hai. Meera dono codes release tests mein jodti hai."
+        }
       },
       {
         "en": "Allocate KV blocks as sequences grow to avoid reserving maximum length per request. Compare unused block space with lookup overhead.",
-        "hi": "Sequence badhne par KV blocks do taaki maximum length reserve na karni pade. Unused space aur lookup overhead compare karo."
+        "hi": "Sequence badhne par KV blocks do taaki maximum length reserve na karni pade. Unused space aur lookup overhead compare karo.",
+        "story": {
+          "en": "A request needs 33 tokens of cache space. With blocks of 16, Ravi allocates three blocks and leaves 15 slots unused. Bigger blocks simplify bookkeeping but can waste more space at the end of thousands of short sessions.",
+          "hi": "Request ko 33 tokens ki jagah chahiye. 16 ke blocks mein Ravi teen blocks deta hai aur 15 slots bach jaate hain. Bade blocks ka hisaab aasaan hai par hazaaron short sessions ke end mein zyada jagah bekaar ja sakti hai."
+        }
       },
       {
         "en": "A cheaper draft proposes several tokens for target verification together. Measure accepted tokens per round because rejected drafts waste compute.",
-        "hi": "Sasta draft kai tokens propose karta hai aur target saath verify karta hai. Har round mein accepted tokens maapo kyunki rejected draft compute leta hai."
+        "hi": "Sasta draft kai tokens propose karta hai aur target saath verify karta hai. Har round mein accepted tokens maapo kyunki rejected draft compute leta hai.",
+        "story": {
+          "en": "A junior analyst drafts a routine closing sentence and a senior checks it in one pass. The shortcut works beautifully for boilerplate. On unusual rejection codes the senior keeps rewriting the draft. Ravi benchmarks routine and exceptional cases separately.",
+          "hi": "Junior standard closing line likhta hai aur senior ek baar mein check kar leta hai. Routine text mein time bachta hai. Rare rejection codes par senior baar baar draft badalta hai. Ravi routine aur exceptional cases ki speed alag maapta hai."
+        }
       },
       {
         "en": "Split layer operations across devices to fit large matrices. Profile collective communication before crossing a slow link.",
-        "hi": "Badi matrices fit karne ke liye layer operations devices mein baanto. Slow link use karne se pehle communication profile karo."
+        "hi": "Badi matrices fit karne ke liye layer operations devices mein baanto. Slow link use karne se pehle communication profile karo.",
+        "story": {
+          "en": "One layer is too large for a single device. Two GPUs compute different slices, then exchange partial results. Ravi moves one GPU across a slower connection and the same calculation takes longer. Time spent exchanging results has become the bottleneck.",
+          "hi": "Ek layer ek device mein fit nahi hoti. Do GPUs alag slices calculate karke results share karte hain. Ek GPU slow connection par gaya toh wahi calculation der se hui. Ab wait results exchange karne mein hai."
+        }
       },
       {
         "en": "Place successive layer groups on separate devices. Overlap microbatches to keep stages busy and measure idle bubbles at low traffic.",
-        "hi": "Layer groups alag devices par rakho. Microbatches overlap karke stages busy rakho aur low traffic mein idle gaps maapo."
+        "hi": "Layer groups alag devices par rakho. Microbatches overlap karke stages busy rakho aur low traffic mein idle gaps maapo.",
+        "story": {
+          "en": "Ravi puts early layers on one device and later layers on another. With only Meera’s request the second waits for the first. Once another group arrives, the first device can start it while the second finishes Meera’s group.",
+          "hi": "Ravi shuru ki layers ek device par aur baad ki doosre par rakhta hai. Sirf Meera ki request ho toh doosra wait karta hai. Naya group aaye toh pehla us par lag sakta hai jab doosra Meera ka group finish kare."
+        }
       },
       {
         "en": "Route independent requests to warm model copies to handle bursts. Test losing one copy at peak load.",
-        "hi": "Burst sambhalne ke liye independent requests warm model copies ko do. Peak load par ek copy hata kar test karo."
+        "hi": "Burst sambhalne ke liye independent requests warm model copies ko do. Peak load par ek copy hata kar test karo.",
+        "story": {
+          "en": "Three workers each hold a full model. The router counts equal requests per worker, yet one worker has all the long manuals. Ravi routes using estimated unfinished tokens and checks whether the busiest worker now drains sooner.",
+          "hi": "Teen workers par poora model hai. Requests barabar hain par saare lambe manuals ek worker par aa gaye. Ravi bache hue tokens ka estimate dekh kar routing karta hai aur dekhta hai sabse busy worker jaldi free hua ya nahi."
+        }
       },
       {
         "en": "Separate prompt and generation pools to isolate long prefills. Include KV transfer time when comparing tail latency.",
-        "hi": "Lambe prefill ka asar rokne ke liye prompt aur generation pools alag karo. Tail latency mein KV transfer time jodo."
+        "hi": "Lambe prefill ka asar rokne ke liye prompt aur generation pools alag karo. Tail latency mein KV transfer time jodo.",
+        "story": {
+          "en": "The bank puts long document processing on one pool and live generation on another. Meera’s stream becomes smoother, but a large cache must cross the network before the first word. Ravi times the handoff to see which prompt lengths benefit.",
+          "hi": "Bank ne long documents aur live generation alag pools mein daale. Meera ki stream smooth hui par pehle word se pehle bada cache network se gaya. Ravi handoff time maapta hai taaki pata chale kis prompt length par faayda hai."
+        }
       },
       {
         "en": "Remove repeated passages to cut input work. Confirm the correct policy clause survives on ambiguous trades.",
-        "hi": "Input work ghatane ke liye repeated passages hatao. Ambiguous trades par sahi policy clause bachna check karo."
+        "hi": "Input work ghatane ke liye repeated passages hatao. Ambiguous trades par sahi policy clause bachna check karo.",
+        "story": {
+          "en": "Two circulars differ by a single line granting an exception. An aggressive cleanup removes the newer one as a near duplicate. Meera asks Ravi to compare clause versions before trimming. A shorter prompt is expensive if it triggers a manual investigation.",
+          "hi": "Do circulars mein bas exception wali line ka farq hai. Cleanup ne naye ko duplicate samajh kar hata diya. Meera kehti hai pehle clause versions compare karo. Chhota prompt bhi mehanga hai agar usse manual investigation khul jaaye."
+        }
       },
       {
         "en": "Send simple lookups to a smaller model and escalate ambiguous cases. Include escalation calls when measuring savings.",
-        "hi": "Simple lookup chhote model ko do aur ambiguous case escalate karo. Savings mein escalation calls ka cost bhi gino."
+        "hi": "Simple lookup chhote model ko do aur ambiguous case escalate karo. Savings mein escalation calls ka cost bhi gino.",
+        "story": {
+          "en": "“Show the status” works on the small model. “Explain why this exception overrides the rule” often needs escalation. Ravi logs both attempts under one investigation and checks whether paying for two calls on hard cases still saves money overall.",
+          "hi": "“Status dikhao” chhote model se ho gaya. “Exception rule ko kyun badalta hai?” aksar escalate hua. Ravi dono attempts ek investigation mein record karke dekhta hai ki difficult cases ki double payment ke baad bhi total savings hain ya nahi."
+        }
       }
     ]
   },
@@ -431,51 +663,99 @@
     "items": [
       {
         "en": "Compare queue and prefill spans. Scaling replicas helps saturation while a single oversized prompt needs a smaller evidence set.",
-        "hi": "Queue aur prefill spans compare karo. Saturation mein replicas badhao, ek bade prompt ke liye evidence set ghatao."
+        "hi": "Queue aur prefill spans compare karo. Saturation mein replicas badhao, ek bade prompt ke liye evidence set ghatao.",
+        "story": {
+          "en": "The first answer takes six seconds just after lunch. A short test question also waits six seconds. Ravi checks the queue and finds a scheduled batch starting at one. Moving that batch changes the delay without touching Meera’s prompt.",
+          "hi": "Lunch ke baad pehla jawab chhe second leta hai. Chhota test sawaal bhi utna hi wait karta hai. Queue mein ek baje ka scheduled batch mila. Batch shift karte hi Meera ka prompt badle bina delay ghat gaya."
+        }
       },
       {
         "en": "Compare engine token timestamps with client arrivals. Proxy buffering can mimic a slow GPU and needs a delivery fix.",
-        "hi": "Engine aur client ke token time compare karo. Proxy buffering slow GPU jaisi lag sakti hai aur delivery fix maangti hai."
+        "hi": "Engine aur client ke token time compare karo. Proxy buffering slow GPU jaisi lag sakti hai aur delivery fix maangti hai.",
+        "story": {
+          "en": "Meera sees ten words arrive together every second. The engine emits tokens regularly. Ravi connects directly in a test environment and sees smooth output. Comparing timestamps across the proxy reveals where the stream is being collected into chunks.",
+          "hi": "Meera ko har second das words ek saath dikhte hain. Engine regular tokens bhej raha hai. Test mein direct connection smooth hai. Proxy ke dono taraf timestamps compare kiye toh pata chala stream kahan jama ho rahi thi."
+        }
       },
       {
         "en": "Record live tokens at failure. Reserve decode headroom before admitting another long prompt so existing streams can finish.",
-        "hi": "Failure par live tokens record karo. Naye long prompt se pehle decode space rakho taaki active streams finish hon."
+        "hi": "Failure par live tokens record karo. Naye long prompt se pehle decode space rakho taaki active streams finish hon.",
+        "story": {
+          "en": "All prompts fit when admitted. A minute later several long answers grow together and the worker dies. Ravi replays the same arrivals with longer output limits and watches free blocks disappear. Initial prompt size understated the memory the batch would eventually need.",
+          "hi": "Shuru mein sab prompts fit the. Ek minute baad kai jawab saath badhe aur worker crash hua. Ravi wahi arrivals longer output limits ke saath replay karta hai. Free blocks khatam ho gaye. Sirf initial prompt se peak memory kam lagi thi."
+        }
       },
       {
         "en": "Respect Retry-After when it fits the deadline. Add jitter to spread retries and avoid another simultaneous spike.",
-        "hi": "Deadline allow kare toh Retry-After maano. Jitter se retries failao taaki dobara ek saath spike na aaye."
+        "hi": "Deadline allow kare toh Retry-After maano. Jitter se retries failao taaki dobara ek saath spike na aaye.",
+        "story": {
+          "en": "At noon every desk receives a quota response and retries exactly one second later. The next wave hits the same limit. Ravi gives each client a small random delay after the required wait and caps attempts so the waves spread out.",
+          "hi": "Dopahar mein sab desks ko quota response mila aur sabne ek second baad saath retry kiya. Limit phir hit hui. Ravi required wait ke baad thoda random delay aur attempts ki limit rakhta hai taaki sab saath wapas na aayein."
+        }
       },
       {
         "en": "Use a circuit breaker to stop repeated calls to an unhealthy pool. Probe recovery with limited traffic before reopening.",
-        "hi": "Unhealthy pool ko repeated calls se bachane ke liye circuit breaker lagao. Reopen karne se pehle limited traffic se test karo."
+        "hi": "Unhealthy pool ko repeated calls se bachane ke liye circuit breaker lagao. Reopen karne se pehle limited traffic se test karo.",
+        "story": {
+          "en": "A failing endpoint still receives a request from every open browser. Ravi temporarily stops sending normal traffic there. A small number of probes test recovery. If those fail, the service keeps showing verified records while the endpoint recovers.",
+          "hi": "Failing endpoint ko har browser se request aa rahi hai. Ravi normal traffic kuch der rokta hai. Chhoti probe requests recovery check karti hain. Probes fail hon toh endpoint theek hone tak service verified records dikhati rehti hai."
+        }
       },
       {
         "en": "Mark the response incomplete. Restart under a new answer ID if resume is unsupported so two generations never get stitched together.",
-        "hi": "Jawab incomplete mark karo. Resume support na ho toh nayi answer ID lo taaki do generations mix na hon."
+        "hi": "Jawab incomplete mark karo. Resume support na ho toh nayi answer ID lo taaki do generations mix na hon.",
+        "story": {
+          "en": "The connection breaks after “There is no…” and a retry starts with “Evidence confirms a delay.” Appending the new text could completely change its meaning. Meera sees two separate attempts with the first clearly marked as interrupted.",
+          "hi": "“Koi saboot nahi…” ke baad connection toota. Retry “Delay confirm hua” se shuru hui. Dono text jodne se matlab hi badal sakta tha. Meera ko do alag attempts dikhte hain aur pehle par interrupted likha hai."
+        }
       },
       {
         "en": "Compare event timestamps with cached evidence. Invalidate by trade version so an old rejection cannot override a later correction.",
-        "hi": "Event time aur cached evidence compare karo. Trade version se invalidate karo taaki purana rejection nayi correction na dabaye."
+        "hi": "Event time aur cached evidence compare karo. Trade version se invalidate karo taaki purana rejection nayi correction na dabaye.",
+        "story": {
+          "en": "The desk corrects the trade at 4:56. At 4:57 the assistant still quotes the 4:52 event. Ravi checks the source, index and cache in order. The index is current, but the cache key contains only the trade number.",
+          "hi": "Desk ne 4:56 par correction kiya. 4:57 par bhi assistant 4:52 ki entry bata raha hai. Ravi source, index aur cache dekhta hai. Index updated tha par cache key mein sirf trade number tha."
+        }
       },
       {
         "en": "Group calls by investigation ID. A loop can amplify cost even with tiny prompts, so cap total calls and tokens per investigation.",
-        "hi": "Investigation ID se calls group karo. Chhote prompts bhi loop mein mehange hain, isliye total calls aur tokens limit karo."
+        "hi": "Investigation ID se calls group karo. Chhote prompts bhi loop mein mehange hain, isliye total calls aur tokens limit karo.",
+        "story": {
+          "en": "Meera asks one question and gets one answer. The trace shows twelve model calls because a parser rejects an optional field and keeps asking for a rewrite. Fixing the parser saves more than shortening the final answer ever could.",
+          "hi": "Meera ka ek sawaal aur ek jawab tha. Trace mein baarah calls nikli kyunki parser optional field reject karke baar baar rewrite maang raha tha. Parser theek karne se final answer chhota karne se kahin zyada bachat hui."
+        }
       },
       {
         "en": "Isolate slow lookups in a bounded pool to protect unrelated requests. Check pool saturation before increasing timeouts.",
-        "hi": "Slow lookups bounded pool mein rakho taaki doosri requests bachein. Timeout badhane se pehle pool saturation dekho."
+        "hi": "Slow lookups bounded pool mein rakho taaki doosri requests bachein. Timeout badhane se pehle pool saturation dekho.",
+        "story": {
+          "en": "A slow policy archive ties up every application worker. Even users asking for trade status alone get stuck. Ravi limits how many workers may wait on the archive and verifies that status requests still complete during a simulated outage.",
+          "hi": "Slow policy archive ne saare application workers rok liye. Sirf status poochne wale bhi atak gaye. Ravi archive ka wait karne wale workers limit karta hai aur outage test mein dekhta hai ki status requests phir bhi complete hon."
+        }
       },
       {
         "en": "Forward disconnects through the gateway to the scheduler. Verify active token counts fall so abandoned work stops competing with live users.",
-        "hi": "Disconnect scheduler tak bhejo. Active token count girna check karo taaki abandoned work live users se compete na kare."
+        "hi": "Disconnect scheduler tak bhejo. Active token count girna check karo taaki abandoned work live users se compete na kare.",
+        "story": {
+          "en": "Meera closes three tabs and opens a fourth. The GPU dashboard still shows four generations. Ravi follows the cancellation signal and finds the gateway closed the browser connection while leaving the upstream request running.",
+          "hi": "Meera teen tabs band karke chautha kholti hai. GPU dashboard par ab bhi chaar generations hain. Ravi cancel signal follow karta hai. Gateway ne browser connection band kiya tha par upstream request chalti chhod di thi."
+        }
       },
       {
         "en": "Resolve the allowed provider set before failover. With no eligible target, return a controlled error to prevent an unauthorised transfer.",
-        "hi": "Failover se pehle allowed providers chuno. Eligible target na mile toh controlled error do taaki unauthorised transfer na ho."
+        "hi": "Failover se pehle allowed providers chuno. Eligible target na mile toh controlled error do taaki unauthorised transfer na ho.",
+        "story": {
+          "en": "During a regional outage an automatic fallback selects the only healthy provider. Meera’s desk has never approved that destination. In a rehearsal Ravi checks outbound request logs to confirm that the policy stops the transfer before any prompt leaves.",
+          "hi": "Regional outage mein fallback ne akela healthy provider chun liya. Meera ki desk ne use approve nahi kiya tha. Rehearsal mein Ravi outgoing logs dekhta hai ki prompt bahar jaane se pehle hi policy transfer rok rahi hai."
+        }
       },
       {
         "en": "Compare canary and baseline on matched trades. Roll back the version bundle when citation accuracy falls even if latency improves.",
-        "hi": "Same trades par canary aur baseline compare karo. Citation accuracy gire toh version bundle rollback karo chahe latency sudhre."
+        "hi": "Same trades par canary aur baseline compare karo. Citation accuracy gire toh version bundle rollback karo chahe latency sudhre.",
+        "story": {
+          "en": "The new release is faster and gets excellent ratings on simple queries. Meera spots missing citations on exception cases. Ravi compares those cases against the previous release and restores the earlier prompt, tokenizer and model together to reproduce known behaviour.",
+          "hi": "Nayi release tez hai aur simple queries par ratings achhi hain. Meera ko exception cases mein citations missing mili. Ravi wahi cases purani release se compare karta hai aur pehle wala prompt, tokenizer aur model saath restore karta hai."
+        }
       }
     ]
   },
@@ -494,27 +774,47 @@
       {
         "en": "Uncertain traffic makes idle GPUs costly. Buy metered capacity if region and retention requirements are met. Load-test quota ceilings before launch.",
         "hi": "Uncertain traffic mein idle GPUs mehenge hain. Region aur retention match hon toh metered capacity lo. Launch se pehle quota test karo.",
-        "name": "Managed API"
+        "name": "Managed API",
+        "story": {
+          "en": "A pilot launches in days using a managed endpoint. On the first month-end the daily volume is modest, yet a one-minute burst exhausts quota. Meera asks procurement to include burst capacity and recovery expectations in the next discussion.",
+          "hi": "Managed endpoint se pilot kuch din mein launch hua. Month-end par daily volume kam tha par ek minute ke burst ne quota khatam kar diya. Meera procurement se kehti hai agli meeting mein burst capacity aur recovery bhi discuss karein."
+        }
       },
       {
         "en": "Custom runtime needs can rule out a hosted endpoint. Own engine versions and GPU placement, budgeting for warm spares, patching and rollback drills.",
         "hi": "Custom runtime ke liye khud engine version aur GPU placement sambhalo. Warm spares, patching aur rollback drills ka budget bhi rakho.",
-        "name": "Self-hosting"
+        "name": "Self-hosting",
+        "story": {
+          "en": "At 2 a.m. a driver update breaks the custom serving runtime. The team has full control of the stack, including the responsibility to restore it. Ravi rehearses loading the previous image onto a spare worker and measures time to readiness.",
+          "hi": "Raat do baje driver update se custom runtime toot gaya. Stack ka control team ke paas hai toh restore bhi team ko karna hai. Ravi spare worker par purani image load karke ready hone tak ka time maapta hai."
+        }
       },
       {
         "en": "Client bursts can overload memory. The gateway enforces tenant limits and routing. The engine admits work against actual cache availability because request sizes vary.",
         "hi": "Burst memory bhar sakta hai. Gateway tenant limits aur routing sambhale. Request sizes alag hain isliye engine actual cache space dekhkar admission de.",
-        "name": "Gateway & engine"
+        "name": "Gateway & engine",
+        "story": {
+          "en": "The gateway allows ten requests from each desk. Ten short chats fit, but ten handbooks overwhelm the engine. The gateway knows who is asking. Only the engine knows how many cache blocks are free at that instant. Both checks matter.",
+          "hi": "Gateway har desk ko das requests deta hai. Das short chats fit hain par das handbooks se engine bhar gaya. Gateway jaanta hai kaun pooch raha hai. Usi pal kitne cache blocks free hain yeh engine jaanta hai. Dono checks chahiye."
+        }
       },
       {
         "en": "A model could invent a tool argument. Validate the requested trade against the caller in the service and expose a read-only lookup to limit impact.",
         "hi": "Model tool argument bana sakta hai. Service mein caller ka trade access verify karo aur impact limit karne ke liye read-only lookup do.",
-        "name": "Spring AI"
+        "name": "Spring AI",
+        "story": {
+          "en": "The model asks a Spring tool for TRD-1025 while Meera selected TRD-1024. The service compares the argument with the authorised case before executing the lookup. Ravi tests this mismatch directly so correctness does not depend on the wording of a prompt.",
+          "hi": "Meera ne TRD-1024 chuna par model ne Spring tool se TRD-1025 maanga. Service lookup se pehle argument ko authorised case se milaati hai. Ravi mismatch ko seedha test karta hai taaki safety prompt ki wording par depend na kare."
+        }
       },
       {
         "en": "Network retries may duplicate text. Sequence events by answer ID, ignore duplicates and enable final actions only after a verified completion event.",
         "hi": "Network retry text repeat kar sakti hai. Answer ID se events order karo, duplicates hatao aur verified completion ke baad hi final actions enable karo.",
-        "name": "React & SSE"
+        "name": "React & SSE",
+        "story": {
+          "en": "A mobile connection drops after event 18. On reconnect the server replays events 17 through 20. React remembers the last applied sequence for this answer, ignores 17 and 18, and appends only the missing text. Meera sees one continuous sentence.",
+          "hi": "Mobile connection event 18 ke baad toota. Reconnect par server ne 17 se 20 replay kiye. React ko is jawab ka last applied sequence yaad hai. Woh 17 aur 18 chhod kar sirf missing text jodta hai. Meera ko sentence ek baar dikhta hai."
+        }
       }
     ]
   },
@@ -532,63 +832,123 @@
     "items": [
       {
         "en": "If the trade changes, refresh its evidence and replay the same model to isolate data changes.",
-        "hi": "Trade badle toh evidence refresh karke same model replay karo taaki data change alag dikhe."
+        "hi": "Trade badle toh evidence refresh karke same model replay karo taaki data change alag dikhe.",
+        "story": {
+          "en": "The interviewer slides two explanations across the table and asks which model was retrained. Ravi asks for the inputs first. One includes a corrected event. Holding the weights fixed and changing just that event reproduces the difference.",
+          "hi": "Interviewer do jawab dikha kar poochta hai, “Kaunsa model retrain hua?” Ravi pehle inputs maangta hai. Ek mein corrected event hai. Weights same rakh kar sirf event badla toh wahi difference dobara aa gaya."
+        }
       },
       {
         "en": "When only policy dates change, version the index to avoid a training cycle for each amendment.",
-        "hi": "Sirf policy dates badlein toh index version karo taaki har amendment par training na ho."
+        "hi": "Sirf policy dates badlein toh index version karo taaki har amendment par training na ho.",
+        "story": {
+          "en": "A director wants a new training run every Monday because the cutoff changes weekly. Meera sketches two calendars, one for model releases and one for policy revisions. The second can move independently if each request retrieves the applicable rule.",
+          "hi": "Director har Monday training chahta hai kyunki cutoff weekly badalta hai. Meera do calendars banaati hai, ek model releases ka aur doosra policy revisions ka. Har request applicable rule laaye toh policy ka calendar alag chal sakta hai."
+        }
       },
       {
         "en": "Double only the prompt length to isolate first-token cost from generation time.",
-        "hi": "Sirf prompt length double karo taaki first-token cost generation time se alag dikhe."
+        "hi": "Sirf prompt length double karo taaki first-token cost generation time se alag dikhe.",
+        "story": {
+          "en": "Ravi draws two timelines. A long manual with a one-word answer delays the start. A tiny prompt requesting a long report keeps the stream busy. He marks the first token on each line to show where prompt work ends and repeated generation becomes visible.",
+          "hi": "Ravi do timelines banaata hai. Bade manual ka ek-word answer late shuru hota hai. Chhota prompt lambi report maange toh stream der tak busy hai. Dono mein pehla token mark karne se prompt aur repeated generation ka farq dikhta hai."
+        }
       },
       {
         "en": "Price the saved computation in bytes per live token to explain why cache capacity limits admission.",
-        "hi": "Saved compute ke saath per live token bytes batao taaki admission limit samajh aaye."
+        "hi": "Saved compute ke saath per live token bytes batao taaki admission limit samajh aaye.",
+        "story": {
+          "en": "The panel offers twice the context window for free. Ravi asks whether the hardware also doubles. At fixed bytes per retained token, filling twice the window can roughly halve the number of equally sized sessions that fit in the same cache budget.",
+          "hi": "Panel double context window free de raha hai. Ravi poochta hai, “Hardware bhi double?” Har retained token ki bytes same hon toh window poori bharne par same cache mein lagbhag aadhe sessions hi fit honge."
+        }
       },
       {
         "en": "Trace one successful case through every retry to expose hidden billed calls.",
-        "hi": "Ek successful case ki har retry trace karo taaki hidden billed calls dikhein."
+        "hi": "Ek successful case ki har retry trace karo taaki hidden billed calls dikhein.",
+        "story": {
+          "en": "The interviewer suggests a cheaper provider. Ravi traces Meera’s case and finds three paid rewrites before a valid answer. He compares the cost of fixing validation with the saving from a lower token rate, keeping completed cases as the denominator.",
+          "hi": "Interviewer sasta provider suggest karta hai. Meera ke trace mein valid answer se pehle teen paid rewrites hain. Ravi validation fix aur lower token rate ki savings ko har complete case ke hisaab se compare karta hai."
+        }
       },
       {
         "en": "If retrieval dominates the trace, tune the index before adding GPU replicas.",
-        "hi": "Trace mein retrieval sabse slow ho toh GPU badhane se pehle index tune karo."
+        "hi": "Trace mein retrieval sabse slow ho toh GPU badhane se pehle index tune karo.",
+        "story": {
+          "en": "Asked to halve a four-second response, Meera learns the GPU accounts for only one second. Even removing that entire second misses the goal. She asks for the retrieval and network traces before agreeing to a hardware budget.",
+          "hi": "Chaar second ka jawab do second mein chahiye. GPU sirf ek second leta hai. Woh poora second hata dein tab bhi target miss hai. Meera hardware budget se pehle retrieval aur network traces maangti hai."
+        }
       },
       {
         "en": "Turn user count into peak calls per second so a traffic assumption can be load-tested.",
-        "hi": "Users ko peak calls per second mein badlo taaki traffic assumption test ho sake."
+        "hi": "Users ko peak calls per second mein badlo taaki traffic assumption test ho sake.",
+        "story": {
+          "en": "“Can you support 100,000 people?” Ravi asks how many arrive at close. If 2,000 active people ask once every twenty seconds, that is 100 questions per second. Two model calls each would double the rate the serving layer sees.",
+          "hi": "“Ek lakh log sambhaloge?” Ravi poochta hai closing par kitne active hain. 2,000 log har bees second mein ek sawaal karein toh 100 sawaal per second hue. Har sawaal ki do model calls hon toh serving layer par rate double hai."
+        }
       },
       {
         "en": "Put identity checks before routing and memory checks near the GPU because each needs different state.",
-        "hi": "Identity routing se pehle aur memory GPU ke paas check karo kyunki dono ko alag state chahiye."
+        "hi": "Identity routing se pehle aur memory GPU ke paas check karo kyunki dono ko alag state chahiye.",
+        "story": {
+          "en": "The interviewer removes the gateway from the drawing. The GPU still generates text, but who now enforces per-desk quotas? Next she removes the engine. The gateway still knows the caller yet has no component executing the weights. Two failures reveal two responsibilities.",
+          "hi": "Interviewer diagram se gateway hataati hai. GPU text bana raha hai par desk quota kaun dekhega? Ab engine hataati hai. Gateway caller ko jaanta hai par weights kaun chalaayega? Dono failures se roles saaf ho gaye."
+        }
       },
       {
         "en": "Replay near ties across versions to show why greedy output alone cannot guarantee reproducibility.",
-        "hi": "Versions par near ties replay karo taaki greedy ki reproducibility limit dikhe."
+        "hi": "Versions par near ties replay karo taaki greedy ki reproducibility limit dikhe.",
+        "story": {
+          "en": "Two candidate scores differ only in the last decimal place. A different arithmetic kernel rounds them differently. Both runs choose their own highest score, yet Meera sees different words. Ravi proposes checking the verified reason code as well as exact text.",
+          "hi": "Do scores mein bas last decimal ka farq hai. Doosra kernel rounding alag karta hai. Dono apna highest score chunte hain par Meera ko words alag dikhte hain. Ravi exact text ke saath verified reason code bhi check karta hai."
+        }
       },
       {
         "en": "Mix long and short requests to reveal idle slots hidden by a uniform benchmark.",
-        "hi": "Long aur short requests mix karo taaki uniform benchmark ke hidden idle slots dikhein."
+        "hi": "Long aur short requests mix karo taaki uniform benchmark ke hidden idle slots dikhein.",
+        "story": {
+          "en": "The panel shows a benchmark where every answer is exactly 64 tokens. Ravi adds one 800-token audit report beside several tiny chats. Now the chart shows how quickly a new request can use a slot released by a short answer.",
+          "hi": "Panel ke benchmark mein har jawab 64 tokens ka hai. Ravi chhoti chats ke saath 800-token audit report jodta hai. Ab graph mein dikhta hai ki short answer ki free seat nayi request ko kitni jaldi mili."
+        }
       },
       {
         "en": "Compare rare-code accuracy before accepting a smaller model footprint.",
-        "hi": "Memory savings accept karne se pehle rare-code accuracy compare karo."
+        "hi": "Memory savings accept karne se pehle rare-code accuracy compare karo.",
+        "story": {
+          "en": "A vendor promises half the weight memory. Meera tests the same unusual code pairs before and after conversion. She also measures the actual runtime footprint because the cache and temporary buffers may still use their original precision.",
+          "hi": "Vendor weights ki memory aadhi karne ka vaada karta hai. Meera conversion se pehle aur baad rare code pairs test karti hai. Actual runtime memory bhi maapti hai kyunki cache aur temporary buffers purani precision par reh sakte hain."
+        }
       },
       {
         "en": "Reject an oversized request early to protect many active streams from a worker restart.",
-        "hi": "Oversized request jaldi reject karo taaki worker restart se active streams bachein."
+        "hi": "Oversized request jaldi reject karo taaki worker restart se active streams bachein.",
+        "story": {
+          "en": "One huge request arrives while fifty analysts are reading live answers. Ravi can queue it separately or risk restarting the worker and dropping all fifty streams. He chooses a bounded long-request queue and explains what users see when it fills.",
+          "hi": "Pachaas analysts live jawab padh rahe hain aur ek badi request aati hai. Ravi use alag queue mein rakh sakta hai warna worker restart se pachaas streams toot sakti hain. Woh limited queue chunta hai aur batata hai bharne par user ko kya dikhega."
+        }
       },
       {
         "en": "Set a shared deadline across tool rounds so individually healthy calls cannot exhaust the user’s time budget.",
-        "hi": "Tool rounds ko shared deadline do taaki healthy calls milkar user ka budget na khaayein."
+        "hi": "Tool rounds ko shared deadline do taaki healthy calls milkar user ka budget na khaayein.",
+        "story": {
+          "en": "An agent checks a trade, retrieves a circular and asks for a summary. Each round takes two seconds and passes its own three-second timeout. Together they miss Meera’s five-second deadline. Ravi passes the remaining time into every tool call.",
+          "hi": "Agent trade dekhta hai, circular laata hai aur summary maangta hai. Har round do second mein apna teen-second timeout pass karta hai. Saath mein Meera ki paanch-second deadline miss hui. Ravi har tool ko bacha hua time bhejta hai."
+        }
       },
       {
         "en": "Test a valid ID from a different desk to prove authorisation happens before retrieval.",
-        "hi": "Doosri desk ki valid ID se test karo taaki retrieval se pehle authorisation prove ho."
+        "hi": "Doosri desk ki valid ID se test karo taaki retrieval se pehle authorisation prove ho.",
+        "story": {
+          "en": "A demo blocks a forbidden trade in the final answer. The interviewer asks whether its details already reached the model. Ravi inspects the retrieval trace with a test account and shows exactly where the request was denied before any restricted payload left the service.",
+          "hi": "Demo mein forbidden trade final answer mein nahi dikha. Interviewer poochta hai, “Model tak details pahunchi thi?” Ravi test account ka retrieval trace kholta hai aur dikhaata hai ki restricted data service se nikalne se pehle request kahan ruki."
+        }
       },
       {
         "en": "Report throughput at the agreed latency target so slow completions cannot inflate useful capacity.",
-        "hi": "Agreed latency target par throughput do taaki slow completions useful capacity ko badha kar na dikhayein."
+        "hi": "Agreed latency target par throughput do taaki slow completions useful capacity ko badha kar na dikhayein.",
+        "story": {
+          "en": "A batch setting raises completions from 80 to 100 per second. Only 60 of those hundred meet the deadline, compared with 75 previously. Meera asks which number matters to a trader who cannot use a late result.",
+          "hi": "Batch setting se completions 80 se 100 per second ho gayi. Ab sau mein sirf 60 time par hain, pehle 75 the. Meera poochti hai, “Jis trader ke kaam late result nahi aata, uske liye kaunsa number maayne rakhta hai?”"
+        }
       }
     ]
   },
@@ -606,39 +966,75 @@
     "items": [
       {
         "en": "Compare the same intent across languages to catch context overflow hidden by English-only tests.",
-        "hi": "Same intent languages mein compare karo taaki English-only test ka hidden overflow mile."
+        "hi": "Same intent languages mein compare karo taaki English-only test ka hidden overflow mile.",
+        "story": {
+          "en": "Meera types the same question in English, Roman Hindi and Devanagari. Before counting, guess which version consumes the most space. Keep the trade ID unchanged and compare the pieces. Try a second tokenizer to see whether the ranking changes.",
+          "hi": "Meera wahi sawaal English, Roman Hindi aur Devanagari mein likhti hai. Pehle guess karo kis mein zyada space lagegi. Trade ID same rakho aur pieces compare karo. Doosre tokenizer se dekho ranking badli ya nahi."
+        }
       },
       {
         "en": "Hold the prompt fixed and count unsupported reasons to separate wording variation from factual errors.",
-        "hi": "Prompt fix karke unsupported reasons gino taaki wording change aur factual error alag dikhein."
+        "hi": "Prompt fix karke unsupported reasons gino taaki wording change aur factual error alag dikhein.",
+        "story": {
+          "en": "Ravi hides the temperature settings and gives Meera several answers. She marks each reason as supported or unsupported before looking at the wording. Reveal the settings afterwards. Did the most consistent group also give the most accurate reason?",
+          "hi": "Ravi temperature settings chhupa kar Meera ko kai jawab deta hai. Meera wording se pehle har wajah ka evidence check karti hai. Ab settings kholo. Kya sabse consistent group ki wajah sabse accurate bhi thi?"
+        }
       },
       {
         "en": "Compare the estimate with peak allocation to reveal runtime overhead before setting concurrency.",
-        "hi": "Estimate aur peak allocation compare karo taaki concurrency set karne se pehle overhead dikhe."
+        "hi": "Estimate aur peak allocation compare karo taaki concurrency set karne se pehle overhead dikhe.",
+        "story": {
+          "en": "Ravi hands you a worker with 64 GiB available for KV storage. Each of 64 histories already holds 8,192 tokens at 128 KiB each. That fills the budget exactly. Ask where the next generated token will go before approving the deployment.",
+          "hi": "Ravi 64 GiB KV space deta hai. 64 histories mein har ek ke 8,192 tokens hain aur har token 128 KiB ka hai. Budget poora bhar gaya. Deployment approve karne se pehle poochho agla generated token kahan jaayega."
+        }
       },
       {
         "en": "Keep first-token time fixed to isolate the extra wait caused by a longer answer.",
-        "hi": "First-token time fix karo taaki lambe answer ka extra wait alag dikhe."
+        "hi": "First-token time fix karo taaki lambe answer ka extra wait alag dikhe.",
+        "story": {
+          "en": "Meera asks for a summary and an appendix. At 50 tokens per second the extra 800 tokens add sixteen seconds at steady speed. Time both versions, then decide whether the appendix belongs behind a separate button.",
+          "hi": "Meera summary aur appendix maangti hai. 50 tokens per second ki steady speed par extra 800 tokens solah second jodte hain. Dono versions ka time maapo aur socho appendix alag button par hona chahiye ya nahi."
+        }
       },
       {
         "en": "Try an unauthorised trade and assert zero model calls to prove rejection happens early.",
-        "hi": "Unauthorised trade par zero model calls check karo taaki early rejection prove ho."
+        "hi": "Unauthorised trade par zero model calls check karo taaki early rejection prove ho.",
+        "story": {
+          "en": "Build two mock desks and give each a trade. Meera signs in to the first desk but changes the URL to the other ID. Inspect both the response and the mock service counters. A polite refusal alone cannot prove the data stayed private.",
+          "hi": "Do mock desks ko ek-ek trade do. Meera pehli desk mein login karke URL mein doosri ID daalti hai. Response aur mock service counters dono dekho. Sirf polite refusal se prove nahi hota ki data private raha."
+        }
       },
       {
         "en": "Disconnect before completion and verify the UI marks partial text to prevent accidental use.",
-        "hi": "Completion se pehle disconnect karo aur partial label check karo taaki adhura text use na ho."
+        "hi": "Completion se pehle disconnect karo aur partial label check karo taaki adhura text use na ho.",
+        "story": {
+          "en": "Meera loses connectivity just after the first citation. Cut the stream at that exact event and reconnect twice. Check whether the citation appears once, whether the draft stays visibly incomplete and which event finally enables copying the finished answer.",
+          "hi": "Pehli citation ke turant baad Meera ka network gaya. Usi event par stream kaato aur do baar reconnect karo. Dekho citation ek baar aayi, draft incomplete dikha aur kis event ke baad final jawab copy karna possible hua."
+        }
       },
       {
         "en": "Separate cold starts from warm runs so the steady-state baseline can be reproduced.",
-        "hi": "Cold start aur warm runs alag rakho taaki steady-state baseline repeat ho sake."
+        "hi": "Cold start aur warm runs alag rakho taaki steady-state baseline repeat ho sake.",
+        "story": {
+          "en": "The first request of the morning takes twelve seconds. The next ten take two each. Record model load, first-token and finish times separately, then repeat after restarting the worker. Which figure would you give a team planning a cold failover?",
+          "hi": "Subah pehli request baarah second leti hai. Agli das ko do-do second lagte hain. Model load, first token aur finish time alag likho. Worker restart karke repeat karo. Cold failover plan karne wali team ko kaunsa number doge?"
+        }
       },
       {
         "en": "Count attempts during a simulated outage to confirm recovery stays within the retry budget.",
-        "hi": "Simulated outage mein attempts gino taaki retry budget verify ho."
+        "hi": "Simulated outage mein attempts gino taaki retry budget verify ho.",
+        "story": {
+          "en": "Ravi makes the mock provider return a quota error, then a temporary outage. Give the client a short deadline and watch the attempt timestamps. Check that a long requested wait ends the attempt and that recovery never sends evidence to an unapproved destination.",
+          "hi": "Ravi mock provider se pehle quota error aur phir temporary outage deta hai. Client ko chhoti deadline do aur attempts ke time dekho. Wait deadline se lamba ho toh retry rukni chahiye aur evidence kisi unapproved provider ko nahi jaana chahiye."
+        }
       },
       {
         "en": "Remove one replica at peak and recalculate capacity to expose the first overloaded component.",
-        "hi": "Peak par ek replica hata kar capacity dobara gino taaki pehla overloaded component mile."
+        "hi": "Peak par ek replica hata kar capacity dobara gino taaki pehla overloaded component mile.",
+        "story": {
+          "en": "Draw the busiest minute before settlement. Mark active users, calls per question, prompt size and measured replica throughput. Now erase one replica and double the prompt length. Explain which assumptions you must benchmark again before promising the same response time.",
+          "hi": "Settlement se pehle busiest minute draw karo. Active users, har sawaal ki calls, prompt size aur measured replica throughput likho. Ab ek replica hatao aur prompt length double karo. Same response time promise karne se pehle kya dobara benchmark karoge?"
+        }
       }
     ]
   }

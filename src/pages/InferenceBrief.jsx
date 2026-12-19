@@ -7,8 +7,9 @@ export function Decision({ id, index }) {
   const item = briefs[id].items[index];
   return (
     <span className="inf-decision" lang={hi ? 'hi-Latn' : 'en'}>
-      <strong>{hi ? 'Kyun aur kaise?' : 'Why and how?'}</strong>{' '}
-      {hi ? item.hi : item.en}
+      <strong>{hi ? 'Kyun aur kaise?' : 'Why and how?'}</strong>
+      <span className="inf-scene">{hi ? item.story.hi : item.story.en}</span>
+      <span className="inf-lesson">{hi ? item.hi : item.en}</span>
     </span>
   );
 }

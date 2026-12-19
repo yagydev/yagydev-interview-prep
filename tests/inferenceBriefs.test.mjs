@@ -19,6 +19,8 @@ test('each inference section and subtopic has both language versions', () => {
       for (const item of brief.items) {
         if (!inline[id]) assert.ok(item.name, id);
         assert.ok(item[lang].trim(), id);
+        assert.ok(item.story[lang].trim().split(/\s+/).length >= 20, id);
+        assert.notEqual(item.story.en, item.story.hi, id);
         assert.notEqual(item.en, item.hi, id);
       }
     }
