@@ -1323,3 +1323,37 @@ section.oneline{max-width:none}
 .rv-grades{display:flex;gap:10px;flex-wrap:wrap}.rv-grades button:nth-child(1){border-color:#e07b7b}.rv-grades button:nth-child(3){border-color:var(--gr,#7dd3a8)}
 .pp-today{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.pp-today b{color:var(--y)}.pp-hint{margin:0 0 10px}
 @media(max-width:700px){.ps{bottom:10px}}
+
+/* quick jump palette */
+.cp-back{position:fixed;inset:0;z-index:100;background:rgba(5,8,12,.6);display:flex;justify-content:center;align-items:flex-start;padding:10vh 12px 0}
+.cp{width:min(640px,100%);background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden}
+.cp input{width:100%;padding:16px 18px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font-size:17px;outline:none}
+.cp ul{list-style:none;margin:0;padding:6px;max-height:50vh;overflow:auto}
+.cp li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:8px;cursor:pointer}.cp li.on{background:var(--panel2)}.cp li small{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}.cp li.none{color:var(--mute);cursor:default}
+.cp p{margin:0;padding:8px 14px;font-size:12px;color:var(--mute);border-top:1px solid var(--line)}
+.cp-hint{background:none;border:0;color:var(--cy);cursor:pointer;text-decoration:underline;font:inherit;padding:0;min-height:0}
+/* display controls, weak areas */
+.disp{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0}.disp>div{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.disp span{color:var(--mute);font-size:13px;margin-right:4px}
+.disp button{padding:0 14px;min-height:36px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}.disp button[aria-pressed=true]{border-color:var(--y);color:var(--y)}
+.sitemap .disp{justify-content:center}
+.wk-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}.wk-list li{position:relative;display:flex;justify-content:space-between;gap:12px;padding:10px 12px 14px;border:1px solid var(--line);border-radius:10px}
+.wk-list b{font-weight:600;color:var(--mute);font-size:13px}.wk-list i{position:absolute;left:0;bottom:0;height:4px;width:100%;background:rgba(255,255,255,.08);border-radius:0 0 10px 10px;overflow:hidden}.wk-list i::after{content:"";position:absolute;inset:0;width:var(--p);background:#e07b7b}
+.wk-miss{margin:0;padding-left:18px;color:var(--mute)}
+/* text size */
+html[data-fs=sm] body{zoom:.92}html[data-fs=lg] body{zoom:1.12}html[data-fs=xl] body{zoom:1.25}
+/* light theme */
+html[data-theme=light]{--bg:#f6f3ee;--panel:#ffffff;--panel2:#ece7df;--line:#d6cfc4;--ink:#222a31;--mute:#5a6670;--y:#1f7a68;--pk:#a8486a;--cy:#1f5f9a;--gr:#2f7a45;--or:#9a6420;--pu:#5b4aa8;--mc-selected:#dff0ec;--mc-heading:#161c23;color-scheme:light;accent-color:#1f7a68;scrollbar-color:#b9b1a5 #f6f3ee}
+html[data-theme=light] .top{background:#f6f3eeee}
+html[data-theme=light] .lx-card p,html[data-theme=light] .lx-total i,html[data-theme=light] .pp-row i{background-color:rgba(0,0,0,.08)}
+html[data-theme=light] .lx-track h2 span,html[data-theme=light] .lx-card .lx-tag{color:#fff}
+html[data-theme=light] .lx-track h2 span{background:var(--y)}
+html[data-theme=light] .cp-back{background:rgba(30,30,30,.35)}
+/* print: just the content */
+@media print{.top,.ps,.sitemap,.labs-side,.labs-picker,.skip-link,.cp-back,.side,.il-toc,.disp{display:none!important}
+html,body{background:#fff!important;color:#000!important;zoom:1!important}.labs-shell{display:block!important}a{color:#000}
+*{box-shadow:none!important}.wrap{max-width:none!important}}
+html[data-theme=light] .simple,html[data-theme=light] .oneline{background:var(--mc-selected)}
+html[data-theme=light] mark{background:#ffe08a;color:#222a31}
+html[data-theme=light] .oneline .ol-more{color:var(--ink)}
+html[data-theme=light] .why{background:var(--mc-selected)}
+html[data-theme=light] .pst-tools button:not(.on),html[data-theme=light] .pst-tools label,html[data-theme=light] .pst-tools small{color:var(--ink)}

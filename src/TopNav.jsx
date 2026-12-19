@@ -1,3 +1,4 @@
+import DisplayControls from './Display.jsx';
 import { DefaultTrail } from './Breadcrumb.jsx';
 import { useLang } from './useLang.js';
 import { useEffect, useRef, useState } from 'react';
@@ -44,6 +45,7 @@ export const MENU = [
     ['/sprint', '15-day plan', 'A day-by-day study plan'],
     ['/project', 'My project', 'Your project stories and architecture'],
     ['/review', 'Review today', 'Spaced-repetition cards from the jargon list and interview bank'],
+    ['/weak', 'Weak areas', 'Topics where your review cards are shaky, and the sections you opened least'],
     ['/saved', 'My saved', 'Starred pages, notes, interview date and backup'],
   ] },
   { id: 'design', label: 'System design', items: [
@@ -145,7 +147,8 @@ export function SiteFooter() {
         {MENU.map(g => <div key={g.id}><h4>{g.label}</h4>{g.items.map(([to, t]) => <Link key={to} to={to}>{t}</Link>)}</div>)}
         <div><h4>Reference</h4>{DIRECT.map(([to, t]) => <Link key={to} to={to}>{t}</Link>)}<Link to="/">Home</Link></div>
       </div>
-      <p>Interview Prep · AI Architect, Solution Architect, FDE · yagydev.com</p>
+      <DisplayControls />
+      <p>Interview Prep · AI Architect, Solution Architect, FDE · yagydev.com · <button type="button" className="cp-hint" onClick={() => window.dispatchEvent(new Event('open-palette'))}>Quick jump (Ctrl/⌘ K)</button></p>
     </footer>
   );
 }

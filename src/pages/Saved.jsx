@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import DisplayControls from '../Display.jsx';
 import { getSaved, setSaved, getDate, setDate, daysLeft, exportAll, importAll, useUserData, dueCount } from '../userData.js';
 
 export default function Saved() {
@@ -31,7 +32,7 @@ export default function Saved() {
 
       <section className="sv-card">
         <h2>Review</h2>
-        <p>{dueCount()} card{dueCount() === 1 ? '' : 's'} due now. <Link to="/review">Start today’s review →</Link></p>
+        <p>{dueCount()} card{dueCount() === 1 ? '' : 's'} due now. <Link to="/review">Start today’s review →</Link> · <Link to="/weak">Weak areas →</Link></p>
       </section>
 
       <h2>Saved pages ({saved.length})</h2>
@@ -45,6 +46,8 @@ export default function Saved() {
           </li>
         ))}
       </ul>
+
+      <section className="sv-card"><h2>Display</h2><DisplayControls /><p className="il-mute">The light theme is new; some older pages may still show dark panels.</p></section>
 
       <section className="sv-card">
         <h2>Backup</h2>

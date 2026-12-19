@@ -1,24 +1,15 @@
-import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { jargonModules } from '../data/jargon.js';
+import { buildDeck } from '../reviewDeck.js';
 import { useHinglish } from '../useLang.js';
 import { getSrs, rate, useUserData } from '../userData.js';
 
-const rawBank = import.meta.glob('../data/interview-bank/*.json', { eager: true, import: 'default' });
 const NEW_PER_SESSION = 10;
-
-function buildDeck() {
-  const cards = [];
-  for (const m of jargonModules) for (const r of m.rows) cards.push({ id: 'j:' + m.n + ':' + r.term, kind: 'Jargon', front: r.term, backEn: r.en, backHi: r.hi, ex: r.ex });
-  for (const mod of Object.values(rawBank).flat()) mod.sections.forEach((s, si) => s.rows.forEach((r, ri) => {
-    if (/^Not available/.test(r[1] || '')) return;
-    cards.push({ id: 'q:' + mod.id + ':' + si + ':' + ri, kind: 'Interview question', front: r[0], backEn: r[1], backHi: r[1], ex: '' });
-  }));
-  return cards;
-}
 
 export default function Review() {
   const hi = useHinglish();
+  const weakOnly = new URLSearchParams(useLocation().search).get('weak') === '1';
   useUserData();
   const deck = useMemo(buildDeck, []);
   const [session, setSession] = useState(null);   // frozen list of card ids for this sitting
@@ -29,11 +20,13 @@ export default function Review() {
   const byId = useMemo(() => Object.fromEntries(deck.map(c => [c.id, c])), [deck]);
   const due = deck.filter(c => srs[c.id] && srs[c.id].due <= Date.now());
   const fresh = deck.filter(c => !srs[c.id]);
+  const weak = deck.filter(c => srs[c.id] && (srs[c.id].last === 0 || srs[c.id].box <= 1));
   const start = (mode) => {
-    const pool = mode === 'new' ? fresh : [...due, ...fresh.slice(0, NEW_PER_SESSION)];
+    const pool = mode === 'weak' ? weak : mode === 'new' ? fresh : [...due, ...fresh.slice(0, NEW_PER_SESSION)];
     const list = [...pool].sort(() => Math.random() - 0.5).slice(0, 20).map(c => c.id);
     setSession(list); setI(0); setShow(false); setStats([0, 0, 0]);
   };
+  useEffect(() => { if (weakOnly && weak.length && !session) start('weak'); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const card = session && byId[session[i]];
   const grade = g => { rate(card.id, g); setStats(s => s.map((n, k) => (k === g ? n + 1 : n))); setShow(false); setI(i + 1); };
 
@@ -47,6 +40,7 @@ export default function Review() {
           <div className="ps-row">
             <button type="button" disabled={!due.length && !fresh.length} onClick={() => start('due')}>Start review (up to 20)</button>
             <button type="button" disabled={!fresh.length} onClick={() => start('new')}>Only new cards</button>
+            <button type="button" disabled={!weak.length} onClick={() => start('weak')}>Weak cards only ({weak.length})</button>
           </div>
           <p className="il-mute">Cards come from the jargon masterclass ({jargonModules.reduce((n, m) => n + m.rows.length, 0)} terms) and the interview bank. Read the front, answer in your head, then reveal.</p>
         </div>

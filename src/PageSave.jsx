@@ -28,6 +28,7 @@ export default function PageSave() {
           </label>
           <div className="ps-row">
             <button type="button" onClick={() => { commit(); setOpen(false); }}>Done</button>
+            <button type="button" onClick={() => window.print()}>Print</button>
             <Link to="/saved">All saved</Link>
           </div>
         </div>
