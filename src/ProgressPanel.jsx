@@ -4,6 +4,7 @@ import { book, story, patterns } from './dataCore.js';
 import { readVisits, resetPages, leafOf } from './progress.js';
 import { readSeen, readLast } from './labProgress.js';
 import { LAB_NAV } from './data/labsNav.js';
+import { daysLeft, dueCount, useUserData } from './userData.js';
 import { mCount } from './dataInterviewCount.js';
 
 const KNOWN = () => { try { return (JSON.parse(localStorage.getItem('jargon-known-v1')) || []).length; } catch { return 0; } };
@@ -21,6 +22,7 @@ const TITLE = { book: id => (book.find(c => c.id === id) || {}).title, story: id
 
 export default function ProgressPanel() {
   const [, bump] = useState(0);
+  useUserData();
   useEffect(() => { const f = () => bump(n => n + 1); window.addEventListener('progress-change', f); return () => window.removeEventListener('progress-change', f); }, []);
   const visits = readVisits();
   const by = {};
@@ -33,7 +35,8 @@ export default function ProgressPanel() {
   rows.splice(4, 0, { k: 'labs', name: 'Interactive labs', to: '/lab', total: labTotal, done: labSecs, unit: 'sections' });
   rows.push({ k: 'jargon', name: 'Jargon terms known', to: '/glossary?view=jargon', total: 252, done: KNOWN(), unit: 'terms' });
   const sum = rows.reduce((n, r) => n + r.done, 0);
-  if (!sum && !readLast()) return null;
+  const left = daysLeft(), due = dueCount();
+  if (!sum && !readLast() && left == null && !due) return null;
   const lab = readLast();
   const t = latest && ((TITLE[latest.k] && TITLE[latest.k](latest.id)) || (NICE[latest.k] && NICE[latest.k](latest.id)));
   const labTs = lab ? lab.ts : 0;
@@ -44,6 +47,14 @@ export default function ProgressPanel() {
     <section className="pp" aria-label="Your progress">
       <div className="pp-head"><h2 className="sec">Your progress</h2><button type="button" onClick={() => { resetPages(); }}>Reset page history</button></div>
       <p className="sec-sub">Saved in this browser only. A page counts once you stay on it for a few seconds.</p>
+      {(left != null || due > 0) && (
+        <div className="pp-today">
+          {left != null && left >= 0 && <span><b>{left}</b> day{left === 1 ? '' : 's'} to your interview{left >= 1 && left <= 15 ? <> · suggested today: <Link to={'/sprint/' + (16 - left)}>plan day {16 - left}</Link></> : null}</span>}
+          {left != null && left < 0 && <span>Your interview date has passed. <Link to="/saved">Set a new one</Link></span>}
+          {due > 0 && <Link to="/review"><b>{due}</b> review card{due === 1 ? '' : 's'} due</Link>}
+        </div>
+      )}
+      {left == null && <p className="il-mute pp-hint"><Link to="/saved">Set your interview date</Link> to get a countdown and a daily suggestion from the 15-day plan.</p>}
       {cont && <Link className="lx-resume" to={cont.to}><small>Continue where you left off</small><b>{cont.label}</b><span>Open →</span></Link>}
       <div className="pp-grid">
         {rows.map(r => (

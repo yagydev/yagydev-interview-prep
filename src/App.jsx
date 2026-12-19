@@ -6,6 +6,7 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import { TopBar, SiteFooter } from './TopNav.jsx';
 import ErrorBoundary from './ErrorBoundary.jsx';
 import NotFound from './NotFound.jsx';
+import PageSave from './PageSave.jsx';
 import ProgressTracker from './ProgressTracker.jsx';
 import RouteA11y from './RouteA11y.jsx';
 
@@ -14,6 +15,8 @@ const FrameworksPanel = lazy(() => import('./FrameworksPanel.jsx'));
 const EdgeTab = lazy(() => import('./FrameworksPanel.jsx').then((m) => ({ default: m.EdgeTab })));
 const HotDialog = lazy(() => import('./HotTopics.jsx').then((m) => ({ default: m.HotDialog })));
 const LabsLayout = lazy(() => import('./pages/LabsLayout.jsx'));
+const Saved = lazy(() => import('./pages/Saved.jsx'));
+const Review = lazy(() => import('./pages/Review.jsx'));
 const LabsIndex = lazy(() => import('./pages/LabsIndex.jsx'));
 const Problem = lazy(() => import('./pages/Problem.jsx'));
 const PaymentLab = lazy(() => import('./pages/PaymentLab.jsx'));
@@ -112,6 +115,7 @@ export default function App() {
       <BreadcrumbTarget.Provider value={trail}>
       <RouteA11y />
       <ProgressTracker />
+      <PageSave />
       <div data-route-root>
       <RoutedBoundary>
       <Suspense fallback={<PageFallback />}>
@@ -121,6 +125,8 @@ export default function App() {
         <Route path="/problem/:chapter?" element={<Problem />} />
         <Route path="/ai-architect/:lesson?" element={<Architect />} />
         <Route path="/" element={<Home />} />
+        <Route path="/saved" element={<Saved />} />
+        <Route path="/review" element={<Review />} />
         <Route path="/lab" element={<LabsIndex />} />
         <Route element={<LabsLayout />}>
           <Route path="/lab/inference" element={<InferenceLab />} />

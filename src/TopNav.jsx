@@ -43,6 +43,8 @@ export const MENU = [
     ['/kit', 'Interview kit', 'FDE loop, role plays, question banks and hands-on builds'],
     ['/sprint', '15-day plan', 'A day-by-day study plan'],
     ['/project', 'My project', 'Your project stories and architecture'],
+    ['/review', 'Review today', 'Spaced-repetition cards from the jargon list and interview bank'],
+    ['/saved', 'My saved', 'Starred pages, notes, interview date and backup'],
   ] },
   { id: 'design', label: 'System design', items: [
     ['/patterns', 'Design patterns', '47 architecture patterns plus the object-oriented patterns'],
