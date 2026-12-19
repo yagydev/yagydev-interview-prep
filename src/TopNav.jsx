@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { PanelButton } from './FrameworksPanel.jsx';
 
 // One source of truth for the site structure. Every page of the app is reachable from here.
 export const LABS = [
@@ -83,7 +82,6 @@ export function TopBar() {
       <form role="search" onSubmit={e => { e.preventDefault(); if (q.trim()) nav('/search?q=' + encodeURIComponent(q.trim())); }}>
         <input className="search" type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search everything" aria-label="Search everything" />
       </form>
-      <PanelButton />
       {open === 'all' && <div className="mnav" id="mnav">
         {MENU.map(g => g.to ? directLink(g) : <section key={g.id}><h3>{g.label}</h3>{list(g)}</section>)}
         <section><h3>Reference</h3><ul>{DIRECT.map(([to, t]) => <li key={to}><Link to={to} className={isOn(loc.pathname, to) ? 'cur' : ''}><b>{t}</b><span>Every technical term in plain words</span></Link></li>)}</ul></section>
