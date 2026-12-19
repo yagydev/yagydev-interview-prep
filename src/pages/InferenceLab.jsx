@@ -3,6 +3,7 @@ import { useHinglish } from '../useLang.js';
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Flow from '../Flow.jsx';
+import { AttentionWalk, CacheWalk } from './AttentionWalk.jsx';
 import { ArchitectBrief, Decision } from './InferenceBrief.jsx';
 import LangQA from './LangQA.jsx';
 import * as HI from '../data/labsHinglish.js';
@@ -97,6 +98,7 @@ function attn(i, causal) {
   const s = raw.reduce((a, b) => a + b, 0); return raw.map(x => x / s);
 }
 function Attention() {
+  const hi = useHi();
   const H = useH();
   const [row, setRow] = useState(8); const [causal, setCausal] = useState(true);
   const w = attn(row, causal);
@@ -107,7 +109,7 @@ function Attention() {
       <span />{AT.map(t => <b key={t} className="il-hh">{t}</b>)}
       {AT.map((r, i) => [<button type="button" key={r + 'l'} className={'il-hr' + (i === row ? ' on' : '')} onClick={() => setRow(i)}>{r}</button>, ...AT.map((_, j) => { const v = attn(i, causal)[j]; const masked = causal && j > i; return <span key={r + j} className={'il-cell' + (masked ? ' mk' : '') + (i === row ? ' sel' : '')} style={{ '--a': v }} title={masked ? H("masked: future token") : v.toFixed(2)}>{masked ? '×' : v.toFixed(2)}</span>; })])}
     </div>
-    <p className="il-read">“{AT[row]}” {causal ? H("can only look back") : H("can look at every token")}. {H('Strongest:')} {AT.map((t, j) => [t, w[j]]).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => `${x[0]} (${x[1].toFixed(2)})`).join(', ')}.</p>
+    <p className="il-read">“{AT[row]}” {causal ? (hi ? 'khud ko aur pehle ke tokens ko dekh sakta hai' : 'can attend to itself and earlier tokens') : H("can look at every token")}. {H('Strongest:')} {AT.map((t, j) => [t, w[j]]).filter(([, weight]) => weight > 0).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => `${x[0]} (${x[1].toFixed(2)})`).join(', ')}.</p>
     <Note>{H("Weights here are illustrative. Real attention weights vary per head and layer and are not proof of reasoning or factual correctness. Grouped-query attention shares K/V heads to cut KV memory.")}</Note>
   </div>;
 }
@@ -325,7 +327,7 @@ export default function InferenceLab() {
 
       <Sec id="tokens" n="4" title={H("Tokenisation, embeddings and the token budget")} lead={H("Text becomes IDs, IDs index learned vectors, and a position signal such as rotary embeddings is added. Internal token embeddings are not the document embeddings of a RAG store.")}><Tokens /></Sec>
 
-      <Sec id="attn" n="5" title={H("Attention: query, key and value")} lead={H("Library analogy: Q is the search request, K the index signal, V the information filed under it.")}><Attention /><Dia code={FLOWS.attn} id="attn" cap={H("Multi-head attention uses several learned projections; feed-forward layers and residual/normalisation paths do much of the other computation.")} /></Sec>
+      <Sec id="attn" n="5" title={H("Attention: query, key and value")} lead={H("Library analogy: Q is the search request, K the index signal, V the information filed under it.")}><AttentionWalk /><Attention /><Dia code={FLOWS.attn} id="attn" cap={H("Multi-head attention uses several learned projections; feed-forward layers and residual/normalisation paths do much of the other computation.")} /></Sec>
 
       <Sec id="sampling" n="6" title={H("Logits, next-token prediction and decoding")} lead={H("The output head produces scores for every vocabulary token. Settings decide which one is chosen.")}><Sampling /><Dia code={FLOWS.loop} id="loop" cap={H("Generation ends at EOS, a stop condition, the output limit, cancellation or a serving failure. Output is not inherently factual; a tool call is a structured model output, not an authorised action.")} /></Sec>
 
@@ -333,8 +335,8 @@ export default function InferenceLab() {
         <div className="il-tbl il-cmp"><div className="il-th"><b>{H("Prefill")}</b><b>{H("Decode")}</b></div>{[[H("Existing prompt processing"), 'Output generation'], [H("Parallel across input positions"), H("Sequential token dependency")], [H("Often compute intensive"), H("Often memory-bandwidth intensive at small batches")], [H("Strong influence on TTFT"), H("Strong influence on inter-token latency")], ['Prefix caching, chunked prefill', 'KV caching, batching, speculation']].map(r => <div key={r[0]}><span>{r[0]}</span><span>{r[1]}</span></div>)}</div>
         <Latency /><Dia code={FLOWS.prefill} id="prefill" cap={H("Prefill is the transformer running over the prompt, not a separate stage after it. Benchmark p50, p95 and p99, and separate provider TTFT from UI TTFT.")} /></Sec>
 
-      <Sec id="memory" n="8" title={H("KV cache, weights and GPU memory")} lead={H("Without a cache every decode step would recompute earlier keys and values. With it, memory grows with context and concurrency.")}><Memory />
-        <Dia code={FLOWS.kv} id="kv" cap={H("Historical queries are not generally needed in ordinary autoregressive KV caching: only the new Q is computed.")} />
+      <Sec id="memory" n="8" title={H("KV cache, weights and GPU memory")} lead={H("Without a cache every decode step would recompute earlier keys and values. With it, memory grows with context and concurrency.")}><CacheWalk /><Memory />
+        <Dia code={FLOWS.kv} id="kv" cap={hi ? 'Har naye token ke Q, K aur V bante hain. Agle steps ke liye K aur V bachate hain.' : 'Each new token produces Q, K and V. Only its K and V are retained for future steps.'} />
         <div className="il-tbl il-cmp"><div className="il-th"><b>{H("Cache")}</b><b>{H("Stores")}</b></div>{[[H("KV cache"), 'Internal attention tensors'], ['Prefix cache', H("Reusable prompt-prefix state (mind tenant isolation and eviction)")], ['Redis response cache', H("Completed application responses")], ['RAG cache', H("Retrieved passages or embeddings")]].map(r => <div key={r[0]}><span>{r[0]}</span><span>{r[1]}</span></div>)}</div>
         <Dia code={FLOWS.hw} id="hw" cap={H("HBM capacity decides how much state fits; bandwidth decides how fast it moves; FLOPS describe compute. GPU utilisation alone is not a complete latency or throughput metric.")} /></Sec>
 
