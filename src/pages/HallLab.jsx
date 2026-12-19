@@ -1,4 +1,4 @@
-import LabToolbar, { useLabLanguage } from './LabToolbar.jsx';
+import { useHinglish } from '../useLang.js';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Slider, Sec, Code, Note, Dia, fmt } from './InferenceLab.jsx';
@@ -284,12 +284,12 @@ function Assign({ st, save, hi }) {
 const TOC = [['story', 'Story'], ['what', 'What and types'], ['layers', '10 layers'], ['hld', 'HLD and routing'], ['ground', 'Grounding'], ['tools', 'Tools'], ['gen', 'Generate and verify'], ['abst', 'Abstain'], ['e2e', 'End to end'], ['lld', 'LLD'], ['ui', 'UI and SSE'], ['sec', 'Security'], ['scale', 'Scale and cost'], ['eval', 'Evaluation'], ['obs', 'Observability'], ['adr', 'ADRs'], ['qa', 'Interview'], ['lab', 'Quiz']];
 
 export default function HallLab() {
-  const [st, setSt] = useState(load); const hi = useLabLanguage();
+  const [st, setSt] = useState(load); const hi = useHinglish();
   const save = p => { const n = { ...st, ...p }; setSt(n); try { localStorage.setItem(KEY, JSON.stringify(n)); } catch {} };
   const go = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const T = (en, h) => tr(hi, en, h);
   return <div className="wrap il" lang={hi ? 'hi-Latn' : 'en'}>
-    <LabToolbar><Link to="/">Home</Link> › Hallucination-resistant assistant lab</LabToolbar>
+    <div className="crumb"><Link to="/">Home</Link> › Hallucination-resistant assistant lab</div>
     <header className="il-hero"><small>AI03 · AI System Design Masterclass</small><h1 className="page">{T('Design a hallucination-resistant AI assistant: an interactive lab', 'Hallucination-resistant AI assistant design karo: interactive lab')}</h1>
       <p className="lead">{T('The goal is not an assistant that answers everything. It is an assistant that gives an authorised, evidence-backed, verified and auditable answer, or abstains safely. Break each layer and watch what reaches the user.', 'Goal aisa assistant nahi jo sab kuch answer kare. Goal hai authorised, evidence-backed, verified aur auditable answer dena, ya safely abstain karna. Har layer todke dekho ki user tak kya pahunchta hai.')}</p>
       <p className="il-mute">{T('All banking policies, thresholds, customer data, costs and targets are illustrative, not real bank policies or measured results. Code is reference pseudocode, untested. Hallucination resistance does not guarantee zero hallucinations. Companion to the gateway and RAG labs.', 'Saari banking policies, thresholds, customer data, costs aur targets illustrative hain, real bank policies ya measured results nahi. Code reference pseudocode hai, untested. Hallucination resistance zero hallucinations ki guarantee nahi. Gateway aur RAG labs ka companion.')}</p>

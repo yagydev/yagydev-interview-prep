@@ -1,4 +1,4 @@
-import LabToolbar, { useLabLanguage } from './LabToolbar.jsx';
+import { useHinglish } from '../useLang.js';
 import cases from '../data/a2aCases.json';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -45,10 +45,10 @@ function Exercise({ n, t, hi }) {
 }
 
 export default function A2ALab() {
-  const hi = useLabLanguage();
+  const hi = useHinglish();
   const t = (en,h) => hi ? h : en;
   return <div className="wrap il" lang={hi ? 'hi-Latn' : 'en'} style={{overflowWrap:'anywhere'}}>
-    <LabToolbar><Link to="/">Home</Link> › Agent-to-agent delegation lab</LabToolbar>
+    <div className="crumb"><Link to="/">Home</Link> › Agent-to-agent delegation lab</div>
     <header className="il-hero">
       <small>AI06 · AI System Design Masterclass · Principal Architect</small>
       <h1 className="page">Agent-to-Agent Delegation (A2A)</h1>

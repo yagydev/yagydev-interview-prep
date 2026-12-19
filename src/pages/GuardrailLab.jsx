@@ -1,4 +1,4 @@
-import LabToolbar, { useLabLanguage } from './LabToolbar.jsx';
+import { useHinglish } from '../useLang.js';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Reading, Scenario } from './LabReading.jsx';
@@ -185,7 +185,7 @@ const groups = [
   [38, 'Interview'],
 ];
 export default function GuardrailLab() {
-  const hi = useLabLanguage();
+  const hi = useHinglish();
   const t = (en, h) => (hi ? h : en);
   return (
     <div
@@ -193,9 +193,9 @@ export default function GuardrailLab() {
       lang={hi ? 'hi-Latn' : 'en'}
       style={{ overflowWrap: 'anywhere' }}
     >
-      <LabToolbar>
+      <div className="crumb">
         <Link to="/">Home</Link> › Enterprise AI guardrails
-      </LabToolbar>
+      </div>
       <header className="il-hero">
         <small>AI10 · AI System Design Masterclass · Principal Architect</small>
         <h1 className="page">Enterprise AI Guardrails and Safety Platform</h1>

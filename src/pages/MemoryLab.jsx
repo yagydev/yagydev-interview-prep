@@ -1,4 +1,4 @@
-import LabToolbar, { useLabLanguage } from './LabToolbar.jsx';
+import { useHinglish } from '../useLang.js';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Reading, Scenario } from './LabReading.jsx';
@@ -336,13 +336,13 @@ const groups = [
 const activities = { 13: [13], 14: [14], 20: [20], 33: [33], 34: ['capacity', 'history', 'cost'] };
 
 export default function MemoryLab() {
-  const hi = useLabLanguage();
+  const hi = useHinglish();
   const t = (en, h) => (hi ? h : en);
   return (
     <div className="wrap il" lang={hi ? 'hi-Latn' : 'en'} style={{ overflowWrap: 'anywhere' }}>
-      <LabToolbar>
+      <div className="crumb">
         <Link to="/">Home</Link> › Conversation memory and context
-      </LabToolbar>
+      </div>
       <header className="il-hero">
         <small>AI08 · AI System Design Masterclass · Principal Architect</small>
         <h1 className="page">Conversation Memory and Context Management</h1>

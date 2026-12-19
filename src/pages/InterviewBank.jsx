@@ -1,3 +1,4 @@
+import { useLang } from '../useLang.js';
 import { useState, useMemo, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Markdown from '../Markdown.jsx';
@@ -48,17 +49,6 @@ const LB = {
   en: { all: 'All 11 modules', crumb: 'Interview bank', filter: 'Filter questions in this module', arch: 'Solution architect answer', story: 'Story', use: 'Use case', nf: 'Module not found', back: 'Back to the interview bank', idxT: 'GenAI and agentic AI architect interview bank', mc: 'Masterclass', expand: 'Expand all', collapse: 'Collapse all', qs: 'questions' },
   hi: { all: 'Saare 11 modules', crumb: 'Interview bank', filter: 'Is module ke sawal filter kijiye', arch: 'Solution architect ka jawab', story: 'Kahani', use: 'Use case', nf: 'Module nahi mila', back: 'Interview bank par wapas', idxT: 'GenAI aur agentic AI architect interview bank', mc: 'Masterclass', expand: 'Sab kholiye', collapse: 'Sab band kijiye', qs: 'sawal' }
 };
-function useLang() {
-  const [lang, set] = useState(() => { try { return localStorage.getItem('mc-lang') || 'en'; } catch { return 'en'; } });
-  const setLang = l => { set(l); try { localStorage.setItem('mc-lang', l); } catch {} };
-  return [lang, setLang];
-}
-function Toggle({ lang, setLang }) {
-  return <div className="langtog" role="group" aria-label="Language">
-    <button className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')} aria-pressed={lang === 'en'}>English</button>
-    <button className={lang === 'hi' ? 'on' : ''} onClick={() => setLang('hi')} aria-pressed={lang === 'hi'}>Hinglish</button>
-  </div>;
-}
 const mt = (m, lang) => (lang === 'hi' && m.hi ? m.hi.t : m.title);
 const mb = (m, lang) => (lang === 'hi' && m.hi ? m.hi.b : m.blurb);
 // tables and code fences stay from the English answer, so the Hinglish prose is followed by the same reference blocks
@@ -76,12 +66,12 @@ function Side({ id, lang }) {
     {ibModules.map(m => <Link key={m.id} to={'/masterclass/interview/' + m.id} className={m.id === id ? 'on' : ''} aria-current={m.id === id ? 'page' : undefined}><b>{m.num}</b>{mt(m, lang)}</Link>)}</nav>;
 }
 export function InterviewIndex() {
-  const [lang, setLang] = useLang(); const L = LB[lang];
+  const [lang] = useLang(); const L = LB[lang];
   const total = ibModules.reduce((a, m) => a + m.sections.reduce((b, s) => b + s.rows.filter(r => !/^Not available/.test(r[1])).length, 0), 0);
   return <div className="ib-layout"><Side lang={lang} /><main>
     <div className="crumb"><Link to="/masterclass">{L.mc}</Link> › {L.crumb}</div>
     <h1 className="page">{L.idxT}</h1>
-    <Toggle lang={lang} setLang={setLang} />
+
     <p className="lead">{lang === 'en'
       ? ibModules.length + ' modules and ' + total + ' questions with answers, taken from real interview rounds for Senior AI Engineer, GenAI Solution Architect and Principal AI Architect roles. Each answer has the short version, then a solution architect answer, a short story and a use case, so you can say the trade-off aloud and back it with an example.'
       : ibModules.length + ' modules aur ' + total + ' sawal jawab ke saath, Senior AI Engineer, GenAI Solution Architect aur Principal AI Architect roles ke real interview rounds se. Har jawab mein pehle chhota version, phir solution architect ka jawab, ek chhoti kahani aur ek use case hai, taaki aap trade-off bol sakein aur example se uska saath de sakein.'}</p>
@@ -93,7 +83,7 @@ export function InterviewIndex() {
 }
 export function InterviewPage() {
   const { id } = useParams(); const i = ibModules.findIndex(m => m.id === id); const m = ibModules[i];
-  const [lang, setLang] = useLang(); const L = LB[lang];
+  const [lang] = useLang(); const L = LB[lang];
   const [q, setQ] = useState(''); const [open, setOpen] = useState(null); const [all, setAll] = useState(false);
   useEffect(() => { setQ(''); setOpen(null); setAll(false); window.scrollTo(0, 0); }, [id]);
   if (!m) return <div className="ib-layout"><Side lang={lang} /><main><h1 className="page">{L.nf}</h1><Link to="/masterclass/interview">{L.back}</Link></main></div>;
@@ -105,7 +95,7 @@ export function InterviewPage() {
   return <div className="ib-layout"><Side id={id} lang={lang} /><main>
     <div className="crumb"><Link to="/masterclass">{L.mc}</Link> › <Link to="/masterclass/interview">{L.crumb}</Link> › {m.num}</div>
     <h1 className="page">{m.num} · {mt(m, lang)}</h1>
-    <Toggle lang={lang} setLang={setLang} />
+
     <p className="lead">{mb(m, lang)}</p>
     <div className="ib-bar">
       <input className="ib-filter" type="search" placeholder={L.filter} aria-label={L.filter} value={q} onChange={e => setQ(e.target.value)} />

@@ -1,3 +1,4 @@
+import { useHinglish } from '../useLang.js';
 import {Progress} from './McpTrack.jsx';
 import {useEffect,useRef,useState} from 'react';
 import {Link,useLocation} from 'react-router-dom';
@@ -103,12 +104,12 @@ const examples=[
   ['Prompt','Policy client','PolicyDesk','prompts/get','draft_page_request(page: 2)','Meera selects a template. PolicyDesk supplies reusable instructions. The host uses approved evidence to prepare a draft.','Meera template chunti hai. PolicyDesk instructions deta hai. Host verified evidence se draft banata hai.','A draft appears for review. No message is sent.','Draft review ke liye dikhta hai. Customer ko kuch nahi bheja gaya.']
 ];
 export function Foundations(){
-  const [hi,language]=useState(()=>{try{return !!JSON.parse(localStorage.getItem('architect-v1-language'))?.hinglish}catch{return false}});
+  const hi=useHinglish();
   const [index,set]=useState(0),[denied,deny]=useState(false);
   const [type,client,server,method,arg,en,h,out,hout]=examples[index];
   const t=(a,b)=>hi?b:a;
   return <section className="mc-demo">
-    <div className="mc-head"><small>MCP.01 · C42</small><button onClick={()=>language(!hi)}>{hi?'English':'Hinglish'}</button></div>
+    <div className="mc-head"><small>MCP.01 · C42</small></div>
     <h2>{t('One host, two independent connections','Ek host, do alag connections')}</h2>
     <p>{t('Meera needs a policy, a live case status and a draft. Choose a primitive to trace its route.','Meera ko policy, case ka status aur ek draft chahiye. Neeche option chuno aur dekho request kahaan jaati hai.')}</p>
     <div className="mc-tabs">{examples.map(([label],i)=><button key={label} aria-pressed={i===index} onClick={()=>{set(i);deny(false)}}>{label}</button>)}</div>

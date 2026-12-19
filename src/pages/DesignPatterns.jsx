@@ -1,11 +1,10 @@
+import { useHinglish } from '../useLang.js';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Sec, Code, Dia, fmt } from './InferenceLab.jsx';
 import { Table } from './GatewayLab.jsx';
 
 export const OO_SECS = [['strategy', 'Strategy'], ['singleton', 'Singleton'], ['factory', 'Factory (Factory Method)'], ['abstract-factory', 'Abstract Factory'], ['compare', 'Side by side and quiz'], ['arch', 'Link to architecture patterns']];
-const LK = 'labs-lang';
-const initHi = () => { try { return localStorage.getItem(LK) !== 'en'; } catch { return true; } };
 const tr = (hi, en, h) => hi ? h : en;
 const Chips = ({ items, v, set }) => <div className="il-chips2">{items.map((x, k) => <button key={k} type="button" className={k === v ? 'on' : ''} onClick={() => set(k)}>{x}</button>)}</div>;
 const Mute = ({ children }) => <p className="il-mute">{children}</p>;
@@ -311,14 +310,12 @@ function Which({ hi }) {
 
 /* ---------- page ---------- */
 export default function DesignPatterns() {
-  const [hi, setHi] = useState(initHi);
-  const set = v => { setHi(v); try { localStorage.setItem(LK, v ? 'hi' : 'en'); } catch { /* ignore */ } };
+  const hi = useHinglish();
   const l = hi ? 1 : 0;
   return <div className="il-wrap" lang={hi ? 'hi-Latn' : 'en'}>
     <header className="il-hero"><p className="il-mute">{tr(hi, 'Part 10 · Object-oriented design patterns', 'Part 10 · Object-oriented design patterns')}</p>
       <h1>{tr(hi, 'Strategy, Singleton, Factory and Abstract Factory', 'Strategy, Singleton, Factory aur Abstract Factory')}</h1>
       <p>{tr(hi, 'Four patterns every interview asks about, each with a story, a class diagram, Java and Python code, a live simulator, pitfalls and interview answers.', 'Chaar patterns jo har interview mein poochhe jaate hain: har ek mein kahani, class diagram, Java aur Python code, live simulator, galtiyan aur interview jawab.')}</p>
-      <div className="il-tabs" role="group" aria-label="Language"><button type="button" className={!hi ? 'on' : ''} onClick={() => set(false)}>English</button><button type="button" className={hi ? 'on' : ''} onClick={() => set(true)}>Hinglish</button></div>
       <p className="il-mute"><Link to="/patterns">{tr(hi, 'All 47 architecture patterns', 'Saare 47 architecture patterns')}</Link></p></header>
     <nav className="il-toc" aria-label="Contents">{P.map((x, i) => <button key={x.id} type="button" onClick={() => document.getElementById(x.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>{i + 1}. {x.name}</button>)}</nav>
     {P.map((p, k) => { const Sim = SIMS[p.id]; return <Sec key={p.id} id={p.id} n={k + 1} title={p.name + ' · ' + p.tag} lead={p.intent[l]}>

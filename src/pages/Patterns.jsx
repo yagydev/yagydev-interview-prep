@@ -71,12 +71,11 @@ const PL = {
 };
 export function Card({ p, single }) {
   const H = single ? 'h1' : 'h2';
-  const [lang, setLang] = useLang(); const x = p.x; const hi = !!x && lang === 'hi'; const L = PL[hi ? 'hi' : 'en'];
+  const [lang] = useLang(); const x = p.x; const hi = !!x && lang === 'hi'; const L = PL[hi ? 'hi' : 'en'];
   const t = k => (hi && x.hi[k]) || p[k]; const real = x && (hi ? x.rhi : x.real);
   return (
     <article className="pat" id={'p' + p.n}>
       <H className={single ? 'page' : ''}><small>{p.n}</small>{p.name}</H>
-      {x && <div className="langtog" role="group" aria-label="Language"><button type="button" className={lang === 'en' ? 'on' : ''} aria-pressed={lang === 'en'} onClick={() => setLang('en')}>English</button><button type="button" className={lang === 'hi' ? 'on' : ''} aria-pressed={lang === 'hi'} onClick={() => setLang('hi')}>Hinglish</button></div>}
       <p className="what"><b>{L.what}</b>{t('what')}</p>
       <p className="simple"><b>{L.simple}</b>{t('simple')}</p>
       <p className="like"><b>{L.like}</b>{t('like')}</p>

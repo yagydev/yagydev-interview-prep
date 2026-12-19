@@ -1,4 +1,4 @@
-import LabToolbar, { useLabLanguage } from './LabToolbar.jsx';
+import { useHinglish } from '../useLang.js';
 import { useState, useReducer } from 'react';
 import { Link } from 'react-router-dom';
 import { Reading, Scenario } from './LabReading.jsx';
@@ -289,13 +289,13 @@ const groups = [
   [38, 'Interview'],
 ];
 export default function ApprovalLab() {
-  const hi = useLabLanguage();
+  const hi = useHinglish();
   const t = (en, h) => (hi ? h : en);
   return (
     <div className="wrap il" lang={hi ? 'hi-Latn' : 'en'} style={{ overflowWrap: 'anywhere' }}>
-      <LabToolbar>
+      <div className="crumb">
         <Link to="/">Home</Link> › Human-in-the-loop and AI approvals
-      </LabToolbar>
+      </div>
       <header className="il-hero">
         <small>AI09 · AI System Design Masterclass · Principal Architect</small>
         <h1 className="page">Human-in-the-Loop and AI Approval Workflows</h1>

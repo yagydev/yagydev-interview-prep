@@ -1,3 +1,4 @@
+import { useHinglish } from '../useLang.js';
 import {useState} from 'react';
 import raw from './mcpGuide.txt?raw';
 import './mcpGuide.css';
@@ -63,7 +64,8 @@ export function Sequence({flow,hi}){
   </div>
 }
 export default function Guide({id,lang}){
-  const [which,set]=useState(0),[local,switchLocal]=useState(0);
+  const [which,set]=useState(0);
+  const local=Number(useHinglish());
   const guide=guides[id.slice(4,6)],hi=lang??local;
   if(!guide)return null;
   const {title,flows,notes}=guide;
@@ -72,7 +74,7 @@ export default function Guide({id,lang}){
   const sections=notes.filter(n=>n.kind==='#');
   return <section className="mc-demo guide">
     <div className="mc-head"><small>MCP.{id.slice(4,6)} · {hi?'Detail mein samjho':'Architecture deep dive'}</small>
-    {lang==null&&<button onClick={()=>switchLocal(1-local)}>{hi?'English':'Hinglish'}</button>}</div>
+    </div>
     <h2>{title}</h2>
     <nav className="guide-toc" aria-label="Guide sections">{sections.map((n,i)=><a key={n.label} href={'#'+anchor(i)}>{n.label}</a>)}</nav>
     <p>{hi?'Scenario chuno. Upar se neeche padho. Kisi bhi message ko chuno aur dekho kaun kisko bhej raha hai.':'Choose a scenario. Read down the lanes or select a message to trace its sender and receiver.'}</p>

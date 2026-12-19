@@ -1,4 +1,4 @@
-import LabToolbar, { useLabLanguage } from './LabToolbar.jsx';
+import { useHinglish } from '../useLang.js';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Slider, Sec, Code, Note, Dia, fmt } from './InferenceLab.jsx';
@@ -180,12 +180,12 @@ function Assign({ st, save, hi }) {
 const TOC = [['story', 'Story'], ['arch', 'Architecture'], ['saga', 'Saga'], ['idem', 'Idempotency'], ['outbox', 'Outbox'], ['cb', 'Circuit breaker'], ['recon', 'Reconciliation'], ['client', 'Lifecycle and client'], ['ops', 'End to end'], ['qa', 'Interview'], ['lab', 'Quiz']];
 
 export default function TxnLab() {
-  const [st, setSt] = useState(load); const hi = useLabLanguage();
+  const [st, setSt] = useState(load); const hi = useHinglish();
   const save = p => { const n = { ...st, ...p }; setSt(n); try { localStorage.setItem(KEY, JSON.stringify(n)); } catch {} };
   const go = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const T = (en, h) => tr(hi, en, h);
   return <div className="wrap il" lang={hi ? 'hi-Latn' : 'en'}>
-    <LabToolbar><Link to="/">Home</Link> › Distributed transactions lab</LabToolbar>
+    <div className="crumb"><Link to="/">Home</Link> › Distributed transactions lab</div>
     <header className="il-hero"><small>SD53 · System Design · Microservices</small><h1 className="page">{T('Distributed transactions: Meera\'s ₹10,000 payment, an interactive lab', 'Distributed transactions: Meera ka ₹10,000 payment, interactive lab')}</h1>
       <p className="lead">{T('Follow one payment across Order, Payment, Calculation and Event services. Learn Saga, idempotency, the transactional outbox, circuit breakers and reconciliation by breaking each one yourself.', 'Ek payment ko Order, Payment, Calculation aur Event services ke beech follow karo. Saga, idempotency, transactional outbox, circuit breaker aur reconciliation har ek ko khud todke seekho.')}</p>
       <p className="il-mute">{T('Meera, ShopSetu-style store and all amounts are an invented story. Code is a study sketch, not tested production code. Based on the “System Design: Distributed Transactions” topic in this site\'s masterclass.', 'Meera, store aur saare amounts ek banayi hui kahani hain. Code study sketch hai, tested production code nahi. Is site ke masterclass ke “System Design: Distributed Transactions” topic par based.')} <Link to="/masterclass/53-distributed-transactions">{T('Read the original topic', 'Original topic padho')}</Link></p>

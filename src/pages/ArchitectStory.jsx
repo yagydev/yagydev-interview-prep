@@ -43,12 +43,6 @@ const checklist=[
 ];
 export {checklist};
 
-export function Language({hi,set}){
-  return <div className="arc-lang" role="group" aria-label="Story and practice language">
-    <button aria-pressed={!hi} onClick={()=>set(false)}>English</button>
-    <button aria-pressed={hi} onClick={()=>set(true)}>Hinglish</button>
-  </div>
-}
 export default function ArchitectStory({n,hi,raw}){
   const story=stories[n-1];
   const [open,change]=useState([0]);

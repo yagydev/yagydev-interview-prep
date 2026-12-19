@@ -1,3 +1,4 @@
+import { useLang } from './useLang.js';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { HOT } from './data/hotTopics.js';
@@ -39,8 +40,7 @@ function Timer() {
 export function HotDialog() {
   const [h, open] = useHot(); const [m, toggle] = useMastered();
   const [tab, setTab] = useState('say'); const [shown, setShown] = useState(false);
-  const [lang, setLangS] = useState(() => { try { return localStorage.getItem('ans-lang') || 'en'; } catch { return 'en'; } });
-  const setLang = l => { setLangS(l); try { localStorage.setItem('ans-lang', l); } catch {} };
+  const [lang, setLang] = useLang();
   const ref = useRef(null);
   useEffect(() => { setTab('say'); setShown(false); ref.current?.scrollTo?.(0, 0); }, [h?.id]);
   useEffect(() => {

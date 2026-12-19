@@ -22,14 +22,12 @@ export function Review({ n, hi }) {
 
 export function Practice() {
   const [index, setIndex] = useState(0);
-  const [lang, setLang] = useLang();
+  const [lang] = useLang();
   const hi = lang === 'hi';
   const current = patterns[index];
   return <section className="review-practice">
     <div className="review-actions">
       <b>{hi ? 'Architect interview ki practice' : 'Architect interview practice'} · {index + 1}/{patterns.length}</b>
-      <div className="langtog">{['English','Hinglish'].map((name,i) =>
-        <button key={name} type="button" className={hi===!!i?'on':''} aria-pressed={hi===!!i} onClick={()=>setLang(i?'hi':'en')}>{name}</button>)}</div>
     </div>
     <select aria-label="Design review topic" value={index} onChange={e=>setIndex(Number(e.target.value))}>
       {patterns.map((p,i)=><option key={p.n} value={i}>{p.n}. {p.name}</option>)}

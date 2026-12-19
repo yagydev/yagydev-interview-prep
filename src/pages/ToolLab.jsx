@@ -1,4 +1,4 @@
-import LabToolbar, { useLabLanguage } from './LabToolbar.jsx';
+import { useHinglish } from '../useLang.js';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Sec, Slider } from './InferenceLab.jsx';
@@ -52,10 +52,10 @@ function Calculation({ n, t }) {
 }
 
 export default function ToolLab() {
-  const hi = useLabLanguage();
+  const hi = useHinglish();
   const t = (en,h) => hi ? h : en;
   return <div className="wrap il" lang={hi ? 'hi-Latn' : 'en'} style={{overflowWrap:'anywhere'}}>
-    <LabToolbar><Link to="/">Home</Link> › Tool selection and evaluation</LabToolbar>
+    <div className="crumb"><Link to="/">Home</Link> › Tool selection and evaluation</div>
     <header className="il-hero">
       <small>AI07 · AI System Design Masterclass · Principal Architect</small>
       <h1 className="page">Tool Selection and Evaluation Engine</h1>

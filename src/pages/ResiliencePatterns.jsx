@@ -1,11 +1,10 @@
+import { useHinglish } from '../useLang.js';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Sec, Code, Dia, fmt } from './InferenceLab.jsx';
 import { Table } from './GatewayLab.jsx';
 
 export const RES_SECS = [['idempotency', 'Idempotency key'], ['loadshed', 'Load shedding and backpressure'], ['deadline', 'Deadline and retry budget'], ['reconcile', 'Reconciliation'], ['dlq', 'Dead-letter queue'], ['fencing', 'Fencing token'], ['hedged', 'Hedged requests'], ['adaptive', 'Adaptive concurrency'], ['quorum', 'Quorum and replication'], ['dr', 'Disaster recovery'], ['model', 'Six-category model'], ['compare', 'Quiz and links']];
-const LK = 'labs-lang';
-const initHi = () => { try { return localStorage.getItem(LK) !== 'en'; } catch { return true; } };
 const tr = (hi, en, h) => hi ? h : en;
 const Chips = ({ items, v, set }) => <div className="il-chips2">{items.map((x, k) => <button key={k} type="button" className={k === v ? 'on' : ''} onClick={() => set(k)}>{x}</button>)}</div>;
 const Mute = ({ children }) => <p className="il-mute">{children}</p>;
@@ -656,14 +655,12 @@ function Which({ hi }) {
 
 /* ---------- page ---------- */
 export default function ResiliencePatterns() {
-  const [hi, setHi] = useState(initHi);
-  const set = v => { setHi(v); try { localStorage.setItem(LK, v ? 'hi' : 'en'); } catch { /* ignore */ } };
+  const hi = useHinglish();
   const l = hi ? 1 : 0;
   return <div className="il-wrap" lang={hi ? 'hi-Latn' : 'en'}>
     <header className="il-hero"><p className="il-mute">{tr(hi, 'Part 11 · Payment resilience patterns', 'Part 11 · Payment resilience patterns')}</p>
       <h1>{tr(hi, 'Patterns that keep a banking payment system correct under failure', 'Wo patterns jo banking payment system ko failure mein bhi sahi rakhte hain')}</h1>
       <p>{tr(hi, 'Design for failure, not just for success. Ten patterns from the enterprise resilient payment system, each with a story, a diagram, Java and Python code, a live simulator, pitfalls and interview answers.', 'Failure ke liye design karo, sirf success ke liye nahi. Enterprise resilient payment system ke das patterns: har ek mein kahani, diagram, Java aur Python code, live simulator, galtiyan aur interview jawab.')}</p>
-      <div className="il-tabs" role="group" aria-label="Language"><button type="button" className={!hi ? 'on' : ''} onClick={() => set(false)}>English</button><button type="button" className={hi ? 'on' : ''} onClick={() => set(true)}>Hinglish</button></div>
       <p className="il-mute"><Link to="/patterns">{tr(hi, 'All architecture patterns', 'Saare architecture patterns')}</Link> · <Link to="/lab/payments">{tr(hi, 'Full resilient banking payments lab', 'Poora resilient banking payments lab')}</Link></p></header>
     <nav className="il-toc" aria-label="Contents">{RES_SECS.map(([id, t]) => <button key={id} type="button" onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>{t}</button>)}</nav>
     {P.map((p, k) => { const Sim = SIMS[p.id]; return <Sec key={p.id} id={p.id} n={k + 1} title={p.name + ' · ' + p.tag} lead={p.intent[l]}>

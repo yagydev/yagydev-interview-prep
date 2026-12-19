@@ -1,3 +1,4 @@
+import { useLang } from './useLang.js';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 
@@ -53,6 +54,10 @@ const isOn = (path, to) => {
 const groupOn = (path, g) => g.items.some(([to]) => isOn(path, to));
 
 export function TopBar() {
+  const [lang, setLang] = useLang();
+  const hi = lang === 'hi';
+  const label = group => hi ? ({ learn: 'Seekho', practise: 'Practice karo' }[group.id] || group.label) : group.label;
+  const search = hi ? 'Kuch bhi dhoondho' : 'Search everything';
   const nav = useNavigate(); const loc = useLocation();
   const [q, setQ] = useState(new URLSearchParams(loc.search).get('q') || '');
   const [open, setOpen] = useState(null);
@@ -66,7 +71,7 @@ export function TopBar() {
   }, []);
   const row = ([to, t, d]) => <li key={to}><Link to={to} className={isOn(loc.pathname, to) ? 'cur' : ''} aria-current={isOn(loc.pathname, to) ? 'page' : undefined}><b>{t}</b><span>{d}</span></Link></li>;
   const directLink = g => <NavLink key={g.id} to={g.to} onClick={() => setOpen(null)}
-    className={({ isActive }) => isActive ? 'active cur' : ''}>{g.label}</NavLink>;
+    className={({ isActive }) => isActive ? 'active cur' : ''}>{label(g)}</NavLink>;
   const list = g => <ul>{g.items.map(row)}</ul>;
   return (
     <header className="top" ref={ref}><div className="in">
@@ -74,16 +79,21 @@ export function TopBar() {
       <button type="button" className="menu-btn" aria-expanded={open === 'all'} aria-controls="mnav" onClick={() => setOpen(open === 'all' ? null : 'all')}>{open === 'all' ? 'Close' : 'Menu'}</button>
       <nav className="nav" aria-label="Main">
         {MENU.map(g => g.to ? directLink(g) : <div className="grp-wrap" key={g.id}>
-          <button type="button" className={'grp' + (groupOn(loc.pathname, g) ? ' active' : '')} aria-expanded={open === g.id} aria-controls={'dd-' + g.id} onClick={() => setOpen(open === g.id ? null : g.id)}>{g.label} <span aria-hidden="true">▾</span></button>
+          <button type="button" className={'grp' + (groupOn(loc.pathname, g) ? ' active' : '')} aria-expanded={open === g.id} aria-controls={'dd-' + g.id} onClick={() => setOpen(open === g.id ? null : g.id)}>{label(g)} <span aria-hidden="true">▾</span></button>
           {open === g.id && <div className="dd" id={'dd-' + g.id}>{list(g)}</div>}
         </div>)}
         {DIRECT.map(([to, t]) => <NavLink key={to} to={to} className={({ isActive }) => (isActive ? 'active' : '')}>{t}</NavLink>)}
       </nav>
       <form role="search" onSubmit={e => { e.preventDefault(); if (q.trim()) nav('/search?q=' + encodeURIComponent(q.trim())); }}>
-        <input className="search" type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search everything" aria-label="Search everything" />
+        <input className="search" type="search" value={q} onChange={e => setQ(e.target.value)} placeholder={search} aria-label={search} />
       </form>
+      <div className="langtog app-language" role="group" aria-label="Language">
+        {['en', 'hi'].map(code => <button type="button" key={code}
+          className={lang === code ? 'on' : ''} aria-pressed={lang === code}
+          onClick={() => setLang(code)}>{code === 'en' ? 'English' : 'Hinglish'}</button>)}
+      </div>
       {open === 'all' && <div className="mnav" id="mnav">
-        {MENU.map(g => g.to ? directLink(g) : <section key={g.id}><h3>{g.label}</h3>{list(g)}</section>)}
+        {MENU.map(g => g.to ? directLink(g) : <section key={g.id}><h3>{label(g)}</h3>{list(g)}</section>)}
         <section><h3>Reference</h3><ul>{DIRECT.map(([to, t]) => <li key={to}><Link to={to} className={isOn(loc.pathname, to) ? 'cur' : ''}><b>{t}</b><span>Every technical term in plain words</span></Link></li>)}</ul></section>
       </div>}
     </div></header>

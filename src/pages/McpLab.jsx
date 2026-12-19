@@ -1,4 +1,4 @@
-import LabToolbar, { useLabLanguage } from './LabToolbar.jsx';
+import { useHinglish } from '../useLang.js';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Slider, Sec, Code, Note, Dia, fmt } from './InferenceLab.jsx';
@@ -235,12 +235,12 @@ function Project({ st, save }) {
 const TOC = [['proto', 'FC vs MCP vs A2A'], ['tools', 'Tool design'], ['authz', 'Authorisation'], ['oauth', 'OAuth'], ['threat', 'Threats'], ['arch', 'Architecture'], ['scale', 'Scale'], ['fail', 'Failures'], ['eval', 'Evaluation'], ['obs', 'Audit'], ['qa', 'Interview'], ['lab', 'Quiz and project']];
 
 export default function McpLab() {
-  const hi = useLabLanguage(); const H = makeH(hi); const D = hi ? DH : D0;
+  const hi = useHinglish(); const H = makeH(hi); const D = hi ? DH : D0;
   const [st, setSt] = useState(load);
   const save = p => { const n = { ...st, ...p }; setSt(n); try { localStorage.setItem(KEY, JSON.stringify(n)); } catch {} };
   const go = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   return <LangCtx.Provider value={hi}><WalkCtx.Provider value="mcp"><div className="wrap il">
-    <LabToolbar><Link to="/">{H("Home")}</Link>{' '}{H("› MCP security lab")}</LabToolbar>
+    <div className="crumb"><Link to="/">{H("Home")}</Link>{' '}{H("› MCP security lab")}</div>
     <header className="il-hero"><small>{H("MCP Module 10 · Senior UI Architect → Principal AI Solution Architect")}</small><h1 className="page">{H("Enterprise MCP security, governance and scalability: an interactive lab")}</h1>
       <p className="lead">{H("The model proposes. The host governs. MCP standardises. The server authorises. The business service executes. Audit proves what happened. Break each layer yourself.")}</p>
       <p className="il-mute">{H("Protocol baseline: MCP specification revision 2025-11-25. Examples, numbers and SLOs are illustrative; code is not execution-tested. Check each reference against your deployed versions.")}</p>

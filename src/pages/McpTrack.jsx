@@ -1,3 +1,4 @@
+import { useHinglish } from '../useLang.js';
 import Guide from './McpGuide.jsx';
 import {useState} from 'react';
 import {Link} from 'react-router-dom';
@@ -23,7 +24,7 @@ export function Progress({items,learned,save,compact=false}){
 
 export function Lab({lesson}){
   const {quiz:q,trace,url,hiOptions}=labs[lesson.id];
-  const [lang,setLang]=useState(()=>{try{return localStorage.getItem('mcp-track-lang')==='hi'?1:0}catch{return 0}});
+  const lang=Number(useHinglish());
   const [answer,setAnswer]=useState(null);
   const choose=(en,hi)=>lang?hi:en;
   const [story,...parts]=lesson.md.split(/^### (?:Case walkthrough|Hinglish)$/m)[lang+1].trim().split(/^#### /m);
@@ -32,7 +33,7 @@ export function Lab({lesson}){
   return <>
     <section className="mc-demo lab">
       <div className="mc-head"><small>{choose('Case walkthrough','Case ki kahaani')} · C42</small>
-        <button onClick={()=>{setLang(1-lang);try{localStorage.setItem('mcp-track-lang',lang?'en':'hi')}catch{}}}>{choose('Hinglish','English')}</button></div>
+        </div>
       <p>{story}</p>
       <h2>{choose('Trace the flow','Flow samjho')}</h2>
       {parts.map(p=><Markdown key={p} md={'#### '+p}/>)}

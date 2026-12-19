@@ -1,6 +1,7 @@
+import { useHinglish } from '../useLang.js';
 import ArchitectFlow from './ArchitectFlow.jsx';
 import decisionText from './architectDecisions.txt?raw';
-import ArchitectStory, {Language,hinglishPractice,checklist} from './ArchitectStory.jsx';
+import ArchitectStory, {hinglishPractice,checklist} from './ArchitectStory.jsx';
 import {useState} from 'react';
 import {Link, Navigate, useParams, useNavigate, useLocation} from 'react-router-dom';
 import Markdown from '../Markdown.jsx';
@@ -100,12 +101,11 @@ function Drills({n,hi}){
       <p>{hi?d[3]:d[1]}</p>
       <button aria-pressed={!!known[k]} onClick={()=>save(k,!known[k])}>{known[k]?(hi?'Dobara review':'Review again'):(hi?'Confident mark karo':'Mark confident')}</button></details>})}</section>
 }
-function Practice({hi,set}){
+function Practice({hi}){
   const [topic,filter]=useState('All');
   const [known,save,error]=useRecord('practice');
   return <section className="ai-box"><small>Rehearse aloud · {prompts.filter((_,i)=>known[i]).length} of 40 confident</small>
     <h2>Explain your decision before revealing the answer</h2>
-    <Language hi={hi} set={set}/>
     <select aria-label="Practice topic" value={topic} onChange={e=>filter(e.target.value)}>{['All',...groups,'Needs practice'].map(t=><option key={t}>{t}</option>)}</select>
     {error&&<p>Browser storage unavailable. Changes last for this session only.</p>}
     {topic==='Needs practice'&&prompts.every((_,i)=>known[i])&&<p>You marked all 40 questions confident.</p>}
@@ -123,17 +123,13 @@ function Checklist({md,hi}){
     {error&&<p>Changes could not be saved on this device.</p>}</section>
 }
 function Lesson({n,done,save}){
-  const [language,remember,error]=useRecord('language');
-  const hi=!!language.hinglish;
-  const set=value=>remember('hinglish',value);
+  const hi=useHinglish();
   const item=cases[n-1],raw=guide[n-1];
   const suffix=useLocation().hash==='#map'?'#map':'';
   const md=body(raw).split('\n### LLM\n')[0].replace(/^- \[ \] .+$/gm,'');
   return <article>
     <small>AI Architect &nbsp; / &nbsp; Lesson {n} of 17</small>
     <h1>{raw.split('\n')[0].replace(/^\d+\. /,'')}</h1>
-    <Language hi={hi} set={set}/>
-    {error&&<p>Language preference could not be saved.</p>}
     <p className="arc-caption">{hi?'Flow, kahaani, explanations, practice answers, exercises aur checklist Hinglish mein hain. Original notes aur technical labels English mein hain.':'Switch the flow, story, explanations, practice answers, exercises and checklist to Hinglish. The reference material and technical labels stay in English.'}</p>
     <div className="ai-links"><Link to="#flow">Diagram</Link><Link to="#map">{hi?'Poora system':'System map'}</Link><a href="#story">{hi?'Kahaani':'Story'}</a><a href="#explain">Study notes</a><a href="#exercise">Exercise</a><a href="#deeper">Go deeper</a><Link to="/ai-architect/14#exercise">40 questions</Link></div>
     {n===6&&<p><Link to="/masterclass">MCP Masterclass</Link> · <Link to="/masterclass/mcp-01-foundations">01 Foundations</Link> · <Link to="/masterclass/mcp-02-lifecycle">02 Lifecycle and Capability Negotiation</Link></p>}
@@ -145,7 +141,7 @@ function Lesson({n,done,save}){
     </section>
     {n===17&&<Checklist md={raw} hi={hi}/>}
     <Markdown md={md}/></div>
-    <div id="exercise">{n===14&&<Practice hi={hi} set={set}/>}<Decision n={n} item={hi?decisionsHi[n-1]:item} hi={hi}/>{labs[n]&&<Lab spec={labs[n]} hi={hi} n={n}/>}<ArchLab key={n} n={n} hi={hi}/><Drills n={n} hi={hi}/></div>
+    <div id="exercise">{n===14&&<Practice hi={hi}/>}<Decision n={n} item={hi?decisionsHi[n-1]:item} hi={hi}/>{labs[n]&&<Lab spec={labs[n]} hi={hi} n={n}/>}<ArchLab key={n} n={n} hi={hi}/><Drills n={n} hi={hi}/></div>
     <section id="deeper" className="ai-box"><small>Go deeper · Architect handbook</small>
       {[item[1],...({3:[4],5:[6],7:[9]}[n]||[])].map(i=><details key={i}><summary>{book[i-1].split('\n')[0].replace(/^\d+\. /,'')}</summary><Markdown md={body(book[i-1]).replace(/^- \[ \] /gm,'- ')} idPrefix={'extra'+i}/></details>)}
     </section>

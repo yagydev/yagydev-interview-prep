@@ -1,3 +1,4 @@
+import { useHinglish } from '../useLang.js';
 import {useState} from 'react';
 import './mcpLifecycle.css';
 
@@ -66,7 +67,7 @@ export function trace(mode,transport){
 }
 
 export default function McpLifecycle(){
-  const [hi,setHi]=useState(()=>{try{return !!JSON.parse(localStorage.getItem('architect-v1-language'))?.hinglish}catch{return false}});
+  const hi=useHinglish();
   const [mode,choose]=useState('normal'),[transport,via]=useState('http'),[step,go]=useState(1);
   const events=trace(mode,transport),event=events[step];
   const t=(a,b)=>hi?b:a;
@@ -74,7 +75,7 @@ export default function McpLifecycle(){
   const stop=mode==='incompatible',noTools=mode==='missing',blocked=mode==='denied'||mode==='changed';
   return <section className="mcp2" id="lifecycle">
     <div className="mcp2-top"><small>MCP.02 · Protocol 2025-11-25</small>
-      <button onClick={()=>setHi(!hi)}>{hi?'Read in English':'Hinglish mein dekho'}</button></div>
+      </div>
     <h2>{t('Can Meera read case C42?', 'Meera C42 ka status dekh sakti hai?')}</h2>
     <p>{t('The review app hosts a client. CaseDesk is the MCP server. Change a scenario to see which messages actually cross the connection.','Review app mein client hai aur CaseDesk MCP server hai. Scenario badlo aur dekho kaunse messages sach mein jaate hain.')}</p>
     <div className="mcp2-controls">

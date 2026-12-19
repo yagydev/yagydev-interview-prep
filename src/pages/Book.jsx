@@ -129,7 +129,7 @@ export function BookChapter() {
   const md = c.md.replace(/^\*\*In one line:\*\*[^\n]*\n*/, '');
   const hs = heads(md); const mins = Math.max(1, Math.round(md.split(/\s+/).length / 200));
   const [learned, toggle] = useLearned(); const isL = learned.includes(c.id);
-  const [lang, setLang] = useLang(); const bx = c.num ? bookX[c.num] : null; const hi = !!bx && lang === 'hi';
+  const [lang] = useLang(); const bx = c.num ? bookX[c.num] : null; const hi = !!bx && lang === 'hi';
   return (
     <div className="wrap two"><BookSide /><main>
       <div className="crumb"><Link to="/book">Book</Link> › {c.num ? 'Chapter ' + c.num : c.title}</div>
@@ -139,7 +139,7 @@ export function BookChapter() {
           <div className="meta">{mins} min read · {hs.length} sections
             <button type="button" className={'learn' + (isL ? ' on' : '')} aria-pressed={isL} onClick={() => toggle(c.id)}>{isL ? '✓ Learned' : 'Mark as learned'}</button></div></div>
       </div>
-      {bx && <div className="chap-lang"><div className="langtog" role="group" aria-label="Language"><button type="button" className={lang === 'en' ? 'on' : ''} aria-pressed={lang === 'en'} onClick={() => setLang('en')}>English</button><button type="button" className={lang === 'hi' ? 'on' : ''} aria-pressed={lang === 'hi'} onClick={() => setLang('hi')}>Hinglish</button></div><a className="deep-jump" href="#architect-deep-dive">{hi ? 'Architect deep dive (Hinglish) ↓' : 'Architect deep dive ↓'}</a></div>}
+      {bx && <div className="chap-lang"><a className="deep-jump" href="#architect-deep-dive">{hi ? 'Architect deep dive (Hinglish) ↓' : 'Architect deep dive ↓'}</a></div>}
       {c.id==='5-mcp-model-context-protocol'&&<p><Link to="/masterclass">MCP Masterclass</Link> · <Link to="/masterclass/mcp-01-foundations">01 Foundations</Link> · <Link to="/masterclass/mcp-02-lifecycle">02 Lifecycle and Capability Negotiation</Link></p>}
       {c.summary && <section className="oneline" aria-label="Topic summary">
         <p className="ol-1"><b>{hi ? 'Ek line mein: ' : 'In one line: '}</b>{hi && bx.one_hi ? bx.one_hi : c.summary}</p>

@@ -1,3 +1,4 @@
+import { LanguageProvider } from './useLang.js';
 import PaymentLab from './pages/PaymentLab.jsx';
 import ApprovalLab from './pages/ApprovalLab.jsx';
 import GuardrailLab from './pages/GuardrailLab.jsx';
@@ -50,7 +51,7 @@ function ScrollManager() {
 
 export default function App() {
   return (
-    <>
+    <LanguageProvider>
       <ScrollManager />
       <TopBar />
       <Routes>
@@ -109,6 +110,6 @@ export default function App() {
       <EdgeTab />
       <HotDialog />
       <SiteFooter />
-    </>
+    </LanguageProvider>
   );
 }

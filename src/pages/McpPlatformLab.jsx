@@ -1,4 +1,4 @@
-import LabToolbar, { useLabLanguage } from './LabToolbar.jsx';
+import { useHinglish } from '../useLang.js';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Slider, Sec, Code, Note, Dia, fmt } from './InferenceLab.jsx';
@@ -197,14 +197,14 @@ function Assign({ st, save, hi }) {
 const TOC = [['story', 'Story'], ['why', 'Why MCP'], ['basics', 'Fundamentals'], ['proto', 'Protocol'], ['req', 'Requirements'], ['hld', 'Architecture'], ['plane', 'Planes and gateway'], ['disc', 'Registry and discovery'], ['lld', 'Design and data'], ['code', 'Code'], ['front', 'Frontend and agent'], ['sec', 'Security and approval'], ['res', 'Resilience'], ['scale', 'Scale and observability'], ['test', 'Testing and evals'], ['deploy', 'Deploy and ADRs'], ['qa', 'Interview'], ['lab', 'Quiz'] ];
 
 export default function McpPlatformLab() {
-  const [st, setSt] = useState(load); const hi = useLabLanguage();
+  const [st, setSt] = useState(load); const hi = useHinglish();
   const [ct, setCt] = useState(0), [ft, setFt] = useState(0), [rt, setRt] = useState(0), [ls, setLs] = useState(0);
   const save = p => { const n = { ...st, ...p }; setSt(n); try { localStorage.setItem(KEY, JSON.stringify(n)); } catch {} };
   const go = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const T = (en, h) => tr(hi, en, h);
   const [inv, setInv] = useState(0);
   return <div className="wrap il" lang={hi ? 'hi-Latn' : 'en'}>
-    <LabToolbar><Link to="/">Home</Link> › Enterprise MCP platform lab</LabToolbar>
+    <div className="crumb"><Link to="/">Home</Link> › Enterprise MCP platform lab</div>
     <header className="il-hero"><small>AI04 · AI System Design Masterclass · Principal Architect</small><h1 className="page">{T('Design an Enterprise MCP Platform: the Banking Copilot, an interactive lab', 'Enterprise MCP Platform design: Banking Copilot, interactive lab')}</h1>
       <p className="lead">{T('One request touches transactions, fraud, compliance and ticketing. Learn how an enterprise connects AI to its systems with MCP, a governed gateway, permission-aware discovery, deterministic authorization, human approval and reconciliation.', 'Ek request transactions, fraud, compliance aur ticketing, sabko chhooti hai. Seekho ki enterprise AI ko apne systems se MCP, governed gateway, permission-aware discovery, deterministic authorization, human approval aur reconciliation ke saath kaise jodta hai.')}</p>
       <p className="il-mute">{T('A reference design with illustrative targets and numbers, not a deployed or tested system. SDK snippets are sketches: pin and verify compatible versions first. This lab is my own explanation of the AI04 note.', 'Reference design jisme targets aur numbers illustrative hain, deployed ya tested system nahi. SDK snippets sketches hain: pehle compatible versions pin aur verify karo. Yeh lab AI04 note ki meri apni vyakhya hai.')}</p>

@@ -1,4 +1,4 @@
-import LabToolbar, { useLabLanguage } from './LabToolbar.jsx';
+import { useHinglish } from '../useLang.js';
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Flow from '../Flow.jsx';
@@ -299,13 +299,13 @@ function Assign({ st, save }) {
 const TOC = [['story', 'Story'], ['modes', 'Training vs inference'], ['journey', 'Request journey'], ['tokens', 'Tokens'], ['attn', 'Attention'], ['sampling', 'Sampling'], ['latency', 'Latency'], ['memory', 'Memory'], ['batching', 'Batching'], ['cost', 'Cost and capacity'], ['optim', 'Optimisation'], ['fail', 'Failures'], ['host', 'Serving'], ['qa', 'Interview'], ['lab', 'Quiz and labs']];
 
 export default function InferenceLab() {
-  const hi = useLabLanguage(); const H = makeH(hi); const { STEPS, OPT, FAIL, QUIZ, ASSIGN } = hi ? DH : D0;
+  const hi = useHinglish(); const H = makeH(hi); const { STEPS, OPT, FAIL, QUIZ, ASSIGN } = hi ? DH : D0;
   const [st, setSt] = useState(load);
   const save = p => { const n = { ...st, ...p }; setSt(n); try { localStorage.setItem(KEY, JSON.stringify(n)); } catch {} };
   const go = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   return (
     <LangCtx.Provider value={hi}><WalkCtx.Provider value="inference"><div className="wrap il">
-      <LabToolbar><Link to="/">{H("Home")}</Link>{' '}{H("› Inference lab")}</LabToolbar>
+      <div className="crumb"><Link to="/">{H("Home")}</Link>{' '}{H("› Inference lab")}</div>
       <header className="il-hero"><small>{H("P01.03 · Foundation → Principal Architect")}</small><h1 className="page">{H("LLM inference internals: an interactive lab")}</h1>
         <p className="lead">{H("From a user prompt to the last streamed token: tokens, attention, sampling, prefill and decode, the KV cache, GPU memory, batching, cost and capacity. Every number is yours to change.")}</p>
         <p className="il-mute">{H("All banking examples, token IDs, prices and performance numbers are fictional or illustrative. Code is a study skeleton, not production code.")}</p>

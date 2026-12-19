@@ -1,4 +1,4 @@
-import LabToolbar, { useLabLanguage } from './LabToolbar.jsx';
+import { useHinglish } from '../useLang.js';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Reading, Scenario } from './LabReading.jsx';
@@ -267,7 +267,7 @@ function Capacity({ t }) {
 
 const jumps = [1, 2, 5, 8, 9, 11, 14, 16, 20, 21];
 export default function PaymentLab() {
-  const hi = useLabLanguage();
+  const hi = useHinglish();
   const t = (en, h) => (hi ? h : en);
   return (
     <div
@@ -275,10 +275,10 @@ export default function PaymentLab() {
       lang={hi ? 'hi-Latn' : 'en'}
       style={{ overflowWrap: 'anywhere' }}
     >
-      <LabToolbar>
+      <div className="crumb">
         <Link to="/">Home</Link> ›{' '}
         <Link to="/lab/transactions">Distributed transactions</Link> › Payments
-      </LabToolbar>
+      </div>
       <header className="il-hero">
         <small>PAY · System design · Principal Architect</small>
         <h1 className="page">Enterprise Resilient Banking Payment System</h1>
