@@ -32,7 +32,8 @@ const tableTitles = {
 function chapterGroups(lang) {
   const cp = {
     tag: 'V5.02',
-    name: 'Centralized AI control plane',
+    heading: 'V5.02 · Centralized AI control plane',
+    name: lang === 'hi' ? 'Saare sections' : 'All sections',
     to: '/problem/control-plane',
     secs: controlPlaneTopics.map(({ id, title }) => [id, title]),
   };
@@ -61,6 +62,7 @@ function chapterGroups(lang) {
       }
     });
     return {
+      heading: 'Enterprise AI Platform V3',
       tag: i ? String(i).padStart(2, '0') : 'V3',
       name: i
         ? title.replace(/^\d+\s+/, '')

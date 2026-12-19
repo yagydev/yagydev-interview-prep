@@ -1164,3 +1164,5 @@ section.oneline{max-width:none}
 .inf-lesson { padding-inline-start:12px; border-inline-start:3px solid var(--y) }
 .inf-task .inf-decision { margin:0 0 18px 32px }
 .inf-task + .inf-task { border-top:1px solid var(--line) }
+
+.labs-top { margin: 14px 0 6px; padding: 6px 8px; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted, #667); border-bottom: 1px solid var(--line, #d8dde6); }

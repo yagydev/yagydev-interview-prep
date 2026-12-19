@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { LAB_NAV } from '../data/labsNav.js';
 
@@ -52,13 +52,13 @@ export function SectionLayout({ groups, title, picker, sectionPicker, storageKey
         {!collapsed && <button type="button" className="labs-all" onClick={() => setAll(!allOpen)}>{allOpen ? 'Collapse all' : 'Expand all'}</button>}
         <button type="button" className="labs-hide" aria-expanded={!collapsed} aria-label={collapsed ? 'Expand the ' + title + ' sidebar' : 'Collapse the ' + title + ' sidebar'} title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} onClick={toggleSide}>{collapsed ? '»' : '«'}</button>
       </div>
-      {!collapsed && groups.map(l => { const on = pathname === l.to, isOpen = !!open[l.to]; return <section key={l.to} className="labs-grp">
+      {!collapsed && groups.map((l, gi) => { const on = pathname === l.to, isOpen = !!open[l.to]; return <Fragment key={l.to}>{l.heading && l.heading !== groups[gi - 1]?.heading && <h2 className="labs-top">{l.heading}</h2>}<section className="labs-grp">
         <div className={'labs-gh' + (on ? ' on' : '')}>
           <button type="button" className="labs-chev" aria-expanded={isOpen} aria-label={(isOpen ? 'Collapse ' : 'Expand ') + l.name} onClick={() => toggle(l.to)}>{isOpen ? '▾' : '▸'}</button>
           <Link to={l.to} aria-current={on ? 'page' : undefined}><span>{l.tag}</span>{l.name}</Link><small>{l.secs.length}</small>
         </div>
         {isOpen && <ul className="labs-secs">{l.secs.map(([id, t], i) => <li key={id}><Link to={l.to + '#' + id} onClick={e => jump(e, l.to, id)} className={on && cur === id ? 'active' : ''} aria-current={on && cur === id ? 'location' : undefined}><span>{i + 1}</span>{t}</Link></li>)}</ul>}
-      </section>; })}
+      </section></Fragment>; })}
     </aside>
     <div className="labs-main">{children}</div>
   </div>;
