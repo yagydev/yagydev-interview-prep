@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Sec, Code, Dia, fmt } from './InferenceLab.jsx';
 import { Table } from './GatewayLab.jsx';
 
-export const RES_SECS = [['idempotency', 'Idempotency key'], ['loadshed', 'Load shedding and backpressure'], ['deadline', 'Deadline and retry budget'], ['reconcile', 'Reconciliation'], ['dlq', 'Dead-letter queue'], ['fencing', 'Fencing token'], ['model', 'Six-category model'], ['compare', 'Quiz and links']];
+export const RES_SECS = [['idempotency', 'Idempotency key'], ['loadshed', 'Load shedding and backpressure'], ['deadline', 'Deadline and retry budget'], ['reconcile', 'Reconciliation'], ['dlq', 'Dead-letter queue'], ['fencing', 'Fencing token'], ['hedged', 'Hedged requests'], ['adaptive', 'Adaptive concurrency'], ['quorum', 'Quorum and replication'], ['dr', 'Disaster recovery'], ['model', 'Six-category model'], ['compare', 'Quiz and links']];
 const LK = 'labs-lang';
 const initHi = () => { try { return localStorage.getItem(LK) !== 'en'; } catch { return true; } };
 const tr = (hi, en, h) => hi ? h : en;
@@ -321,6 +321,166 @@ if not write("S-901", payload, token):
   qa: [['Why is a distributed lock with TTL not enough?', 'Process pauses, network delays and clock skew can let a holder act after its TTL expired. Only the resource can tell old from new, which is what the fencing token enables.', 'TTL wala distributed lock kaafi kyun nahi?', 'Process pauses, network delays aur clock skew holder ko TTL khatam hone ke baad bhi kaam karne de sakte hain. Sirf resource purane aur naye mein fark kar sakta hai, jo fencing token sambhav banata hai.'],
        ['Where does a quorum fit?', 'A majority quorum decides who is leader, so two partitions cannot both elect one. The fencing token then protects the data from the minority side that has not noticed yet.', 'Quorum kahan fit hota hai?', 'Majority quorum tay karta hai ki leader kaun hai, isliye do partitions dono leader nahi chun sakte. Fencing token data ko us minority side se bachata hai jise abhi pata nahi chala.'],
        ['Does Kafka or a database give you this for free?', 'Partly: Kafka producer epochs fence zombie producers and a versioned row with compare-and-set does the same. You still have to use them on every write path.', 'Kya Kafka ya database ye muft deta hai?', 'Aanshik roop se: Kafka producer epochs zombie producers ko fence karte hain aur versioned row ke saath compare-and-set wahi karta hai. Har write path par unhe use karna aapka kaam hai.']] },
+{ id: 'hedged', name: 'Hedged requests', tag: 'Communication protection',
+  story: ['Statement service ek safe read call karti thi jo aksar 100 ms mein aati par 5% baar 2 second leti, kyunki wo ek dheeme replica par pad jaati thi. p99 bura tha. Team ne hedging lagayi: 150 ms tak jawab na aaye to wahi read doosre replica ko bhejo, jo pehle aaye wo lo, baaki cancel. Ab p99 lagbhag 250 ms ho gaya aur extra load sirf 5% bada. Payment write par ye nahi lagaya, kyunki dohra write khatarnaak hai.',
+          'The statement service made a safe read that usually took 100 ms but 5% of the time took 2 seconds because it landed on a slow replica. The p99 was bad. The team added hedging: if no answer arrives in 150 ms, send the same read to another replica, take whichever returns first and cancel the other. p99 dropped to about 250 ms for only 5% extra load. They did not hedge payment writes, because a duplicated write is dangerous.'],
+  intent: ['Cut tail latency for safe, idempotent reads by sending a second copy of a slow request to another replica after a short delay and using the first answer.', 'Safe, idempotent reads ki tail latency kam karo: dheemi request ki doosri copy chhote delay ke baad doosre replica ko bhejo aur jo pehle aaye wo lo.'],
+  when: ['Use it for read-only or idempotent calls with replicas to spare, when the problem is rare slow outliers rather than overall overload. Never for non-idempotent writes, and never when the system is already saturated.', 'Read-only ya idempotent calls ke liye jahan replicas khali hon aur samasya kabhi-kabhi dheeme outliers ki ho, poore overload ki nahi. Non-idempotent writes ke liye kabhi nahi, aur saturated system mein bhi nahi.'],
+  dia: `sequenceDiagram
+participant C as Client
+participant R1 as Replica 1
+participant R2 as Replica 2
+C->>R1: "read statement"
+Note over C: "No answer after 150 ms, the hedge delay"
+C->>R2: "same read, hedged"
+R2-->>C: "answer in 100 ms"
+C->>R1: "cancel"
+Note over C: "Total about 250 ms instead of 2000 ms"`,
+  java: `// Hedge only safe reads; cancel the loser.
+CompletableFuture<Statement> first = client.read(replica1, req);
+ScheduledFuture<?> timer = scheduler.schedule(() -> {
+    if (!first.isDone() && hedgeBudget.tryAcquire()) {        // cap extra load, e.g. 5%
+        CompletableFuture<Statement> second = client.read(replica2, req);
+        first.applyToEither(second, r -> r);
+    }
+}, 150, TimeUnit.MILLISECONDS);
+Statement result = first.get(deadlineMs, TimeUnit.MILLISECONDS);
+timer.cancel(false);`,
+  py: `import asyncio
+
+async def hedged_read(req, replicas, delay=0.15):
+    first = asyncio.create_task(replicas[0].read(req))
+    done, _ = await asyncio.wait({first}, timeout=delay)
+    if done:
+        return first.result()
+    if not hedge_budget.try_acquire():        # cap extra load
+        return await first
+    second = asyncio.create_task(replicas[1].read(req))
+    done, pending = await asyncio.wait({first, second}, return_when=asyncio.FIRST_COMPLETED)
+    for t in pending:
+        t.cancel()                            # cancel the loser
+    return done.pop().result()`,
+  pit: [['Hedging writes or non-idempotent calls can duplicate side effects. Hedge only safe reads.', 'Writes ya non-idempotent calls ko hedge karne se side effects dohre ho sakte hain. Sirf safe reads hedge karo.'], ['Hedging under overload adds load exactly when capacity is gone. Use a hedge budget and turn it off when saturated.', 'Overload mein hedging wahi load badhati hai jab capacity khatam hai. Hedge budget rakho aur saturation par band karo.'], ['Setting the delay near the median hedges almost every request. Use around the p95 latency.', 'Delay median ke paas rakhne se lagbhag har request hedge hoti hai. p95 latency ke aaspaas rakho.']],
+  qa: [['Why does hedging help the tail but not the average?', 'The median is already fast. Slow outliers come from rare causes such as a busy replica or a pause, so a second independent attempt very likely avoids them.', 'Hedging tail ko kyun sudharti hai, average ko nahi?', 'Median pehle se tez hai. Dheemi outliers kabhi-kabhi ke karano se aati hain jaise vyast replica ya pause, isliye doosri swatantra attempt unse bach jaati hai.'],
+       ['What does it cost?', 'Extra load roughly equal to the fraction hedged, about the share of requests slower than the delay. A hedge budget bounds it.', 'Iski cost kya hai?', 'Extra load lagbhag hedge hui hissedari ke barabar, yaani delay se dheemi requests ka hissa. Hedge budget ise bound karta hai.'],
+       ['Hedging versus retry?', 'A retry waits for failure or a long timeout. A hedge fires early, in parallel, while the first attempt is still running.', 'Hedging aur retry mein fark?', 'Retry failure ya lambe timeout ka intezaar karti hai. Hedge pehli attempt chalte hue hi jaldi, parallel mein chalti hai.']] },
+{ id: 'adaptive', name: 'Adaptive concurrency', tag: 'Traffic protection',
+  story: ['Team ne ledger client par fixed 200 concurrent calls ki limit rakhi thi. Ek din ledger ka database dheema hua aur 200 calls usse aur dabane lagin; recovery mein ghante lage. Ab limit khud badalti hai, TCP congestion control jaisi: latency theek ho to ek-ek karke badhao, latency target se upar jaaye to aadhi kar do. Ledger dheema hote hi client apni raftar ghata leta hai aur theek hote hi dheere dheere badha leta hai.',
+          'The team had set a fixed limit of 200 concurrent calls on the ledger client. One day the ledger database slowed and those 200 calls pushed it further; recovery took hours. Now the limit adjusts itself, like TCP congestion control: raise it one step at a time while latency is healthy and cut it sharply when latency exceeds the target. When the ledger slows, the client backs off by itself, and as it recovers the client ramps up gently.'],
+  intent: ['Let the concurrency limit follow the dependency\'s real capacity by measuring latency and applying additive increase and multiplicative decrease.', 'Concurrency limit ko dependency ki asli capacity ke saath chalne do: latency naapo aur additive increase, multiplicative decrease lagao.'],
+  when: ['Use it where a fixed limit is hard to choose because capacity changes: autoscaled services, shared databases, model servers. It complements a static bulkhead as a safety ceiling.', 'Jahan fixed limit chunna mushkil hai kyunki capacity badalti hai: autoscaled services, shared databases, model servers. Static bulkhead ke saath safety ceiling ki tarah milao.'],
+  dia: `flowchart TD
+A["Each completed call"] --> B["Measure latency"]
+B --> C{"Latency above target or error?"}
+C -->|No| D["limit = limit + 1"]
+C -->|Yes| E["limit = limit x 0.7"]
+D --> F["Clamp between min and max"]
+E --> F
+F --> G["Admit new calls only below limit"]
+G --> A`,
+  java: `// AIMD limiter, in the style of Netflix concurrency-limits.
+class AdaptiveLimit {
+    private volatile double limit = 20;
+    private final double min = 5, max = 200, targetMs = 200;
+
+    void onSample(long latencyMs, boolean error) {
+        if (error || latencyMs > targetMs) limit = Math.max(min, limit * 0.7);   // back off fast
+        else                                limit = Math.min(max, limit + 1);    // probe slowly
+    }
+    boolean tryAcquire(int inFlight) { return inFlight < (int) limit; }
+}`,
+  py: `class AdaptiveLimit:
+    def __init__(self, start=20, lo=5, hi=200, target_ms=200):
+        self.limit, self.lo, self.hi, self.target = start, lo, hi, target_ms
+
+    def on_sample(self, latency_ms, error=False):
+        if error or latency_ms > self.target:
+            self.limit = max(self.lo, self.limit * 0.7)    # multiplicative decrease
+        else:
+            self.limit = min(self.hi, self.limit + 1)      # additive increase
+
+    def try_acquire(self, in_flight):
+        return in_flight < int(self.limit)`,
+  pit: [['No floor: the limit can fall to zero and never recover. Keep a minimum.', 'Floor ke bina limit zero tak gir kar kabhi nahi sudharti. Minimum rakho.'], ['Using average latency hides the tail. Drive it from a percentile or a gradient.', 'Average latency tail chhupati hai. Ise percentile ya gradient se chalao.'], ['Reacting to every single slow call makes the limit oscillate. Smooth with a window.', 'Har dheemi call par react karne se limit jhoolti hai. Window se smooth karo.']],
+  qa: [['Why not just set a bigger fixed bulkhead?', 'A fixed number is right only for one capacity. When the dependency slows, the fixed limit keeps admitting too much; when it scales up, the limit wastes capacity.', 'Bada fixed bulkhead kyun nahi?', 'Fixed number sirf ek capacity ke liye sahi hai. Dependency dheemi ho to fixed limit zyada andar lata rehta hai; scale up ho to capacity barbaad hoti hai.'],
+       ['What is AIMD?', 'Additive increase, multiplicative decrease: grow slowly while healthy, cut sharply on congestion. It converges to fair use of shared capacity.', 'AIMD kya hai?', 'Additive increase, multiplicative decrease: theek hone par dheere badho, congestion par tezi se ghatao. Yeh saajhi capacity ke nyaayik upyog par pahunchta hai.'],
+       ['How is it different from rate limiting?', 'Rate limiting caps requests per second regardless of health. Adaptive concurrency caps in-flight work and reacts to the dependency\'s latency.', 'Rate limiting se kaise alag?', 'Rate limiting health ki parwah kiye bina requests per second seemit karti hai. Adaptive concurrency in-flight kaam seemit karti hai aur dependency ki latency par react karti hai.']] },
+{ id: 'quorum', name: 'Quorum and replication', tag: 'Infrastructure availability',
+  story: ['Payment database ke paanch replicas the aur team ko lagta tha ki "ek bhi zinda hai to chalega". Network do hisson mein bant gaya: 3 aur 2. Dono taraf ek-ek leader ban gaya aur dono ne alag alag balance likha, jisse baad mein data milana mushkil ho gaya. Ab leader banne aur write commit hone ke liye majority (3 mein se 3) chahiye. 2 wali taraf ruk jaati hai, 3 wali chalti hai, aur jab network judta hai to koi conflict nahi.',
+          'The payment database had five replicas and the team thought "if one is alive we are fine". The network split into 3 and 2. Each side elected its own leader and wrote different balances, and merging them later was painful. Now electing a leader and committing a write needs a majority (3 of 5). The side with 2 stops, the side with 3 carries on, and when the network heals there is no conflict.'],
+  intent: ['Require agreement from a majority of replicas for leadership and commits, so a network split can never produce two valid leaders or lost writes.', 'Leadership aur commits ke liye replicas ke bahumat ki sahmati maango, taaki network split se do vaidh leader ya khoye hue writes na bane.'],
+  when: ['Use it for any replicated, strongly consistent store or coordinator: databases, Kafka controllers, config stores, lock services. Pick an odd replica count across failure domains.', 'Har replicated, strongly consistent store ya coordinator ke liye: databases, Kafka controllers, config stores, lock services. Failure domains mein odd replica count chuno.'],
+  dia: `flowchart TD
+A["Write request"] --> L["Leader"]
+L --> R1["Replica 1"]
+L --> R2["Replica 2"]
+L --> R3["Replica 3"]
+L --> R4["Replica 4"]
+R1 --> Q{"Acks from a majority, W of N?"}
+R2 --> Q
+R3 --> Q
+Q -->|Yes| C["Commit and reply"]
+Q -->|No| X["Reject or wait: no commit without quorum"]
+R4 -.-> Q`,
+  java: `// Quorum write: succeed only when a majority acknowledges.
+int n = replicas.size(), w = n / 2 + 1;               // 5 replicas -> 3
+CountDownLatch acks = new CountDownLatch(w);
+for (Replica r : replicas) {
+    executor.submit(() -> { if (r.append(entry)) acks.countDown(); });
+}
+if (!acks.await(timeoutMs, TimeUnit.MILLISECONDS)) {
+    throw new NoQuorumException("fewer than " + w + " of " + n + " replicas acked");
+}
+// Consistency rule: R + W > N means every read overlaps the latest write.`,
+  py: `def quorum_write(replicas, entry, timeout=0.5):
+    n = len(replicas)
+    w = n // 2 + 1                                   # majority
+    acks = sum(1 for r in replicas if r.append(entry, timeout=timeout))
+    if acks < w:
+        raise NoQuorum(f"{acks} of {n} acked, need {w}")
+    return "committed"
+
+# R + W > N guarantees a read set overlaps the last write set.`,
+  pit: [['Even replica counts: 4 nodes tolerate the same failures as 3. Use 3, 5 or 7.', 'Even replica count: 4 nodes utne hi failures sahte hain jitne 3. 3, 5 ya 7 use karo.'], ['All replicas in one availability zone: a zone outage removes the quorum. Spread across zones.', 'Saare replicas ek availability zone mein: zone outage quorum hata deta hai. Zones mein failao.'], ['Treating replication as a backup. A bad delete replicates too; you still need point-in-time backups.', 'Replication ko backup maan lena. Galat delete bhi replicate hota hai; point-in-time backups phir bhi chahiye.']],
+  qa: [['Why does R + W greater than N give consistency?', 'Any read quorum and any write quorum must share at least one replica, so a read always sees at least one copy of the latest committed write.', 'R + W, N se bada ho to consistency kyun?', 'Koi bhi read quorum aur write quorum kam se kam ek replica saajha karte hain, isliye read ko latest committed write ki ek copy zaroor milti hai.'],
+       ['How many failures does a 5-node quorum tolerate?', 'Two. A majority is 3, so up to 2 nodes can fail and the cluster still elects a leader and commits.', '5-node quorum kitne failures sahta hai?', 'Do. Bahumat 3 hai, isliye 2 nodes tak fail ho sakte hain aur cluster phir bhi leader chunta aur commit karta hai.'],
+       ['Quorum versus fencing token?', 'Quorum decides who may lead. A fencing token protects the data from a former leader that has not noticed it lost. You usually want both.', 'Quorum aur fencing token mein fark?', 'Quorum tay karta hai ki leader kaun ban sakta hai. Fencing token data ko us purane leader se bachata hai jise haarne ka pata nahi chala. Aksar dono chahiye.']] },
+{ id: 'dr', name: 'Disaster recovery', tag: 'Infrastructure availability',
+  story: ['Ek region mein poora cloud outage aaya. Team ke paas backups the par kabhi restore test nahi kiya tha. Restore mein 9 ghante lage aur pichhle 4 ghante ka data nahi mila. Management ne poochha ki kitna downtime aur kitna data loss chalega, aur kisi ke paas jawab nahi tha. Ab RTO (kitni der mein wapas) aur RPO (kitna data kho sakte hain) payment ke liye tay hain: 30 minute aur 1 minute, warm standby region ke saath, aur har quarter failover drill hoti hai.',
+          'A whole cloud region went down. The team had backups but had never tested a restore. Restoring took 9 hours and the last 4 hours of data were missing. Management asked how much downtime and data loss were acceptable and nobody had an answer. Now RTO (how fast to be back) and RPO (how much data may be lost) are set for payments: 30 minutes and 1 minute, with a warm standby region, and a failover drill runs every quarter.'],
+  intent: ['Decide, per service, how long it may be down (RTO) and how much data it may lose (RPO), then pick and regularly test the cheapest recovery strategy that meets them.', 'Har service ke liye tay karo ki kitni der down rah sakti hai (RTO) aur kitna data kho sakti hai (RPO), phir wo sabse sasti recovery strategy chuno jo inhe poora kare aur use baar baar test karo.'],
+  when: ['Use it for region-level or data-loss events that redundancy inside one region cannot cover. Payments get tighter targets than reports, so tier your services.', 'Region-level ya data-loss events ke liye jo ek region ki redundancy nahi sambhal sakti. Payments ke targets reports se kasne hote hain, isliye services ko tier karo.'],
+  dia: `flowchart TD
+A["Incident: primary region lost"] --> B["Detect and declare disaster"]
+B --> C["Promote standby database"]
+C --> D["Shift traffic: DNS or global load balancer"]
+D --> E["Verify with reconciliation"]
+E --> F["Serve from the recovery region"]
+F --> G["Repair primary, then plan failback"]
+H["Backups and replication lag set RPO"] -.-> C
+I["Detect plus promote plus shift time sets RTO"] -.-> F`,
+  java: `// Illustrative runbook step, automated and rehearsed.
+DisasterPlan plan = plans.forService("payments");     // RTO 30 min, RPO 1 min
+if (health.primaryRegionDown(Duration.ofMinutes(3))) {
+    long lagSeconds = replicas.standby().lagSeconds();   // data we may lose
+    audit.record("DR declared", Map.of("rpoSeconds", lagSeconds));
+    standby.promote();                                   // fenced: old primary cannot write
+    traffic.shiftTo(plan.recoveryRegion());
+    reconciliation.runFor(Duration.ofMinutes(15));       // repair the gap, check UNKNOWN
+}`,
+  py: `def declare_disaster(service="payments"):
+    plan = PLANS[service]                       # {"rto_min": 30, "rpo_min": 1}
+    lag = standby.lag_seconds()                 # data we may lose
+    audit.record("DR declared", rpo_seconds=lag)
+    if lag > plan["rpo_min"] * 60:
+        alert("RPO breach: lag exceeds target")
+    standby.promote(fence_old_primary=True)
+    traffic.shift_to(plan["recovery_region"])
+    reconciliation.run(window_minutes=15)       # find payments in UNKNOWN`,
+  pit: [['Untested backups are hopes, not backups. Run restore and failover drills on a schedule.', 'Bina test ke backups umeed hain, backups nahi. Restore aur failover drills schedule par chalao.'], ['One RTO and RPO for everything: you overpay for reports or underprotect payments. Tier the services.', 'Sab ke liye ek RTO aur RPO: reports par zyada kharch ya payments ko kam suraksha. Services ko tier karo.'], ['Forgetting failback: returning to the primary can corrupt data if two regions both accept writes.', 'Failback bhoolna: primary par lautna data bigaad sakta hai agar do regions dono writes lein.']],
+  qa: [['RTO versus RPO?', 'RTO is how long the service may be unavailable. RPO is how much recent data may be lost, measured in time. Replication lag and backup interval drive RPO; detection plus promotion plus traffic shift drive RTO.', 'RTO aur RPO mein fark?', 'RTO yani service kitni der unavailable rah sakti hai. RPO yani kitna taaza data kho sakta hai, samay mein. Replication lag aur backup interval RPO tay karte hain; detection, promotion aur traffic shift RTO.'],
+       ['Name the recovery strategies from cheapest to fastest.', 'Backup and restore, pilot light, warm standby, active-active. Each step cuts RTO and RPO and raises cost and complexity.', 'Sasti se tez recovery strategies batao.', 'Backup and restore, pilot light, warm standby, active-active. Har kadam RTO aur RPO ghatata hai aur cost aur jatilta badhata hai.'],
+       ['How do you know DR works?', 'You rehearse it: a scheduled game day that fails over a real service, measures actual RTO and RPO, and fixes what broke.', 'DR kaam karta hai ye kaise pata?', 'Aap use rehearse karte ho: schedule ki game day jisme asli service failover hoti hai, asli RTO aur RPO naapi jaati hai aur jo toota use theek kiya jaata hai.']] },
 ];
 
 const EXISTING = [
@@ -328,6 +488,8 @@ const EXISTING = [
   [25, 'Retry with exponential backoff and jitter', 'Retries are the reason idempotency keys and retry budgets exist.', 'Retries hi wajah hain ki idempotency keys aur retry budgets chahiye.'],
   [26, 'Circuit breaker', 'Stops calls to a sick dependency so that load shedding has less to do.', 'Beemar dependency ko calls rok deta hai taaki load shedding ko kam kaam kare.'],
   [27, 'Bulkhead', 'The concurrency slots that admission control hands out are a bulkhead.', 'Admission control jo concurrency slots deta hai wo bulkhead hi hain.'],
+  [29, 'Health checks and self-healing', 'Failover starts with a health signal, and disaster recovery is the region-level version of the same loop.', 'Failover health signal se shuru hota hai, aur disaster recovery usi loop ka region-level roop hai.'],
+  [30, 'Multi-AZ and multi-region (active-passive / active-active)', 'Quorum placement and the recovery strategies in the DR section are the details behind this pattern.', 'Quorum placement aur DR section ki recovery strategies is pattern ke peeche ki details hain.'],
   [20, 'Transactional outbox', 'Pairs with the inbox in the DLQ pattern: atomic publish on one side, atomic consume on the other.', 'DLQ pattern ke inbox ke saath jodi banata hai: ek taraf atomic publish, doosri taraf atomic consume.'],
   [22, 'Saga', 'Checkpoints let a saga resume and reconciliation repairs the steps that ended unknown.', 'Checkpoints se saga resume hoti hai aur reconciliation unknown rahe steps ko theek karti hai.'],
 ];
@@ -419,18 +581,68 @@ function FenceSim({ hi }) {
     <div className="il-kpis"><div><small>{tr(hi, 'Highest token', 'Sabse bada token')}</small><b>{step ? cur[1] : '-'}</b></div><div><small>{tr(hi, 'Value written by', 'Value kisne likhi')}</small><b className={last && !on ? 'warn' : 'good'}>{step >= 2 ? cur[2] === '1' ? '-' : cur[2] : '-'}</b></div></div>
     {last && <p className={on ? 'good' : 'warn'}>{on ? tr(hi, 'Rejected: token 1 is below 2. The stale leader cannot corrupt data.', 'Reject: token 1, 2 se chhota hai. Purana leader data kharab nahi kar sakta.') : tr(hi, 'Accepted: two leaders wrote, and the old one overwrote the newer result.', 'Accept: do leaders ne likha, aur purane ne naye result par likh diya.')}</p>}</div>;
 }
-const SIMS = { idempotency: IdemSim, loadshed: LoadSim, deadline: DeadlineSim, reconcile: ReconSim, dlq: DlqSim, fencing: FenceSim };
+function HedgeSim({ hi }) {
+  const [pct, setPct] = useState(5), [slow, setSlow] = useState(2000), [delay, setDelay] = useState(150), [on, setOn] = useState(true);
+  const p = pct / 100, fast = 100, mean0 = (1 - p) * fast + p * slow;
+  const hedged = on && delay < slow, slowCase = hedged ? delay + fast : slow;
+  const mean = (1 - p) * fast + p * slowCase, p99 = p > 0.01 ? slowCase : fast, p99base = p > 0.01 ? slow : fast;
+  const extra = hedged ? (delay <= fast ? 100 : pct) : 0;
+  return <div className="il-card"><h3>{tr(hi, 'Hedge a slow read', 'Dheemi read ko hedge karo')}</h3>
+    <Rng label={tr(hi, 'Requests that land on a slow replica', 'Requests jo dheeme replica par jaati hain')} v={pct} set={setPct} min={0} max={20} unit="%" />
+    <Rng label={tr(hi, 'Slow replica latency', 'Dheeme replica ki latency')} v={slow} set={setSlow} min={500} max={5000} step={100} unit=" ms" />
+    <Rng label={tr(hi, 'Hedge delay', 'Hedge delay')} v={delay} set={setDelay} min={50} max={1000} step={50} unit=" ms" />
+    <label className="il-tog"><input type="checkbox" checked={on} onChange={e => setOn(e.target.checked)} /> {tr(hi, 'Hedging on (safe reads only)', 'Hedging on (sirf safe reads)')}</label>
+    <div className="il-kpis"><div><small>p99 {tr(hi, 'without', 'bina')}</small><b className="warn">{fmt(p99base, 0)} ms</b></div><div><small>p99 {tr(hi, 'with', 'ke saath')}</small><b className="good">{fmt(on ? p99 : p99base, 0)} ms</b></div><div><small>{tr(hi, 'Average', 'Average')}</small><b>{fmt(on ? mean : mean0, 0)} ms</b></div><div><small>{tr(hi, 'Extra load', 'Extra load')}</small><b className={extra > 10 ? 'warn' : ''}>+{extra}%</b></div></div>
+    <Mute>{tr(hi, 'Second copy goes out after the delay and the first answer wins. A delay below the normal latency would hedge nearly everything.', 'Delay ke baad doosri copy jaati hai aur pehla jawab jeet-ta hai. Normal latency se kam delay lagbhag sab kuch hedge kar deta hai.')}</Mute></div>;
+}
+function AdaptiveSim({ hi }) {
+  const [lat, setLat] = useState(100), [hist, setHist] = useState([20]), target = 200;
+  const tick = () => setHist(h => { const cur = h[h.length - 1]; const nx = lat > target ? Math.max(5, cur * 0.7) : Math.min(200, cur + 1); return [...h.slice(-29), nx]; });
+  const cur = hist[hist.length - 1];
+  return <div className="il-card"><h3>{tr(hi, 'Watch the limit follow latency', 'Dekho limit latency ke saath chalti hai')}</h3>
+    <Rng label={tr(hi, 'Downstream latency (target 200 ms)', 'Downstream latency (target 200 ms)')} v={lat} set={setLat} min={50} max={600} step={10} unit=" ms" />
+    <div className="il-bar"><button type="button" className="pri" onClick={tick}>{tr(hi, 'One round', 'Ek round')}</button><button type="button" onClick={() => { for (let i = 0; i < 10; i++) tick(); }}>{tr(hi, '10 rounds', '10 rounds')}</button><button type="button" className="ghost" onClick={() => setHist([20])}>{tr(hi, 'Reset', 'Reset')}</button></div>
+    <div className="il-kpis"><div><small>{tr(hi, 'Concurrency limit', 'Concurrency limit')}</small><b className={lat > target ? 'warn' : 'good'}>{fmt(cur, 0)}</b></div><div><small>{tr(hi, 'Rule this round', 'Is round ka niyam')}</small><b>{lat > target ? tr(hi, 'x 0.7', 'x 0.7') : '+ 1'}</b></div></div>
+    <div className="il-wf" style={{ display: 'flex', alignItems: 'flex-end', gap: 2, height: 70 }}>{hist.map((v, i) => <i key={i} style={{ flex: 1, height: Math.max(3, v / 200 * 70) + 'px', background: lat > target ? 'var(--or)' : 'var(--gr)', borderRadius: 2 }} />)}</div>
+    <Mute>{tr(hi, 'Healthy: climbs by 1 each round. Latency above 200 ms: drops by 30% each round, never below 5.', 'Theek ho to har round mein 1 badhti hai. Latency 200 ms se upar ho to har round 30% girti hai, 5 se neeche kabhi nahi.')}</Mute></div>;
+}
+function QuorumSim({ hi }) {
+  const [n, setN] = useState(5), [w, setW] = useState(3), [r, setR] = useState(3), [down, setDown] = useState(2);
+  const up = n - down, canW = up >= w, canR = up >= r, strong = r + w > n, tol = n - Math.max(w, r);
+  return <div className="il-card"><h3>{tr(hi, 'Replicas, quorum and failures', 'Replicas, quorum aur failures')}</h3>
+    <Rng label={tr(hi, 'Replicas N', 'Replicas N')} v={n} set={v => { setN(v); setW(Math.min(w, v)); setR(Math.min(r, v)); setDown(Math.min(down, v)); }} min={3} max={7} />
+    <Rng label={tr(hi, 'Write quorum W', 'Write quorum W')} v={w} set={setW} min={1} max={n} />
+    <Rng label={tr(hi, 'Read quorum R', 'Read quorum R')} v={r} set={setR} min={1} max={n} />
+    <Rng label={tr(hi, 'Replicas down', 'Replicas down')} v={down} set={setDown} min={0} max={n} />
+    <div className="il-chips2">{Array.from({ length: n }, (_, i) => <button key={i} type="button" className={i < up ? 'on' : ''} disabled>{i < up ? 'R' + (i + 1) + ' up' : 'R' + (i + 1) + ' down'}</button>)}</div>
+    <div className="il-kpis"><div><small>R + W &gt; N</small><b className={strong ? 'good' : 'warn'}>{r + w} {strong ? '>' : '<='} {n}</b></div><div><small>{tr(hi, 'Writes', 'Writes')}</small><b className={canW ? 'good' : 'warn'}>{canW ? tr(hi, 'commit', 'commit') : tr(hi, 'blocked', 'band')}</b></div><div><small>{tr(hi, 'Reads', 'Reads')}</small><b className={canR ? 'good' : 'warn'}>{canR ? tr(hi, 'served', 'serve') : tr(hi, 'blocked', 'band')}</b></div><div><small>{tr(hi, 'Failures tolerated', 'Sahe jaane wale failures')}</small><b>{tol}</b></div></div>
+    <p className={strong ? 'good' : 'warn'}>{strong ? tr(hi, 'Every read overlaps the latest write: strongly consistent.', 'Har read latest write se overlap karti hai: strongly consistent.') : tr(hi, 'A read may miss the latest write: only eventually consistent.', 'Read latest write miss kar sakti hai: sirf eventually consistent.')}</p>
+    <Mute>{tr(hi, 'Majority = N/2 + 1. A 5-node cluster with W = R = 3 keeps working with 2 nodes down; a 3 and 2 split leaves only one side with quorum.', 'Bahumat = N/2 + 1. W = R = 3 wala 5-node cluster 2 nodes down hone par bhi chalta hai; 3 aur 2 ka split sirf ek taraf ko quorum deta hai.')}</Mute></div>;
+}
+function DrSim({ hi }) {
+  const T = [['Backup and restore', 480, 240, 1, 'Restore from backups into a new region'], ['Pilot light', 120, 15, 1.3, 'Data replicated, minimal core running'], ['Warm standby', 30, 1, 1.8, 'Scaled-down copy always running'], ['Active-active', 2, 0.1, 2.5, 'Both regions serve traffic']];
+  const [i, setI] = useState(2), [rto, setRto] = useState(30), [rpo, setRpo] = useState(1);
+  const t = T[i], okRto = t[1] <= rto, okRpo = t[2] <= rpo;
+  return <div className="il-card"><h3>{tr(hi, 'Choose a recovery strategy', 'Recovery strategy chuno')}</h3>
+    <Rng label={tr(hi, 'Target RTO (downtime)', 'Target RTO (downtime)')} v={rto} set={setRto} min={1} max={600} unit=" min" />
+    <Rng label={tr(hi, 'Target RPO (data loss)', 'Target RPO (data loss)')} v={rpo} set={setRpo} min={0.1} max={240} step={0.1} unit=" min" />
+    <Chips items={T.map(x => x[0])} v={i} set={setI} />
+    <div className="il-kpis"><div><small>RTO</small><b className={okRto ? 'good' : 'warn'}>{t[1]} min</b></div><div><small>RPO</small><b className={okRpo ? 'good' : 'warn'}>{t[2]} min</b></div><div><small>{tr(hi, 'Relative cost', 'Relative cost')}</small><b>{t[3]}x</b></div></div>
+    <p className={okRto && okRpo ? 'good' : 'warn'}>{okRto && okRpo ? tr(hi, 'Meets both targets.', 'Dono targets poore karta hai.') : tr(hi, 'Misses ' + [!okRto && 'RTO', !okRpo && 'RPO'].filter(Boolean).join(' and ') + ': pick a faster strategy or relax the target.', [!okRto && 'RTO', !okRpo && 'RPO'].filter(Boolean).join(' aur ') + ' poora nahi hota: tez strategy chuno ya target dheela karo.')}</p>
+    <Mute>{t[4]}. {tr(hi, 'Figures are illustrative. Measure yours in a drill.', 'Aankde illustrative hain. Apne drill mein naapo.')}</Mute></div>;
+}
+const SIMS = { idempotency: IdemSim, loadshed: LoadSim, deadline: DeadlineSim, reconcile: ReconSim, dlq: DlqSim, fencing: FenceSim, hedged: HedgeSim, adaptive: AdaptiveSim, quorum: QuorumSim, dr: DrSim };
 
 const CATS = [
-  ['Traffic protection', 'System mein kitna traffic enter karega?', 'How much traffic may enter?', 'Rate limiting, throttling, load shedding, admission control, backpressure'],
-  ['Communication protection', 'Services safely communicate kaise karengi?', 'How do services talk safely?', 'Timeout, retry, backoff, jitter, deadline propagation, retry budget'],
+  ['Traffic protection', 'System mein kitna traffic enter karega?', 'How much traffic may enter?', 'Rate limiting, throttling, load shedding, admission control, backpressure, adaptive concurrency'],
+  ['Communication protection', 'Services safely communicate kaise karengi?', 'How do services talk safely?', 'Timeout, retry, backoff, jitter, deadline propagation, retry budget, hedged requests'],
   ['Failure containment', 'Ek service ke failure se doosri ko kaise bachayein?', 'How does one failure stay contained?', 'Circuit breaker, bulkhead, fallback, fault isolation'],
   ['Transaction consistency', 'Financial transaction correct kaise rahegi?', 'How does money stay correct?', 'Idempotency, saga, outbox, inbox, fencing'],
-  ['Business recovery', 'Interrupted transactions kaise recover hongi?', 'How are interrupted payments recovered?', 'Reconciliation, DLQ, checkpointing'],
+  ['Business recovery', 'Interrupted transactions kaise recover hongi?', 'How are interrupted payments recovered?', 'Reconciliation, DLQ, checkpointing, disaster recovery'],
   ['Infrastructure availability', 'Component fail hone par system kaise chalega?', 'How does it run when a part dies?', 'Redundancy, replication, quorum, health checks, failover, disaster recovery'],
 ];
-const SCEN = [['A client timed out after a payment may have committed. Retrying must not debit twice.', 0], ['Latency of the ledger jumped 50 times and threads are exhausted. Reports must give way to payments.', 1], ['Three layers each retry three times and the ledger is melting.', 2], ['Responses were lost during a deploy and some payments are in UNKNOWN.', 3], ['One malformed event keeps failing and blocks a whole partition.', 4], ['A scheduler node paused, lost its lease, then woke up and wrote.', 5]];
-const OPTS = ['Idempotency key', 'Load shedding', 'Deadline and retry budget', 'Reconciliation', 'Dead-letter queue', 'Fencing token'];
+const SCEN = [['A safe statement read is fast except for rare 2 second outliers on one slow replica.', 6], ['The ledger slows down and a fixed limit of 200 calls keeps hammering it.', 7], ['A network split leaves two groups that both believe they can elect a leader.', 8], ['A whole region is lost and management asks about RTO and RPO.', 9], ['A client timed out after a payment may have committed. Retrying must not debit twice.', 0], ['Latency of the ledger jumped 50 times and threads are exhausted. Reports must give way to payments.', 1], ['Three layers each retry three times and the ledger is melting.', 2], ['Responses were lost during a deploy and some payments are in UNKNOWN.', 3], ['One malformed event keeps failing and blocks a whole partition.', 4], ['A scheduler node paused, lost its lease, then woke up and wrote.', 5]];
+const OPTS = ['Idempotency key', 'Load shedding', 'Deadline and retry budget', 'Reconciliation', 'Dead-letter queue', 'Fencing token', 'Hedged requests', 'Adaptive concurrency', 'Quorum', 'Disaster recovery'];
 function Which({ hi }) {
   const [i, setI] = useState(0), [a, setA] = useState(null), [sc, setSc] = useState(0);
   const q = SCEN[i];
@@ -450,7 +662,7 @@ export default function ResiliencePatterns() {
   return <div className="il-wrap" lang={hi ? 'hi-Latn' : 'en'}>
     <header className="il-hero"><p className="il-mute">{tr(hi, 'Part 11 · Payment resilience patterns', 'Part 11 · Payment resilience patterns')}</p>
       <h1>{tr(hi, 'Patterns that keep a banking payment system correct under failure', 'Wo patterns jo banking payment system ko failure mein bhi sahi rakhte hain')}</h1>
-      <p>{tr(hi, 'Design for failure, not just for success. Six patterns from the enterprise resilient payment system, each with a story, a diagram, Java and Python code, a live simulator, pitfalls and interview answers.', 'Failure ke liye design karo, sirf success ke liye nahi. Enterprise resilient payment system ke chhe patterns: har ek mein kahani, diagram, Java aur Python code, live simulator, galtiyan aur interview jawab.')}</p>
+      <p>{tr(hi, 'Design for failure, not just for success. Ten patterns from the enterprise resilient payment system, each with a story, a diagram, Java and Python code, a live simulator, pitfalls and interview answers.', 'Failure ke liye design karo, sirf success ke liye nahi. Enterprise resilient payment system ke das patterns: har ek mein kahani, diagram, Java aur Python code, live simulator, galtiyan aur interview jawab.')}</p>
       <div className="il-tabs" role="group" aria-label="Language"><button type="button" className={!hi ? 'on' : ''} onClick={() => set(false)}>English</button><button type="button" className={hi ? 'on' : ''} onClick={() => set(true)}>Hinglish</button></div>
       <p className="il-mute"><Link to="/patterns">{tr(hi, 'All architecture patterns', 'Saare architecture patterns')}</Link> · <Link to="/lab/payments">{tr(hi, 'Full resilient banking payments lab', 'Poora resilient banking payments lab')}</Link></p></header>
     <nav className="il-toc" aria-label="Contents">{RES_SECS.map(([id, t]) => <button key={id} type="button" onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>{t}</button>)}</nav>
@@ -465,18 +677,22 @@ export default function ResiliencePatterns() {
       <h4>{tr(hi, 'Interview questions', 'Interview sawal')}</h4>
       {p.qa.map((x, i) => <details key={i} className="il-qa"><summary>{hi ? x[2] : x[0]}</summary><p>{hi ? x[3] : x[1]}</p></details>)}
     </Sec>; })}
-    <Sec id="model" n={7} title={tr(hi, 'Six-category model', 'Chhe-category model')} lead={tr(hi, 'One way to remember the whole architecture: every pattern answers one of six questions.', 'Poore architecture ko yaad rakhne ka ek tareeka: har pattern chhe sawalon mein se ek ka jawab deta hai.')}>
+    <Sec id="model" n={11} title={tr(hi, 'Six-category model', 'Chhe-category model')} lead={tr(hi, 'One way to remember the whole architecture: every pattern answers one of six questions.', 'Poore architecture ko yaad rakhne ka ek tareeka: har pattern chhe sawalon mein se ek ka jawab deta hai.')}>
       <Table head={[tr(hi, 'Category', 'Category'), tr(hi, 'Question', 'Sawal'), tr(hi, 'Patterns', 'Patterns')]} rows={CATS.map(c => [c[0], hi ? c[1] : c[2], c[3]])} />
       <p className="il-remember"><b>{tr(hi, 'Remember:', 'Yaad rakho:')}</b> {tr(hi, 'infrastructure failure must not become application failure, application failure must not become business failure, and business failure must never compromise financial data integrity.', 'infrastructure failure application failure na bane, application failure business failure na bane, aur business failure financial data integrity ko kabhi nahi bigade.')}</p>
     </Sec>
-    <Sec id="compare" n={8} title={tr(hi, 'Quiz and links', 'Quiz aur links')} lead={tr(hi, 'Match the symptom to the pattern, then follow the links to the related architecture patterns.', 'Lakshan ko pattern se milao, phir related architecture patterns ke links dekho.')}>
+    <Sec id="compare" n={12} title={tr(hi, 'Quiz and links', 'Quiz aur links')} lead={tr(hi, 'Match the symptom to the pattern, then follow the links to the related architecture patterns.', 'Lakshan ko pattern se milao, phir related architecture patterns ke links dekho.')}>
       <Table head={[tr(hi, 'Pattern', 'Pattern'), tr(hi, 'Protects against', 'Kisse bachata hai'), tr(hi, 'Key signal', 'Mukhya sanket')]} rows={[
         [OPTS[0], tr(hi, 'Duplicate business effects', 'Dohre business effects'), tr(hi, 'Duplicate-key hits', 'Duplicate-key hits')],
         [OPTS[1], tr(hi, 'Overload and cascade', 'Overload aur cascade'), tr(hi, 'Slot use, shed rate', 'Slot use, shed rate')],
         [OPTS[2], tr(hi, 'Retry storms, hung users', 'Retry storms, atke users'), tr(hi, 'Attempts per request', 'Har request ke attempts')],
         [OPTS[3], tr(hi, 'Silent drift and unknown outcomes', 'Chupa drift aur unknown nateeje'), tr(hi, 'Oldest UNKNOWN age', 'Sabse purani UNKNOWN ki umra')],
         [OPTS[4], tr(hi, 'Poison messages blocking a stream', 'Stream rokne wale poison messages'), tr(hi, 'DLQ depth and age', 'DLQ depth aur age')],
-        [OPTS[5], tr(hi, 'Two leaders after a pause', 'Pause ke baad do leaders'), tr(hi, 'Rejected stale tokens', 'Reject hue purane tokens')]]} />
+        [OPTS[5], tr(hi, 'Two leaders after a pause', 'Pause ke baad do leaders'), tr(hi, 'Rejected stale tokens', 'Reject hue purane tokens')],
+        [OPTS[6], tr(hi, 'Tail latency on safe reads', 'Safe reads ki tail latency'), tr(hi, 'p99, hedge rate', 'p99, hedge rate')],
+        [OPTS[7], tr(hi, 'Fixed limits that overload a slow dependency', 'Fixed limits jo dheemi dependency ko dabate hain'), tr(hi, 'Limit versus latency', 'Limit versus latency')],
+        [OPTS[8], tr(hi, 'Split brain and lost writes', 'Split brain aur khoye writes'), tr(hi, 'Replicas up versus W and R', 'Replicas up versus W aur R')],
+        [OPTS[9], tr(hi, 'Region loss and data loss', 'Region loss aur data loss'), tr(hi, 'Drill RTO and RPO', 'Drill RTO aur RPO')]]} />
       <Which hi={hi} />
       <h4>{tr(hi, 'Related architecture patterns', 'Related architecture patterns')}</h4>
       <ul className="il-ul">{EXISTING.map(e => <li key={e[0]}><Link to={'/patterns/' + e[0]}>{e[1]}</Link>: {hi ? e[3] : e[2]}</li>)}</ul>
