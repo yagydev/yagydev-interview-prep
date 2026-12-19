@@ -1,11 +1,6 @@
+import { SectionLayout } from './LabsLayout.jsx';
 import PlatformSimulation from './PlatformSimulation.jsx';
-import {
-  Link,
-  Navigate,
-  NavLink,
-  useNavigate,
-  useParams,
-} from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useHinglish } from '../useLang.js';
 import sections from '../data/platformV3.json';
@@ -18,6 +13,59 @@ const figures = sections.flatMap((section, chapter) =>
     .filter((b) => b.figure)
     .map(({ figure }) => ({ figure, chapter })),
 );
+
+// Link to the same blocks shown in the reader, including diagrams and individual decisions.
+const tableTitles = {
+  Domain: 'Domain responsibilities',
+  Component: 'Platform inventory',
+  Layer: 'Layers and responsibilities',
+  'MCP group': 'Tool groups',
+  Boundary: 'Threats and controls',
+  Signal: 'Signals and responses',
+  Failure: 'Failure scenarios',
+  Activity: 'Ownership matrix',
+  Phase: 'Roadmap phases',
+  'Gateway deployment': 'Gateway deployment',
+  'Design item': 'Ingestion design',
+};
+function chapterGroups(lang) {
+  return sections.map(({ title, blocks }, i) => {
+    const secs =
+      i === 0
+        ? [
+            [
+              'diagrams',
+              lang === 'hi' ? 'Saare diagrams' : 'Diagram walkthroughs',
+            ],
+          ]
+        : [];
+    blocks.forEach((block, j) => {
+      const id = 'part-' + j;
+      if (block.heading) secs.push([id, block.heading]);
+      if (block.figure)
+        secs.push(['figure-' + block.figure, walks[block.figure].title[lang]]);
+      if (block.table) {
+        if (i === 17)
+          block.table
+            .slice(1)
+            .forEach(([name], k) => secs.push(['adr-' + (k + 1), name]));
+        else if (!blocks[j - 1]?.heading)
+          secs.push([id, tableTitles[block.table[0][0]] || block.table[0][0]]);
+      }
+    });
+    return {
+      tag: i ? String(i).padStart(2, '0') : 'V3',
+      name: i
+        ? title.replace(/^\d+\s+/, '')
+        : lang === 'hi'
+          ? 'Ek nazar mein'
+          : 'Overview',
+      to: url(i),
+      secs,
+    };
+  });
+}
+const navigation = { en: chapterGroups('en'), hi: chapterGroups('hi') };
 
 function DiagramIndex({ hi }) {
   const lang = hi ? 'hi' : 'en';
@@ -107,9 +155,14 @@ function DiagramWalk({ figure, caption, hi }) {
   );
 }
 
-function Block({ block, hi }) {
+function Block({ block, hi, id, decisions }) {
   const { heading, level, items, code, table, figure, caption, text } = block;
-  if (heading) return level === 2 ? <h2>{heading}</h2> : <h3>{heading}</h3>;
+  if (heading)
+    return level === 2 ? (
+      <h2 id={id}>{heading}</h2>
+    ) : (
+      <h3 id={id}>{heading}</h3>
+    );
   if (items)
     return (
       <ul>
@@ -127,6 +180,7 @@ function Block({ block, hi }) {
   if (table)
     return (
       <div
+        id={id}
         className="problem-table"
         role="region"
         aria-label={table[0].join(', ')}
@@ -144,7 +198,7 @@ function Block({ block, hi }) {
           </thead>
           <tbody>
             {table.slice(1).map(([first, ...cells], i) => (
-              <tr key={i}>
+              <tr id={decisions ? 'adr-' + (i + 1) : undefined} key={i}>
                 <th scope="row">{first}</th>
                 {cells.map((x, j) => (
                   <td key={j}>{x}</td>
@@ -175,80 +229,80 @@ function Block({ block, hi }) {
 export default function Problem() {
   const { chapter } = useParams();
   const hi = useHinglish();
-  const navigate = useNavigate();
+
   const n = Number(chapter || 0);
-  if (!sections[n] || (chapter && String(n) !== chapter))
+  if (
+    (n === 0 && chapter) ||
+    !sections[n] ||
+    (chapter && String(n) !== chapter)
+  )
     return <Navigate to="/problem" replace />;
   const title = (i) => (i === 0 && hi ? 'Ek nazar mein' : sections[i].title);
   const label = hi ? 'Chapter chunein' : 'Choose a chapter';
   return (
-    <div className="wrap">
-      <Breadcrumb>
-        <Link to="/">Home</Link> › <Link to="/problem">Problem</Link> ›
-        Enterprise AI Platform V3{n > 0 ? ' · ' + n : ''}
-      </Breadcrumb>
-      <div className="problem-reader">
-        <nav aria-label={label}>
-          {sections.map((s, i) => (
-            <NavLink key={i} end to={url(i)}>
-              {title(i)}
-            </NavLink>
-          ))}
-        </nav>
-        <main key={n}>
-          <label className="problem-select">
-            {label}
-            <select
-              value={n}
-              onChange={(e) => navigate(url(Number(e.target.value)))}
-            >
-              {sections.map((s, i) => (
-                <option key={i} value={i}>
-                  {title(i)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <small>
-            Banking Copilot · V3.0 · 19 Dec 2026 ·{' '}
-            {hi ? 'Approval baaki hai' : 'Proposed for review'}
-          </small>
-          <h1 className="page">{n ? title(n) : 'Enterprise AI Platform V3'}</h1>
-          {!n && (
-            <>
-              <p className="lead">
-                {hi
-                  ? 'Bank ki paanch teams ek hi AI assistant kaise use karein jab har team ki files, permissions aur approvals alag hain?'
-                  : 'How can five banking teams share one AI assistant while keeping control of their own data, permissions and approvals?'}
-              </p>
-              <div className="problem-links">
-                <Link to="/problem/1">
-                  {hi ? 'Master diagram dekhein' : 'Master architecture'} →
-                </Link>
-                <Link to="/problem/4">
-                  {hi ? 'Chaar gateways' : 'Four gateways'} →
-                </Link>
-                <Link to="/problem/13">
-                  {hi ? 'Request ka safar' : 'End-to-end workflows'} →
-                </Link>
-                <Link to="/problem/17">
-                  {hi ? '35 faisle' : '35 decision records'} →
-                </Link>
-              </div>
-              <DiagramIndex hi={hi} />
-            </>
-          )}
-          {sections[n].blocks.map((block, i) => (
-            <Block key={i} block={block} hi={hi} />
-          ))}
-          <div className="problem-links">
-            {n > 0 && <Link to={url(n - 1)}>← {title(n - 1)}</Link>}
-            {n + 1 < sections.length && (
-              <Link to={url(n + 1)}>{title(n + 1)} →</Link>
+    <SectionLayout
+      groups={navigation[hi ? 'hi' : 'en']}
+      storageKey="problem-side"
+      title="Problem"
+      picker={label}
+      sectionPicker={hi ? 'Section chunein' : 'Choose a section'}
+    >
+      <div className="wrap">
+        <Breadcrumb>
+          <Link to="/">Home</Link> › <Link to="/problem">Problem</Link> ›
+          Enterprise AI Platform V3{n > 0 ? ' · ' + n : ''}
+        </Breadcrumb>
+        <div className="problem-reader">
+          <main key={n}>
+            <small>
+              Banking Copilot · V3.0 · 19 Dec 2026 ·{' '}
+              {hi ? 'Approval baaki hai' : 'Proposed for review'}
+            </small>
+            <h1 className="page">
+              {n ? title(n) : 'Enterprise AI Platform V3'}
+            </h1>
+            {!n && (
+              <>
+                <p className="lead">
+                  {hi
+                    ? 'Bank ki paanch teams ek hi AI assistant kaise use karein jab har team ki files, permissions aur approvals alag hain?'
+                    : 'How can five banking teams share one AI assistant while keeping control of their own data, permissions and approvals?'}
+                </p>
+                <div className="problem-links">
+                  <Link to="/problem/1">
+                    {hi ? 'Master diagram dekhein' : 'Master architecture'} →
+                  </Link>
+                  <Link to="/problem/4">
+                    {hi ? 'Chaar gateways' : 'Four gateways'} →
+                  </Link>
+                  <Link to="/problem/13">
+                    {hi ? 'Request ka safar' : 'End-to-end workflows'} →
+                  </Link>
+                  <Link to="/problem/17">
+                    {hi ? '35 faisle' : '35 decision records'} →
+                  </Link>
+                </div>
+                <DiagramIndex hi={hi} />
+              </>
             )}
-          </div>
-        </main>
+            {sections[n].blocks.map((block, i) => (
+              <Block
+                key={i}
+                id={'part-' + i}
+                decisions={n === 17}
+                block={block}
+                hi={hi}
+              />
+            ))}
+            <div className="problem-links">
+              {n > 0 && <Link to={url(n - 1)}>← {title(n - 1)}</Link>}
+              {n + 1 < sections.length && (
+                <Link to={url(n + 1)}>{title(n + 1)} →</Link>
+              )}
+            </div>
+          </main>
+        </div>
       </div>
-    </div>
+    </SectionLayout>
   );
 }

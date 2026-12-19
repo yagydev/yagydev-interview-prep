@@ -1,33 +1,5 @@
 .problem-reader {
-  display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
-  gap: 32px;
-  max-width: none;
   margin: 16px 0;
-  align-items: start;
-}
-.problem-reader nav {
-  position: sticky;
-  top: calc(var(--site-header, 114px) + 14px);
-  max-height: calc(100dvh - var(--site-header, 114px) - 32px);
-  overflow: auto;
-  padding: 8px;
-  background: var(--panel);
-  border-radius: 12px;
-}
-.problem-reader nav a {
-  display: block;
-  padding: 8px;
-  color: var(--ink);
-  border-radius: 6px;
-  font-size: 14px;
-  line-height: 1.4;
-  text-decoration: none;
-}
-.problem-reader nav a:hover,
-.problem-reader nav a.active {
-  background: var(--mc-selected);
-  color: var(--mc-heading);
 }
 .problem-reader main {
   line-height: 1.65;
@@ -100,31 +72,6 @@
 }
 .problem-table tr:nth-child(even) {
   background: var(--panel);
-}
-.problem-select {
-  display: none;
-}
-@media (max-width: 900px) {
-  .problem-reader {
-    display: block;
-  }
-  .problem-reader nav {
-    display: none;
-  }
-  .problem-select {
-    display: grid;
-    gap: 6px;
-    margin-bottom: 18px;
-  }
-  .problem-select select {
-    width: 100%;
-    font: inherit;
-    padding: 10px;
-    background: var(--panel);
-    color: var(--ink);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-  }
 }
 .pw-index {
   display: grid;
