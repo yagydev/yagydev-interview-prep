@@ -70,6 +70,7 @@ export default function App() {
           <Route path="/lab/approvals" element={<ApprovalLab />} />
           <Route path="/lab/guardrails" element={<GuardrailLab />} />
           <Route path="/lab/observability" element={<ObsLab />} />
+          <Route path="/design-patterns" element={<DesignPatterns />} />
           <Route path="/lab/memory" element={<MemoryLab />} />
           <Route path="/lab/tool-selection" element={<ToolLab />} />
           <Route path="/lab/a2a" element={<A2ALab />} />
@@ -93,7 +94,6 @@ export default function App() {
         <Route path="/kit/:id" element={<KitPage />} />
         <Route path="/story" element={<StoryIndex />} />
         <Route path="/story/:id" element={<StoryChapter />} />
-        <Route path="/design-patterns" element={<DesignPatterns />} />
         <Route path="/patterns" element={<PatternsHome />} />
         <Route path="/patterns/part/:k" element={<PatternsPart />} />
         <Route path="/patterns/:n" element={<PatternPage />} />

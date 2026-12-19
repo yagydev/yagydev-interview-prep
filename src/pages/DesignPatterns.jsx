@@ -310,17 +310,17 @@ function Which({ hi }) {
 
 /* ---------- page ---------- */
 export default function DesignPatterns() {
-  const [hi, setHi] = useState(initHi), [k, setK] = useState(0);
+  const [hi, setHi] = useState(initHi);
   const set = v => { setHi(v); try { localStorage.setItem(LK, v ? 'hi' : 'en'); } catch { /* ignore */ } };
-  const p = P[k], Sim = SIMS[p.id], l = hi ? 1 : 0;
+  const l = hi ? 1 : 0;
   return <main className="il-wrap" lang={hi ? 'hi-Latn' : 'en'}>
     <header className="il-hero"><p className="il-mute">{tr(hi, 'Object-oriented design patterns', 'Object-oriented design patterns')}</p>
       <h1>{tr(hi, 'Strategy, Singleton, Factory and Abstract Factory', 'Strategy, Singleton, Factory aur Abstract Factory')}</h1>
       <p>{tr(hi, 'Four patterns every interview asks about, each with a story, a class diagram, Java and Python code, a live simulator, pitfalls and interview answers.', 'Chaar patterns jo har interview mein poochhe jaate hain: har ek mein kahani, class diagram, Java aur Python code, live simulator, galtiyan aur interview jawab.')}</p>
       <div className="il-tabs" role="group" aria-label="Language"><button type="button" className={!hi ? 'on' : ''} onClick={() => set(false)}>English</button><button type="button" className={hi ? 'on' : ''} onClick={() => set(true)}>Hinglish</button></div>
       <p className="il-mute"><Link to="/patterns">{tr(hi, 'Architecture patterns (47)', 'Architecture patterns (47)')}</Link></p></header>
-    <nav className="il-toc" aria-label="Contents">{P.map((x, i) => <button key={x.id} type="button" className={i === k ? 'on' : ''} onClick={() => setK(i)}>{i + 1}. {x.name}</button>)}</nav>
-    <Sec id={p.id} n={k + 1} title={p.name + ' · ' + p.tag} lead={p.intent[l]}>
+    <nav className="il-toc" aria-label="Contents">{P.map((x, i) => <button key={x.id} type="button" onClick={() => document.getElementById(x.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>{i + 1}. {x.name}</button>)}</nav>
+    {P.map((p, k) => { const Sim = SIMS[p.id]; return <Sec key={p.id} id={p.id} n={k + 1} title={p.name + ' · ' + p.tag} lead={p.intent[l]}>
       <div className="il-story"><b>{tr(hi, 'Story', 'Kahani')}</b><p>{p.story[1 - l]}</p></div>
       <div className="il-note"><b>{tr(hi, 'When to use it', 'Kab use karein')}:</b> {p.when[l]}</div>
       <Dia id={'dp-' + p.id} code={p.dia} cap={tr(hi, 'Class diagram', 'Class diagram')} />
@@ -330,7 +330,7 @@ export default function DesignPatterns() {
       <h4>{tr(hi, 'Pitfalls', 'Galtiyan')}</h4><ul className="il-ul">{p.pit.map((x, i) => <li key={i}>{x[l]}</li>)}</ul>
       <h4>{tr(hi, 'Interview questions', 'Interview sawal')}</h4>
       {p.qa.map((x, i) => <details key={i} className="il-qa"><summary>{hi ? x[2] : x[0]}</summary><p>{hi ? x[3] : x[1]}</p></details>)}
-    </Sec>
+    </Sec>; })}
     <Sec id="compare" n={5} title={tr(hi, 'Side by side', 'Saath saath')} lead={tr(hi, 'Know the one-line difference and the smell each pattern removes.', 'Har pattern ka ek line ka fark aur wo smell jo wo hatata hai.')}>
       <Table head={[tr(hi, 'Pattern', 'Pattern'), tr(hi, 'Decides', 'Kya tay karta hai'), tr(hi, 'Smell it removes', 'Kaun sa smell hatata hai')]} rows={[
         ['Strategy', tr(hi, 'Which algorithm runs', 'Kaun sa algorithm chale', ), tr(hi, 'Long if-else on a type', 'Type par lamba if-else')],
