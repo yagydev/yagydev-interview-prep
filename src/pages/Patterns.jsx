@@ -1,6 +1,6 @@
 import { Review, Practice } from './DesignReview.jsx';
 import { reviews } from '../data/designReviews.js';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink, useParams } from 'react-router-dom';
 import { parts, patterns, byN, glossary, trail, termId, IMG } from '../data.js';
 import { LearningPathsLink, PathwayHint } from './LearningPaths.jsx';
@@ -8,13 +8,39 @@ import PatternLab from './PatternLab.jsx';
 import { DEEP } from '../data/patternDeep.js';
 import { useLang } from '../useLang.js';
 
+const rd = (key, d) => { try { return JSON.parse(localStorage.getItem(key)) ?? d; } catch { return d; } };
+const wr = (key, v) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch { /* ignore */ } };
+
 function Side({ k }) {
+  const [hidden, setHidden] = useState(() => rd('pat-side-hidden', false));
+  const [open, setOpen] = useState(() => rd('pat-side-open', {}));
+  const isOpen = i => open[i] ?? (k === undefined || k === i);
+  const allOpen = parts.every((_, i) => isOpen(i));
+  const toggle = i => setOpen(o => { const n = { ...o, [i]: !isOpen(i) }; wr('pat-side-open', n); return n; });
+  const setAll = v => { const n = Object.fromEntries(parts.map((_, i) => [i, v])); wr('pat-side-open', n); setOpen(n); };
+  const hide = () => setHidden(h => { wr('pat-side-hidden', !h); return !h; });
+  // the part you are reading is always expanded
+  useEffect(() => { if (k !== undefined) setOpen(o => o[k] === false ? { ...o, [k]: true } : o); }, [k]);
+  useEffect(() => { const w = document.querySelector('.wrap.two'); if (w) w.classList.toggle('side-hidden', hidden); return () => w && w.classList.remove('side-hidden'); }, [hidden]);
   return (
-    <aside className="side">
-      <NavLink to="/patterns" end>All parts</NavLink>
-      <NavLink to="/trail">Story trail</NavLink>
-      {parts.map((g, i) => <div key={g.name}><h4><Link to={'/patterns/part/' + (i + 1)} style={{ color: 'inherit' }}>Part {i + 1} · {g.name}</Link></h4>
-        {(k === undefined || k === i) && g.pats.map(p => <NavLink key={p.n} to={'/patterns/' + p.n}><span>{p.n}</span>{p.name}</NavLink>)}</div>)}
+    <aside className="side labs-side-like" aria-label="Patterns">
+      <div className="labs-bar">
+        {!hidden && <strong>Patterns</strong>}
+        {!hidden && <button type="button" className="labs-all" onClick={() => setAll(!allOpen)}>{allOpen ? 'Collapse all' : 'Expand all'}</button>}
+        <button type="button" className="labs-hide" aria-expanded={!hidden} aria-label={hidden ? 'Expand the patterns sidebar' : 'Collapse the patterns sidebar'} title={hidden ? 'Expand sidebar' : 'Collapse sidebar'} onClick={hide}>{hidden ? '\u00bb' : '\u00ab'}</button>
+      </div>
+      {!hidden && <>
+        <NavLink to="/patterns" end>All parts</NavLink>
+        <NavLink to="/trail">Story trail</NavLink>
+        <NavLink to="/design-patterns">OO design patterns</NavLink>
+        {parts.map((g, i) => <section key={g.name} className="labs-grp">
+          <div className="labs-gh">
+            <button type="button" className="labs-chev" aria-expanded={isOpen(i)} aria-label={(isOpen(i) ? 'Collapse ' : 'Expand ') + g.name} onClick={() => toggle(i)}>{isOpen(i) ? '\u25be' : '\u25b8'}</button>
+            <Link to={'/patterns/part/' + (i + 1)}><span>{i + 1}</span>{g.name}</Link><small>{g.pats.length}</small>
+          </div>
+          {isOpen(i) && <ul className="labs-secs">{g.pats.map(p => <li key={p.n}><NavLink to={'/patterns/' + p.n}><span>{p.n}</span>{p.name}</NavLink></li>)}</ul>}
+        </section>)}
+      </>}
     </aside>
   );
 }

@@ -1105,3 +1105,5 @@ section.oneline{max-width:none}
 .review-actions>button{background:#14567b;color:white;border:0}
 .review-practice select{width:100%;min-width:0;margin-top:14px;background:transparent;color:inherit;border:1px solid #6388a988}
 .review-practice option{background:white;color:#182532}
+
+@media(min-width:980px){.two.side-hidden{grid-template-columns:44px minmax(0,1fr)}}
