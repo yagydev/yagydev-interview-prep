@@ -1166,3 +1166,9 @@ section.oneline{max-width:none}
 .inf-task + .inf-task { border-top:1px solid var(--line) }
 
 .labs-top { margin: 14px 0 6px; padding: 6px 8px; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted, #667); border-bottom: 1px solid var(--line, #d8dde6); }
+
+.gl-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.gl-tabs button{padding:8px 14px;border-radius:999px;border:1px solid var(--line,#2b3440);background:transparent;color:inherit;font:inherit;cursor:pointer}
+.gl-tabs button[aria-selected=true]{background:var(--y,#ffd166);color:#10151b;border-color:transparent;font-weight:700}
+.gl-mod{margin:26px 0;scroll-margin-top:80px}.gl-story{margin:6px 0 10px;opacity:.9}
+.gl-mod table td,.gl-mod table th{vertical-align:top}
