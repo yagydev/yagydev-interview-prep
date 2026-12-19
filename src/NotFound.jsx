@@ -3,7 +3,7 @@ import { useState } from 'react';
 
 const GO = [
   ['/masterclass/interview', 'Interview question bank', '247 questions with architect answers'],
-  ['/lab', 'Labs', '16 interactive labs'],
+  ['/lab', 'Labs', '17 interactive labs'],
   ['/book', 'The Poster Book', 'Chapters and posters'],
   ['/patterns', 'Design patterns', '47 patterns with diagrams'],
   ['/glossary', 'Glossary', 'Plain-word terms and jargon'],

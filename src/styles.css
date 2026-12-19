@@ -1271,3 +1271,27 @@ section.oneline{max-width:none}
 .nf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:0 0 22px}
 .nf-grid a{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-decoration:none;color:var(--ink)}
 .nf-grid a:hover{border-color:var(--y)}.nf-grid span{font-size:13px;color:var(--mute)}
+
+/* labs: index page, one navigation per lab */
+.lx-resume{display:flex;flex-direction:column;gap:2px;margin:6px 0 14px;padding:14px 16px;border:1px solid var(--y);border-radius:14px;background:rgba(125,184,170,.1);color:var(--ink);text-decoration:none}
+.lx-resume small{color:var(--y);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:12px}.lx-resume b{font-size:19px}.lx-resume span{color:var(--mute)}
+.lx-resume:hover{background:rgba(125,184,170,.18)}
+.lx-total{position:relative;display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 6px;padding-bottom:12px;font-size:14px;color:var(--mute)}
+.lx-total i,.lx-card i{position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.lx-total i::after,.lx-card i::after{content:"";position:absolute;inset:0;width:var(--p,0%);background:var(--y);transition:width .3s}
+.lx-total button{margin-left:auto;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;font-size:13px}
+.lx-track h2{display:flex;align-items:center;gap:10px;font-size:21px;margin:26px 0 4px}
+.lx-track h2 span{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--y);color:#161c23;font-size:15px;font-weight:700}
+.lx-note{margin:0 0 12px;color:var(--mute)}
+.lx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.lx-card{position:relative;display:flex;flex-direction:column;gap:4px;padding:14px 14px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);text-decoration:none}
+.lx-card:hover{border-color:var(--y)}.lx-card.is-done{border-color:var(--gr)}
+.lx-tag{font-size:12px;font-weight:700;color:var(--y);letter-spacing:.04em}.lx-card b{font-size:17px}
+.lx-card p{margin:2px 0 4px;font-size:14px;line-height:1.5;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lx-card small{color:var(--mute);font-size:12px}
+/* seen dot in the lab sidebar */
+.labs-secs a.seen:not(.active)::after{content:"";display:inline-block;width:6px;height:6px;margin:6px 0 0 4px;border-radius:50%;background:var(--y);opacity:.55;flex:none}
+/* the chip row at the top of each lab repeated the sidebar: hide it where a sidebar or the section picker already exists */
+.labs-main .il-toc:not(.keep){display:none}
+.labs-shell.is-collapsed .labs-main .il-toc:not(.keep){display:flex}
+@media(max-width:979px){.labs-picker+.labs-picker{margin-top:8px}}

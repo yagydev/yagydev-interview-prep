@@ -100,11 +100,11 @@ export default function PythonLab() {
       <p className="il-mute">{t('The cases and numbers are illustrative. Simulations run locally. Python snippets are for practice.', 'Cases aur numbers examples hain. Simulations browser mein chalte hain. Python snippets practice ke liye hain.')}</p>
       <p>{t('Assignments completed', 'Poori hui exercises')} · {done.length}/{topics.length}</p>
       <div className="il-meter"><i style={{width: 100 * done.length / topics.length + '%'}} /></div>
-      <nav className="il-toc" aria-label="Modules">{groups.map(g => <a key={g.id} href={'#'+g.items[0].id}>{hi ? g.title_hi : g.title}</a>)}</nav>
+      <nav className="il-toc keep" aria-label="Modules">{groups.map(g => <a key={g.id} href={'#'+g.items[0].id}>{hi ? g.title_hi : g.title}</a>)}</nav>
     </header>
     {groups.map(group => <div key={group.id}>
       <h2 className="sec">{hi ? group.title_hi : group.title}</h2>
-      <nav className="il-toc" aria-label={group.title}>{group.items.map(item => <a key={item.id} href={'#'+item.id}>{item.name}</a>)}</nav>
+      <nav className="il-toc keep" aria-label={group.title}>{group.items.map(item => <a key={item.id} href={'#'+item.id}>{item.name}</a>)}</nav>
       {group.items.map(topic => <PythonTopic key={topic.id} topic={topic} t={t} hi={hi} done={done.includes(topic.id)} toggle={() => toggle(topic.id)} />)}
     </div>)}
   </div>;

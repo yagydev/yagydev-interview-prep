@@ -1,12 +1,13 @@
 import { Fragment, Suspense, useEffect, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { LAB_NAV } from '../data/labsNav.js';
+import { markVisit, readSeen } from '../labProgress.js';
 
 const rd = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
 export default function LabsLayout() {
-  return <SectionLayout groups={LAB_NAV} title="Labs" picker="Lab" storageKey="labs-side"><Suspense fallback={<div className="wrap" role="status"><p className="il-mute">Loading…</p></div>}><Outlet /></Suspense></SectionLayout>;
+  return <SectionLayout groups={LAB_NAV} title="Labs" picker="Lab" sectionPicker="Jump to section" storageKey="labs-side"><Suspense fallback={<div className="wrap" role="status"><p className="il-mute">Loading…</p></div>}><Outlet /></Suspense></SectionLayout>;
 }
 
 export function SectionLayout({ groups, title, picker, sectionPicker, storageKey, children }) {
@@ -16,12 +17,16 @@ export function SectionLayout({ groups, title, picker, sectionPicker, storageKey
   const [collapsed, setCollapsed] = useState(() => rd(storageKey + '-collapsed', false));
   const [open, setOpen] = useState(() => rd(storageKey + '-open', {}));
   const [cur, setCur] = useState('');
+  const track = storageKey === 'labs-side';
+  const [seen, setSeen] = useState(() => (track ? readSeen() : {}));
   const toggleSide = () => setCollapsed(c => { wr(storageKey + '-collapsed', !c); return !c; });
   const toggle = to => setOpen(o => { const n = { ...o, [to]: !o[to] }; wr(storageKey + '-open', n); return n; });
   const allOpen = groups.every(l => open[l.to]);
   const setAll = v => { const n = Object.fromEntries(groups.map(l => [l.to, v])); wr(storageKey + '-open', n); setOpen(n); };
   // the lab you are reading is always expanded
   useEffect(() => { const g = groups.find(l => l.to === pathname || l.secs.some(x => x[2] === pathname)); const k = g ? g.to : pathname; setOpen(o => o[k] ? o : { ...o, [k]: true }); }, [pathname, groups]);
+  // remember where you are in the current lab (used by the Labs index and the "seen" dots in the sidebar)
+  useEffect(() => { if (!track || !groups.some(g => g.to === pathname)) return; setSeen(markVisit(pathname, cur)); }, [track, pathname, cur, groups]);
   // scroll spy for the section links of the current lab
   useEffect(() => {
     const lab = groups.find(l => l.to === pathname && !l.secs[0]?.[2]); if (!lab) return;
@@ -61,7 +66,7 @@ export function SectionLayout({ groups, title, picker, sectionPicker, storageKey
           <button type="button" className="labs-chev" aria-expanded={isOpen} aria-label={(isOpen ? 'Collapse ' : 'Expand ') + l.name} onClick={() => toggle(l.to)}>{isOpen ? '▾' : '▸'}</button>
           <Link to={l.to} aria-current={on ? 'page' : undefined}><span>{l.tag}</span>{l.name}</Link><small>{l.secs.length}</small>
         </div>
-        {isOpen && <ul className="labs-secs">{l.secs.map(([id, t, href], i) => <li key={id}><Link to={href || l.to + '#' + id} onClick={href ? undefined : e => jump(e, l.to, id)} className={(href ? pathname === href : on && cur === id) ? 'active' : ''} aria-current={(href ? pathname === href : on && cur === id) ? 'location' : undefined}><span>{i + 1}</span>{t}</Link></li>)}</ul>}
+        {isOpen && <ul className="labs-secs">{l.secs.map(([id, t, href], i) => <li key={id}><Link to={href || l.to + '#' + id} onClick={href ? undefined : e => jump(e, l.to, id)} className={((href ? pathname === href : on && cur === id) ? 'active' : '') + ((seen[l.to] || []).includes(id) ? ' seen' : '')} aria-current={(href ? pathname === href : on && cur === id) ? 'location' : undefined}><span>{i + 1}</span>{t}</Link></li>)}</ul>}
       </section></Fragment>; })}
     </aside>
     <div className="labs-main">{children}</div>

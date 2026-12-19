@@ -13,6 +13,7 @@ const FrameworksPanel = lazy(() => import('./FrameworksPanel.jsx'));
 const EdgeTab = lazy(() => import('./FrameworksPanel.jsx').then((m) => ({ default: m.EdgeTab })));
 const HotDialog = lazy(() => import('./HotTopics.jsx').then((m) => ({ default: m.HotDialog })));
 const LabsLayout = lazy(() => import('./pages/LabsLayout.jsx'));
+const LabsIndex = lazy(() => import('./pages/LabsIndex.jsx'));
 const Problem = lazy(() => import('./pages/Problem.jsx'));
 const PaymentLab = lazy(() => import('./pages/PaymentLab.jsx'));
 const ControlPlaneLab = lazy(() => import('./pages/ControlPlaneLab.jsx'));
@@ -118,6 +119,7 @@ export default function App() {
         <Route path="/problem/:chapter?" element={<Problem />} />
         <Route path="/ai-architect/:lesson?" element={<Architect />} />
         <Route path="/" element={<Home />} />
+        <Route path="/lab" element={<LabsIndex />} />
         <Route element={<LabsLayout />}>
           <Route path="/lab/inference" element={<InferenceLab />} />
           <Route path="/lab/gateway" element={<GatewayLab />} />
@@ -129,7 +131,6 @@ export default function App() {
           <Route path="/lab/mcp-platform" element={<McpPlatformLab />} />
           <Route path="/lab/python" element={<PythonLab />} />
           <Route path="/lab/frontend" element={<FrontendLab />} />
-          <Route path="/lab" element={<Navigate to="/lab/a2a" replace />} />
           <Route path="/lab/approvals" element={<ApprovalLab />} />
           <Route path="/lab/guardrails" element={<GuardrailLab />} />
           <Route path="/lab/observability" element={<ObsLab />} />
