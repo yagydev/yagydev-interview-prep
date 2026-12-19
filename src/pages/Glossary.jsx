@@ -169,33 +169,104 @@ function Jargon({ f, hi }) {
   );
 }
 
+const jargonIndex = new Map();
+for (const m of jargonModules) for (const r of m.rows) jargonIndex.set(r.term.toLowerCase().replace(/\s*\(.*\)$/, ''), m);
+const letterOf = (t) => (/[A-Za-z]/.test(t[0]) ? t[0].toUpperCase() : '#');
+const ALPHA = ['#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+
+function mark(text, q) {
+  const w = q.trim().split(/\s+/).filter(Boolean).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  if (!w.length) return text;
+  return text.split(new RegExp('(' + w.join('|') + ')', 'ig')).map((part, i) => (i % 2 ? <mark key={i}>{part}</mark> : part));
+}
+
+function Terms({ q, hi }) {
+  const t = q.trim().toLowerCase();
+  const list = items
+    .filter((x) => !t || x.t.toLowerCase().includes(t) || x.d.toLowerCase().includes(t))
+    .sort((a, b) => (t ? (b.t.toLowerCase().startsWith(t) - a.t.toLowerCase().startsWith(t)) || (b.t.toLowerCase().includes(t) - a.t.toLowerCase().includes(t)) : 0) || a.t.localeCompare(b.t));
+  const groups = t ? [['', list]] : ALPHA.map((l) => [l, list.filter((x) => letterOf(x.t) === l)]).filter(([, g]) => g.length);
+  const present = new Set(items.map((x) => letterOf(x.t)));
+  const jump = (l) => (e) => { e.preventDefault(); document.getElementById('gl-' + (l === '#' ? 'num' : l))?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  return (
+    <>
+      {!t && (
+        <nav className="gl-az" aria-label={hi ? 'A se Z' : 'A to Z'}>
+          {ALPHA.map((l) => present.has(l)
+            ? <a key={l} href={'#gl-' + (l === '#' ? 'num' : l)} onClick={jump(l)}>{l}</a>
+            : <span key={l} aria-hidden="true">{l}</span>)}
+        </nav>
+      )}
+      {groups.map(([l, g]) => (
+        <section key={l || 'all'} id={l ? 'gl-' + (l === '#' ? 'num' : l) : undefined} className="gl-sec">
+          {l && <h2 className="gl-letter">{l === '#' ? '0–9' : l}<small>{g.length}</small></h2>}
+          <div className="gl-grid">
+            {g.map((x) => {
+              const jm = jargonIndex.get(x.t.toLowerCase().replace(/\s*\(.*\)$/, ''));
+              return (
+                <article key={x.t} id={termId(x.t)} className="gl-term">
+                  <h3><a href={'#' + termId(x.t)} aria-label={(hi ? 'Is term ka link: ' : 'Link to ') + x.t}>{mark(x.t, t)}</a></h3>
+                  <p>{mark(x.d, t)}</p>
+                  {(x.used.length > 0 || jm) && (
+                    <div className="gl-chips">
+                      {x.used.length > 0 && <span className="gl-lab">{hi ? 'Yahan use hua:' : 'Used in:'}</span>}
+                      {x.used.map((p) => <Link key={p.n} to={'/patterns/' + p.n}>{p.name}</Link>)}
+                      {jm && <Link className="gl-jt" to={'/glossary?view=jargon#' + jm.id}>{hi ? 'Jargon masterclass mein bhi' : 'Also in Jargon masterclass'} · TJ{String(jm.n).padStart(2, '0')} →</Link>}
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+      {list.length === 0 && (
+        <div className="gl-empty">
+          <b>{hi ? `“${q}” se koi term match nahi hua.` : `No term matches “${q}”.`}</b>
+          <p>{hi ? 'Spelling badal kar dekho, ya upar ka main search use karo.' : 'Try a shorter word, or use the main search at the top to look across the whole site.'}</p>
+        </div>
+      )}
+    </>
+  );
+}
+
 export default function Glossary() {
   const [params, setParams] = useSearchParams();
   const hi = useHinglish();
   const view = params.get('view') === 'jargon' ? 'jargon' : 'terms';
-  const pick = (v) => setParams(v === 'jargon' ? { view: 'jargon' } : {}, { replace: true });
+  const pick = (v) => { setF(''); setParams(v === 'jargon' ? { view: 'jargon' } : {}, { replace: true }); };
   const [f, setF] = useState('');
-  const q = f.toLowerCase();
-  const list = items.filter(x => !q || x.t.toLowerCase().includes(q) || x.d.toLowerCase().includes(q));
-  const letters = [...new Set(items.map(x => x.t[0].toUpperCase()))];
+  const t = f.trim().toLowerCase();
+  const count = view === 'terms'
+    ? items.filter((x) => !t || x.t.toLowerCase().includes(t) || x.d.toLowerCase().includes(t)).length
+    : jargonModules.reduce((n, m) => n + m.rows.filter((r) => !t || (r.term + ' ' + r.hi + ' ' + r.en + ' ' + r.ex + ' ' + m.title).toLowerCase().includes(t)).length, 0);
+  const total = view === 'terms' ? items.length : jargonCount;
+  const letters = [...new Set(items.map((x) => letterOf(x.t)))];
   return (
     <div className="wrap two">
       <aside className="side">{view === 'jargon'
         ? <><h4>{hi ? 'Modules' : 'Modules'}</h4>{jargonModules.map(m => <a key={m.id} href={'#' + m.id}>TJ{String(m.n).padStart(2, '0')} {m.title}</a>)}</>
-        : <><h4>Jump to letter</h4>{letters.map(l => <a key={l} href={'#' + termId(items.find(x => x.t[0].toUpperCase() === l).t)}>{l}</a>)}</>}</aside>
-      <main>
-        <h1 className="page">Glossary</h1>
-        <div className="gl-tabs" role="tablist" aria-label="Glossary views">
-          <button type="button" role="tab" aria-selected={view === 'terms'} onClick={() => pick('terms')}>{hi ? 'Plain-word terms' : 'Plain-word terms'} · {items.length}</button>
-          <button type="button" role="tab" aria-selected={view === 'jargon'} onClick={() => pick('jargon')}>{hi ? 'Jargon masterclass' : 'Jargon masterclass'} · {jargonCount}</button>
-        </div>
-        {view === 'terms' && <p className="lead">{items.length} technical terms in plain words. Each one links to the patterns where it is used.</p>}
-        <input className="search" style={{ width: '100%', maxWidth: 420, marginBottom: 16 }} type="search" placeholder={view === 'jargon' ? 'Filter jargon, e.g. saga' : 'Filter terms, e.g. TTL'} value={f} onChange={e => setF(e.target.value)} aria-label="Filter terms" />
-        {view === 'jargon' ? <Jargon f={f} hi={hi} /> : <>
-        <div className="gl">{list.map(x => <div key={x.t} id={termId(x.t)}><b>{x.t}</b><p>{x.d}</p>
-          {x.used.length > 0 && <div className="used">Used in: {x.used.map(p => <Link key={p.n} to={'/patterns/' + p.n}>{p.name}</Link>)}</div>}</div>)}</div>
-        {list.length === 0 && <p className="lead">No term matches “{f}”. Try the main search at the top.</p>}
-        </>}
+        : <><h4>{hi ? 'Letter par jao' : 'Jump to letter'}</h4>{letters.sort().map(l => <a key={l} href={'#gl-' + (l === '#' ? 'num' : l)} onClick={(e) => { e.preventDefault(); document.getElementById('gl-' + (l === '#' ? 'num' : l))?.scrollIntoView({ behavior: 'smooth' }); }}>{l === '#' ? '0–9' : l}</a>)}</>}</aside>
+      <main className="gl-page">
+        <header className="gl-hero">
+          <h1 className="page">{hi ? 'Glossary' : 'Glossary'}</h1>
+          <p className="lead">{view === 'terms'
+            ? (hi ? `${items.length} technical terms simple shabdon mein. Har term us pattern se juda hai jahan wo use hota hai.` : `${items.length} technical terms in plain words. Each one links to the patterns where it is used.`)
+            : (hi ? 'Interview ke 40 modules ka jargon, kahaniyon ke saath.' : 'Interview jargon in 40 modules, taught through stories.')}</p>
+          <div className="gl-tabs" role="tablist" aria-label="Glossary views">
+            <button type="button" role="tab" aria-selected={view === 'terms'} onClick={() => pick('terms')}>{hi ? 'Simple shabd' : 'Plain-word terms'} · {items.length}</button>
+            <button type="button" role="tab" aria-selected={view === 'jargon'} onClick={() => pick('jargon')}>{hi ? 'Jargon masterclass' : 'Jargon masterclass'} · {jargonCount}</button>
+          </div>
+          <div className="gl-find">
+            <span className="gl-box">
+            <input className="search" type="search" placeholder={view === 'jargon' ? (hi ? 'Jargon dhoondho, jaise saga' : 'Filter jargon, e.g. saga') : (hi ? 'Term dhoondho, jaise TTL' : 'Filter terms, e.g. TTL')}
+              value={f} onChange={(e) => setF(e.target.value)} onKeyDown={(e) => { if (e.key === 'Escape') setF(''); }} aria-label={hi ? 'Terms filter karo' : 'Filter terms'} />
+            {f && <button type="button" className="gl-clear" onClick={() => setF('')} aria-label={hi ? 'Filter hatao' : 'Clear filter'}>✕</button>}
+            </span>
+            <span className="gl-count" aria-live="polite">{t ? (hi ? `${count} / ${total} mile` : `${count} of ${total} match`) : (hi ? `${total} terms` : `${total} terms`)}</span>
+          </div>
+        </header>
+        {view === 'jargon' ? <Jargon f={f} hi={hi} /> : <Terms q={f} hi={hi} />}
       </main>
     </div>
   );
