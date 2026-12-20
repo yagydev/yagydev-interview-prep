@@ -21,6 +21,7 @@ const Saved = lazy(() => import('./pages/Saved.jsx'));
 const Weak = lazy(() => import('./pages/Weak.jsx'));
 const Review = lazy(() => import('./pages/Review.jsx'));
 const LabsIndex = lazy(() => import('./pages/LabsIndex.jsx'));
+const KnowledgeIngestion = lazy(() => import('./pages/KnowledgeIngestion.jsx'));
 const FederatedRag = lazy(() => import('./pages/FederatedRag.jsx'));
 const GatewayRouting = lazy(() => import('./pages/GatewayRouting.jsx'));
 const CellExecution = lazy(() => import('./pages/CellExecution.jsx'));
@@ -127,6 +128,7 @@ export default function App() {
       <RoutedBoundary>
       <Suspense fallback={<PageFallback />}>
       <Routes>
+        <Route path="/problem/knowledge-ingestion" element={<KnowledgeIngestion />} />
         <Route path="/problem/federated-rag" element={<FederatedRag />} />
         <Route path="/problem/gateway-routing" element={<GatewayRouting />} />
         <Route path="/problem/cell-execution" element={<CellExecution />} />

@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import Calculator from './LessonCalculator.jsx';
 import { Link } from 'react-router-dom';
 import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useHinglish } from '../useLang.js';
 import { federatedParts } from '../data/federatedRag.js';
 import { SectionLayout } from './LabsLayout.jsx';
 import { navigation } from './Problem.jsx';
-import { Sec, fmt } from './labKit.jsx';
+import { Sec } from './labKit.jsx';
 import { Reading } from './LabReading.jsx';
 
 import {
@@ -94,59 +94,6 @@ const tools = {
     ['Search USD', 'Rerank USD', 'Embedding USD', 'Total USD / month'],
   ],
 };
-function Calculator({ n, t }) {
-  const [calc, inputs, outputs] = tools[n];
-  const defaults = inputs.map((x) => x[2]);
-  const [values, set] = useState(defaults);
-  const change = (i, value) => {
-    const next = values.slice();
-    next[i] = value;
-    if (n === 16) next[2] = Math.min(next[2], next[1] - 50);
-    set(next);
-  };
-  return (
-    <div className="il-card" data-exercise={n}>
-      {inputs.map(([en, hi, , min, max, step = 1], i) => (
-        <label key={en} className="il-sl">
-          <span>
-            {t(en, hi)} · <b>{fmt(values[i], 6)}</b>
-          </span>
-          {Array.isArray(min) ? (
-            <select
-              value={values[i]}
-              onChange={(e) => change(i, +e.target.value)}
-            >
-              {min.map((x) => (
-                <option key={x}>{x}</option>
-              ))}
-            </select>
-          ) : (
-            <input
-              type="range"
-              min={min}
-              max={n === 16 && i === 2 ? Math.min(max, values[1] - 50) : max}
-              step={step}
-              value={values[i]}
-              onChange={(e) => change(i, +e.target.value)}
-            />
-          )}
-        </label>
-      ))}
-      <div className="il-kpis" aria-live="polite">
-        {calc(values).map((v, i) => (
-          <div key={i}>
-            <b>{fmt(v, n === 22 ? 5 : 2)}</b>
-            <small>{outputs[i]}</small>
-          </div>
-        ))}
-      </div>
-      <button type="button" className="ghost" onClick={() => set(defaults)}>
-        {t('Reset example', 'Phir se shuru karo')}
-      </button>
-    </div>
-  );
-}
-
 export default function FederatedRag() {
   const hi = useHinglish(),
     t = (en, h) => (hi ? h : en);
@@ -203,7 +150,15 @@ export default function FederatedRag() {
                 <p className="il-story" lang={hi ? 'hi-Latn' : 'en'}>
                   {t(...story)}
                 </p>
-                {tools[n] && <Calculator n={n} t={t} />}
+                {tools[n] && (
+                  <Calculator
+                    n={n}
+                    t={t}
+                    exercise={tools[n]}
+                    overlap={n === 16}
+                    precision={n === 22 ? 5 : 2}
+                  />
+                )}
 
                 <Reading body={body} lab={id} hi={hi} />
               </Sec>

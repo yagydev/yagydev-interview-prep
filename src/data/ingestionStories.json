@@ -1,0 +1,214 @@
+[
+  [
+    "Meera finds yesterday’s refund rule after Compliance publishes a correction. Trace where the new version stopped moving.",
+    "Compliance ne correction publish kiya, phir bhi Meera ko kal ka refund rule mila. Naya version kahan atka?"
+  ],
+  [
+    "A fast search can return stale evidence. Check how the document became searchable before tuning the model.",
+    "Tez search bhi purana evidence de sakti hai. Model badalne se pehle dekho document search mein kaise aaya."
+  ],
+  [
+    "Follow one circular from the source system to the cell that can publish it.",
+    "Ek circular ko source se us cell tak follow karo jise publish karne ka adhikaar hai."
+  ],
+  [
+    "The platform defines common checks while Compliance decides which policy is authoritative.",
+    "Platform common checks tay karta hai aur Compliance bataati hai kaunsi policy authoritative hai."
+  ],
+  [
+    "A new team wants to connect a shared drive. Record its owner, permissions and limits before the first read.",
+    "Nayi team shared drive jodna chahti hai. Pehli read se pehle owner, permissions aur limits record karo."
+  ],
+  [
+    "Give each connector the same change contract so workers can resume after an interruption.",
+    "Har connector ka change contract same rakho taaki worker interruption ke baad resume kar sake."
+  ],
+  [
+    "A PDF footnote and a spreadsheet formula need different parsing rules. Preserve the context behind each value.",
+    "PDF footnote aur spreadsheet formula alag tareeke se padho. Har value ka context bachao."
+  ],
+  [
+    "A SharePoint notification arrives twice. Use the saved cursor to discover which files actually changed.",
+    "SharePoint notification do baar aayi. Saved cursor se dekho kaunsi files sach mein badli hain."
+  ],
+  [
+    "A shared folder moves. Check inherited permissions before returning its contents to search.",
+    "Shared folder move hua. Search mein files laane se pehle inherited permissions check karo."
+  ],
+  [
+    "A database row changes while the initial snapshot is running. Identify the handoff to the change stream.",
+    "Initial snapshot ke dauraan row badli. Dekho change stream kahan se zimmedaari leti hai."
+  ],
+  [
+    "Choose a refresh strategy by asking how long a missed change can remain invisible.",
+    "Refresh strategy chunne se pehle poochho ki missed change kitni der tak chhupa reh sakta hai."
+  ],
+  [
+    "An uploaded file passes several checks before anyone can cite it. Follow its status through each stage.",
+    "Upload ke baad file cite hone se pehle kai checks se guzarti hai. Har stage ka status dekho."
+  ],
+  [
+    "A slow OCR worker should leave permission changes moving. Compare queue age across event types.",
+    "OCR slow ho tab bhi permission updates chalne chahiye. Event types ki queue age compare karo."
+  ],
+  [
+    "The database commits and the publisher crashes. The outbox preserves the event for later delivery.",
+    "Database commit ke baad publisher crash hua. Outbox event ko baad ki delivery ke liye bachaata hai."
+  ],
+  [
+    "A retry finds the same source ID and version. Check the completed stage before paying for another embedding.",
+    "Retry mein same source ID aur version mila. Dobara embedding banaane se pehle completed stage dekho."
+  ],
+  [
+    "Meera sees “processed” in the portal. Which state proves the document can actually appear in search?",
+    "Portal par Meera ko “processed” dikha. Kaunsi state bataayegi ki document search mein aa sakta hai?"
+  ],
+  [
+    "Revision 8 finishes before revision 7. Prevent the older worker from overwriting the active version.",
+    "Revision 8 pehle complete hua. Revision 7 ke worker ko active version overwrite karne se roko."
+  ],
+  [
+    "One damaged scan keeps failing. Separate it for repair while other files continue through the pipeline.",
+    "Ek kharaab scan baar baar fail hota hai. Use repair ke liye alag rakho aur baaki files chalne do."
+  ],
+  [
+    "Keep a suspicious attachment out of normal processing until the acquisition checks pass.",
+    "Suspicious attachment ko checks pass hone tak normal processing se alag rakho."
+  ],
+  [
+    "A faint decimal changes a fee by a factor of ten. Send uncertain fields to review with the original page.",
+    "Halka decimal miss hone se fee das guna badli. Doubtful fields original page ke saath review mein bhejo."
+  ],
+  [
+    "Preserve page, heading and source coordinates so Meera can open the exact evidence later.",
+    "Page, heading aur source location bachao taaki Meera baad mein exact evidence khol sake."
+  ],
+  [
+    "A number without its currency or column heading can mislead a reviewer. Carry both into the extracted row.",
+    "Currency ya column heading ke bina number galat lag sakta hai. Extracted row mein dono rakho."
+  ],
+  [
+    "A clause spans two windows. Increase overlap and compare the extra tokens with the evidence recovered.",
+    "Clause do windows mein banta hai. Overlap badha kar extra tokens aur milne waala evidence compare karo."
+  ],
+  [
+    "Two departments store identical text under different permissions. Any reuse must preserve their access boundaries.",
+    "Do teams ka text same hai par permissions alag hain. Reuse mein access boundaries bachao."
+  ],
+  [
+    "A source group has no matching enterprise identity. Hold access until the mapping is resolved.",
+    "Source group ki enterprise identity nahi mili. Mapping clear hone tak access roko."
+  ],
+  [
+    "A role change removes access while the text stays identical. Update permissions without waiting for re-embedding.",
+    "Role badla par text wahi hai. Dobara embedding ka wait kiye bina permissions update karo."
+  ],
+  [
+    "An auditor asks which version Meera cited last month. Keep an immutable revision reference.",
+    "Auditor poochta hai Meera ne pichhle mahine kaunsa version cite kiya. Revision reference sambhaal kar rakho."
+  ],
+  [
+    "Search should see a complete revision. Stage new chunks and validate them before switching the active pointer.",
+    "Search ko poora revision mile. Active pointer badalne se pehle naye chunks stage aur validate karo."
+  ],
+  [
+    "A deleted file may still have cached answers and index entries. Trace each copy through removal or an authorised hold.",
+    "Deleted file ki cache aur index copies bach sakti hain. Har copy ka removal ya approved hold track karo."
+  ],
+  [
+    "Compare the old and new embedding indexes on the same policy questions before switching traffic.",
+    "Traffic shift se pehle purana aur naya embedding index same policy sawaalon par compare karo."
+  ],
+  [
+    "Trace the Spring Boot services responsible for discovery, processing and publication.",
+    "Discovery, processing aur publication ki zimmedaar Spring Boot services follow karo."
+  ],
+  [
+    "Stop the service during discovery. Check whether the source cursor and pending event were committed together.",
+    "Discovery ke beech service roko. Kya source cursor aur pending event saath commit hue?"
+  ],
+  [
+    "A Kafka consumer restarts after writing output. Inspect the stage key before running the same work twice.",
+    "Output likhne ke baad Kafka consumer restart hua. Dobara kaam karne se pehle stage key dekho."
+  ],
+  [
+    "Check that the Spring AI transformation preserves document identity and access metadata.",
+    "Spring AI transformation ke baad document ID aur access metadata verify karo."
+  ],
+  [
+    "A worker processing a large scan times out. Bound its resources and preserve a safe retry point.",
+    "Large scan par Python worker timeout hua. Resources limit karo aur safe retry point bachao."
+  ],
+  [
+    "Find the database records linking a published version to its source, job and chunks.",
+    "Published version ko source, job aur chunks se jodne waale database records dhoondho."
+  ],
+  [
+    "An administrator starts a long sync. Use the returned job ID to check progress without submitting it again.",
+    "Admin ne lamba sync chalaaya. Dobara submit kiye bina job ID se progress dekho."
+  ],
+  [
+    "Show the operator which files are ready, which are blocked and which need attention.",
+    "Operator ko dikhao kaunsi files ready hain, kaunsi blocked aur kaunsi review maangti hain."
+  ],
+  [
+    "Follow one file across trust boundaries. Check which service can read its bytes and which can publish them.",
+    "File ki trust boundaries dekho. Kaunsi service file padh sakti hai aur kaunsi publish kar sakti hai?"
+  ],
+  [
+    "A green worker dashboard can hide a stale index. Measure the delay from source change to searchable evidence.",
+    "Workers green hain phir bhi index purana ho sakta hai. Source change se searchable evidence tak ka delay maapo."
+  ],
+  [
+    "Compare extracted text with the source and test whether the correct passage can be retrieved.",
+    "Extracted text ko source se milaao aur test karo ki sahi passage retrieval mein milta hai ya nahi."
+  ],
+  [
+    "A million stored files do not all change daily. Adjust the change rate to estimate fresh work.",
+    "Das lakh files roz nahi badalti. Change rate badal kar daily workload dekho."
+  ],
+  [
+    "The archive must be imported alongside daily changes. Reserve a token budget and estimate how many processing windows it needs.",
+    "Daily updates ke saath archive import karna hai. Token budget rakh kar processing windows gino."
+  ],
+  [
+    "More workers cannot fix a saturated provider quota. Check queue age and downstream capacity together.",
+    "Provider quota bhar gaya toh extra workers kaafi nahi. Queue age aur downstream capacity saath dekho."
+  ],
+  [
+    "A small share of scanned pages can dominate the bill. Vary the OCR share before negotiating embedding rates.",
+    "Thode scanned pages bhi bill ka bada hissa ban sakte hain. Embedding rate se pehle OCR share badal kar dekho."
+  ],
+  [
+    "Simulate a source outage and identify which documents remain safe to serve.",
+    "Source outage mein dekho kaunse documents safely dikha sakte hain."
+  ],
+  [
+    "After restoration, reconcile deletions and permission changes before reopening the index.",
+    "Restore ke baad index kholne se pehle deletions aur permission changes reconcile karo."
+  ],
+  [
+    "Shorter sync intervals can improve freshness but increase source load. Pick a measurable target.",
+    "Chhota sync interval freshness badha sakta hai par source load bhi badhega. Measurable target chuno."
+  ],
+  [
+    "Record which assumptions might change a decision and who can approve that change.",
+    "Decision badalne waali assumptions aur approval owner likho."
+  ],
+  [
+    "Use each item to locate the test evidence. Saved checks track your review and cannot certify a deployment.",
+    "Har item ke liye test proof dhoondho. Saved tick review progress hai, deployment certificate nahi."
+  ],
+  [
+    "Pilot one source and prove recovery and revocation before onboarding more domains.",
+    "Pehle ek source par recovery aur revocation prove karo, phir aur domains jodo."
+  ],
+  [
+    "Practise defending your design against a late update, a revoked user and a failed index migration.",
+    "Late update, revoked user aur failed index migration ke examples se apna design explain karo."
+  ],
+  [
+    "Return to Meera’s corrected circular. Verify the exact version, its permissions and the time it became searchable.",
+    "Meera ke corrected circular par lauto. Exact version, permissions aur search mein aane ka time verify karo."
+  ]
+]

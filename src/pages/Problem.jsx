@@ -5,6 +5,7 @@ import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useHinglish } from '../useLang.js';
 import sections from '../data/platformV3.json';
 import walks from '../data/platformWalks.json';
+import { ingestionTopics, ingestionPath } from '../data/knowledgeIngestion.js';
 import { federatedTopics, federatedPath } from '../data/federatedRag.js';
 import { gatewayTopics, gatewayPath } from '../data/gatewayRouting.js';
 import { cellTopics, cellPath } from '../data/cellExecution.js';
@@ -71,6 +72,12 @@ function chapterGroups(lang) {
     name: lang === 'hi' ? 'Saare sections' : 'All sections',
     to: federatedPath,
     secs: federatedTopics.map(({ id, title }) => [id, title]),
+  }, {
+    tag: 'V5.06',
+    heading: 'V5.06 · Knowledge ingestion and document lifecycle',
+    name: lang === 'hi' ? 'Saare sections' : 'All sections',
+    to: ingestionPath,
+    secs: ingestionTopics.map(({ id, title }) => [id, title]),
   }];
 }
 export const navigation = { en: chapterGroups('en'), hi: chapterGroups('hi') };
@@ -300,6 +307,9 @@ export default function Problem() {
                   </Link>
                   <Link to={federatedPath}>
                     V5.05 Enterprise federated RAG →
+                  </Link>
+                  <Link to={ingestionPath}>
+                    V5.06 Knowledge ingestion and document lifecycle →
                   </Link>
                 </div>
                 <DiagramIndex hi={hi} />
