@@ -1,0 +1,182 @@
+[
+  [
+    "At 9 a.m. Feedback starts processing surveys while Protection investigates a suspicious payment. Give each a capacity limit so the survey backlog cannot consume the investigation budget.",
+    "Subah 9 baje Feedback surveys process karta hai aur Protection suspicious payment check karti hai. Dono ki capacity limit alag rakho taaki survey backlog investigation ka budget na khaaye."
+  ],
+  [
+    "One shared queue is cheaper until a batch fills it. Compare the wait for an urgent case before and after splitting worker pools.",
+    "Ek queue sasti hai par batch use bhar sakta hai. Worker pools alag karke urgent case ka wait compare karo."
+  ],
+  [
+    "A cell owns the execution, state and limits required to finish a request. Ask what still works if a neighbouring cell disappears.",
+    "Cell request ka execution, state aur limits sambhaalta hai. Socho padosi cell band ho toh kya chalta rahega."
+  ],
+  [
+    "Meera in Support starts in C. She can request an approved fact from A while B keeps its investigation notes private.",
+    "Support ki Meera C mein shuru karti hai. A se allowed fact milta hai aur B ke investigation notes private rehte hain."
+  ],
+  [
+    "Three cells balance isolation and operating cost. Split Support from Feedback later if separate queues fail to protect response times.",
+    "Teen cells isolation aur cost balance karte hain. Alag queues bhi response time na bacha paayein toh Support aur Feedback ko alag cells do."
+  ],
+  [
+    "Trace one request from the portal into its owning cell. Central rules arrive separately, so a policy publication need not sit on every request path.",
+    "Portal se request ko uske cell tak follow karo. Central rules alag aate hain, isliye har request par policy publish nahi karni."
+  ],
+  [
+    "Inside C, follow the case from orchestration to evidence, tools and release. The verifier decides what Meera can see.",
+    "C mein case ko orchestration se evidence, tools aur release tak dekho. Verifier tay karta hai Meera kya dekh sakti hai."
+  ],
+  [
+    "Separate compute alone leaves shared credentials and data as risks. Review each boundary before declaring two workloads isolated.",
+    "Sirf compute alag karne par credentials aur data ka risk bachta hai. Isolation bolne se pehle har boundary dekho."
+  ],
+  [
+    "Switch off C and compare its impact with losing the common entrance. A shared dependency can erase the benefit of three healthy cells.",
+    "C band karke common entry ki failure se compare karo. Shared dependency teen healthy cells ka faayda mita sakti hai."
+  ],
+  [
+    "List which dependencies need a live response and which can use a valid local copy. Check what happens when that copy expires.",
+    "Kaunsi dependency live chahiye aur kahan valid local copy chalegi? Copy expire hone par behaviour check karo."
+  ],
+  [
+    "A user types “Protection” in chat. The router checks identity and purpose before assigning a cell so a hint cannot grant access.",
+    "User chat mein “Protection” likhta hai. Router pehle identity aur purpose verify karta hai taaki hint se access na mile."
+  ],
+  [
+    "When Meera reconnects, locate her conversation’s owner and recheck access before resuming the workflow.",
+    "Meera reconnect kare toh conversation ka owner dhoondho aur resume se pehle access dobara check karo."
+  ],
+  [
+    "A policy question needs permitted evidence. Follow the request through search, model generation and the final citation check.",
+    "Policy sawaal ko allowed evidence chahiye. Search se model generation aur final citation check tak flow dekho."
+  ],
+  [
+    "C asks A for a status through a scoped API. This keeps the receiving team in control of which fields leave its cell.",
+    "C scoped API se A ka status maangta hai. A tay karta hai kaunse fields cell se bahar jaayenge."
+  ],
+  [
+    "A dedicated cluster reduces shared failure paths but adds upgrades and on-call work. Choose the boundary against an explicit failure scenario.",
+    "Dedicated cluster shared failures ghataata hai par upgrades aur support badhte hain. Failure scenario dekhkar boundary chuno."
+  ],
+  [
+    "Spread ready replicas across zones so a node failure does not remove an entire service.",
+    "Ready replicas zones mein baanto taaki ek node jaane par poori service na ruke."
+  ],
+  [
+    "Read the workload configuration alongside its resource limits. Test a rolling update while a replica is already unavailable.",
+    "Workload config aur resource limits saath padho. Ek replica band rakh kar rolling update test karo."
+  ],
+  [
+    "Simulate a zone loss at peak traffic. Measure whether surviving replicas can handle both new and retried work.",
+    "Peak traffic par ek zone hatao. Dekho baaki replicas nayi requests aur retries sambhaal paate hain ya nahi."
+  ],
+  [
+    "Keep the Java service responsible for the business contract and authorisation. A generated suggestion still needs service validation.",
+    "Business contract aur permissions Java service sambhaale. Model ke suggestion ko bhi service validate kare."
+  ],
+  [
+    "Follow a Spring AI call through its advisors. Record where policy is applied and where model usage is measured.",
+    "Spring AI call advisors se follow karo. Policy kahan lagti hai aur model usage kahan maapte hain, dekho."
+  ],
+  [
+    "Meera’s investigation pauses for review. LangGraph can resume from a checkpoint once the decision and context are revalidated.",
+    "Meera ka case review par rukta hai. Decision aur context verify karke LangGraph checkpoint se resume kar sakta hai."
+  ],
+  [
+    "Restart the worker after a tool response. Durable state should tell the replacement worker which action already happened.",
+    "Tool response ke baad worker restart karo. Durable state se naye worker ko pata chale kaunsa action ho chuka hai."
+  ],
+  [
+    "A Support query should never need a direct connection to Protection’s database. Trace the authorised alternative.",
+    "Support ko Protection ka database directly nahi chahiye. Allowed API ka raasta dekho."
+  ],
+  [
+    "Find the key that prevents a repeated payment request from creating another operation. Check what happens if its amount changes.",
+    "Woh key dhoondho jo repeat payment par doosra operation rokegi. Amount badle toh kya hoga?"
+  ],
+  [
+    "A client times out after submission. A stable request reference lets it check the outcome without guessing whether the request ran.",
+    "Submission ke baad client timeout hua. Stable reference se pata chalega request ka kya hua."
+  ],
+  [
+    "A consumer receives an event twice after recovery. Use its identity to recognise the replay before applying another change.",
+    "Recovery par consumer ko event do baar mila. Change dobara karne se pehle event ID se replay pehchaano."
+  ],
+  [
+    "A dropped connection must leave the answer visibly incomplete. Resume authorised events in order and avoid duplicate text.",
+    "Connection toote toh adhura jawab clearly dikhao. Allowed events order mein resume karo aur duplicate text hatao."
+  ],
+  [
+    "Convert registered users into peak arrivals using activity and request frequency. Validate the busiest interval against observed traffic.",
+    "Active share aur request frequency se peak arrivals nikaalo. Busiest interval ko actual traffic se milaao."
+  ],
+  [
+    "Size warm pods for a normal peak and a lost zone. The result depends on measured pod concurrency at the target latency.",
+    "Normal peak aur zone loss dono ke liye warm pods gino. Target latency par measured pod concurrency use karo."
+  ],
+  [
+    "Queues can grow while CPU stays low during remote inference. Check queue age and provider limits before adding workers.",
+    "Remote inference mein CPU kam rehkar bhi queue badh sakti hai. Worker badhaane se pehle queue age aur provider limits dekho."
+  ],
+  [
+    "Local quota leases let the cell admit work quickly. Test expiry and renewal so two cells cannot spend the same allocation.",
+    "Local quota lease admission tez karti hai. Expiry aur renewal test karo taaki do cells same allocation na kharch karein."
+  ],
+  [
+    "Follow identity from employee to workload to resource. At every boundary ask which operation this caller is allowed to perform.",
+    "Employee se workload aur resource tak identity follow karo. Har boundary par dekho caller kya kar sakta hai."
+  ],
+  [
+    "Take down a provider and observe the service shown to Meera. A fallback must satisfy the original data restrictions.",
+    "Provider band karke Meera ki screen dekho. Fallback ko bhi original data rules pass karne honge."
+  ],
+  [
+    "The refund committed but the reply was lost. Look up the existing operation before considering another dispatch.",
+    "Refund post hua par reply kho gaya. Dobara bhejne se pehle existing operation ka status dekho."
+  ],
+  [
+    "A backup is useful only if the team can restore it in an approved region and meet the agreed recovery targets.",
+    "Backup approved region mein restore karke dekho ki recovery targets poore hote hain ya nahi."
+  ],
+  [
+    "Before switching writes to the recovery site, prevent the old writer from accepting changes. Reconcile before switching back.",
+    "Recovery site par writes shuru karne se pehle purana writer roko. Waapas aane se pehle reconcile karo."
+  ],
+  [
+    "Compare duplicated warm capacity with the business cost of an interrupted investigation. Include idle time and shared services.",
+    "Extra warm capacity ko investigation rukne ke loss se compare karo. Idle time aur shared services bhi jodo."
+  ],
+  [
+    "Use a trace ID to follow a slow case across components. Keep private customer content out of shared dashboards.",
+    "Trace ID se slow case ka path dekho. Shared dashboards par private customer text mat bhejo."
+  ],
+  [
+    "Canary the new model in one cell and compare its domain-specific errors before widening the rollout.",
+    "Naye model ko ek cell mein canary karo. Rollout badhaane se pehle domain ki errors compare karo."
+  ],
+  [
+    "Explain which risk justifies the extra deployment cost and which operations still share a dependency.",
+    "Samjhaao kaunsa risk extra deployment cost justify karta hai aur kya ab bhi shared hai."
+  ],
+  [
+    "For each proposed decision, name the alternative and the evidence that would make you reconsider it.",
+    "Har proposed decision ka alternative aur woh evidence batao jisse decision badal sakta hai."
+  ],
+  [
+    "Use these checks to practise a review. A saved tick records your study progress and does not certify the system.",
+    "In checks se review practice karo. Saved tick aapki padhai ka progress hai, system ka certification nahi."
+  ],
+  [
+    "Start with one bounded workload and require evidence from each phase before onboarding the next department.",
+    "Pehle limited workload lo. Agle department se pehle har phase ka evidence maango."
+  ],
+  [
+    "Answer aloud before reading the sample. Defend the boundary, describe a failure and name the metric you would inspect.",
+    "Sample padhne se pehle khud bolo. Boundary ka reason, ek failure aur uska metric batao."
+  ],
+  [
+    "Return to the survey spike. Show how an urgent investigation stays available and identify the shared risks still needing tests.",
+    "Survey spike par waapas aao. Dikhao urgent investigation kaise chalegi aur kaunse shared risks ab bhi test karne hain."
+  ]
+]

@@ -21,6 +21,7 @@ const Saved = lazy(() => import('./pages/Saved.jsx'));
 const Weak = lazy(() => import('./pages/Weak.jsx'));
 const Review = lazy(() => import('./pages/Review.jsx'));
 const LabsIndex = lazy(() => import('./pages/LabsIndex.jsx'));
+const CellExecution = lazy(() => import('./pages/CellExecution.jsx'));
 const Problem = lazy(() => import('./pages/Problem.jsx'));
 const PaymentLab = lazy(() => import('./pages/PaymentLab.jsx'));
 const ControlPlaneLab = lazy(() => import('./pages/ControlPlaneLab.jsx'));
@@ -124,6 +125,7 @@ export default function App() {
       <RoutedBoundary>
       <Suspense fallback={<PageFallback />}>
       <Routes>
+        <Route path="/problem/cell-execution" element={<CellExecution />} />
         <Route path="/problem/control-plane" element={<ControlPlaneLab />} />
         <Route path="/lab/control-plane" element={<Navigate to="/problem/control-plane" replace />} />
         <Route path="/problem/:chapter?" element={<Problem />} />

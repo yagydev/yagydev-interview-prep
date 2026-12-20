@@ -38,6 +38,7 @@ export const MENU = [
   { id: 'labs', label: 'Labs', to: '/lab', items: LABS },
   { id: 'problem', label: 'Problem', to: '/problem', items: [
     ['/problem', 'Enterprise AI Platform V3', 'Banking Copilot architecture design'],
+    ['/problem/cell-execution', 'V5.03 Enterprise cell-based execution', 'Isolation, routing, capacity and disaster recovery'],
     ['/problem/control-plane', 'V5.02 Centralized AI control plane', 'Registries, policy, signed config, quota leases and failure modes'],
   ] },
   { id: 'practise', label: 'Practise', items: [

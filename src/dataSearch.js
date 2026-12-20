@@ -1,3 +1,4 @@
+import { cellTopics, cellPath } from './data/cellExecution.js';
 import platform from './data/platformV3.json';
 import { book, story, glossary, patterns, slug, termId } from './dataCore.js';
 import { ibModules } from './dataInterview.js';
@@ -12,6 +13,7 @@ function sections(md) {
   return out;
 }
 export const index = [
+  ...cellTopics.map(({ id, title, body, story }) => ({ kind: 'Problem', title: 'V5.03 · ' + title, href: cellPath + '#' + id, text: story.join(' ') + ' ' + strip(body) })),
   ...platform.map((section, i) => ({
     kind: 'Problem', title: 'Enterprise AI Platform V3 · ' + section.title,
     href: i ? '/problem/' + i : '/problem',

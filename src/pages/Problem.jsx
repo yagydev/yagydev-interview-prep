@@ -5,6 +5,7 @@ import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useHinglish } from '../useLang.js';
 import sections from '../data/platformV3.json';
 import walks from '../data/platformWalks.json';
+import { cellTopics, cellPath } from '../data/cellExecution.js';
 import { controlPlaneTopics } from '../data/controlPlaneLab.js';
 import './problem.css';
 
@@ -50,7 +51,13 @@ function chapterGroups(lang) {
     to: '/problem/control-plane',
     secs: controlPlaneTopics.map(({ id, title }) => [id, title]),
   };
-  return [v3, cp];
+  return [v3, cp, {
+    tag: 'V5.03',
+    heading: 'V5.03 · Enterprise cell-based execution',
+    name: lang === 'hi' ? 'Saare sections' : 'All sections',
+    to: cellPath,
+    secs: cellTopics.map(({ id, title }) => [id, title]),
+  }];
 }
 export const navigation = { en: chapterGroups('en'), hi: chapterGroups('hi') };
 
@@ -270,6 +277,9 @@ export default function Problem() {
                   </Link>
                   <Link to="/problem/control-plane">
                     V5.02 Centralized control plane →
+                  </Link>
+                  <Link to={cellPath}>
+                    V5.03 Enterprise cell-based execution →
                   </Link>
                 </div>
                 <DiagramIndex hi={hi} />
