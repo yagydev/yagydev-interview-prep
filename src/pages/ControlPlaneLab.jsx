@@ -1,3 +1,4 @@
+import { ProblemReview } from './ProblemReview.jsx';
 import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useHinglish } from '../useLang.js';
 import { useState } from 'react';
@@ -271,6 +272,7 @@ export default function ControlPlaneLab() {
         const Extra = EXTRAS[n];
         return (
           <Sec key={id} id={id} n={n} title={title}>
+            <ProblemReview id={id} hi={hi} />
             <Walk n={n} hi={hi} />
             {Extra && <Extra t={t} hi={hi} />}
             <Reading body={body} lab={id} hi={hi} />

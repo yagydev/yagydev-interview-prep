@@ -1,0 +1,642 @@
+{
+  "v3-1": {
+    "en": [
+      "Which outcome would justify a pilot?",
+      "Time the journey from opening a case to a verified response. Compare against manual handling on the same case mix. Track reopened cases so a fast wrong answer cannot count as a win."
+    ],
+    "hi": [
+      "Pilot ka faayda kaise dikhega?",
+      "Case khulne se verified jawab tak time maapo. Same cases ka manual time compare karo. Reopened cases bhi gino warna tez par galat jawab success lagega."
+    ]
+  },
+  "v3-2": {
+    "en": [
+      "Does six knowledge bases mean six clusters?",
+      "Map each collection to its owner, allowed readers and recovery needs. Several logical collections can share infrastructure when isolation tests pass. Require separate infrastructure when credentials or failure boundaries must differ."
+    ],
+    "hi": [
+      "Chhe knowledge bases matlab chhe clusters?",
+      "Har collection ka owner, access aur recovery dekho. Isolation tests pass hon toh infra share ho sakta hai. Credentials ya failure boundary alag chahiye toh infra alag rakho."
+    ]
+  },
+  "v3-3": {
+    "en": [
+      "Should twelve layers become twelve services?",
+      "Trace one request and mark where ownership, scaling or trust changes. Split at those boundaries. Each extra network hop adds a timeout and another partial failure to test."
+    ],
+    "hi": [
+      "Kya baarah layers ko baarah services banaayein?",
+      "Request par ownership, scale ya trust badalne ki jagah mark karo. Wahin split karo. Har extra network call ke liye timeout aur partial failure test karna padega."
+    ]
+  },
+  "v3-4": {
+    "en": [
+      "Which gateways does a status lookup need?",
+      "G01 admits the caller. The host can use G03 to read the authoritative status and format it directly. Add G02 for a policy question and G04 only if an explanation needs generation. Verify the status-only trace contains no model charge."
+    ],
+    "hi": [
+      "Status lookup ko kaunse gateways chahiye?",
+      "G01 caller check kare. Host G03 se status padhkar seedha dikha sakta hai. Policy ke liye G02 aur generated explanation ke liye G04 jodo. Status-only trace mein model cost zero check karo."
+    ]
+  },
+  "v3-5": {
+    "en": [
+      "What happens when head office goes offline?",
+      "Time how long a cell can serve permitted reads with its last valid snapshot. Block a protected operation if current authorisation cannot be confirmed. Test both paths during the same outage."
+    ],
+    "hi": [
+      "Head office offline ho toh?",
+      "Last valid snapshot par allowed reads kab tak chalti hain, maapo. Current permission confirm na ho toh protected operation roko. Ek hi outage mein dono paths test karo."
+    ]
+  },
+  "v3-6": {
+    "en": [
+      "Why can an accurate search still leak a document?",
+      "A cache may predate revocation. Warm it with a permitted query, remove access and repeat the same question. Check titles, snippets and citations as well as answer text for disclosure."
+    ],
+    "hi": [
+      "Sahi search se bhi document leak kaise hoga?",
+      "Cache revocation se pehle bana ho sakta hai. Allowed query chalao, access hatao aur wahi sawaal repeat karo. Jawab ke saath title, snippet aur citation bhi check karo."
+    ]
+  },
+  "v3-7": {
+    "en": [
+      "What if the tool definition changes after approval?",
+      "Bind approval to the reviewed schema and exact arguments. A changed recipient or new default can change the operation. Reject the mismatch and require review before dispatch."
+    ],
+    "hi": [
+      "Approval ke baad tool badle toh?",
+      "Approval ko reviewed schema aur exact arguments se baandho. Recipient ya default badla toh operation badal sakta hai. Mismatch par dispatch roko aur dobara review karao."
+    ]
+  },
+  "v3-8": {
+    "en": [
+      "Which framework owns a retry?",
+      "Assign one workflow owner. Three attempts in the host and three in an adapter can multiply into nine calls. Pass one remaining deadline and count actual provider attempts in a timeout test."
+    ],
+    "hi": [
+      "Retry ka owner kaun hai?",
+      "Ek workflow owner rakho. Host ke teen attempts aur adapter ke teen milkar nau calls bana sakte hain. Ek deadline share karo aur timeout test mein provider attempts gino."
+    ]
+  },
+  "v3-9": {
+    "en": [
+      "Where should a cross-desk request fail?",
+      "Test with two legitimate employees and one restricted case. The data owner must deny the second employee before retrieval. Confirm that zero restricted passages reach the generation trace."
+    ],
+    "hi": [
+      "Doosri desk ka access kahan rukna chahiye?",
+      "Do valid employees aur ek restricted case se test karo. Data owner doosre employee ko retrieval se pehle roke. Generation tak koi restricted passage nahi jaana chahiye."
+    ]
+  },
+  "v3-10": {
+    "en": [
+      "Which team fixes a wrong citation?",
+      "Replay the permitted evidence set. If the clause never arrived, inspect ingestion and retrieval. If it arrived but the answer contradicted it, evaluate generation and release checks with that same clause."
+    ],
+    "hi": [
+      "Galat citation kaun theek karega?",
+      "Allowed evidence replay karo. Clause aaya hi nahi toh ingestion aur retrieval dekho. Clause tha par jawab ulta tha toh usi evidence se generation aur release checks test karo."
+    ]
+  },
+  "v3-11": {
+    "en": [
+      "Can support investigate without reading prompts?",
+      "Give the operator a trace ID, policy version, stage durations and reason codes. Use a synthetic marker to confirm that logs and error traces omit customer text while still identifying a slow stage."
+    ],
+    "hi": [
+      "Prompt padhe bina investigation hogi?",
+      "Operator ko trace ID, policy version, stage times aur reason codes do. Fake marker se dekho ki delay mil raha hai par logs mein customer text nahi aa raha."
+    ]
+  },
+  "v3-12": {
+    "en": [
+      "Why might two cost estimates disagree?",
+      "The V3 example prices every request at two full calls. An optimised scenario changes the mix. Compare calls, input and output tokens and rates on the same volume before claiming a saving."
+    ],
+    "hi": [
+      "Do estimates alag kyun hain?",
+      "V3 har request par do full calls maanta hai. Optimised case mein mix badalta hai. Savings bolne se pehle same volume par calls, tokens aur rates compare karo."
+    ]
+  },
+  "v3-13": {
+    "en": [
+      "What does an accepted response guarantee?",
+      "An accepted request may still be waiting for approval. Persist its reference, reconnect with that reference and display pending until the business service confirms the outcome. Test a disconnect just after acceptance."
+    ],
+    "hi": [
+      "Accepted response se kya confirm hota hai?",
+      "Request abhi approval ka wait kar sakti hai. Reference save karke usi se reconnect karo. Business confirmation tak pending dikhao. Acceptance ke turant baad disconnect test karo."
+    ]
+  },
+  "v3-14": {
+    "en": [
+      "Where does duplicate protection belong?",
+      "Persist the operation key and payload identity at the write boundary. Submit two simultaneous requests to separate replicas and verify one business posting. A local in-memory lock cannot coordinate those replicas."
+    ],
+    "hi": [
+      "Duplicate kaise rokoge?",
+      "Write boundary par operation key aur payload identity save karo. Do replicas ko ek saath request bhejo aur ek hi posting verify karo. Local lock doosre replica ko nahi rok sakta."
+    ]
+  },
+  "v3-15": {
+    "en": [
+      "Who can stop a faulty rollout at midnight?",
+      "Name the platform operator who can suspend the route and the domain owner who validates restored answers. Rehearse both handoffs and record time to containment separately from full recovery."
+    ],
+    "hi": [
+      "Raat mein faulty rollout kaun rokega?",
+      "Route rokne waala operator aur restored answers verify karne waala domain owner tay karo. Dono handoffs rehearse karo. Impact rokne aur full recovery ka time alag maapo."
+    ]
+  },
+  "v3-16": {
+    "en": [
+      "When can the pilot expand?",
+      "Begin with read-only policy questions. Require citation checks, a revocation drill and a rollback rehearsal before adding another domain. A write workflow needs its own approval and reconciliation tests."
+    ],
+    "hi": [
+      "Pilot kab badhaayein?",
+      "Read-only policy se shuru karo. Agli team se pehle citation, revocation aur rollback test karo. Write ke liye approval aur reconciliation alag test honge."
+    ]
+  },
+  "v3-17": {
+    "en": [
+      "Can you match decisions by number across versions?",
+      "V3 has 35 proposals. V5 refers to a separate 65-record catalogue. Compare scope, owner and decision text before mapping IDs. Keep unresolved matches explicit until an owner confirms them."
+    ],
+    "hi": [
+      "Versions mein same number ka matlab same decision hai?",
+      "V3 mein 35 proposals hain. V5 ka 65-record catalogue alag hai. ID jodne se pehle scope, owner aur text milaao. Owner confirm na kare toh mapping pending rakho."
+    ]
+  },
+  "v3-18": {
+    "en": [
+      "What turns a checklist item into evidence?",
+      "Attach a dated test run, environment, expected result, actual result and reviewer. If a deployment changes the tested dependency, reopen the affected check. A local tick records study progress only."
+    ],
+    "hi": [
+      "Checklist ko proof kaise banaayein?",
+      "Test date, environment, expected aur actual result aur reviewer jodo. Dependency badle toh affected check dobara kholo. Local tick sirf study progress hai."
+    ]
+  },
+  "v3-19": {
+    "en": [
+      "What decision should the review board make today?",
+      "Separate permission to prototype from permission to handle live data. Ask for a bounded pilot using synthetic cases and assign each open question an owner and exit test before expanding scope."
+    ],
+    "hi": [
+      "Review board aaj kya decide kare?",
+      "Prototype aur live data ki permission alag rakho. Synthetic cases par limited pilot maango. Scope badhaane se pehle har open question ka owner aur exit test tay karo."
+    ]
+  },
+  "cp-1": {
+    "en": [
+      "What if a request needs the control plane at every hop?",
+      "Trace a single outage through the call graph. Use local signed configuration for eligible operations and require current confirmation for protected ones. Measure how many calls still depend on a live central service."
+    ],
+    "hi": [
+      "Har hop par control plane chahiye toh?",
+      "Outage ko call graph par trace karo. Eligible operations ke liye local signed config aur protected ke liye current confirmation lo. Live central dependency waali calls gino."
+    ]
+  },
+  "cp-6": {
+    "en": [
+      "What exactly would you roll back?",
+      "Pin the model, prompt, tool schema and evaluation set as one reviewed release. Replaying the old model with the new prompt may preserve the defect. Record the bundle identifier on every decision."
+    ],
+    "hi": [
+      "Rollback mein kya badlega?",
+      "Model, prompt, schema aur evaluation set ko ek reviewed release mein rakho. Naye prompt ke saath purana model bhi fail ho sakta hai. Decision par bundle ID rakho."
+    ]
+  },
+  "cp-12": {
+    "en": [
+      "Does human approval override revoked access?",
+      "Recheck current policy at execution. Test an approval followed by revocation before dispatch. Expect a denial and no outbound write, even if the approval has time remaining."
+    ],
+    "hi": [
+      "Approval ke baad permission revoke ho toh?",
+      "Execution par policy phir check karo. Approval aur dispatch ke beech permission hatao. Approval valid ho tab bhi deny aur zero outbound writes expect karo."
+    ]
+  },
+  "cp-15": {
+    "en": [
+      "Two cells applied the change. Is rollout complete?",
+      "Compare the published revision with each cell’s applied revision and expiry. Isolate a stale cell from sensitive work. A successful publish event only proves the distributor accepted the release."
+    ],
+    "hi": [
+      "Do cells updated hain. Rollout complete hai?",
+      "Published revision ko har cell ke applied revision aur expiry se milaao. Stale cell ka sensitive kaam roko. Publish event se sirf distributor ka acceptance pata chalta hai."
+    ]
+  },
+  "cp-18": {
+    "en": [
+      "Can a lost lease be handed to another cell?",
+      "Treat uncertain capacity as committed until expiry or authoritative reconciliation. Reissue too early and both cells may spend it. Partition one cell and verify aggregate consumption stays inside the allocation."
+    ],
+    "hi": [
+      "Lost lease doosre cell ko de dein?",
+      "Expiry ya reconciliation tak uncertain capacity committed maano. Jaldi reissue par dono cells use kar sakte hain. Ek cell disconnect karke total consumption check karo."
+    ]
+  },
+  "cp-22": {
+    "en": [
+      "The policy saved but the event never arrived. How do cells recover?",
+      "Commit the revision and outbox entry together. Retry delivery by revision ID and let cells fetch a missing version. Test a crash after the commit and verify duplicate deliveries do not regress state."
+    ],
+    "hi": [
+      "Policy save hui par event nahi aaya. Recovery kaise hogi?",
+      "Revision aur outbox saath commit karo. Revision ID se delivery retry karo aur missing version fetch karao. Commit ke baad crash karke duplicate delivery test karo."
+    ]
+  },
+  "cp-29": {
+    "en": [
+      "What if the monitoring view is stale too?",
+      "Track the age of the last cell acknowledgement independently from its reported health. A green status from yesterday is unknown today. Test by stopping acknowledgements while leaving the cell running."
+    ],
+    "hi": [
+      "Dashboard khud stale ho toh?",
+      "Last acknowledgement ki age aur health alag dekho. Kal ka green aaj ka proof nahi. Cell chala kar acknowledgements rok do aur alert check karo."
+    ]
+  },
+  "cp-35": {
+    "en": [
+      "When are leases more expensive than direct checks?",
+      "Three cells renewing one pool every ten seconds generate 0.3 renewals per second. Below that direct check rate, periodic renewal can increase traffic. Include bursts, reporting and recovery traffic in the benchmark."
+    ],
+    "hi": [
+      "Lease kab mehengi padegi?",
+      "Teen cells ek pool das second mein renew karein toh 0.3 renewals per second hain. Direct checks isse kam hon toh traffic badh sakta hai. Reporting aur recovery bhi gino."
+    ]
+  },
+  "cp-39": {
+    "en": [
+      "How do you defend a release decision?",
+      "Pick a failed domain case and trace it to an evaluation gate, release owner and rollback version. Repeat the test after rollback. Cite the measured result separately from the proposed target."
+    ],
+    "hi": [
+      "Release decision kaise defend karoge?",
+      "Failed case ko evaluation gate, owner aur rollback version tak trace karo. Rollback ke baad repeat karo. Actual result aur proposed target alag batao."
+    ]
+  },
+  "cell-1": {
+    "en": [
+      "Would five cells survive more failures than three?",
+      "Map tenants to shared dependencies. Five cells still fail together on a shared identity outage. Measure affected tenants during a single cell drain before paying for two more."
+    ],
+    "hi": [
+      "Paanch cells zyada safe hain?",
+      "Shared identity down hui toh paanchon ruk sakte hain. Ek cell drain karke affected tenants gino, phir extra cells ka kharcha justify karo."
+    ]
+  },
+  "cell-6": {
+    "en": [
+      "Can a cell run through a config outage?",
+      "Disconnect the publisher. Serve pinned signed configuration until its expiry, then stop protected operations. Measure the window in which stale policy could apply."
+    ],
+    "hi": [
+      "Config publisher band ho gaya toh?",
+      "Signed snapshot ki expiry tak pinned version chalao. Uske baad protected actions roko. Purani policy kitni der chal sakti hai, measure karo."
+    ]
+  },
+  "cell-11": {
+    "en": [
+      "Can a retry go to the fastest cell?",
+      "A payment may already be committed. Locate its durable execution ID and check ownership before routing. Replaying the request must return the same receipt."
+    ],
+    "hi": [
+      "Retry fastest cell ko bhejein?",
+      "Payment ho chuki ho sakti hai. Execution ID se owner aur status dekho. Replay pe wahi receipt milni chahiye."
+    ]
+  },
+  "cell-15": {
+    "en": [
+      "Can three zones absorb a zone loss?",
+      "At equal load, two survivors each take 1.5 times normal traffic. Drain one zone and check connection limits as well as CPU before declaring capacity."
+    ],
+    "hi": [
+      "Ek zone gaya toh baaki sambhalenge?",
+      "Equal load mein dono survivors pe 1.5 guna traffic aayega. Zone drain karke CPU ke saath connection limits bhi dekho."
+    ]
+  },
+  "cell-19": {
+    "en": [
+      "Who resumes a loan approval after a restart?",
+      "Give one workflow engine ownership of checkpoints. Persist the approval reference before resuming. Kill the worker after approval and verify exactly one downstream submission."
+    ],
+    "hi": [
+      "Restart ke baad loan kaun resume karega?",
+      "Checkpoint ka owner ek engine rakho. Approval reference save karo. Worker kill karke dekho submission ek hi hua."
+    ]
+  },
+  "cell-27": {
+    "en": [
+      "The train enters a tunnel mid-answer. What happens?",
+      "Reconnect with the last event ID and replay later events after authorization. If retention expired, return a status snapshot and avoid starting a second execution."
+    ],
+    "hi": [
+      "Tunnel mein stream toot gayi toh?",
+      "Access dobara check karke last event ID ke aage se replay karo. History expire hui toh status dikhao, doosra run mat shuru karo."
+    ]
+  },
+  "cell-28": {
+    "en": [
+      "Why are small tenants waiting during payroll?",
+      "A large batch occupies every worker. Bound concurrent jobs per tenant and queue batch work separately. Compare small-tenant wait times during a replay."
+    ],
+    "hi": [
+      "Payroll mein chhote tenants kyun atke?",
+      "Batch ne workers bhar diye. Tenant concurrency limit karo aur batch queue alag rakho. Replay mein chhote tenants ka wait compare karo."
+    ]
+  },
+  "cell-32": {
+    "en": [
+      "The old primary returns. Can it write?",
+      "Require a monotonically increasing ownership epoch at the write boundary. Replay a delayed old write after promotion and verify rejection before failback."
+    ],
+    "hi": [
+      "Purana primary laut aaya toh?",
+      "Har promotion pe ownership epoch badhao. Store par purane epoch ki delayed write reject hoti hai ya nahi, failback se pehle dekho."
+    ]
+  },
+  "cell-37": {
+    "en": [
+      "Is the cheapest cell efficient?",
+      "Compare cost per successful grounded answer on identical requests. Include retries and rejected answers in total spend. A low token bill can hide poor resolution."
+    ],
+    "hi": [
+      "Sasta cell efficient bhi hai?",
+      "Same requests pe total spend ko successful grounded answers se divide karo. Retry aur rejected answer ka kharcha bhi jodo."
+    ]
+  },
+  "cell-40": {
+    "en": [
+      "When should a cell split be revisited?",
+      "Record the isolation target and operating cost in the decision log. Repeat the peak-load drill after onboarding a large tenant and split if contention breaches the agreed target."
+    ],
+    "hi": [
+      "Cell split kab sochen?",
+      "Isolation target aur cost likho. Bade tenant ke baad peak drill repeat karo. Contention se target toote toh split evaluate karo."
+    ]
+  },
+  "cell-44": {
+    "en": [
+      "What evidence would convince a skeptical CTO?",
+      "Demonstrate a cell outage with a healthy tenant running elsewhere. Show its latency, the failed tenant’s recovery time and any shared bottleneck left unresolved."
+    ],
+    "hi": [
+      "CTO ko kya proof doge?",
+      "Ek cell girao. Doosre tenant ki latency, affected tenant ka recovery time aur bachi shared dependency dikhao."
+    ]
+  },
+  "gw-1": {
+    "en": [
+      "A mobile client claims premium priority. Who decides?",
+      "The gateway verifies identity, the BFF shapes the response and the router uses trusted entitlements. Send a forged priority field and confirm placement stays unchanged."
+    ],
+    "hi": [
+      "Mobile app premium priority maange toh?",
+      "Gateway identity verify kare, BFF response banaye aur router verified plan dekhe. Fake priority bhejkar placement check karo."
+    ]
+  },
+  "gw-10": {
+    "en": [
+      "Why throttle before the model queue fills?",
+      "A long prompt consumes more quota than a short one. Reserve estimated tokens at admission and reconcile actual usage on completion. Test cancellation for leaked reservations."
+    ],
+    "hi": [
+      "Queue bharne se pehle throttle kyun?",
+      "Long prompt zyada quota leta hai. Entry pe estimate reserve karo, end pe actual usage milao. Cancel ke baad unused quota release hona chahiye."
+    ]
+  },
+  "gw-21": {
+    "en": [
+      "Can a stream return HTTP 503 after the first word?",
+      "The headers are committed. Send a terminal error event if possible and expose execution status for reconnects. Test a provider timeout after the first chunk."
+    ],
+    "hi": [
+      "Pehle word ke baad 503 bhej sakte hain?",
+      "Headers ja chuke hain. Possible ho toh error event bhejo aur reconnect pe status do. First chunk ke baad timeout simulate karo."
+    ]
+  },
+  "gw-29": {
+    "en": [
+      "Why size for 417 streams and 334 executions?",
+      "At 41⅔ requests per second, ten seconds connected gives 416.67 open streams on average. Eight seconds executing gives 333.33 active runs. Round up separately and load-test burst headroom."
+    ],
+    "hi": [
+      "417 streams aur 334 runs kyun?",
+      "41⅔ requests per second pe socket 10 second khula hai aur run 8 second active hai. Dono averages alag round up karo aur burst load test karo."
+    ]
+  },
+  "gw-36": {
+    "en": [
+      "Does a faster router make the first word faster?",
+      "Trace queue wait, routing, retrieval and prefill on the same slow request. Optimize the longest critical-path delay and compare time to first token under the same load."
+    ],
+    "hi": [
+      "Fast router se pehla word jaldi aayega?",
+      "Ek slow request mein queue, routing, retrieval aur prefill ka time dekho. Sabse bada delay ghata ke same load pe first token compare karo."
+    ]
+  },
+  "fr-1": {
+    "en": [
+      "Two departments disagree on a refund rule. Who wins?",
+      "Identify the authoritative owner by product and effective date. If equally authoritative versions conflict, flag the dispute for review and preserve both citations."
+    ],
+    "hi": [
+      "Refund rule pe do teams disagree karein toh?",
+      "Product aur date se owner chuno. Equal authority pe conflict ho toh dono citations ke saath review bhejo."
+    ]
+  },
+  "fr-6": {
+    "en": [
+      "How do you catch a missing knowledge base?",
+      "Label required sources for sample queries. Measure routing recall before ranking. A reranker cannot recover a policy from a source the router skipped."
+    ],
+    "hi": [
+      "Missing KB kaise pakdein?",
+      "Sample questions ke required sources label karo. Ranking se pehle routing recall dekho. Skipped KB ki policy reranker la nahi sakta."
+    ]
+  },
+  "fr-12": {
+    "en": [
+      "Does a mirrored PDF count as independent evidence?",
+      "Track canonical document ID and version across connectors. Collapse duplicate passages while preserving each source’s access restrictions. Verify a mirror cannot inflate support."
+    ],
+    "hi": [
+      "Mirror PDF alag proof hai?",
+      "Connectors pe canonical ID aur version match karo. Duplicate passage ek baar gino aur har source ka access check rakho."
+    ]
+  },
+  "fr-19": {
+    "en": [
+      "Why did semantic search miss policy AX-17?",
+      "Exact identifiers benefit from lexical matching. Fuse lexical and vector ranks with reciprocal rank fusion. Compare identifier recall and paraphrase recall separately."
+    ],
+    "hi": [
+      "AX-17 search mein kyun chhoota?",
+      "Exact ID lexical search se milti hai. Vector aur lexical ranks RRF se jodo. ID aur paraphrase recall alag dekho."
+    ]
+  },
+  "fr-25": {
+    "en": [
+      "A contractor loses access after lunch. Is a cached answer safe?",
+      "Reauthorize every cited source before serving cached text. Invalidate entries on permission changes. Replay the morning query and verify even the snippet disappears."
+    ],
+    "hi": [
+      "Lunch ke baad access hata toh cache safe hai?",
+      "Cached text se pehle har source ka access dobara dekho. Permission change pe invalidate karo. Subah wali query pe snippet bhi nahi dikhna chahiye."
+    ]
+  },
+  "fr-31": {
+    "en": [
+      "Can a citation silently change overnight?",
+      "Return evidence IDs tied to immutable versions and passage offsets. Resolve links through an access check. After republishing, verify yesterday’s citation opens its original passage or reports unavailability."
+    ],
+    "hi": [
+      "Citation kal badal sakti hai?",
+      "Version aur passage offset ko evidence ID se baandho. Access check ke baad original passage kholo ya unavailable dikhao."
+    ]
+  },
+  "fr-37": {
+    "en": [
+      "Retrieval recall rose. Why are complaints up?",
+      "Inspect unsupported claims and stale citations on the same golden cases. Split results by domain so high-volume FAQs cannot mask a regression in claims handling."
+    ],
+    "hi": [
+      "Recall badha par complaints kyun?",
+      "Same golden cases mein unsupported claims aur stale citations dekho. Domain alag rakho taaki FAQs ke neeche claims ki galti na chhupe."
+    ]
+  },
+  "fr-40": {
+    "en": [
+      "Does batching reduce retrieval work?",
+      "Ten requests per second across four stores create forty logical searches per second. Batching reduces network calls. Measure index CPU and queue time before increasing fan-out."
+    ],
+    "hi": [
+      "Batching se search kam hui?",
+      "10 requests per second aur 4 stores se 40 logical searches banti hain. Network calls kam hongi. Fan-out badhane se pehle index CPU aur wait dekho."
+    ]
+  },
+  "fr-44": {
+    "en": [
+      "Can the assistant answer while compliance is offline?",
+      "Mark required sources per intent. A missing mandatory check blocks a recommendation. For optional context, disclose limited coverage and retry within the remaining deadline."
+    ],
+    "hi": [
+      "Compliance offline ho toh answer dein?",
+      "Intent ke mandatory sources mark karo. Required check missing ho toh recommendation roko. Optional context missing ho toh limitation batao aur deadline mein retry karo."
+    ]
+  },
+  "fr-50": {
+    "en": [
+      "How would you justify federation to finance?",
+      "Compare central replication cost and permission lag against distributed query latency and operating overhead. Pilot one regulated domain and measure revocation time end to end."
+    ],
+    "hi": [
+      "Finance ko federation kaise samjhaoge?",
+      "Central copies ki cost aur permission delay ko distributed latency aur operations se compare karo. Ek domain mein access hatne ka total time naap lo."
+    ]
+  },
+  "ing-1": {
+    "en": [
+      "A policy was uploaded. Is it searchable yet?",
+      "Expose separate received, indexed and published states. Probe the serving endpoint with an authorized query before declaring freshness. A successful upload proves only receipt."
+    ],
+    "hi": [
+      "Upload hua toh search bhi chalegi?",
+      "Received, indexed aur published states alag dikhao. Authorized query se serving endpoint check karo. Upload sirf receipt batata hai."
+    ]
+  },
+  "ing-5": {
+    "en": [
+      "A connector crashes halfway through a page. What resumes?",
+      "Advance the cursor after durable handoff. Replay the page using source ID and revision for deduplication. Check that a deletion on the final row survives."
+    ],
+    "hi": [
+      "Connector aadhe page pe crash hua toh?",
+      "Durable handoff ke baad cursor badhao. ID aur revision se duplicates hatao. Last row ki deletion bhi verify karo."
+    ]
+  },
+  "ing-12": {
+    "en": [
+      "Kafka delivers a revision twice. Will we pay twice?",
+      "Use an outbox for reliable dispatch and a durable work key for deduplication. A crash after an external call can still incur cost. Reconcile provider receipts before retrying."
+    ],
+    "hi": [
+      "Duplicate event pe double bill aayega?",
+      "Outbox aur durable work key rakho. External call ke baad crash se charge lag sakta hai. Retry se pehle provider receipt milao."
+    ]
+  },
+  "ing-19": {
+    "en": [
+      "OCR reads 0.5% as 5%. How do we catch it?",
+      "Preserve table headers, units and page coordinates. Route uncertain numeric cells to review against the scan. Test decimal accuracy separately from overall text accuracy."
+    ],
+    "hi": [
+      "OCR ne 0.5% ko 5% padha toh?",
+      "Headers, units aur page location bachao. Doubtful number scan se verify karao. Decimal accuracy alag test karo."
+    ]
+  },
+  "ing-25": {
+    "en": [
+      "Does rolling back content restore old permissions?",
+      "Keep current authorization independent of the content pointer. Roll back a document after revoking a group and verify the group still cannot retrieve it."
+    ],
+    "hi": [
+      "Rollback se purana access wapas aayega?",
+      "Current permissions ko content pointer se alag rakho. Group revoke karke document rollback karo. Access ab bhi blocked hona chahiye."
+    ]
+  },
+  "ing-31": {
+    "en": [
+      "A Python worker finishes after an admin cancels. Who wins?",
+      "The Java service checks job state and generation atomically before publication. Keep late output in staging and test that cancellation leaves the live pointer unchanged."
+    ],
+    "hi": [
+      "Cancel ke baad Python result aaya toh?",
+      "Java service publish se pehle state aur generation atomically check kare. Late output staging mein rakho aur live pointer verify karo."
+    ]
+  },
+  "ing-39": {
+    "en": [
+      "A green dashboard hides missing documents. What metric is absent?",
+      "Compare eligible source revisions with searchable revisions by tenant. Track the oldest missing revision alongside job success. Inject a skipped event and verify the alarm."
+    ],
+    "hi": [
+      "Dashboard green par documents missing kyun?",
+      "Tenant ke eligible aur searchable revisions milao. Oldest missing revision track karo. Event skip karke alarm test karo."
+    ]
+  },
+  "ing-42": {
+    "en": [
+      "Can the backfill finish in ten days?",
+      "At 140,000 dedicated tokens per minute, 2.4 billion tokens need about 285.7 hours. Ten days require at least 166,667 per minute before retries. Protect live traffic when negotiating quota."
+    ],
+    "hi": [
+      "Backfill das din mein hoga?",
+      "140,000 TPM pe 2.4 billion tokens ko 285.7 ghante lagenge. Das din ke liye retries se pehle 166,667 TPM chahiye. Live quota alag bachao."
+    ]
+  },
+  "ing-46": {
+    "en": [
+      "Can a restored index resurrect deleted records?",
+      "Keep the restored copy offline. Replay deletion markers and current permissions through a verified checkpoint. Probe deleted IDs before switching traffic."
+    ],
+    "hi": [
+      "Restore se deleted data lautega?",
+      "Restored copy offline rakho. Checkpoint tak deletions aur current permissions replay karo. Traffic se pehle deleted IDs test karo."
+    ]
+  },
+  "ing-52": {
+    "en": [
+      "What proves the ingestion design works?",
+      "Trace one corrected clause from source revision to a cited answer. Then delete it and time its disappearance from search and caches. Report both measured delays."
+    ],
+    "hi": [
+      "Design ka proof kya hai?",
+      "Corrected clause ko source se citation tak trace karo. Delete karke search aur cache se hatne ka time naap lo. Dono delays batao."
+    ]
+  }
+}

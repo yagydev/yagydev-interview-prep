@@ -728,11 +728,11 @@ Use same illustrative enterprise sizing rather than invent a new baseline.
 | Business days/month | 22 |
 | Mean SSE duration at peak (separate illustrative assumption) | 10 s |
 
-- Average RPS during active window = 300,000/(10 × 3,600) = 8.33.
-- Peak RPS = 8.33 × 5 = 41.67.
-- Steady peak in-flight executions by Little's Law L = λW = 41.67 × 8 = 333.36, provision at least 334 before margin.
-- Peak model calls/sec = 41.67 × 2 = 83.34.
-- Raw TPM = 83.33 × 4,600 × 60 ≈ 23,000,000.
+- Average RPS during the active window = 300,000 / (10 × 3,600) ≈ 8.33.
+- Peak RPS P = 300,000 × 5 / 36,000 ≈ 41.67. Keep full precision until the final result.
+- Mean in-flight executions at steady peak by Little's Law L = λW = P × 8 ≈ 333.33. Round up to 334 before adding headroom.
+- Peak model calls/sec = P × 2 ≈ 83.33.
+- Raw TPM = P × 2 × 4,600 × 60 = 23,000,000.
 - Monthly requests = 300,000 × 22 = 6,600,000.
 - Mean concurrent SSE connections = 41.67 × 10 ≈ 417 (assuming one stream per arriving request; other mixes modify factor).
 

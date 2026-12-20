@@ -1914,12 +1914,12 @@ Production-oriented architecture blueprint, not production-certified. Topology, 
 
 | Module | Topic | Status |
 |---|---|---|
-| V5.01 | Complete Enterprise Master HLD | Existing saved |
-| V5.02 | Centralized Control Plane Architecture | Existing saved |
-| V5.03 | Enterprise Cell-Based Execution Architecture | Existing saved |
-| V5.04 | API Gateway, BFF and Intelligent Routing | Existing saved |
+| V5.01 | Complete Enterprise Master HLD | Referenced baseline, no separate page here |
+| V5.02 | Centralized Control Plane Architecture | Available under Problem |
+| V5.03 | Enterprise Cell-Based Execution Architecture | Available under Problem |
+| V5.04 | API Gateway, BFF and Intelligent Routing | Available under Problem |
 | V5.05 | Enterprise Federated RAG Architecture | Lesson complete |
-| V5.06 | Enterprise Knowledge Ingestion and Document Lifecycle Architecture | Recommended next |
+| V5.06 | Enterprise Knowledge Ingestion and Document Lifecycle Architecture | Available under Problem |
 
 ### Official technical references retained from lesson
 

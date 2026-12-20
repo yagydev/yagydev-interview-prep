@@ -1783,11 +1783,11 @@ Incorrect ingestion defeats best LLM/RAG. Production-oriented proposed blueprint
 
 | Module | Status |
 |---|---|
-| V5.01 Complete Enterprise Master HLD | Existing saved |
-| V5.02 Centralized Control Plane | Existing saved |
-| V5.03 Cell-Based Execution Architecture | Existing saved |
-| V5.04 API Gateway, BFF and Intelligent Routing | Existing saved |
-| V5.05 Federated RAG | Existing saved |
+| V5.01 Complete Enterprise Master HLD | Referenced baseline, no separate page here |
+| V5.02 Centralized Control Plane | Available under Problem |
+| V5.03 Cell-Based Execution Architecture | Available under Problem |
+| V5.04 API Gateway, BFF and Intelligent Routing | Available under Problem |
+| V5.05 Federated RAG | Available under Problem |
 | V5.06 Knowledge Ingestion and Document Lifecycle | Lesson complete |
 | V5.07 Enterprise MCP Gateway and Tool Management | Recommended next |
 

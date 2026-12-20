@@ -1,3 +1,4 @@
+import { ProblemReview } from './ProblemReview.jsx';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Breadcrumb } from '../Breadcrumb.jsx';
@@ -159,6 +160,7 @@ export default function CellExecution() {
             <h2>Part {part.name}</h2>
             {part.topics.map(({ id, n, title, body, story }) => (
               <Sec key={id} id={id} n={n} title={title}>
+                <ProblemReview id={id} hi={hi} />
                 <p className="il-story" lang={hi ? 'hi-Latn' : 'en'}>
                   {t(...story)}
                 </p>

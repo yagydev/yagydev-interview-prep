@@ -1,3 +1,4 @@
+import { ProblemReview, CapacityReview } from './ProblemReview.jsx';
 import { SectionLayout } from './LabsLayout.jsx';
 import PlatformSimulation from './PlatformSimulation.jsx';
 import { Link, Navigate, useParams } from 'react-router-dom';
@@ -276,6 +277,7 @@ export default function Problem() {
             <h1 className="page">
               {n ? title(n) : 'Enterprise AI Platform V3'}
             </h1>
+            <ProblemReview id={'v3-' + n} hi={hi} />
             {!n && (
               <>
                 <p className="lead">
@@ -312,6 +314,7 @@ export default function Problem() {
                     V5.06 Knowledge ingestion and document lifecycle →
                   </Link>
                 </div>
+                <CapacityReview hi={hi} />
                 <DiagramIndex hi={hi} />
               </>
             )}
