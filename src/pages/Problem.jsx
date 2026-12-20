@@ -5,6 +5,7 @@ import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useHinglish } from '../useLang.js';
 import sections from '../data/platformV3.json';
 import walks from '../data/platformWalks.json';
+import { gatewayTopics, gatewayPath } from '../data/gatewayRouting.js';
 import { cellTopics, cellPath } from '../data/cellExecution.js';
 import { controlPlaneTopics } from '../data/controlPlaneLab.js';
 import './problem.css';
@@ -57,6 +58,12 @@ function chapterGroups(lang) {
     name: lang === 'hi' ? 'Saare sections' : 'All sections',
     to: cellPath,
     secs: cellTopics.map(({ id, title }) => [id, title]),
+  }, {
+    tag: 'V5.04',
+    heading: 'V5.04 · API gateway, BFF and intelligent routing',
+    name: lang === 'hi' ? 'Saare sections' : 'All sections',
+    to: gatewayPath,
+    secs: gatewayTopics.map(({ id, title }) => [id, title]),
   }];
 }
 export const navigation = { en: chapterGroups('en'), hi: chapterGroups('hi') };
@@ -280,6 +287,9 @@ export default function Problem() {
                   </Link>
                   <Link to={cellPath}>
                     V5.03 Enterprise cell-based execution →
+                  </Link>
+                  <Link to={gatewayPath}>
+                    V5.04 API gateway, BFF and intelligent routing →
                   </Link>
                 </div>
                 <DiagramIndex hi={hi} />

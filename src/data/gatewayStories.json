@@ -1,0 +1,150 @@
+[
+  [
+    "Meera needs a complaint status while a batch job floods the portal. A common entry point can limit the burst before it reaches the case service.",
+    "Batch job ne portal bhar diya aur Meera ko complaint status chahiye. Common entry par burst roko taaki case service chalti rahe."
+  ],
+  [
+    "Trace one request from browser to execution cell and back. Identify where the bank can still stop an unsafe answer.",
+    "Browser se cell aur waapas tak request dekho. Bank unsafe jawab ko kahan rok sakta hai?"
+  ],
+  [
+    "The gateway checks entry, the backend for frontend (BFF) owns the browser session and the router selects an eligible destination.",
+    "Gateway entry check karta hai, BFF browser session sambhaalta hai aur router allowed destination chunta hai."
+  ],
+  [
+    "Count responsibilities separately from replicas. Adding another copy of a gateway increases capacity without creating a new gateway type.",
+    "Roles aur replicas alag gino. Ek aur copy se capacity badhti hai, gateway type nahi."
+  ],
+  [
+    "When a caller asks why a case took ten seconds, use one request ID to separate waiting, processing and delivery.",
+    "Das second ka delay samajhne ke liye ek request ID se wait, processing aur delivery ka time alag dekho."
+  ],
+  [
+    "A successful login identifies Meera. The bank must still decide which action she can take on this particular account.",
+    "Login se Meera ki pehchaan hui. Abhi bhi check karna hai ki is account par woh kaunsa action kar sakti hai."
+  ],
+  [
+    "A shared workstation changes hands. Follow the session from sign-in through logout and check what the next employee could reopen.",
+    "Shared computer par user badla. Login se logout tak session dekho aur check karo agla employee kya khol sakta hai."
+  ],
+  [
+    "A token intended for another service arrives at the BFF. Check the intended audience before accepting its claims.",
+    "Doosri service ka token BFF par aaya. Claims maanne se pehle audience check karo."
+  ],
+  [
+    "Support needs one fact from Risk. Delegate just that lookup so the receiving service can verify both caller and purpose.",
+    "Support ko Risk se ek fact chahiye. Sirf wahi lookup delegate karo taaki service caller aur purpose dono check kare."
+  ],
+  [
+    "Ten short lookups and ten long streams arrive at the same rate but hold connections for different periods. Which limit protects each resource?",
+    "Das short lookups aur das long streams same rate par aate hain par connection alag waqt tak rakhte hain. Kaunsi limit kahan chahiye?"
+  ],
+  [
+    "Meera’s team sends fifteen requests after two idle seconds. Change the refill rate to see how many can start immediately.",
+    "Do second ke gap ke baad team ne pandrah requests bheji. Refill rate badal kar dekho kitni turant chalengi."
+  ],
+  [
+    "An employee stays within her own allowance while the entire department reaches its monthly cap. Check both limits before admission.",
+    "Employee apni limit mein hai par department ka monthly budget khatam hai. Admission se pehle dono limits dekho."
+  ],
+  [
+    "A healthy endpoint has no free slots. Admit work only when the remaining deadline can cover the expected wait and execution.",
+    "Endpoint healthy hai par slot khaali nahi. Wait aur execution deadline mein fit hon tabhi request lo."
+  ],
+  [
+    "A status lookup, a policy explanation and a refund have different risks. Pick the smallest approved workflow that can answer correctly.",
+    "Status, policy explanation aur refund ka risk alag hai. Sahi jawab ke liye sabse simple approved workflow chuno."
+  ],
+  [
+    "Start with an authorised policy query. Then remove capacity or change the requested action and watch which check stops the request.",
+    "Allowed policy query se shuru karo. Capacity hatao ya action badlo aur dekho kaunsa check request rokta hai."
+  ],
+  [
+    "Ravi needs to explain yesterday’s route. Preserve the policy version and decision reason so he can reconstruct it.",
+    "Ravi ko kal ka route samjhaana hai. Policy version aur decision reason save karo taaki woh selection samajh sake."
+  ],
+  [
+    "A nearby cell may be faster but lack permission to process the case. Filter by ownership and policy before comparing wait times.",
+    "Paas ka cell tez hai par shayad permission nahi hai. Wait compare karne se pehle ownership aur policy dekho."
+  ],
+  [
+    "The portal needs one consistent view of work running across several services. The BFF combines session, request and stream state.",
+    "Portal ko kai services ke kaam ki ek view chahiye. BFF session, request aur stream state jodta hai."
+  ],
+  [
+    "Submitting a request and receiving its result are separate events. Keep the returned reference so a reconnect can find the same case.",
+    "Request bhejna aur result milna alag events hain. Reference rakho taaki reconnect par wahi case mile."
+  ],
+  [
+    "Meera clicks twice after a delay. The stored operation key must identify the existing request and reject conflicting details.",
+    "Delay par Meera ne do baar click kiya. Operation key purani request pehchaane aur badli details reject kare."
+  ],
+  [
+    "Use an ordinary response for a short lookup. Consider a stream when progress matters, and bidirectional messaging when both sides send continuously.",
+    "Short lookup ko normal response do. Progress ke liye stream aur dono taraf continuous messages ke liye bidirectional channel socho."
+  ],
+  [
+    "A progress update can arrive before the evidence is checked. Keep the sensitive conclusion behind the release decision.",
+    "Evidence check hone se pehle progress aa sakti hai. Sensitive conclusion ko release decision tak roko."
+  ],
+  [
+    "The browser disconnects during a slow answer. Follow cancellation upstream to check that server resources are released.",
+    "Slow answer ke beech browser disconnect hua. Cancel signal follow karo aur dekho server resources free hue ya nahi."
+  ],
+  [
+    "A reconnect repeats the last two events. Track event IDs so Meera sees each update once and knows when the answer is complete.",
+    "Reconnect par do events repeat hue. Event IDs se duplicates hatao aur Meera ko dikhao jawab kab complete hua."
+  ],
+  [
+    "A retrieved document includes private notes. Check both the evidence entering the model and the answer leaving it.",
+    "Document mein private notes hain. Model mein jaane waala evidence aur bahar aane waala jawab dono check karo."
+  ],
+  [
+    "Three services each meet a local timeout yet exceed the caller’s deadline together. Pass the remaining time to each hop.",
+    "Teen services apne timeout mein hain par milkar caller ki deadline paar kar gayi. Har hop ko bacha time do."
+  ],
+  [
+    "Disable a dependency and decide what Meera can still safely do. Keep a manual review path when automatic recovery is unavailable.",
+    "Ek dependency roko aur dekho Meera kya safely kar sakti hai. Automatic recovery na ho toh manual review do."
+  ],
+  [
+    "The caller needs a useful next step. Support needs a trace reference. Return both without exposing internal exception details.",
+    "Caller ko next step aur Support ko trace reference chahiye. Internal exception dikhaye bina dono do."
+  ],
+  [
+    "Convert registered employees into peak arrivals before sizing the BFF. Include retries and simultaneous streams in the load test.",
+    "BFF sizing se pehle employees se peak arrivals nikaalo. Load test mein retries aur simultaneous streams bhi jodo."
+  ],
+  [
+    "Make streams last twice as long at the same arrival rate. Watch the connection count grow and check capacity after a zone loss.",
+    "Arrival rate same rakh kar stream duration double karo. Connections aur zone loss ke baad ki capacity dekho."
+  ],
+  [
+    "A verified complaint status can come straight from the case service. Estimate avoided inference costs before subtracting the cost of that alternative.",
+    "Verified status seedha case service se mil sakta hai. Pehle bacha model kharcha nikaalo, phir alternative ka cost ghatao."
+  ],
+  [
+    "The portal responds quickly but the first useful answer is late. Compare edge latency with time to verified delivery.",
+    "Portal jaldi khula par useful jawab late mila. Edge latency ko verified delivery ke time se compare karo."
+  ],
+  [
+    "A shared gateway simplifies updates but concentrates failure risk. Explain how you would test the impact of a faulty release.",
+    "Shared gateway update aasaan banaata hai par failure ka asar badh sakta hai. Galat release ka impact kaise test karoge?"
+  ],
+  [
+    "Distinguish a proposed decision from a signed approval. Record which evidence would change the recommendation.",
+    "Proposal aur signed approval alag rakho. Kaunsa evidence recommendation badlega, likho."
+  ],
+  [
+    "Use the checklist for practice. A saved tick records study progress while production acceptance requires actual test evidence.",
+    "Checklist se practice karo. Saved tick study progress hai. Production approval ke liye actual test evidence chahiye."
+  ],
+  [
+    "Answer each question aloud. Give one constraint, the design choice it led to and a failure that would make you revisit it.",
+    "Har sawaal ka jawab bolkar do. Ek constraint, usse nikla decision aur woh failure batao jahan decision badlega."
+  ],
+  [
+    "Return to Meera’s original complaint. Trace who admitted the request, who selected the cell and who authorised the final response.",
+    "Meera ki complaint par waapas aao. Kisne request li, cell chuna aur final response ko permission di?"
+  ]
+]
