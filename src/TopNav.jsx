@@ -58,7 +58,7 @@ export const MENU = [
     ['/story', 'The KisaanMela story', 'Every topic told as one product growing up'],
   ] },
 ];
-export const DIRECT = [['/glossary', 'Glossary']];
+export const DIRECT = [['/ask', 'Ask AI'], ['/glossary', 'Glossary']];
 
 const isOn = (path, to) => {
   if (to === '/masterclass') return (path === '/masterclass' || path.startsWith('/masterclass/')) && !path.startsWith('/masterclass/interview') && !path.startsWith('/masterclass/frontend');

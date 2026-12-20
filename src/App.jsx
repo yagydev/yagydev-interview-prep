@@ -45,6 +45,7 @@ const PatternPage = lazy(() => import('./pages/Patterns.jsx').then((m) => ({ def
 const PatternsOO = lazy(() => import('./pages/Patterns.jsx').then((m) => ({ default: m.PatternsOO })));
 const PatternsResilience = lazy(() => import('./pages/Patterns.jsx').then((m) => ({ default: m.PatternsResilience })));
 const Trail = lazy(() => import('./pages/Patterns.jsx').then((m) => ({ default: m.Trail })));
+const AskPage = lazy(() => import('./ask/AskPage.tsx'));
 const Glossary = lazy(() => import('./pages/Glossary.jsx'));
 const Search = lazy(() => import('./pages/Search.jsx'));
 const Posters = lazy(() => import('./pages/Posters.jsx'));
@@ -135,6 +136,7 @@ export default function App() {
         <Route path="/problem/:chapter?" element={<Problem />} />
         <Route path="/ai-architect/:lesson?" element={<Architect />} />
         <Route path="/" element={<Home />} />
+        <Route path="/ask" element={<AskPage />} />
         <Route path="/saved" element={<Saved />} />
         <Route path="/review" element={<Review />} />
         <Route path="/weak" element={<Weak />} />
