@@ -946,3 +946,47 @@ html[data-theme="light"] .ai-root {
 .ai-root .ai-gate {
   min-height: calc(100dvh - var(--site-header, 114px));
 }
+
+.ai-root .study-bar {
+  padding: 10px clamp(12px,3vw,32px);
+  border-bottom: 1px solid var(--ai-border);
+}
+.ai-root .study-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.ai-root .study-controls button {
+  background: var(--ai-surface);
+  border: 1px solid var(--ai-border);
+  border-radius: 9px;
+  padding: 5px 9px;
+  cursor: pointer;
+}
+.ai-root .study-controls button[aria-pressed=true],
+.ai-root .study-controls button:hover {
+  color: var(--ai-accent);
+  border-color: currentColor;
+}
+.ai-root .study-controls button:disabled { opacity: .6; cursor: default; }
+.ai-root .study-controls label { margin-inline-start: auto; cursor: pointer; }
+.ai-root .study-controls input { accent-color: var(--ai-accent); }
+.ai-root .study-bar small { display: block; margin-top: 5px; color: var(--ai-text-soft); }
+.ai-root .study-flow { margin-block: 12px; }
+.ai-root .study-flow summary { cursor: pointer; }
+.ai-root .ask-tools { width:100%; max-height:32vh; overflow:auto; padding:6px; background:var(--ai-surface); border-radius:10px; }
+.ai-root .ask-tools fieldset { display:flex; flex-wrap:wrap; align-items:center; gap:8px; min-width:0; border:1px solid var(--ai-border); border-radius:8px; }
+.ai-root .ask-tools label { margin:0; max-width:100%; }
+.ai-root .ask-tools select, .ai-root details input { background:var(--ai-bg);color:inherit;border:1px solid var(--ai-border);border-radius:6px;padding:5px;max-width:100%; }
+.ai-root .ask-tools input { display:block;max-width:100%; }
+.ai-root .assistant-footer { flex-wrap:wrap; }
+.ai-root button[aria-pressed=true] { outline:1px solid var(--ai-accent); }
+.ai-root .source-sections details { max-width:100%;overflow-wrap:anywhere; }
+.ai-root .source-sections summary {cursor:pointer}
+@media print {
+ body:has(.ai-app) :is(.sidebar,.study-bar,.composer-wrap,.assistant-footer button,.header button,.backdrop,.skip-link,.app-language) {display:none!important}
+ body:has(.ai-app) :is(.shell,.ai-app,.thread,.thread-inner,.assistant-body,.row,.ai-root) {height:auto!important;max-height:none!important;overflow:visible!important;display:block!important;color:black!important;background:white!important}
+ body:has(.ai-app) .bubble {color:black!important;background:white!important}
+}

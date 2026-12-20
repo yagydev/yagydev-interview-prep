@@ -2,7 +2,7 @@ import type { Citation } from "../types";
 
 interface Group {
   name: string;
-  items: { section: string | null; page: number | null }[];
+  items: { excerpt?: string; section: string | null; page: number | null }[];
 }
 
 function groupCitations(citations: Citation[]): Group[] {
@@ -12,16 +12,26 @@ function groupCitations(citations: Citation[]): Group[] {
   for (const c of citations) {
     const name = c.document_name ?? "Unknown document";
     const key = `${name}|${c.section}|${c.page_number}`;
-    if (seen.has(key)) continue;
+    if (!c.excerpt && seen.has(key)) continue;
     seen.add(key);
     if (!groups.has(name)) groups.set(name, { name, items: [] });
-    groups.get(name)!.items.push({ section: c.section, page: c.page_number });
+    groups
+      .get(name)!
+      .items.push({
+        excerpt: c.excerpt,
+        section: c.section,
+        page: c.page_number,
+      });
   }
   return [...groups.values()];
 }
 
 function prettyName(name: string): string {
-  return name.replace(/^\d+_/, "").replace(/\.(pdf|docx|txt|md)$/i, "").replace(/[_-]+/g, " ").trim();
+  return name
+    .replace(/^\d+_/, "")
+    .replace(/\.(pdf|docx|txt|md)$/i, "")
+    .replace(/[_-]+/g, " ")
+    .trim();
 }
 
 function extension(name: string): string {
@@ -35,7 +45,17 @@ export default function Sources({ citations }: { citations: Citation[] }) {
   return (
     <details className="sources">
       <summary>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
           <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
           <path d="M14 3v5h5" />
         </svg>
@@ -51,8 +71,17 @@ export default function Sources({ citations }: { citations: Citation[] }) {
             <ul className="source-sections">
               {g.items.map((item, i) => (
                 <li key={i}>
-                  {item.section ?? "Section unavailable"}
-                  {item.page != null && <span className="source-page">p. {item.page}</span>}
+                  {item.excerpt ? (
+                    <details>
+                      <summary>{item.section || "Preview passage"}</summary>
+                      <p style={{ whiteSpace: "pre-wrap" }}>{item.excerpt}</p>
+                    </details>
+                  ) : (
+                    (item.section ?? "Section unavailable")
+                  )}
+                  {item.page != null && (
+                    <span className="source-page">p. {item.page}</span>
+                  )}
                 </li>
               ))}
             </ul>

@@ -1,0 +1,110 @@
+import { API_BASE_URL, sendChatMessage } from "./chatApi";
+import { getAccessCode, clearAccessCode, ACCESS_REVOKED_EVENT } from "./auth";
+import type { Citation } from "../types";
+import type { Preferences } from "../study";
+
+function workspaceKey() {
+  let key = localStorage.getItem("ask-workspace");
+  if (!key) {
+    key = Array.from(crypto.getRandomValues(new Uint8Array(32)), (n) =>
+      n.toString(16).padStart(2, "0"),
+    ).join("");
+    localStorage.setItem("ask-workspace", key);
+  }
+  return key;
+}
+export async function request(
+  path: string,
+  data: object = {},
+  signal?: AbortSignal,
+) {
+  const file = data instanceof File;
+  const key = workspaceKey();
+  const r = await fetch(API_BASE_URL + "/api/study/" + path, {
+    method: "POST",
+    signal,
+    headers: {
+      Authorization: "Bearer " + getAccessCode(),
+      ...(file
+        ? { "X-Study-Key": key }
+        : { "Content-Type": "application/json" }),
+    },
+    body: file ? data : JSON.stringify({ ...data, key }),
+  });
+  if (r.status === 401) {
+    clearAccessCode();
+    window.dispatchEvent(new Event(ACCESS_REVOKED_EVENT));
+  }
+  if (!r.ok) {
+    const detail = (await r.json().catch(() => ({}))).detail;
+    if (r.status === 404 && detail === "Not Found")
+      throw new Error("Study API unavailable");
+    throw new Error(
+      typeof detail === "string"
+        ? detail
+        : r.status === 429
+          ? "Rate limit reached. Try again shortly."
+          : "Request failed (" + r.status + ")",
+    );
+  }
+  return r;
+}
+export async function workspace(path: string, data: object = {}) {
+  return (await request(path, data)).json();
+}
+type Result = {
+  answer: string;
+  citations: Citation[];
+  model?: string;
+  usage?: { input: number; output: number };
+};
+export async function streamAnswer(
+  query: string,
+  search: string,
+  prefs: Preferences | undefined,
+  signal: AbortSignal,
+  update: (s: string) => void,
+): Promise<Result> {
+  let response;
+  try {
+    response = await request(
+      "stream",
+      { query, search, model: prefs?.model, document: prefs?.document },
+      signal,
+    );
+  } catch (e) {
+    if (
+      e instanceof Error &&
+      e.message === "Study API unavailable" &&
+      !prefs?.document &&
+      !prefs?.model
+    )
+      return sendChatMessage(query, signal);
+    throw e;
+  }
+  if (!response.body) throw new Error("No response stream");
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+  let buffer = "",
+    answer = "";
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) throw new Error("Connection interrupted. Please retry.");
+      buffer += value;
+      const lines = buffer.split("\n");
+      buffer = lines.pop()!;
+      for (const line of lines) {
+        if (!line.trim()) continue;
+        const part = JSON.parse(line);
+        if (part.error) throw new Error(part.error);
+        if (part.delta) {
+          answer += part.delta;
+          update(answer);
+        }
+        if (part.done) return { ...part, answer };
+      }
+    }
+  } finally {
+    await reader.cancel().catch(() => {});
+  }
+}

@@ -1,3 +1,5 @@
+import { Usage } from "./Workspace";
+import StudyFlow from "./StudyFlow";
 import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
@@ -8,10 +10,17 @@ import type { Message } from "../types";
 
 interface Props {
   message: Message;
+  rate: (v: number) => void;
+  regenerate?: () => void;
   onRetry?: () => void;
 }
 
-export default function MessageBubble({ message, onRetry }: Props) {
+export default function MessageBubble({
+  message,
+  onRetry,
+  rate,
+  regenerate,
+}: Props) {
   const [copied, setCopied] = useState(false);
 
   if (message.role === "user") {
@@ -25,7 +34,9 @@ export default function MessageBubble({ message, onRetry }: Props) {
   if (message.role === "error") {
     return (
       <div className="row">
-        <div className="avatar avatar-error" aria-hidden="true">!</div>
+        <div className="avatar avatar-error" aria-hidden="true">
+          !
+        </div>
         <div className="bubble bubble-error" role="alert">
           <p>{message.content}</p>
           {onRetry && (
@@ -50,13 +61,29 @@ export default function MessageBubble({ message, onRetry }: Props) {
 
   return (
     <div className="row">
-      <div className="avatar" aria-hidden="true">AI</div>
+      <div className="avatar" aria-hidden="true">
+        AI
+      </div>
       <div className="assistant-body">
         <div className="bubble bubble-assistant markdown">
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             rehypePlugins={[rehypeRaw, rehypeSanitize]}
             components={{
+              // Generated Markdown must not automatically contact external hosts.
+              img: ({ alt }) => <span>{alt}</span>,
+              pre: ({ node, children }) => {
+                const code = node?.children[0];
+                if (
+                  code?.type === "element" &&
+                  code.tagName === "code" &&
+                  Array.isArray(code.properties.className) &&
+                  code.properties.className.includes("language-mermaid") &&
+                  code.children[0]?.type === "text"
+                )
+                  return <StudyFlow source={code.children[0].value} />;
+                return <pre>{children}</pre>;
+              },
               table: ({ children }) => (
                 <div className="table-wrap">
                   <table>{children}</table>
@@ -72,9 +99,35 @@ export default function MessageBubble({ message, onRetry }: Props) {
             {message.content.replace(/\s*【[^】]*】/g, "")}
           </ReactMarkdown>
         </div>
+        {message.usage && message.model ? (
+          <Usage model={message.model} {...message.usage} />
+        ) : (
+          message.model && (
+            <small>{message.model} · Token usage unavailable</small>
+          )
+        )}
         <div className="assistant-footer">
+          {[1, -1].map((v) => (
+            <button
+              key={v}
+              className="btn btn-small"
+              aria-pressed={message.rating === v}
+              onClick={() => rate(v)}
+            >
+              {v === 1 ? "Like" : "Dislike"}
+            </button>
+          ))}
+          {regenerate && (
+            <button className="btn btn-small" onClick={regenerate}>
+              Regenerate
+            </button>
+          )}
           {message.citations && <Sources citations={message.citations} />}
-          <button type="button" className="btn btn-ghost btn-small copy" onClick={copy}>
+          <button
+            type="button"
+            className="btn btn-ghost btn-small copy"
+            onClick={copy}
+          >
             {copied ? "Copied" : "Copy"}
           </button>
         </div>

@@ -1,7 +1,7 @@
 import type { Citation } from "../types";
 import { ACCESS_REVOKED_EVENT, clearAccessCode, getAccessCode } from "./auth";
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8000").replace(/\/$/, "");
+export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8000").replace(/\/$/, "");
 
 export interface ChatResponse {
   query: string;

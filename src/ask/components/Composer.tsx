@@ -1,14 +1,23 @@
+import Voice from "./Voice";
 import { useEffect, useRef, useState } from "react";
 
-const MAX_LENGTH = 2000;
-
 interface Props {
+  stop: () => void;
+  maxLength: number;
+  placeholder: string;
   onSend: (text: string) => void;
   isLoading: boolean;
   focusKey?: string | null;
 }
 
-export default function Composer({ onSend, isLoading, focusKey }: Props) {
+export default function Composer({
+  stop,
+  maxLength,
+  placeholder,
+  onSend,
+  isLoading,
+  focusKey,
+}: Props) {
   const [value, setValue] = useState("");
   const ref = useRef<HTMLTextAreaElement>(null);
 
@@ -25,7 +34,7 @@ export default function Composer({ onSend, isLoading, focusKey }: Props) {
 
   const submit = () => {
     const text = value.trim();
-    if (!text || isLoading) return;
+    if (!text || isLoading || value.length > maxLength) return;
     onSend(text);
     setValue("");
   };
@@ -50,23 +59,47 @@ export default function Composer({ onSend, isLoading, focusKey }: Props) {
           ref={ref}
           value={value}
           rows={1}
-          maxLength={MAX_LENGTH}
-          placeholder="Ask a question about your documents..."
-          aria-label="Your question"
+          maxLength={maxLength}
+          placeholder={placeholder}
+          aria-label={placeholder}
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={onKeyDown}
         />
-        <button type="submit" className="send" disabled={!value.trim() || isLoading} aria-label="Send">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M12 19V5M5 12l7-7 7 7" />
-          </svg>
-        </button>
+        {isLoading ? (
+          <button type="button" className="btn btn-small" onClick={stop}>
+            Stop
+          </button>
+        ) : (
+          <>
+            <Voice append={(t) => setValue((old) => (old + " " + t).trim())} />
+            <button
+              type="submit"
+              className="send"
+              disabled={!value.trim() || isLoading || value.length > maxLength}
+              aria-label="Send"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 19V5M5 12l7-7 7 7" />
+              </svg>
+            </button>
+          </>
+        )}
       </form>
       <p className="composer-hint">
         <span>Enter to send, Shift+Enter for a new line</span>
-        {value.length > MAX_LENGTH * 0.8 && (
+        {value.length > maxLength * 0.8 && (
           <span className="counter">
-            {value.length}/{MAX_LENGTH}
+            {value.length}/{maxLength}
           </span>
         )}
       </p>
