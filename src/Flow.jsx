@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { describeDiagram } from './diagramText.js';
 
 /* ---------- Mermaid flowchart ---------- */
 let mm;
@@ -7,7 +8,8 @@ let mm;
 let chain = Promise.resolve();
 const turn = (job) => { const run = chain.then(job); chain = run.catch(() => {}).then(() => new Promise(r => setTimeout(r, 0))); return run; };
 export default function Flow({ code, id }) {
-  const ref = useRef(null); const [err, setErr] = useState(''); const [seen, setSeen] = useState(typeof IntersectionObserver === 'undefined');
+  const ref = useRef(null); const [err, setErr] = useState('');
+  const desc = useMemo(() => (code ? describeDiagram(code) : null), [code]); const [seen, setSeen] = useState(typeof IntersectionObserver === 'undefined');
   // only start drawing when the diagram is close to the viewport
   useEffect(() => {
     if (seen) return;
@@ -31,6 +33,8 @@ export default function Flow({ code, id }) {
     })();
     return () => { live = false; };
   }, [code, id, seen]);
-  return <div className="flow-box" style={seen ? undefined : { minHeight: 160 }}><div ref={ref} className="mm" role="img" aria-label="Flowchart" />{err && <p className="rp-note">{err}</p>}</div>;
+  return <>
+    <div className="flow-box" style={seen ? undefined : { minHeight: 160 }}><div ref={ref} className="mm" role="img" aria-label={desc ? desc.summary : 'Flowchart'} />{err && <p className="rp-note">{err}</p>}</div>
+    {desc && <details className="flow-desc"><summary>Describe this diagram</summary><p>{desc.summary}</p>{desc.steps.length > 0 && <ol>{desc.steps.map((t, i) => <li key={i}>{t}</li>)}</ol>}</details>}
+  </>;
 }
-
