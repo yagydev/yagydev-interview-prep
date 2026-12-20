@@ -1,3 +1,4 @@
+import { federatedTopics, federatedPath } from './data/federatedRag.js';
 import { gatewayTopics, gatewayPath } from './data/gatewayRouting.js';
 import { cellTopics, cellPath } from './data/cellExecution.js';
 import platform from './data/platformV3.json';
@@ -14,6 +15,7 @@ function sections(md) {
   return out;
 }
 export const index = [
+  ...federatedTopics.map(({ id, title, body, story }) => ({ kind: 'Problem', title: 'V5.05 · ' + title, href: federatedPath + '#' + id, text: story.join(' ') + ' ' + strip(body) })),
   ...gatewayTopics.map(({ id, title, body, story }) => ({ kind: 'Problem', title: 'V5.04 · ' + title, href: gatewayPath + '#' + id, text: story.join(' ') + ' ' + strip(body) })),
   ...cellTopics.map(({ id, title, body, story }) => ({ kind: 'Problem', title: 'V5.03 · ' + title, href: cellPath + '#' + id, text: story.join(' ') + ' ' + strip(body) })),
   ...platform.map((section, i) => ({

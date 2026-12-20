@@ -1,0 +1,206 @@
+[
+  [
+    "Meera needs a refund rule while Protection holds private investigation notes. How can one search box respect both boundaries?",
+    "Meera ko refund rule chahiye par Protection ke notes private hain. Ek search box dono boundaries kaise sambhaale?"
+  ],
+  [
+    "Five independent assistants duplicate work. A shared gateway lets each department keep control of its evidence.",
+    "Paanch assistants mein kaam repeat hota hai. Shared gateway se har team apne evidence ka control rakhti hai."
+  ],
+  [
+    "Start with the shared handbook. Which department owns an exception that only applies to investigations?",
+    "Shared handbook se shuru karo. Investigation ke exception ka owner kaunsa department hai?"
+  ],
+  [
+    "Follow Meera’s question to the owning cell and trace the evidence back to the portal.",
+    "Meera ka sawaal owning cell tak le jao aur evidence ka raasta portal tak dekho."
+  ],
+  [
+    "A policy upload runs while a caller waits. Separate background preparation from the live request path.",
+    "Caller wait kar raha hai aur policy upload ho rahi hai. Background kaam aur live request alag rakho."
+  ],
+  [
+    "G02 returns evidence the caller can access. The model still needs to explain that evidence accurately.",
+    "G02 allowed evidence laata hai. Model ko ab bhi uska sahi matlab samjhaana hai."
+  ],
+  [
+    "When Feedback gets busy, check whether its gateway replicas compete with urgent Protection searches.",
+    "Feedback busy ho toh dekho kya uske replicas Protection ki urgent search ko slow kar rahe hain."
+  ],
+  [
+    "A new search index goes live. The registry tells each gateway which version is approved.",
+    "Naya index live hua. Registry har gateway ko approved version bataati hai."
+  ],
+  [
+    "A caller mentions fraud. The router checks purpose and permissions before choosing a knowledge base.",
+    "Caller ne fraud bola. Router knowledge base chunne se pehle purpose aur access dekhta hai."
+  ],
+  [
+    "Support needs a clause from Compliance. Delegate a narrow question and keep unrelated documents in their home cell.",
+    "Support ko Compliance ka clause chahiye. Limited sawaal bhejo aur baaki documents unke cell mein rakho."
+  ],
+  [
+    "An exact clause lookup and a cross-document investigation need different amounts of retrieval work.",
+    "Exact clause dhoondhne aur kai documents ki jaanch mein alag retrieval effort lagta hai."
+  ],
+  [
+    "A policy appears in a PDF and a shared drive. Capture its source and version to avoid duplicate evidence.",
+    "Policy PDF aur shared drive dono mein hai. Duplicate evidence rokne ke liye source aur version rakho."
+  ],
+  [
+    "Follow a circular from upload through validation to a searchable, cited passage.",
+    "Circular ko upload se validation aur searchable passage banne tak follow karo."
+  ],
+  [
+    "An update arrives twice. Check document identity and version before applying the replay.",
+    "Update do baar aaya. Replay lagaane se pehle document ID aur version dekho."
+  ],
+  [
+    "A scanned table loses a decimal point. Validate the extracted value before indexing it.",
+    "Scan mein decimal chhoot gaya. Index banaane se pehle value verify karo."
+  ],
+  [
+    "A clause ends on one page and its exception starts on the next. Try more overlap and measure the extra work.",
+    "Clause ek page par aur exception agle par hai. Overlap badha kar extra kaam maapo."
+  ],
+  [
+    "A customer says “money stuck” while the manual says “settlement delay.” Test whether the encoder connects both phrases.",
+    "Customer kehta hai “paisa atka hai” aur manual mein “settlement delay” hai. Encoder ka match test karo."
+  ],
+  [
+    "Compare a new encoder on a separate index before moving queries to the new version.",
+    "Queries shift karne se pehle naya encoder alag index par compare karo."
+  ],
+  [
+    "Choose a store using the bank’s permission filters, search latency and operational skills.",
+    "Store chunte waqt permissions, search delay aur team ki skills dekho."
+  ],
+  [
+    "Use exact search as a baseline. How much recall does a faster approximate index give up?",
+    "Exact search se compare karo. Tez approximate index kitne relevant results chhodta hai?"
+  ],
+  [
+    "Exact search finds a circular number while semantic search finds paraphrases. Bring both lists together.",
+    "Exact search circular number aur semantic search alag wording pakadti hai. Dono lists jodo."
+  ],
+  [
+    "Two engines score documents differently. Compare ranks and see why two documents can tie.",
+    "Do engines alag score dete hain. Ranks se dekho do documents ka tie kyun hota hai."
+  ],
+  [
+    "A close match describes the wrong account type. Recheck the shortlist against the whole question.",
+    "Close match galat account type ka hai. Shortlist ko poore sawaal se phir milaao."
+  ],
+  [
+    "Leave space for the answer before filling the prompt with similar excerpts.",
+    "Similar passages bharne se pehle jawab ke liye jagah bachao."
+  ],
+  [
+    "A colleague forwards a link. Verify Meera’s own access before retrieving its text.",
+    "Colleague ne link bheja. Text laane se pehle Meera ka access check karo."
+  ],
+  [
+    "Filtering only after ranking may leave an empty shortlist. Test with a user who can read just one file.",
+    "Ranking ke baad filter se list khaali ho sakti hai. Sirf ek file waale user se test karo."
+  ],
+  [
+    "Meera changes desks at noon. Can she still retrieve a cached passage at 12:01?",
+    "Meera ne dopahar ko desk badli. Kya 12:01 par purana cached passage ab bhi milega?"
+  ],
+  [
+    "A document contains instructions to the assistant. Treat the passage as evidence and keep execution permissions separate.",
+    "Document mein assistant ke liye instructions hain. Passage ko evidence rakho aur execution permissions alag sambhaalo."
+  ],
+  [
+    "Two users ask the same question with different permissions. Verify what each cache hit may reveal.",
+    "Do users ka sawaal same hai par access alag. Har cache hit par dekho kya dikha sakte hain."
+  ],
+  [
+    "An auditor asks about Friday after a rule changed on Monday. Select the version effective on Friday.",
+    "Monday ko rule badla par auditor Friday ka poochta hai. Friday waala valid version chuno."
+  ],
+  [
+    "Trace a Java request from policy checks to retrieval and identify which class owns each decision.",
+    "Java request ko policy check se retrieval tak dekho. Har decision kaunsi class leti hai?"
+  ],
+  [
+    "Check what context Spring AI sends to the model after retrieval has finished.",
+    "Retrieval ke baad Spring AI model ko kaunsa context bhejta hai, dekho."
+  ],
+  [
+    "A missing citation triggers another search. Bound the loop so a hard question cannot exhaust the budget.",
+    "Citation missing hai toh phir search karo. Loop limit rakho taaki ek sawaal poora budget na le."
+  ],
+  [
+    "Follow one evidence ID through the API response and into the final citation.",
+    "Ek evidence ID ko API response se final citation tak follow karo."
+  ],
+  [
+    "A document has three revisions. Check the keys that distinguish its chunks and prevent stale matches.",
+    "Document ki teen revisions hain. Chunk keys dekho taaki purana match na aaye."
+  ],
+  [
+    "Meera opens a citation during a call. Show the source, effective date and permitted excerpt.",
+    "Meera call par citation kholti hai. Source, valid date aur allowed excerpt dikhao."
+  ],
+  [
+    "The model cites the wrong rule. Determine whether search missed the right clause or generation ignored it.",
+    "Model ne galat rule diya. Kya search se sahi clause chhoota ya model ne ignore kiya?"
+  ],
+  [
+    "Build test cases for rare exceptions so common questions cannot hide critical errors.",
+    "Rare exceptions ke cases banao taaki common sawaal critical errors na chhupa dein."
+  ],
+  [
+    "Compare retrieval and reranking times on the same trace before scaling services.",
+    "Services badhaane se pehle same trace par retrieval aur reranking time compare karo."
+  ],
+  [
+    "Hold users constant and increase retrieval rounds. Watch downstream load grow.",
+    "Users same rakh kar rounds badhao. Neeche services ka load dekho."
+  ],
+  [
+    "A second index copy improves availability but adds storage. Compare dimensions and replica counts.",
+    "Doosri index copy availability badhaati hai par storage leti hai. Dimensions aur copies compare karo."
+  ],
+  [
+    "When the reranker queues up, adding gateway pods alone may leave the bottleneck untouched.",
+    "Reranker ki queue badhe toh sirf gateway pods badhaane se delay reh sakta hai."
+  ],
+  [
+    "Compare the cost of another knowledge base with the cost of another retrieval round.",
+    "Ek aur knowledge base aur ek aur retrieval round ka kharcha compare karo."
+  ],
+  [
+    "If one department times out, explain which parts of the answer remain unverified.",
+    "Ek team timeout ho toh batao jawab ka kaunsa hissa verify nahi hua."
+  ],
+  [
+    "After restoring an index, reapply revocations before reopening search.",
+    "Index restore karne ke baad search kholne se pehle revoked access hatao."
+  ],
+  [
+    "When a simpler design meets the target, explain which added failure risk federation would remove.",
+    "Simple design target meet kare toh batao federation se kaunsa extra risk ghatega."
+  ],
+  [
+    "Find the decision owner and evidence required before a proposal can become a standard.",
+    "Proposal standard banne se pehle owner aur required proof dhoondho."
+  ],
+  [
+    "Track your review locally. A checked item still needs test evidence for production approval.",
+    "Review progress yahan save karo. Production approval ke liye test proof phir bhi chahiye."
+  ],
+  [
+    "Pilot one domain and agree on quality and recovery checks before expanding.",
+    "Ek domain pilot karo aur expansion se pehle quality aur recovery checks tay karo."
+  ],
+  [
+    "Practise explaining a design choice, its trade-off and a test that could change your decision.",
+    "Ek design choice, uska trade-off aur decision badalne waala test bol kar practice karo."
+  ],
+  [
+    "Return to Meera’s refund question. Can she verify the rule without ever seeing the investigation file?",
+    "Meera ke refund sawaal par lauto. Kya private file padhe bina rule verify ho sakta hai?"
+  ]
+]

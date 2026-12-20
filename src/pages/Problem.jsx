@@ -5,6 +5,7 @@ import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useHinglish } from '../useLang.js';
 import sections from '../data/platformV3.json';
 import walks from '../data/platformWalks.json';
+import { federatedTopics, federatedPath } from '../data/federatedRag.js';
 import { gatewayTopics, gatewayPath } from '../data/gatewayRouting.js';
 import { cellTopics, cellPath } from '../data/cellExecution.js';
 import { controlPlaneTopics } from '../data/controlPlaneLab.js';
@@ -64,6 +65,12 @@ function chapterGroups(lang) {
     name: lang === 'hi' ? 'Saare sections' : 'All sections',
     to: gatewayPath,
     secs: gatewayTopics.map(({ id, title }) => [id, title]),
+  }, {
+    tag: 'V5.05',
+    heading: 'V5.05 · Enterprise federated RAG',
+    name: lang === 'hi' ? 'Saare sections' : 'All sections',
+    to: federatedPath,
+    secs: federatedTopics.map(({ id, title }) => [id, title]),
   }];
 }
 export const navigation = { en: chapterGroups('en'), hi: chapterGroups('hi') };
@@ -290,6 +297,9 @@ export default function Problem() {
                   </Link>
                   <Link to={gatewayPath}>
                     V5.04 API gateway, BFF and intelligent routing →
+                  </Link>
+                  <Link to={federatedPath}>
+                    V5.05 Enterprise federated RAG →
                   </Link>
                 </div>
                 <DiagramIndex hi={hi} />
