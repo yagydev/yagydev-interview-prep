@@ -9,7 +9,7 @@ import { readLast, readSeen, resetSeen } from '../labProgress.js';
 const TRACKS = [
   { en: 'Foundations: how LLM systems work', hi: 'Buniyaad: LLM systems kaise kaam karte hain',
     note: { en: 'Start here. Tokens, serving, gateways, retrieval and trustworthy answers.', hi: 'Yahin se shuru karo. Tokens, serving, gateways, retrieval aur bharosemand jawab.' },
-    labs: ['/lab/inference', '/lab/gateway', '/lab/rag', '/lab/hallucination'] },
+    labs: ['/lab/inference', '/lab/gateway', '/lab/bedrock', '/lab/rag', '/lab/hallucination'] },
   { en: 'Agents and tools', hi: 'Agents aur tools',
     note: { en: 'MCP, multi-agent orchestration, delegation, tool choice and memory.', hi: 'MCP, multi-agent orchestration, delegation, tool selection aur memory.' },
     labs: ['/lab/mcp', '/lab/mcp-platform', '/lab/multi-agent', '/lab/a2a', '/lab/tool-selection', '/lab/memory'] },

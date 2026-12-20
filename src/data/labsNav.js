@@ -5,6 +5,7 @@ import { guardrailTopics } from './guardrailLab.js';
 import { memoryTopics } from './memoryLab.js';
 import { lessons } from './toolLab.js';
 import { sections } from './a2a.js';
+import { bedrockSecs } from './bedrockNav.js';
 // Section index of every lab, used by the Labs sidebar.
 export const LAB_NAV = [
  {
@@ -714,5 +715,11 @@ export const LAB_NAV = [
   tag: 'PAY',
   name: 'Resilient banking payments',
   secs: paymentTopics.map(({ id, title }) => [id, title])
+ },
+ {
+  to: '/lab/bedrock',
+  tag: 'AB',
+  name: 'Amazon Bedrock masterclass',
+  secs: bedrockSecs
  }
 ];

@@ -16,6 +16,7 @@ const FrameworksPanel = lazy(() => import('./FrameworksPanel.jsx'));
 const EdgeTab = lazy(() => import('./FrameworksPanel.jsx').then((m) => ({ default: m.EdgeTab })));
 const HotDialog = lazy(() => import('./HotTopics.jsx').then((m) => ({ default: m.HotDialog })));
 const LabsLayout = lazy(() => import('./pages/LabsLayout.jsx'));
+const BedrockLab = lazy(() => import('./pages/BedrockLab.jsx'));
 const Saved = lazy(() => import('./pages/Saved.jsx'));
 const Weak = lazy(() => import('./pages/Weak.jsx'));
 const Review = lazy(() => import('./pages/Review.jsx'));
@@ -135,6 +136,7 @@ export default function App() {
         <Route element={<LabsLayout />}>
           <Route path="/lab/inference" element={<InferenceLab />} />
           <Route path="/lab/gateway" element={<GatewayLab />} />
+          <Route path="/lab/bedrock" element={<BedrockLab />} />
           <Route path="/lab/rag" element={<RagLab />} />
           <Route path="/lab/hallucination" element={<HallLab />} />
           <Route path="/lab/mcp" element={<McpLab />} />

@@ -23,6 +23,8 @@ export default function Flow({ code, id }) {
       try {
         if (!live) return;
         if (!mm) { mm = (await import('mermaid')).default; mm.initialize({ startOnLoad: false, theme: 'base', securityLevel: 'strict', flowchart: { curve: 'basis', htmlLabels: true }, themeVariables: { fontFamily: 'Hanken Grotesk, system-ui, sans-serif', fontSize: '14px', primaryColor: '#263240', primaryTextColor: '#c4cdd6', primaryBorderColor: '#7db8aa', lineColor: '#4cc9f0', secondaryColor: '#223a39', tertiaryColor: '#1e2731', clusterBkg: '#10151b', clusterBorder: '#555', edgeLabelBackground: '#1e2731' } }); }
+        // measure label widths with the real web font, otherwise text can be clipped inside the boxes
+        try { if (document.fonts && document.fonts.ready) await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]); } catch { /* ignore */ }
         const { svg } = await turn(() => (live ? mm.render('mm' + id + Math.random().toString(36).slice(2, 7), code) : { svg: '' }));
         if (live && ref.current && svg) ref.current.innerHTML = svg;
       } catch (e) { if (live) setErr('Diagram could not be drawn.'); }
