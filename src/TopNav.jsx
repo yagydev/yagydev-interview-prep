@@ -28,38 +28,43 @@ export const LABS = [
 
 export const MENU = [
   { id: 'learn', label: 'Learn', items: [
-    ['/masterclass', 'MCP Masterclass', 'MCP foundations, lifecycle and capability negotiation, and distributed transactions'],
-    ['/masterclass/frontend', 'Frontend and AI masterclass', '24 topics from JavaScript internals to agentic AI frontends, in English and Hinglish'],
     ['/ai-architect', 'AI Architect course', '17 interactive lessons with diagrams and interview answers'],
     ['/book', 'The Poster Book', '43 chapters: 42 poster chapters plus Python AI orchestration'],
     ['/posters', 'Posters', 'All 42 one-page cheat sheets'],
+    ['/masterclass/frontend', 'Frontend and AI masterclass', '24 topics from JavaScript internals to agentic AI frontends, in English and Hinglish'],
+    ['/masterclass', 'MCP Masterclass', 'MCP foundations, lifecycle and capability negotiation, and distributed transactions'],
     ['/paths', 'Learning paths', 'Recommended routes from a concept to practice'],
+    ['/glossary', 'Glossary', 'Every technical term in plain words'],
   ] },
-  { id: 'labs', label: 'Labs', to: '/lab', items: LABS },
-  { id: 'problem', label: 'Problem', to: '/problem', items: [
+  { id: 'design', label: 'Design', items: [
+    ['/lab', 'Interactive labs', '18 design problems with simulators and failure cases'],
     ['/problem', 'Enterprise AI Platform V3', 'Banking Copilot architecture design'],
     ['/problem/knowledge-ingestion', 'V5.06 Knowledge ingestion and document lifecycle', 'Source connectors, OCR, versioning, indexing and revocation'],
     ['/problem/federated-rag', 'V5.05 Enterprise federated RAG', 'Knowledge bases, ingestion, hybrid retrieval and evaluation'],
     ['/problem/gateway-routing', 'V5.04 API gateway, BFF and intelligent routing', 'Admission control, routing, streaming and capacity'],
     ['/problem/cell-execution', 'V5.03 Enterprise cell-based execution', 'Isolation, routing, capacity and disaster recovery'],
     ['/problem/control-plane', 'V5.02 Centralized AI control plane', 'Registries, policy, signed config, quota leases and failure modes'],
-  ] },
-  { id: 'practise', label: 'Practise', items: [
-    ['/masterclass/interview', 'Interview question bank', '247 real questions with architect answers, stories and use cases'],
-    ['/kit', 'Interview kit', 'FDE loop, role plays, question banks and hands-on builds'],
-    ['/sprint', '15-day plan', 'A day-by-day study plan'],
-    ['/project', 'My project', 'Your project stories and architecture'],
-    ['/review', 'Review today', 'Spaced-repetition cards from the jargon list and interview bank'],
-    ['/weak', 'Weak areas', 'Topics where your review cards are shaky, and the sections you opened least'],
-    ['/saved', 'My saved', 'Starred pages, notes, interview date and backup'],
-  ] },
-  { id: 'design', label: 'System design', items: [
     ['/patterns', 'Design patterns', '47 architecture patterns plus the object-oriented patterns'],
     ['/trail', 'Story trail', 'All 47 patterns as one connected journey'],
     ['/story', 'The KisaanMela story', 'Every topic told as one product growing up'],
   ] },
+  { id: 'practise', label: 'Practise', items: [
+    ['/masterclass/interview', 'Interview question bank', '247 real questions with architect answers, stories and use cases'],
+    ['/kit', 'Interview kit', 'FDE loop, role plays, question banks and hands-on builds'],
+    ['/ask', 'Ask AI', 'Private assistant, needs an access code'],
+    ['/project', 'My project', 'Your project stories and architecture'],
+  ] },
+  { id: 'plan', label: 'My plan', items: [
+    ['/sprint', '15-day plan', 'A day-by-day study plan'],
+    ['/review', 'Review today', 'Spaced-repetition cards from the jargon list and interview bank'],
+    ['/weak', 'Weak areas', 'Topics where your review cards are shaky, and the sections you opened least'],
+    ['/saved', 'My saved', 'Starred pages, notes, interview date and backup'],
+  ] },
 ];
-export const DIRECT = [['/ask', 'Ask AI'], ['/glossary', 'Glossary']];
+export const DIRECT = [];
+
+// Pages with no Hinglish text yet. The language switch says so before the reader tries it.
+const ENGLISH_ONLY = /^\/($|(book|posters|paths|saved|weak|trail)$|(kit|sprint|story|project)(\/|$)|masterclass$|masterclass\/53-|lab\/bedrock$)/;
 
 const isOn = (path, to) => {
   if (to === '/masterclass') return (path === '/masterclass' || path.startsWith('/masterclass/')) && !path.startsWith('/masterclass/interview') && !path.startsWith('/masterclass/frontend');
@@ -70,7 +75,7 @@ const groupOn = (path, g) => g.items.some(([to]) => isOn(path, to));
 export function TopBar({ trailRef }) {
   const [lang, setLang] = useLang();
   const hi = lang === 'hi';
-  const label = group => hi ? ({ learn: 'Seekho', practise: 'Practice karo' }[group.id] || group.label) : group.label;
+  const label = group => hi ? ({ learn: 'Seekho', practise: 'Practice karo', plan: 'Mera plan' }[group.id] || group.label) : group.label;
   const search = hi ? 'Kuch bhi dhoondho' : 'Search everything';
   const nav = useNavigate(); const loc = useLocation();
   const [q, setQ] = useState(new URLSearchParams(loc.search).get('q') || '');
@@ -132,7 +137,6 @@ export function TopBar({ trailRef }) {
       {open === 'all' && <div className="mnav" id="mnav">
         {MENU.map(g => g.to ? directLink(g) : <section key={g.id}><h3>{label(g)}</h3>{list(g)}</section>)}
         <section className="mnav-lang"><h3>{hi ? 'Bhasha' : 'Language'}</h3>{langToggle('Language (menu)', ' in-menu')}</section>
-        <section><h3>Reference</h3><ul>{DIRECT.map(([to, t]) => <li key={to}><Link to={to} className={isOn(loc.pathname, to) ? 'cur' : ''}><b>{t}</b><span>Every technical term in plain words</span></Link></li>)}</ul></section>
       </div>}
     </div>
     <div className="page-tools">
@@ -140,7 +144,10 @@ export function TopBar({ trailRef }) {
         <span ref={trailRef} />
         <span className="default-trail"><DefaultTrail /></span>
       </div>
-      {langToggle('Language')}
+      <div className="lang-wrap">
+        {langToggle('Language')}
+        {ENGLISH_ONLY.test(loc.pathname) && <small className="lang-note">{hi ? 'Yeh page sirf English mein hai' : 'This page is English only'}</small>}
+      </div>
     </div></header>
   );
 }
@@ -150,7 +157,7 @@ export function SiteFooter() {
     <footer className="sitemap">
       <div className="sm-grid">
         {MENU.map(g => <div key={g.id}><h4>{g.label}</h4>{g.items.map(([to, t]) => <Link key={to} to={to}>{t}</Link>)}</div>)}
-        <div><h4>Reference</h4>{DIRECT.map(([to, t]) => <Link key={to} to={to}>{t}</Link>)}<Link to="/">Home</Link></div>
+        <div><h4>Labs</h4>{LABS.map(([to, t]) => <Link key={to} to={to}>{t}</Link>)}<Link to="/">Home</Link></div>
       </div>
       <DisplayControls />
       <p>Interview Prep · AI Architect, Solution Architect, FDE · yagydev.com · <button type="button" className="cp-hint" onClick={() => window.dispatchEvent(new Event('open-palette'))}>Quick jump (Ctrl/⌘ K)</button></p>

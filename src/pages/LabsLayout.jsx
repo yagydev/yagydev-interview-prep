@@ -1,4 +1,4 @@
-import { Fragment, Suspense, useEffect, useState } from 'react';
+import { Fragment, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { LAB_NAV } from '../data/labsNav.js';
 import { markVisit, readSeen } from '../labProgress.js';
@@ -18,6 +18,31 @@ export function SectionLayout({ groups, title, picker, sectionPicker, storageKey
   const [open, setOpen] = useState(() => rd(storageKey + '-open', {}));
   const [cur, setCur] = useState('');
   const track = storageKey === 'labs-side';
+  const { hash } = useLocation();
+  // Long pages show one section at a time; the reader can switch back to the whole page.
+  const [whole, setWhole] = useState(() => rd('labs-whole-page', false));
+  const own = groups.find(l => l.to === pathname && !l.secs[0]?.[2]);
+  const ids = own ? own.secs.map(x => x[0]) : [];
+  const wanted = decodeURIComponent(hash.slice(1));
+  const active = !own || whole ? '' : ids.includes(wanted) ? wanted : ids[0];
+  const at = ids.indexOf(active);
+  const main = useRef(null);
+  useEffect(() => {
+    const root = main.current;
+    if (!root) return;
+    const apply = () => {
+      // if the wanted section is not on the page, hide nothing
+      const ready = active && document.getElementById(active);
+      for (const id of ids) document.getElementById(id)?.toggleAttribute('data-sec-off', Boolean(ready) && id !== active);
+    };
+    apply();
+    // lazy pages mount their sections later
+    const watch = new MutationObserver(apply);
+    watch.observe(root, { childList: true, subtree: true });
+    return () => watch.disconnect();
+  }, [pathname, active, groups]);
+  const show = id => navigate(pathname + '#' + id);
+  const setView = v => { wr('labs-whole-page', v); setWhole(v); };
   const [seen, setSeen] = useState(() => (track ? readSeen() : {}));
   const toggleSide = () => setCollapsed(c => { wr(storageKey + '-collapsed', !c); return !c; });
   const toggle = to => setOpen(o => { const n = { ...o, [to]: !o[to] }; wr(storageKey + '-open', n); return n; });
@@ -26,10 +51,11 @@ export function SectionLayout({ groups, title, picker, sectionPicker, storageKey
   // the lab you are reading is always expanded
   useEffect(() => { const g = groups.find(l => l.to === pathname || l.secs.some(x => x[2] === pathname)); const k = g ? g.to : pathname; setOpen(o => o[k] ? o : { ...o, [k]: true }); }, [pathname, groups]);
   // remember where you are in the current lab (used by the Labs index and the "seen" dots in the sidebar)
-  useEffect(() => { if (!track || !groups.some(g => g.to === pathname)) return; setSeen(markVisit(pathname, cur)); }, [track, pathname, cur, groups]);
+  const here = active || cur;
+  useEffect(() => { if (!track || !groups.some(g => g.to === pathname)) return; setSeen(markVisit(pathname, here)); }, [track, pathname, here, groups]);
   // scroll spy for the section links of the current lab
   useEffect(() => {
-    const lab = groups.find(l => l.to === pathname && !l.secs[0]?.[2]); if (!lab) return;
+    const lab = groups.find(l => l.to === pathname && !l.secs[0]?.[2]); if (!lab || !whole) return;
     // Throttled instead of per-frame: at most ~7 measurements a second, plus one when scrolling stops, all reads batched in one pass.
     const ids = lab.secs.map(x => x[0]);
     let last = 0, timer = 0;
@@ -39,7 +65,7 @@ export function SectionLayout({ groups, title, picker, sectionPicker, storageKey
     // sections of lazy pages appear a moment after the route changes
     const late = window.setTimeout(on, 600);
     return () => { window.removeEventListener('scroll', on); clearTimeout(timer); clearTimeout(late); };
-  }, [pathname, groups]);
+  }, [pathname, groups, whole]);
   const jump = (e, to, id) => {
     if (pathname === to && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); navigate(to + '#' + id, { replace: true }); }
   };
@@ -50,7 +76,7 @@ export function SectionLayout({ groups, title, picker, sectionPicker, storageKey
       </select>
     </label>
     {sectionPicker && !groups.find(g => g.to === pathname)?.secs[0]?.[2] && <label className="labs-picker">{sectionPicker}
-      <select value={cur} onChange={e => navigate(pathname + '#' + e.target.value)}>
+      <select value={here} onChange={e => navigate(pathname + '#' + e.target.value)}>
         <option value="" disabled>—</option>
         {groups.find(g => g.to === pathname)?.secs.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
       </select>
@@ -66,9 +92,19 @@ export function SectionLayout({ groups, title, picker, sectionPicker, storageKey
           <button type="button" className="labs-chev" aria-expanded={isOpen} aria-label={(isOpen ? 'Collapse ' : 'Expand ') + l.name} onClick={() => toggle(l.to)}>{isOpen ? '▾' : '▸'}</button>
           <Link to={l.to} aria-current={on ? 'page' : undefined}><span>{l.tag}</span>{l.name}</Link><small>{l.secs.length}</small>
         </div>
-        {isOpen && <ul className="labs-secs">{l.secs.map(([id, t, href], i) => <li key={id}><Link to={href || l.to + '#' + id} onClick={href ? undefined : e => jump(e, l.to, id)} className={((href ? pathname === href : on && cur === id) ? 'active' : '') + ((seen[l.to] || []).includes(id) ? ' seen' : '')} aria-current={(href ? pathname === href : on && cur === id) ? 'location' : undefined}><span>{i + 1}</span>{t}</Link></li>)}</ul>}
+        {isOpen && <ul className="labs-secs">{l.secs.map(([id, t, href], i) => <li key={id}><Link to={href || l.to + '#' + id} onClick={href ? undefined : e => jump(e, l.to, id)} className={((href ? pathname === href : on && here === id) ? 'active' : '') + ((seen[l.to] || []).includes(id) ? ' seen' : '')} aria-current={(href ? pathname === href : on && here === id) ? 'location' : undefined}><span>{i + 1}</span>{t}</Link></li>)}</ul>}
       </section></Fragment>; })}
     </aside>
-    <div className="labs-main">{children}</div>
+    <div className="labs-main" ref={main}>
+      {own && <div className="sec-view">
+        <span>{whole ? ids.length + ' sections on one page' : 'Section ' + (at + 1) + ' of ' + ids.length}</span>
+        <button type="button" aria-pressed={whole} onClick={() => setView(!whole)}>{whole ? 'One section at a time' : 'Show whole page'}</button>
+      </div>}
+      {children}
+      {active && <nav className="sec-step" aria-label="Sections">
+        {at > 0 ? <button type="button" onClick={() => show(ids[at - 1])}>← {own.secs[at - 1][1]}</button> : <span />}
+        {at < ids.length - 1 && <button type="button" className="next" onClick={() => show(ids[at + 1])}>{own.secs[at + 1][1]} →</button>}
+      </nav>}
+    </div>
   </div>;
 }
