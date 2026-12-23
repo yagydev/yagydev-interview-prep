@@ -54,7 +54,7 @@ export default function Posters() {
   const [learned, toggle] = useLearned();
   const [sp, setSp] = useSearchParams();
   const [q, setQ] = useState(''); const [grp, setGrp] = useState('all'); const [todo, setTodo] = useState(false); const [view, setView] = useState('grid');
-  const all = book.filter(c => c.num);
+  const all = book.filter(c => c.num && +c.num <= 42); // chapter 43 has no poster
   const t = q.trim().toLowerCase();
   const list = useMemo(() => all.filter(c => (grp === 'all' || groupOf(c.id) === grp) && (!todo || !learned.includes(c.id)) && (!t || (c.num + ' ' + c.title + ' ' + (c.summary || '')).toLowerCase().includes(t))), [grp, todo, t, learned]);
   const open = sp.get('poster'); const idx = list.findIndex(c => c.num === open);

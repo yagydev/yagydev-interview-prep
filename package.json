@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/page-meta.mjs",
     "preview": "vite preview",
     "check:size": "node scripts/check-bundle.mjs",
-    "build:check": "vite build && node scripts/check-bundle.mjs"
+    "build:check": "npm run build && node scripts/check-bundle.mjs"
   },
   "dependencies": {
     "mermaid": "^11.17.2",
