@@ -4,6 +4,8 @@ export interface Citation {
   section: string | null;
   page_number: number | null;
   version: string | null;
+  // "browser": the passage text was sent by the page itself and the server could not check it
+  origin?: "browser";
 }
 
 export interface Message {
@@ -14,6 +16,7 @@ export interface Message {
   evaluation?:
     "reviewed" | "excerpt" | "blocked" | "unsupported" | "insufficient";
   rating?: number;
+  requestId?: string;
   model?: string;
   usage?: { input: number; output: number };
   citations?: Citation[];

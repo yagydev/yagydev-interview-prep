@@ -5,7 +5,7 @@ import {
   type Preferences,
 } from "../study";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { streamAnswer } from "../services/workspace";
+import { sendFeedback, streamAnswer } from "../services/workspace";
 import { findInApp } from "../appSearch";
 import type { Conversation, Message } from "../types";
 
@@ -191,6 +191,7 @@ export function useConversations() {
               citations: response.citations,
               model: response.model,
               usage: response.usage,
+              requestId: response.request_id,
               createdAt: Date.now(),
             },
           ],
@@ -320,14 +321,16 @@ export function useConversations() {
     loadingIds,
     draft: activeId ? drafts[activeId] : "",
     stop: () => activeId && controllers.current.get(activeId)?.abort(),
-    rate: (mid: string, value: number) =>
-      activeId &&
+    rate: (mid: string, value: number) => {
+      if (!activeId) return;
+      const message = active?.messages.find((m) => m.id === mid);
+      const next = message?.rating === value ? 0 : value;
       patch(activeId, (c) => ({
         ...c,
-        messages: c.messages.map((m) =>
-          m.id === mid ? { ...m, rating: m.rating === value ? 0 : value } : m,
-        ),
-      })),
+        messages: c.messages.map((m) => (m.id === mid ? { ...m, rating: next } : m)),
+      }));
+      if (next && message?.requestId) void sendFeedback(message.requestId, next, message.evaluation);
+    },
     restore: (chat: Conversation) => {
       const id = makeId();
       setConversations((prev) => [

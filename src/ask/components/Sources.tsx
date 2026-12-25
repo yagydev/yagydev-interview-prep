@@ -3,6 +3,7 @@ import type { Citation } from "../types";
 
 interface Group {
   name: string;
+  unverified: boolean;
   items: { excerpt?: string; section: string | null; page: number | null }[];
 }
 
@@ -15,7 +16,8 @@ function groupCitations(citations: Citation[]): Group[] {
     const key = `${name}|${c.section}|${c.page_number}`;
     if (!c.excerpt && seen.has(key)) continue;
     seen.add(key);
-    if (!groups.has(name)) groups.set(name, { name, items: [] });
+    if (!groups.has(name)) groups.set(name, { name, unverified: false, items: [] });
+    if (c.origin === "browser") groups.get(name)!.unverified = true;
     groups
       .get(name)!
       .items.push({
@@ -69,7 +71,12 @@ export default function Sources({ citations }: { citations: Citation[] }) {
         {groups.map((g) => (
           <li key={g.name}>
             <div className="source-title">
-              <span className="source-ext">{extension(g.name)}</span>
+              <span
+                className="source-ext"
+                title={g.unverified ? "This page text was sent by your browser. The server could not check it against the real page." : undefined}
+              >
+                {extension(g.name)}
+              </span>
               {g.name.startsWith(APP) && g.items[0]?.section?.startsWith("/") ? (
                 <Link to={g.items[0].section} title={g.name}>
                   {prettyName(g.name)}
@@ -78,6 +85,9 @@ export default function Sources({ citations }: { citations: Citation[] }) {
                 <span title={g.name}>{prettyName(g.name)}</span>
               )}
             </div>
+            {g.unverified && (
+              <small className="source-note">Matched in your browser; the server did not verify this page text.</small>
+            )}
             <ul className="source-sections">
               {g.items.map((item, i) => (
                 <li key={i}>

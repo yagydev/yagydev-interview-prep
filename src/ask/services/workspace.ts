@@ -53,12 +53,17 @@ export async function request(
 export async function workspace(path: string, data: object = {}) {
   return (await request(path, data)).json();
 }
+// A like or dislike counts toward the answer's outcome on the server. The answer text is not sent.
+export function sendFeedback(requestId: string, rating: number, evaluation?: string) {
+  return workspace("feedback", { request_id: requestId, rating, evaluation: evaluation ?? "" }).catch(() => {});
+}
 type Result = {
   evaluation?: Message["evaluation"];
   answer: string;
   citations: Citation[];
   model?: string;
   usage?: { input: number; output: number };
+  request_id?: string;
 };
 export async function streamAnswer(
   query: string,

@@ -1022,3 +1022,10 @@ html[data-theme="light"] .ai-root {
 .ai-root .app-search button{padding:10px 16px;border:0;border-radius:10px;background:var(--ai-accent);color:var(--ai-accent-text);font:inherit;font-weight:600;cursor:pointer}
 .ai-root .app-search button:disabled{opacity:.5;cursor:default}
 .ai-root .ai-gate{align-content:center;justify-items:center;row-gap:8px}
+
+.source-note {
+  display: block;
+  margin: 2px 0 4px 2px;
+  color: var(--muted, #8b95a7);
+  font-size: 0.78rem;
+}
