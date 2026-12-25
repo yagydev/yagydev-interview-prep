@@ -7,6 +7,8 @@ import { book, story, glossary, patterns, slug, termId } from './dataCore.js';
 import { ibModules } from './dataInterview.js';
 import { mcTopics } from './dataMc.js';
 import { kit } from './dataKit.js';
+import { parseGuide } from './data/principalGuide.js';
+const pg = parseGuide().blocks;
 
 const strip = md => md.replace(/[*_`>#|]/g, ' ').replace(/\s+/g, ' ').trim();
 function sections(md) {
@@ -16,6 +18,7 @@ function sections(md) {
   return out;
 }
 export const index = [
+  ...pg.map(b => ({ kind: 'Masterclass', title: 'Principal Engineer guide · ' + b.title, href: '/masterclass/interview/principal-guide#' + b.id, text: strip(b.parts.map(p => p.md).join(' ')) })),
   ...ingestionTopics.map(({ id, title, body, story }) => ({ kind: 'Problem', title: 'V5.06 · ' + title, href: ingestionPath + '#' + id, text: story.join(' ') + ' ' + strip(body) })),
   ...federatedTopics.map(({ id, title, body, story }) => ({ kind: 'Problem', title: 'V5.05 · ' + title, href: federatedPath + '#' + id, text: story.join(' ') + ' ' + strip(body) })),
   ...gatewayTopics.map(({ id, title, body, story }) => ({ kind: 'Problem', title: 'V5.04 · ' + title, href: gatewayPath + '#' + id, text: story.join(' ') + ' ' + strip(body) })),

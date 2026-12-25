@@ -56,3 +56,13 @@
 .ib-round details { border-top: 1px solid var(--line); padding: 10px 0 }
 .ib-round summary { cursor: pointer; font-weight: 600 }
 .ib-round .ib-path { background: var(--bg); border-left: 3px solid var(--y); padding: 12px }
+
+/* principal engineer guide */
+.pg-menu{display:flex;flex-direction:column;gap:2px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.ib-side .pg-menu a{font-size:12.5px;padding:5px 9px}.pg-menu a b{min-width:30px;color:var(--mute)}
+.pg-card{border-color:var(--y)}
+.pg-bar{flex-wrap:wrap}.pg-filter{display:flex;gap:6px;flex-wrap:wrap}
+.pg-filter button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}.pg-filter button[aria-pressed=true]{border-color:var(--y);color:var(--y)}
+.pg-block{margin:34px 0;padding-top:6px;border-top:1px solid var(--line);scroll-margin-top:calc(var(--site-header,114px) + 10px)}
+.pg-part h3{margin:20px 0 8px}.pg-hi h3:first-child{color:var(--cy)}.pg-en h3:first-child{color:var(--y)}
+.pg-part pre{max-width:100%}

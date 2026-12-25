@@ -17,6 +17,7 @@ const EdgeTab = lazy(() => import('./FrameworksPanel.jsx').then((m) => ({ defaul
 const HotDialog = lazy(() => import('./HotTopics.jsx').then((m) => ({ default: m.HotDialog })));
 const LabsLayout = lazy(() => import('./pages/LabsLayout.jsx'));
 const BedrockLab = lazy(() => import('./pages/BedrockLab.jsx'));
+const PrincipalGuide = lazy(() => import('./pages/PrincipalGuide.jsx'));
 const Saved = lazy(() => import('./pages/Saved.jsx'));
 const Weak = lazy(() => import('./pages/Weak.jsx'));
 const Review = lazy(() => import('./pages/Review.jsx'));
@@ -172,6 +173,7 @@ export default function App() {
         <Route path="/book/:id" element={<BookChapter />} />
         <Route path="/posters" element={<Posters />} />
         <Route path="/masterclass/interview" element={<InterviewIndex />} />
+        <Route path="/masterclass/interview/principal-guide" element={<PrincipalGuide />} />
         <Route path="/masterclass/interview/:id" element={<InterviewPage />} />
         <Route path="/masterclass/frontend" element={<FrontendIndex />} />
         <Route path="/masterclass/frontend/:id" element={<FrontendPage />} />

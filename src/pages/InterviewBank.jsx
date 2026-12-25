@@ -62,9 +62,10 @@ function refBlocks(en) {
   }
   return out.join('\n\n');
 }
-function Side({ id, lang }) {
+export function Side({ id, lang, sub }) {
   return <nav className="ib-side" aria-label="Interview modules"><Link to="/masterclass/interview" className="ib-all">{LB[lang].all}</Link>
-    {ibModules.map(m => <Link key={m.id} to={'/masterclass/interview/' + m.id} className={m.id === id ? 'on' : ''} aria-current={m.id === id ? 'page' : undefined}><b>{m.num}</b>{mt(m, lang)}</Link>)}</nav>;
+    {ibModules.map(m => <Link key={m.id} to={'/masterclass/interview/' + m.id} className={m.id === id ? 'on' : ''} aria-current={m.id === id ? 'page' : undefined}><b>{m.num}</b>{mt(m, lang)}</Link>)}
+    <Link to="/masterclass/interview/principal-guide" className={id === 'principal-guide' ? 'on' : ''} aria-current={id === 'principal-guide' ? 'page' : undefined}><b>★</b>Principal Engineer guide</Link>{sub}</nav>;
 }
 export function InterviewIndex() {
   const [lang] = useLang(); const L = LB[lang];
@@ -79,6 +80,7 @@ export function InterviewIndex() {
     <p className="ib-note">{lang === 'en'
       ? 'The cases and capacity figures are illustrative. Use your own project experience in interviews. Two unreadable source questions in the RAG bank remain marked unavailable.'
       : 'Cases aur capacity numbers examples hain. Interview mein apne project ka experience batayein. RAG bank mein do unreadable source questions unavailable mark kiye hain.'}</p>
+    <article className="track-card pg-card"><Link to="/masterclass/interview/principal-guide"><strong>New · Principal Engineer / GenAI Architect guide →</strong><span>18 questions with an English answer and a Hinglish deep dive each, 18 diagrams, Python and SQL code, a glossary, extra practice and a seven-day plan.</span></Link></article>
     {ibModules.map(m => <article key={m.id} className="track-card"><Link to={'/masterclass/interview/' + m.id}><strong>{m.num} · {mt(m, lang)} →</strong><span>{mb(m, lang)}</span><span className="ib-prompt">{m.round[lang].question}</span></Link></article>)}
   </main></div>;
 }

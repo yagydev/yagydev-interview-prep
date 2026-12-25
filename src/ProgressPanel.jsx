@@ -11,6 +11,7 @@ const KNOWN = () => { try { return (JSON.parse(localStorage.getItem('jargon-know
 const chapters = book.filter(c => c.num);
 const SECTIONS = [
   { k: 'interview', name: 'Interview bank', to: '/masterclass/interview', total: mCount, unit: 'modules' },
+  { k: 'pguide', name: 'Principal Engineer guide', to: '/masterclass/interview/principal-guide', total: 18, unit: 'questions' },
   { k: 'book', name: 'Poster book', to: '/book', total: chapters.length, unit: 'chapters', ids: chapters.map(c => c.id) },
   { k: 'patterns', name: 'Design patterns', to: '/patterns', total: patterns.length, unit: 'patterns' },
   { k: 'story', name: 'Story trail', to: '/story', total: story.filter(c => c.num).length, unit: 'chapters', ids: story.filter(c => c.num).map(c => c.id) },

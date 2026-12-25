@@ -9,7 +9,7 @@ export function resetPages() { try { localStorage.removeItem(KEY); } catch { /* 
 // A page counts as "done" once it is a leaf page of one of these sections.
 export const LEAF = [
   ['book', /^\/book\/([^/]+)$/], ['story', /^\/story\/([^/]+)$/], ['patterns', /^\/patterns\/(\d+)$/],
-  ['sprint', /^\/sprint\/(\d+)$/], ['interview', /^\/masterclass\/interview\/([^/]+)$/],
+  ['sprint', /^\/sprint\/(\d+)$/], ['pguide', /^\/masterclass\/interview\/principal-guide#(q\d+)$/], ['interview', /^\/masterclass\/interview\/(?!principal-guide)([^/]+)$/],
   ['frontend', /^\/masterclass\/frontend\/([^/]+)$/], ['ai', /^\/ai-architect\/(\d+)$/],
   ['kit', /^\/kit\/([^/]+)$/], ['mc', /^\/masterclass\/([^/]+)$/],
 ];
