@@ -1,6 +1,6 @@
-import { API_BASE_URL, sendChatMessage } from "./chatApi";
+import { API_BASE_URL } from "./chatApi";
 import { getAccessCode, clearAccessCode, ACCESS_REVOKED_EVENT } from "./auth";
-import type { Citation } from "../types";
+import type { Citation, Message } from "../types";
 import type { Preferences } from "../study";
 
 function workspaceKey() {
@@ -53,6 +53,7 @@ export async function workspace(path: string, data: object = {}) {
   return (await request(path, data)).json();
 }
 type Result = {
+  evaluation?: Message["evaluation"];
   answer: string;
   citations: Citation[];
   model?: string;
@@ -60,28 +61,25 @@ type Result = {
 };
 export async function streamAnswer(
   query: string,
+  question: string,
   search: string,
   prefs: Preferences | undefined,
   signal: AbortSignal,
   update: (s: string) => void,
 ): Promise<Result> {
-  let response;
-  try {
-    response = await request(
-      "stream",
-      { query, search, model: prefs?.model, document: prefs?.document },
-      signal,
-    );
-  } catch (e) {
-    if (
-      e instanceof Error &&
-      e.message === "Study API unavailable" &&
-      !prefs?.document &&
-      !prefs?.model
-    )
-      return sendChatMessage(query, signal);
-    throw e;
-  }
+  const response = await request(
+    "stream",
+    {
+      query,
+      question,
+      search,
+      mode: prefs?.mode,
+      hi: prefs?.hi,
+      model: prefs?.model,
+      document: prefs?.document,
+    },
+    signal,
+  );
   if (!response.body) throw new Error("No response stream");
   const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
   let buffer = "",
@@ -96,12 +94,36 @@ export async function streamAnswer(
       for (const line of lines) {
         if (!line.trim()) continue;
         const part = JSON.parse(line);
+        if (part.stage === "review")
+          update(
+            prefs?.hi
+              ? "Jawab ko sources se check kar rahe hain…"
+              : "Checking the answer against the sources…",
+          );
         if (part.error) throw new Error(part.error);
         if (part.delta) {
           answer += part.delta;
-          update(answer);
+          // Do not expose a draft until the server supplies its final verdict.
         }
-        if (part.done) return { ...part, answer };
+        if (part.done) {
+          if (
+            ![
+              "reviewed",
+              "excerpt",
+              "insufficient",
+              "blocked",
+              "unsupported",
+            ].includes(part.evaluation) ||
+            !answer.trim() ||
+            (["reviewed", "excerpt"].includes(part.evaluation) &&
+              (!Array.isArray(part.citations) || !part.citations.length))
+          ) {
+            throw new Error(
+              "No valid source review was received. Please retry.",
+            );
+          }
+          return { ...part, answer };
+        }
       }
     }
   } finally {

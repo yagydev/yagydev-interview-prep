@@ -11,6 +11,8 @@ export interface Message {
   role: "user" | "assistant" | "error";
   content: string;
   preferences?: import("./study").Preferences;
+  evaluation?:
+    "reviewed" | "excerpt" | "blocked" | "unsupported" | "insufficient";
   rating?: number;
   model?: string;
   usage?: { input: number; output: number };

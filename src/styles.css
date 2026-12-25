@@ -1385,3 +1385,42 @@ html[data-theme=light] .pst-tools button:not(.on),html[data-theme=light] .pst-to
 @media print{[data-sec-off]{display:revert!important}.sec-view,.sec-step{display:none}}
 .lang-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin-left:auto}
 .lang-note{color:var(--mute);font-size:12px;line-height:1.2}
+
+/* Quick access to the same chat without leaving the current lesson. */
+.ps-ask{display:inline-flex;align-items:center;gap:7px;font-weight:650;color:var(--y);border-color:color-mix(in srgb,var(--y) 42%,var(--line))}
+.ps-ask:hover,.ps-ask:focus-visible{background:var(--panel2);border-color:var(--y)}
+html:has(#ask-drawer[open]){overflow:hidden}
+#ask-drawer{position:fixed;inset:0 0 0 auto;margin:0;padding:0;border:0;border-left:1px solid var(--line);box-sizing:border-box;width:var(--ask-width,590px);max-width:100vw;height:100dvh;max-height:100dvh;background:var(--bg);color:var(--ink);box-shadow:-12px 0 60px #0003;overflow:hidden}
+#ask-drawer::backdrop{background:rgb(6 12 22 / 42%)}
+.ask-drawer-body{display:flex;flex-direction:column;height:100%;overflow:auto;overscroll-behavior:contain}
+.ask-drawer-bar{display:flex;align-items:center;gap:14px;padding:6px 12px 6px 20px;border-bottom:1px solid var(--line);background:var(--panel)}
+.ask-drawer-bar strong{margin-right:auto;color:var(--y)}
+.ask-drawer-bar a{font-size:13px;color:var(--ink)}
+.ask-drawer-bar button{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;color:inherit;background:var(--panel2);font-size:24px;cursor:pointer}
+#ask-drawer .ai-root{flex:1;min-height:0;height:auto;position:relative}
+#ask-drawer .ai-gate{min-height:100%}
+#ask-drawer .shell{min-height:360px}
+#ask-drawer .sidebar{position:absolute;inset:0 auto 0 0;z-index:3;width:min(300px,86vw);transform:none}
+#ask-drawer .shell:not(.sidebar-open) .sidebar{display:none}
+#ask-drawer .sidebar-close{display:inline-grid}
+#ask-drawer .sidebar-open .backdrop{display:block;position:absolute;inset:0;background:#0007;z-index:2}
+#ask-drawer .composer textarea{min-width:0}
+#ask-drawer .welcome{padding-top:0}
+#ask-drawer .suggestions{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+#ask-drawer .composer-wrap{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:no-preference){
+  #ask-drawer[open]{animation:ask-slide-in .2s ease-out}
+  @keyframes ask-slide-in{from{transform:translateX(100%)}to{transform:translateX(0)}}
+}
+@media print{
+  body:has(#ask-drawer[open]) > :not(#ask-drawer),.ask-drawer-bar{display:none!important}
+  #ask-drawer[open],#ask-drawer .ask-drawer-body{position:static;height:auto;max-height:none;overflow:visible;width:100%;box-shadow:none}
+}
+
+.ask-resize{position:absolute;inset:0 auto 0 0;width:12px;z-index:5;cursor:ew-resize;touch-action:none;user-select:none;display:grid;place-items:center}
+.ask-resize::after{content:"";height:56px;width:4px;border-radius:4px;background:var(--mute);opacity:.65}
+.ask-resize:is(:hover,:active,:focus-visible)::after{background:var(--y);opacity:1}
+.ask-resize:focus-visible{outline:2px solid var(--y);outline-offset:-2px}
+#ask-drawer:has(.ask-resize:active){user-select:none;cursor:ew-resize}
+@media(max-width:600px){#ask-drawer{width:100vw}.ask-resize{display:none}}
+@media print{.ask-resize{display:none}}

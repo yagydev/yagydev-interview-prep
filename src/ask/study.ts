@@ -9,14 +9,71 @@ export type Preferences = {
   diagram: boolean;
 };
 
+export function intent(text: string) {
+  const q = text.trim();
+  if (/\b(vs|versus|difference between|compare|comparison)\b/i.test(q))
+    return "comparison";
+  if (/\b(in detail|in depth|deep dive|deeply)\b/i.test(q)) return "deep";
+  if (
+    /^(?:what (?:is|are)|what['’]s|when|how (?:much|many|long))\b/i.test(q) &&
+    /\b(deadline|limit|maximum|minimum|price|cost|rate|date|duration|amount|size|version|number|time|requirements?|benefits?|advantages?|disadvantages?|steps?|used|according|under|for|of)\b/i.test(
+      q,
+    )
+  )
+    return "lookup";
+  if (
+    (/^(?:what (?:is|are)|define|explain|what['’]?s|what(?!\s+(?:does|do|did|can|should|would|happens|if|will|makes|was|were)\b))\s+/i.test(
+      q,
+    ) ||
+      /kya (?:hota )?hai[?.!]*$/i.test(q)) &&
+    !/\b(it|its|this|that|these|their|how|why|and|or|between|design)\b/i.test(
+      q,
+    ) &&
+    q.split(/\s+/).length <= 10
+  )
+    return "concept";
+  return "general";
+}
+
+export function isConcept(text: string) {
+  return intent(text) === "concept";
+}
+
+// Do not replay declined requests, incomplete streams or abandoned attempts.
+export function missingEvidence(text: string) {
+  return /(?:supplied|provided|available|given|retrieved|selected) (?:sources|excerpts|documents|passages|context|material|information) (?:do(?:es)? not|don['’]t|doesn['’]t|lack|contain no|have no)/i.test(
+    text.replace(/\s+/g, " "),
+  );
+}
+
+export function contextTurns(history: Message[]) {
+  return history
+    .flatMap((answer, i) => {
+      const question = history[i - 1];
+      if (
+        question?.role !== "user" ||
+        answer.role !== "assistant" ||
+        missingEvidence(answer.content) ||
+        (answer.evaluation &&
+          answer.evaluation !== "reviewed" &&
+          answer.evaluation !== "excerpt")
+      )
+        return [];
+      return [question, answer];
+    })
+    .slice(-6);
+}
+
 export function buildQuery(
   text: string,
   history: Message[],
   options: Preferences,
 ) {
-  // The existing retrieval endpoint accepts only a query. Keep context short and
+  // Keep context short and
   // exclude errors and unanswered turns so a retry never repeats its own input.
-  const turns = history
+  const kind = options.mode === "interview" ? "interview" : intent(text);
+  const concept = kind === "concept";
+  const turns = (concept ? [] : history)
     .flatMap((m, i) => {
       const q = history[i - 1];
       if (m.role !== "assistant" || q?.role !== "user") return [];
@@ -42,8 +99,17 @@ export function buildQuery(
       (options.hi
         ? "conversational Hinglish (Roman Hindi with English technical terms)."
         : "English."),
+    concept &&
+      "Start with a short definition. Explain the problem and mechanism. Add examples or trade-offs only when directly supported.",
+    kind === "lookup" &&
+      "Answer the specific question first. Give the applicable conditions and cite only supported facts. Do not expand into an architecture exercise.",
+    kind === "comparison" &&
+      "Compare both options on the same criteria. Give a recommendation only where supported. State any missing evidence.",
+    kind === "deep" &&
+      "Explain in depth, starting with the core idea. Walk through the mechanism, a practical example, failure modes and trade-offs supported by the sources.",
     options.mode === "architect" &&
-      "As a solution architect, use a realistic scenario. State constraints and assumptions, trace the components, compare alternatives, justify the decision, and test a failure mode with a measurable outcome.",
+      kind === "general" &&
+      "As a solution architect, use a realistic scenario. State constraints and assumptions, trace the components, compare alternatives, justify the decision, and suggest a failure test. Never invent metrics or measured results.",
     interviewing &&
       (continuing
         ? "Treat the first message as the candidate answer to your last question. Give a score out of 10 for correctness (4), trade-offs (3), and clarity (3). Explain the score with specific evidence, suggest one improvement and a stronger sample answer. End with one related follow-up question."

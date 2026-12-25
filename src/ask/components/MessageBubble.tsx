@@ -1,3 +1,5 @@
+import { missingEvidence } from "../study";
+import { useHinglish } from "../../useLang.js";
 import { Usage } from "./Workspace";
 import StudyFlow from "./StudyFlow";
 import { useState } from "react";
@@ -21,6 +23,7 @@ export default function MessageBubble({
   rate,
   regenerate,
 }: Props) {
+  const hi = useHinglish();
   const [copied, setCopied] = useState(false);
 
   if (message.role === "user") {
@@ -49,6 +52,10 @@ export default function MessageBubble({
     );
   }
 
+  // Older chats can contain a refusal that was marked reviewed.
+  const evaluation = missingEvidence(message.content)
+    ? "insufficient"
+    : message.evaluation;
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(message.content);
@@ -66,39 +73,71 @@ export default function MessageBubble({
       </div>
       <div className="assistant-body">
         <div className="bubble bubble-assistant markdown">
-          <ReactMarkdown
-            remarkPlugins={[remarkGfm]}
-            rehypePlugins={[rehypeRaw, rehypeSanitize]}
-            components={{
-              // Generated Markdown must not automatically contact external hosts.
-              img: ({ alt }) => <span>{alt}</span>,
-              pre: ({ node, children }) => {
-                const code = node?.children[0];
-                if (
-                  code?.type === "element" &&
-                  code.tagName === "code" &&
-                  Array.isArray(code.properties.className) &&
-                  code.properties.className.includes("language-mermaid") &&
-                  code.children[0]?.type === "text"
-                )
-                  return <StudyFlow source={code.children[0].value} />;
-                return <pre>{children}</pre>;
-              },
-              table: ({ children }) => (
-                <div className="table-wrap">
-                  <table>{children}</table>
-                </div>
-              ),
-              a: ({ children, href }) => (
-                <a href={href} target="_blank" rel="noopener noreferrer">
-                  {children}
-                </a>
-              ),
-            }}
-          >
-            {message.content.replace(/\s*【[^】]*】/g, "")}
-          </ReactMarkdown>
+          {evaluation === "excerpt" ? (
+            <>
+              <strong>
+                {hi ? "Source se seedha ansh" : "Direct source excerpt"}
+              </strong>
+              <blockquote style={{ whiteSpace: "pre-wrap" }}>
+                {message.content}
+              </blockquote>
+            </>
+          ) : (
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+              rehypePlugins={[rehypeRaw, rehypeSanitize]}
+              components={{
+                // Generated Markdown must not automatically contact external hosts.
+                img: ({ alt }) => <span>{alt}</span>,
+                pre: ({ node, children }) => {
+                  const code = node?.children[0];
+                  if (
+                    code?.type === "element" &&
+                    code.tagName === "code" &&
+                    Array.isArray(code.properties.className) &&
+                    code.properties.className.includes("language-mermaid") &&
+                    code.children[0]?.type === "text"
+                  )
+                    return <StudyFlow source={code.children[0].value} />;
+                  return <pre>{children}</pre>;
+                },
+                table: ({ children }) => (
+                  <div className="table-wrap">
+                    <table>{children}</table>
+                  </div>
+                ),
+                a: ({ children, href }) => (
+                  <a href={href} target="_blank" rel="noopener noreferrer">
+                    {children}
+                  </a>
+                ),
+              }}
+            >
+              {message.content.replace(/\s*【[^】]*】/g, "")}
+            </ReactMarkdown>
+          )}
         </div>
+        {evaluation && (
+          <small className="ask-eval">
+            {
+              {
+                excerpt: hi
+                  ? "AI ka jawab verify nahi hua. Original text dikhaya hai."
+                  : "The generated answer failed review. This is the original source text.",
+                reviewed: hi
+                  ? "AI ne sources se jawab check kiya"
+                  : "AI reviewed against sources",
+                blocked: hi ? "Request roki gayi" : "Request blocked",
+                unsupported: hi
+                  ? "Jawab verify nahi hua"
+                  : "Unverified answer withheld",
+                insufficient: hi
+                  ? "Kaafi evidence nahi mila"
+                  : "Insufficient evidence",
+              }[evaluation]
+            }
+          </small>
+        )}
         {message.usage && message.model ? (
           <Usage model={message.model} {...message.usage} />
         ) : (
@@ -117,12 +156,14 @@ export default function MessageBubble({
               {v === 1 ? "Like" : "Dislike"}
             </button>
           ))}
-          {regenerate && (
+          {regenerate && (!evaluation || evaluation === "reviewed") && (
             <button className="btn btn-small" onClick={regenerate}>
               Regenerate
             </button>
           )}
-          {message.citations && <Sources citations={message.citations} />}
+          {evaluation !== "insufficient" && message.citations && (
+            <Sources citations={message.citations} />
+          )}
           <button
             type="button"
             className="btn btn-ghost btn-small copy"

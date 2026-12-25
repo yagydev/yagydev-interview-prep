@@ -6,6 +6,7 @@ interface Props {
   maxLength: number;
   placeholder: string;
   onSend: (text: string) => void;
+  sourcesPending: boolean;
   isLoading: boolean;
   focusKey?: string | null;
 }
@@ -15,6 +16,7 @@ export default function Composer({
   maxLength,
   placeholder,
   onSend,
+  sourcesPending,
   isLoading,
   focusKey,
 }: Props) {
@@ -34,7 +36,8 @@ export default function Composer({
 
   const submit = () => {
     const text = value.trim();
-    if (!text || isLoading || value.length > maxLength) return;
+    if (!text || isLoading || sourcesPending || value.length > maxLength)
+      return;
     onSend(text);
     setValue("");
   };
@@ -75,7 +78,12 @@ export default function Composer({
             <button
               type="submit"
               className="send"
-              disabled={!value.trim() || isLoading || value.length > maxLength}
+              disabled={
+                !value.trim() ||
+                isLoading ||
+                sourcesPending ||
+                value.length > maxLength
+              }
               aria-label="Send"
             >
               <svg

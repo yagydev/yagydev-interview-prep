@@ -1,8 +1,9 @@
+import SourcePicker from "./SourcePicker";
 import { useEffect, useState } from "react";
 import { workspace } from "../services/workspace";
 import type { Conversation } from "../types";
 
-type Item = { id: string; title: string };
+type Item = { id: string; title: string; indexed?: boolean };
 type Props = {
   active: Conversation | null;
   restore: (c: Conversation) => void;
@@ -11,6 +12,8 @@ type Props = {
   setModel: (s: string) => void;
   setDocument: (s: string) => void;
   busy: boolean;
+  pending: boolean;
+  setPending: (value: boolean) => void;
 };
 function markdown(c: Conversation) {
   const text =
@@ -50,20 +53,24 @@ export default function Workspace({
   setModel,
   setDocument,
   busy,
+  pending,
+  setPending,
 }: Props) {
   const [items, setItems] = useState<Item[]>([]);
   const [models, setModels] = useState<string[]>([]);
   const [status, setStatus] = useState("");
-  const [pending, setPending] = useState(false);
-  const [open, setOpen] = useState(false);
+
+  const [tab, setTab] = useState<"sources" | "tools" | null>(null);
+  const selected = documentId ? documentId.split(",") : [];
+  const select = (ids: string[]) => setDocument([...ids].sort().join(","));
   async function refresh() {
     const result = await workspace("list");
     setItems(result.items);
     setModels(result.models);
   }
-  async function run(fn: () => Promise<string>) {
+  async function run(fn: () => Promise<string>, progress = "Working…") {
     setPending(true);
-    setStatus("Working…");
+    setStatus(progress);
     try {
       setStatus(await fn());
     } catch (e) {
@@ -73,155 +80,143 @@ export default function Workspace({
     }
   }
   useEffect(() => {
-    if (open)
+    if (tab)
       void run(async () => {
         await refresh();
         return "";
       });
-  }, [open]);
+  }, [tab]);
   const saved = items.filter((i) => i.id.startsWith("chat-"));
   const docs = items.filter((i) => i.id.startsWith("doc-"));
   const remove = (id: string) => {
     if (confirm("Delete this server copy?"))
       void run(async () => {
         await workspace("remove", { id });
-        if (id === documentId) setDocument("");
+        if (selected.includes(id)) select(selected.filter((x) => x !== id));
         await refresh();
         return "Deleted";
       });
   };
   return (
     <>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
-        Tools {documentId ? "· Upload" : ""}{" "}
-        {model ? "· " + model.split("/").pop() : ""} {open ? "▴" : "▾"}
+      <button
+        type="button"
+        disabled={pending}
+        aria-expanded={tab === "sources"}
+        onClick={() => setTab(tab === "sources" ? null : "sources")}
+      >
+        {selected.length
+          ? "Selected files only · " + selected.length
+          : "+ Sources"}
       </button>
-      {open && (
+      <button
+        type="button"
+        disabled={pending}
+        aria-expanded={tab === "tools"}
+        onClick={() => setTab(tab === "tools" ? null : "tools")}
+      >
+        Tools {model ? "· " + model.split("/").pop() : ""}{" "}
+        {tab === "tools" ? "▴" : "▾"}
+      </button>
+      {tab && (
         <div className="ask-tools">
-          <fieldset disabled={pending || busy}>
-            <legend>Answer settings</legend>
-            <label>
-              Model{" "}
-              <select value={model} onChange={(e) => setModel(e.target.value)}>
-                <option value="">Server default</option>
-                {models.map((m) => (
-                  <option key={m}>{m}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Knowledge base{" "}
-              <select
-                value={documentId}
-                onChange={(e) => setDocument(e.target.value)}
-              >
-                <option value="">Shared library</option>
-                {documentId && !docs.some((d) => d.id === documentId) && (
-                  <option value={documentId} disabled>
-                    {pending
-                      ? "Loading source…"
-                      : "Upload unavailable · choose a source"}
-                  </option>
-                )}
-                {docs.map((d) => (
-                  <option key={d.id} value={d.id}>
-                    {d.title}
-                  </option>
-                ))}
-              </select>
-            </label>
-            {documentId && (
-              <button onClick={() => remove(documentId)}>Delete upload</button>
-            )}
-            <label>
-              Upload PDF, DOCX or Markdown · 5 MB
-              <input
-                type="file"
-                accept=".pdf,.docx,.md,.markdown"
-                onChange={(e) => {
-                  const file = e.target.files?.[0];
-                  e.target.value = "";
-                  if (file)
-                    void run(async () => {
-                      if (file.size > 5000000)
-                        throw new Error("Choose a file under 5 MB");
-                      const result = await workspace(
-                        "upload?name=" + encodeURIComponent(file.name),
-                        file,
-                      );
-                      await refresh();
-                      setDocument(result.id);
-                      return "Using " + file.name;
-                    });
-                }}
-              />
-            </label>
-          </fieldset>
-          <fieldset disabled={busy || pending}>
-            <legend>Chat history</legend>
-            <button
-              disabled={!active}
-              onClick={() =>
-                active &&
-                run(async () => {
-                  await workspace("save", {
-                    id: "chat-" + active.id,
-                    title: active.title,
-                    body: JSON.stringify(active),
-                  });
-                  await refresh();
-                  return "Saved to server";
-                })
-              }
-            >
-              Save to server
-            </button>
-            <button
-              disabled={!active}
-              onClick={() => active && markdown(active)}
-            >
-              Markdown
-            </button>
-            <button disabled={!active} onClick={() => window.print()}>
-              Print / PDF
-            </button>
-            {saved.map((c) => (
-              <div key={c.id}>
+          <div role="status">{status}</div>
+          {tab === "sources" ? (
+            <SourcePicker
+              docs={docs}
+              selected={selected}
+              select={select}
+              remove={remove}
+              disabled={pending || busy}
+              upload={(fn) => run(fn, "Uploading and indexing for RAG…")}
+              refresh={refresh}
+            />
+          ) : (
+            <>
+              <fieldset disabled={pending || busy}>
+                <legend>Answer settings</legend>
+                <label>
+                  Model{" "}
+                  <select
+                    value={model}
+                    onChange={(e) => setModel(e.target.value)}
+                  >
+                    <option value="">Server default</option>
+                    {models.map((m) => (
+                      <option key={m}>{m}</option>
+                    ))}
+                  </select>
+                </label>
+                <button type="button" onClick={() => setTab("sources")}>
+                  Manage sources
+                </button>
+              </fieldset>
+              <fieldset disabled={busy || pending}>
+                <legend>Chat history</legend>
                 <button
+                  disabled={!active}
                   onClick={() =>
+                    active &&
                     run(async () => {
-                      const row = await workspace("load", { id: c.id });
-                      const copy = JSON.parse(row.body);
-                      if (
-                        typeof copy?.title !== "string" ||
-                        !Array.isArray(copy.messages) ||
-                        !copy.messages.every(
-                          (m: unknown) =>
-                            m &&
-                            typeof m === "object" &&
-                            "content" in m &&
-                            typeof m.content === "string",
-                        )
-                      )
-                        throw new Error("Invalid chat snapshot");
-                      restore(copy);
-                      setOpen(false);
-                      return "";
+                      await workspace("save", {
+                        id: "chat-" + active.id,
+                        title: active.title,
+                        body: JSON.stringify(active),
+                      });
+                      await refresh();
+                      return "Saved to server";
                     })
                   }
                 >
-                  Open copy · {c.title}
-                </button>{" "}
-                <button onClick={() => remove(c.id)}>Delete</button>
-              </div>
-            ))}
-          </fieldset>
+                  Save to server
+                </button>
+                <button
+                  disabled={!active}
+                  onClick={() => active && markdown(active)}
+                >
+                  Markdown
+                </button>
+                <button disabled={!active} onClick={() => window.print()}>
+                  Print / PDF
+                </button>
+                {saved.map((c) => (
+                  <div key={c.id}>
+                    <button
+                      onClick={() =>
+                        run(async () => {
+                          const row = await workspace("load", { id: c.id });
+                          const copy = JSON.parse(row.body);
+                          if (
+                            typeof copy?.title !== "string" ||
+                            !Array.isArray(copy.messages) ||
+                            !copy.messages.every(
+                              (m: unknown) =>
+                                m &&
+                                typeof m === "object" &&
+                                "content" in m &&
+                                typeof m.content === "string",
+                            )
+                          )
+                            throw new Error("Invalid chat snapshot");
+                          restore(copy);
+                          setTab(null);
+                          return "";
+                        })
+                      }
+                    >
+                      Open copy · {c.title}
+                    </button>{" "}
+                    <button onClick={() => remove(c.id)}>Delete</button>
+                  </div>
+                ))}
+              </fieldset>
+            </>
+          )}
           <small>
             Uploaded text and saved chats use server storage. Saving again
             replaces that chat’s server copy. This browser’s site data contains
             the key to reopen them. Relevant passages are sent to the model.
           </small>
-          <div role="status">{status}</div>
         </div>
       )}
     </>

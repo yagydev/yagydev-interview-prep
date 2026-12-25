@@ -2,12 +2,13 @@ import { useEffect, useState } from "react";
 import { checkHealth } from "../services/chatApi";
 
 interface Props {
+  active: boolean;
   title: string;
   onToggleSidebar: () => void;
   onLock: () => void;
 }
 
-export default function Header({ title, onToggleSidebar, onLock }: Props) {
+export default function Header({ active: visible, title, onToggleSidebar, onLock }: Props) {
   const [online, setOnline] = useState<boolean | null>(null);
   const [slow, setSlow] = useState(false);
 
@@ -21,6 +22,7 @@ export default function Header({ title, onToggleSidebar, onLock }: Props) {
   }, [online]);
 
   useEffect(() => {
+    if (!visible) return;
     let active = true;
     const run = async () => {
       const ok = await checkHealth();
@@ -32,7 +34,7 @@ export default function Header({ title, onToggleSidebar, onLock }: Props) {
       active = false;
       clearInterval(timer);
     };
-  }, []);
+  }, [visible]);
 
   const status = online === null ? (slow ? "Waking up server, up to a minute..." : "Connecting") : online ? "Online" : "Offline";
 
