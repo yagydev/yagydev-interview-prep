@@ -31,7 +31,7 @@ npm run ci         # what GitHub Actions runs: tests + production build + bundle
 - **Ask AI backend:** set `VITE_API_BASE_URL` at build time (see `.env.example`). Production builds without it show Ask AI as not connected and never call `localhost`.
 - **Security headers** (CSP, `X-Frame-Options`, `nosniff`, referrer and permissions policy) are set in `vercel.json`. The CSP allows only this site's scripts plus the Google Fonts stylesheet and font files. If you add a third-party script, image host or API, extend it there.
 - **No `eval`:** the pattern slider labs use `src/safeExpr.js`, a small arithmetic parser, instead of `new Function`.
-- **Known audit finding:** `npm audit` reports `react-router` advisories that are fixed only in v7 (they concern server rendering, `redirect()` and user-controlled link targets, none of which this client-only app uses). Plan the v7 upgrade separately and run `npm run ci` plus a route sweep.
+- **Router:** react-router-dom v7 (client-side `BrowserRouter` only). `npm audit` still lists two low-severity advisories in `mermaid`'s `katex` dependency; they are fixed upstream only in a major mermaid release.
 - User progress, notes and saved items live in the browser only (`localStorage`); there is no server-side data in this repo.
 
 ## Project layout
