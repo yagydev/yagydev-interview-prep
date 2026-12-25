@@ -5,7 +5,8 @@ import { readVisits, resetPages, leafOf, streak } from './progress.js';
 import { readSeen, readLast } from './labProgress.js';
 import { LAB_NAV } from './data/labsNav.js';
 import { daysLeft, dueCount, useUserData } from './userData.js';
-import { mCount } from './dataInterviewCount.js';
+import { doneTotal } from './interviewStore.js';
+import { mCount, qCount } from './dataInterviewCount.js';
 
 const KNOWN = () => { try { return (JSON.parse(localStorage.getItem('jargon-known-v1')) || []).length; } catch { return 0; } };
 const chapters = book.filter(c => c.num);
@@ -30,6 +31,7 @@ export function computeRows() {
   const labSecs = LAB_NAV.reduce((n, l) => n + (seen[l.to] || []).filter(id => l.secs.some(x => x[0] === id)).length, 0);
   const labTotal = LAB_NAV.reduce((n, l) => n + l.secs.length, 0);
   const rows = SECTIONS.map(s => ({ ...s, done: [...(by[s.k] || [])].filter(id => !s.ids || s.ids.includes(id)).length }));
+  const iv = rows.find(r => r.k === 'interview'); if (iv) { iv.total = qCount; iv.done = doneTotal(); iv.name = 'Interview questions studied'; }
   rows.splice(4, 0, { k: 'labs', name: 'Interactive labs', to: '/lab', total: labTotal, done: labSecs, unit: 'sections' });
   rows.push({ k: 'jargon', name: 'Jargon terms known', to: '/glossary?view=jargon', total: 252, done: KNOWN(), unit: 'terms' });
   return { rows, latest };
