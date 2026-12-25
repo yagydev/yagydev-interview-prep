@@ -8,6 +8,7 @@ import Markdown from '../Markdown.jsx';
 import { kit } from '../dataKit.js';
 import notes from './architectNotes.js';
 import cases from './architectCases.js';
+import more from './architectMore.js';
 import {LABS,DRILLS} from './architectLab.js';
 import './architect.css';
 
@@ -131,7 +132,7 @@ function Lesson({n,done,save}){
     <small>AI Architect &nbsp; / &nbsp; Lesson {n} of 17</small>
     <h1>{raw.split('\n')[0].replace(/^\d+\. /,'')}</h1>
     <p className="arc-caption">{hi?'Flow, kahaani, explanations, practice answers, exercises aur checklist Hinglish mein hain. Original notes aur technical labels English mein hain.':'Switch the flow, story, explanations, practice answers, exercises and checklist to Hinglish. The reference material and technical labels stay in English.'}</p>
-    <div className="ai-links"><Link to="#flow">Diagram</Link><Link to="#map">{hi?'Poora system':'System map'}</Link><a href="#story">{hi?'Kahaani':'Story'}</a><a href="#explain">Study notes</a><a href="#exercise">Exercise</a><a href="#deeper">Go deeper</a><Link to="/ai-architect/14#exercise">40 questions</Link></div>
+    <div className="ai-links"><Link to="#flow">Diagram</Link><Link to="#map">{hi?'Poora system':'System map'}</Link><a href="#story">{hi?'Kahaani':'Story'}</a><a href="#explain">Study notes</a><a href="#exercise">Exercise</a><a href="#followups">{hi?'Agle sawaal':'Follow-ups'}</a><a href="#deeper">Go deeper</a><Link to="/ai-architect/14#exercise">40 questions</Link></div>
     {n===6&&<p><Link to="/masterclass">MCP Masterclass</Link> · <Link to="/masterclass/mcp-01-foundations">01 Foundations</Link> · <Link to="/masterclass/mcp-02-lifecycle">02 Lifecycle and Capability Negotiation</Link></p>}
       <ArchitectFlow n={n} hi={hi}/>
     <div id="story"><ArchitectStory n={n} hi={hi} raw={raw}/></div>
@@ -139,9 +140,17 @@ function Lesson({n,done,save}){
     <section className="ai-box"><small>Concepts · Open to explore</small>
       {notes[n-1].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}
     </section>
+    <section className="ai-box"><small>{hi?'Aur concepts · English mein':'More concepts · Current practice'}</small>
+      {more[n-1].more.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+    </section>
     {n===17&&<Checklist md={raw} hi={hi}/>}
     <Markdown md={md}/></div>
     <div id="exercise">{n===14&&<Practice hi={hi}/>}<Decision n={n} item={hi?decisionsHi[n-1]:item} hi={hi}/>{labs[n]&&<Lab spec={labs[n]} hi={hi} n={n}/>}<ArchLab key={n} n={n} hi={hi}/><Drills n={n} hi={hi}/></div>
+    <section id="followups" className="ai-box"><small>{hi?'Interviewer ke agle sawaal':'If the interviewer digs deeper'}</small>
+      <h2>{hi?'Follow-up sawaal, ek ke baad ek':'Follow-up questions, one after another'}</h2>
+      {more[n-1].follow.map((f,i)=><details key={i}><summary>{i+1}. {hi?f[2]:f[0]}</summary><p>{hi?f[3]:f[1]}</p></details>)}
+      <p className="ai-rel"><strong>{hi?'Related: ':'Related: '}</strong>{more[n-1].rel.map(([to,t],i)=><span key={to}>{i>0&&' · '}<Link to={to}>{t}</Link></span>)}{n<17&&<> · <Link to={url(n+1)}>{hi?'Agla lesson':'Next lesson'}</Link></>}</p>
+    </section>
     <section id="deeper" className="ai-box"><small>Go deeper · Architect handbook</small>
       {[item[1],...({3:[4],5:[6],7:[9]}[n]||[])].map(i=><details key={i}><summary>{book[i-1].split('\n')[0].replace(/^\d+\. /,'')}</summary><Markdown md={body(book[i-1]).replace(/^- \[ \] /gm,'- ')} idPrefix={'extra'+i}/></details>)}
     </section>
