@@ -1,4 +1,4 @@
-import { API_BASE_URL } from "./chatApi";
+import { API_BASE_URL, API_CONFIGURED } from "./chatApi";
 import { getAccessCode, clearAccessCode, ACCESS_REVOKED_EVENT } from "./auth";
 import type { Citation, Message } from "../types";
 import type { Preferences } from "../study";
@@ -18,6 +18,7 @@ export async function request(
   data: object = {},
   signal?: AbortSignal,
 ) {
+  if (!API_CONFIGURED) throw new Error("Ask AI is not connected to a server in this deployment yet.");
   const file = data instanceof File;
   const key = workspaceKey();
   const r = await fetch(API_BASE_URL + "/api/study/" + path, {

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { evalExpr } from '../safeExpr.js';
 
 // Small interactive simulators, one per pattern. Numbers are illustrative.
 const T = (hi, en, hin) => (hi ? hin : en);
@@ -144,7 +145,7 @@ function StepsLab({ lab, hi }) {
 
 function SliderLab({ lab, hi }) {
   const [x, setX] = useState(lab.value);
-  const ev = e => { try { return new Function('x', 'return ' + e)(x); } catch { return NaN; } };
+  const ev = e => evalExpr(String(e), x);
   return <div>
     <div className="pl-row"><label>{tx(lab.label, hi)}: <b>{x}{lab.unit || ''}</b> <input type="range" min={lab.min} max={lab.max} step={lab.step || 1} value={x} onChange={e => setX(+e.target.value)} /></label></div>
     <div className="pl-boxes">{lab.outs.map((o, k) => { const v = ev(o.expr); const bad = o.bad ? ev(o.bad) : false; return <div key={k} className={bad ? 'bad' : 'hl'}><b>{Number.isFinite(v) ? v.toLocaleString(undefined, { maximumFractionDigits: o.fix ?? 0 }) : '-'}{o.unit || ''}</b><span>{tx(o.label, hi)}</span></div>; })}</div>

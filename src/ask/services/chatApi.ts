@@ -1,7 +1,9 @@
 import type { Citation } from "../types";
 import { ACCESS_REVOKED_EVENT, clearAccessCode, getAccessCode } from "./auth";
 
-export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8000").replace(/\/$/, "");
+// In a production build with no VITE_API_BASE_URL there is no backend: do not fall back to localhost (users\' browsers would call their own machine).
+export const API_CONFIGURED = Boolean(import.meta.env.VITE_API_BASE_URL) || !import.meta.env.PROD;
+export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || (import.meta.env.PROD ? "" : "http://localhost:8000")).replace(/\/$/, "");
 
 export interface ChatResponse {
   query: string;
@@ -26,6 +28,7 @@ function messageForStatus(status: number, detail?: string): string {
 }
 
 export async function sendChatMessage(query: string, signal?: AbortSignal): Promise<ChatResponse> {
+  if (!API_CONFIGURED) throw new ApiError("Ask AI is not connected to a server in this deployment yet.", 503);
   const apiKey = getAccessCode();
 
   if (!apiKey) {
@@ -68,6 +71,7 @@ export async function sendChatMessage(query: string, signal?: AbortSignal): Prom
 }
 
 export async function verifyAccessCode(code: string): Promise<void> {
+  if (!API_CONFIGURED) throw new ApiError("Ask AI is not connected to a server in this deployment yet.", 503);
   let response: Response;
   try {
     response = await fetch(`${API_BASE_URL}/api/auth/check`, {
@@ -83,6 +87,7 @@ export async function verifyAccessCode(code: string): Promise<void> {
 }
 
 export async function checkHealth(): Promise<boolean> {
+  if (!API_CONFIGURED) return false;
   try {
     const response = await fetch(`${API_BASE_URL}/health`, { signal: AbortSignal.timeout(75000) });
     return response.ok;

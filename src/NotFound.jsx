@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 const GO = [
   ['/masterclass/interview', 'Interview question bank', '247 questions with architect answers'],
@@ -14,6 +14,7 @@ export default function NotFound() {
   const { pathname } = useLocation();
   const nav = useNavigate();
   const [q, setQ] = useState('');
+  useEffect(() => { const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.appendChild(m); return () => m.remove(); }, []);
   return (
     <div className="wrap nf-page">
       <h1 className="page">Page not found</h1>
