@@ -2,6 +2,8 @@ import { ingestionTopics, ingestionPath } from './data/knowledgeIngestion.js';
 import { federatedTopics, federatedPath } from './data/federatedRag.js';
 import { gatewayTopics, gatewayPath } from './data/gatewayRouting.js';
 import { cellTopics, cellPath } from './data/cellExecution.js';
+import { controlPlaneTopics } from './data/controlPlaneLab.js';
+import { storyParts, storyPath } from './data/platformStory.js';
 import platform from './data/platformV3.json';
 import { book, story, glossary, patterns, slug, termId } from './dataCore.js';
 import { ibModules } from './dataInterview.js';
@@ -19,6 +21,8 @@ function sections(md) {
 }
 export const index = [
   ...pg.map(b => ({ kind: 'Masterclass', title: 'Principal Engineer guide · ' + b.title, href: '/masterclass/interview/principal-guide#' + b.id, text: strip(b.parts.map(p => p.md).join(' ')) })),
+  ...controlPlaneTopics.map(({ id, title, body }) => ({ kind: 'Problem', title: 'V5.02 · ' + title, href: '/problem/control-plane#' + id, text: strip(body.split('||EN||').pop()) })),
+  ...storyParts.map(({ id, title, body }) => ({ kind: 'Problem', title: 'The complete story · ' + title, href: storyPath + '#' + id, text: strip(body) })),
   ...ingestionTopics.map(({ id, title, body, story }) => ({ kind: 'Problem', title: 'V5.06 · ' + title, href: ingestionPath + '#' + id, text: story.join(' ') + ' ' + strip(body) })),
   ...federatedTopics.map(({ id, title, body, story }) => ({ kind: 'Problem', title: 'V5.05 · ' + title, href: federatedPath + '#' + id, text: story.join(' ') + ' ' + strip(body) })),
   ...gatewayTopics.map(({ id, title, body, story }) => ({ kind: 'Problem', title: 'V5.04 · ' + title, href: gatewayPath + '#' + id, text: story.join(' ') + ' ' + strip(body) })),

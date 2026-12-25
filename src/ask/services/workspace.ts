@@ -67,6 +67,7 @@ export async function streamAnswer(
   prefs: Preferences | undefined,
   signal: AbortSignal,
   update: (s: string) => void,
+  context: { title: string; url: string; text: string }[] = [],
 ): Promise<Result> {
   const response = await request(
     "stream",
@@ -78,6 +79,7 @@ export async function streamAnswer(
       hi: prefs?.hi,
       model: prefs?.model,
       document: prefs?.document,
+      context,
     },
     signal,
   );

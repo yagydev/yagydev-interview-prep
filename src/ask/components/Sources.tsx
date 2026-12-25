@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import type { Citation } from "../types";
 
 interface Group {
@@ -26,7 +27,9 @@ function groupCitations(citations: Citation[]): Group[] {
   return [...groups.values()];
 }
 
+const APP = "This app · ";
 function prettyName(name: string): string {
+  if (name.startsWith(APP)) return name.slice(APP.length);
   return name
     .replace(/^\d+_/, "")
     .replace(/\.(pdf|docx|txt|md)$/i, "")
@@ -35,6 +38,7 @@ function prettyName(name: string): string {
 }
 
 function extension(name: string): string {
+  if (name.startsWith(APP)) return "APP";
   return (name.split(".").pop() || "").toUpperCase();
 }
 
@@ -66,14 +70,22 @@ export default function Sources({ citations }: { citations: Citation[] }) {
           <li key={g.name}>
             <div className="source-title">
               <span className="source-ext">{extension(g.name)}</span>
-              <span title={g.name}>{prettyName(g.name)}</span>
+              {g.name.startsWith(APP) && g.items[0]?.section?.startsWith("/") ? (
+                <Link to={g.items[0].section} title={g.name}>
+                  {prettyName(g.name)}
+                </Link>
+              ) : (
+                <span title={g.name}>{prettyName(g.name)}</span>
+              )}
             </div>
             <ul className="source-sections">
               {g.items.map((item, i) => (
                 <li key={i}>
                   {item.excerpt ? (
                     <details>
-                      <summary>{item.section || "Preview passage"}</summary>
+                      <summary>
+                        {g.name.startsWith(APP) ? "Open the passage" : item.section || "Preview passage"}
+                      </summary>
                       <p style={{ whiteSpace: "pre-wrap" }}>{item.excerpt}</p>
                     </details>
                   ) : (

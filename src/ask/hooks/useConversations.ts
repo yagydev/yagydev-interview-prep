@@ -6,6 +6,7 @@ import {
 } from "../study";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { streamAnswer } from "../services/workspace";
+import { findInApp } from "../appSearch";
 import type { Conversation, Message } from "../types";
 
 const STORAGE_KEY = "rag-assistant-conversations-v2";
@@ -156,6 +157,11 @@ export function useConversations() {
       setLoadingIds((prev) => [...prev, id]);
 
       try {
+        // With no files selected, pages of this app are offered to the server as extra evidence.
+        const pages =
+          prefs?.document || prefs?.mode === "interview"
+            ? []
+            : await findInApp(user.content, 4).catch(() => []);
         const response = await streamAnswer(
           query,
           user.content,
@@ -163,6 +169,7 @@ export function useConversations() {
           prefs,
           controller.signal,
           (text) => setDrafts((prev) => ({ ...prev, [id]: text })),
+          pages.map((m) => ({ title: m.title, url: m.href, text: m.passage })),
         );
         if (controller.signal.aborted) return;
         if (replaceId && response.evaluation !== "reviewed") {
