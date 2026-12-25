@@ -9,6 +9,7 @@ import { kit } from '../dataKit.js';
 import notes from './architectNotes.js';
 import cases from './architectCases.js';
 import more from './architectMore.js';
+import moreHi from './architectMoreHi.js';
 import {LABS,DRILLS} from './architectLab.js';
 import './architect.css';
 
@@ -140,8 +141,8 @@ function Lesson({n,done,save}){
     <section className="ai-box"><small>Concepts · Open to explore</small>
       {notes[n-1].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}
     </section>
-    <section className="ai-box"><small>{hi?'Aur concepts · English mein':'More concepts · Current practice'}</small>
-      {more[n-1].more.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+    <section className="ai-box"><small>{hi?'Aur concepts · Aaj ki practice':'More concepts · Current practice'}</small>
+      {(hi?moreHi:more.map(m=>m.more))[n-1].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}
     </section>
     {n===17&&<Checklist md={raw} hi={hi}/>}
     <Markdown md={md}/></div>
