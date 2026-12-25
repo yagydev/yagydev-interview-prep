@@ -25,7 +25,7 @@ export async function request(
     method: "POST",
     signal,
     headers: {
-      Authorization: "Bearer " + getAccessCode(),
+      ...(getAccessCode() ? { Authorization: "Bearer " + getAccessCode() } : {}),
       ...(file
         ? { "X-Study-Key": key }
         : { "Content-Type": "application/json" }),

@@ -15,18 +15,39 @@ import {
   clearAccessCode,
   getAccessCode,
 } from "./services/auth";
+import { needsNoCode } from "./services/chatApi";
 import "./ask.css";
 
 const isMobile = () => window.matchMedia("(max-width: 800px)").matches;
 
 function AskPage({ panel = false, visible = true } = {}) {
   const [unlocked, setUnlocked] = useState(() => Boolean(getAccessCode()));
+  const [open, setOpen] = useState(false); // the server asks for no code
+  const [probed, setProbed] = useState(unlocked);
+
+  useEffect(() => {
+    if (probed) return;
+    let live = true;
+    needsNoCode().then((free) => {
+      if (!live) return;
+      if (free) {
+        setOpen(true);
+        setUnlocked(true);
+      }
+      setProbed(true);
+    });
+    return () => {
+      live = false;
+    };
+  }, [probed]);
 
   useEffect(() => {
     const revoke = () => setUnlocked(false);
     window.addEventListener(ACCESS_REVOKED_EVENT, revoke);
     return () => window.removeEventListener(ACCESS_REVOKED_EVENT, revoke);
   }, []);
+
+  if (!probed) return <div className="ai-root" />;
 
   if (!unlocked)
     return (
@@ -39,10 +60,14 @@ function AskPage({ panel = false, visible = true } = {}) {
     <Chat
       panel={panel}
       visible={visible}
-      onLock={() => {
-        clearAccessCode();
-        setUnlocked(false);
-      }}
+      onLock={
+        open
+          ? undefined
+          : () => {
+              clearAccessCode();
+              setUnlocked(false);
+            }
+      }
     />
   );
 }
@@ -52,7 +77,7 @@ function Chat({
   panel,
   visible,
 }: {
-  onLock: () => void;
+  onLock?: () => void;
   panel: boolean;
   visible: boolean;
 }) {

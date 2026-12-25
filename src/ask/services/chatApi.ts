@@ -31,18 +31,13 @@ export async function sendChatMessage(query: string, signal?: AbortSignal): Prom
   if (!API_CONFIGURED) throw new ApiError("Ask AI is not connected to a server in this deployment yet.", 503);
   const apiKey = getAccessCode();
 
-  if (!apiKey) {
-    window.dispatchEvent(new Event(ACCESS_REVOKED_EVENT));
-    throw new ApiError("Please enter your access code to continue.", 401);
-  }
-
   let response: Response;
   try {
     response = await fetch(`${API_BASE_URL}/api/chat`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${apiKey}`,
+        ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}),
       },
       body: JSON.stringify({ query }),
       signal,
@@ -84,6 +79,17 @@ export async function verifyAccessCode(code: string): Promise<void> {
   if (response.status === 401 || response.status === 403) throw new ApiError("That access code isn't correct.", 401);
   if (response.status === 429) throw new ApiError("Too many attempts. Wait a minute and try again.", 429);
   if (!response.ok) throw new ApiError("The server couldn't check the code. Try again shortly.", response.status);
+}
+
+// True when the server lets requests through without an access code (local development only).
+export async function needsNoCode(): Promise<boolean> {
+  if (!API_CONFIGURED) return false;
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/auth/check`, { signal: AbortSignal.timeout(4000) });
+    return response.ok;
+  } catch {
+    return false;
+  }
 }
 
 export async function checkHealth(): Promise<boolean> {

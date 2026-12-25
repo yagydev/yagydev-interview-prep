@@ -5,7 +5,7 @@ interface Props {
   active: boolean;
   title: string;
   onToggleSidebar: () => void;
-  onLock: () => void;
+  onLock?: () => void;
 }
 
 export default function Header({ active: visible, title, onToggleSidebar, onLock }: Props) {
@@ -54,9 +54,11 @@ export default function Header({ active: visible, title, onToggleSidebar, onLock
           <span className="status-dot" aria-hidden="true" />
           {status}
         </span>
-        <button type="button" className="btn btn-ghost btn-small" onClick={onLock} title="Forget the access code on this device">
-          Lock
-        </button>
+        {onLock && (
+          <button type="button" className="btn btn-ghost btn-small" onClick={onLock} title="Forget the access code on this device">
+            Lock
+          </button>
+        )}
       </div>
     </header>
   );
