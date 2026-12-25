@@ -29,6 +29,7 @@ const CellExecution = lazy(() => import('./pages/CellExecution.jsx'));
 const Problem = lazy(() => import('./pages/Problem.jsx'));
 const PaymentLab = lazy(() => import('./pages/PaymentLab.jsx'));
 const ControlPlaneLab = lazy(() => import('./pages/ControlPlaneLab.jsx'));
+const PlatformStory = lazy(() => import('./pages/PlatformStory.jsx'));
 const ApprovalLab = lazy(() => import('./pages/ApprovalLab.jsx'));
 const GuardrailLab = lazy(() => import('./pages/GuardrailLab.jsx'));
 const ObsLab = lazy(() => import('./pages/ObsLab.jsx'));
@@ -134,6 +135,7 @@ export default function App() {
         <Route path="/problem/federated-rag" element={<FederatedRag />} />
         <Route path="/problem/gateway-routing" element={<GatewayRouting />} />
         <Route path="/problem/cell-execution" element={<CellExecution />} />
+        <Route path="/problem/story" element={<PlatformStory />} />
         <Route path="/problem/control-plane" element={<ControlPlaneLab />} />
         <Route path="/lab/control-plane" element={<Navigate to="/problem/control-plane" replace />} />
         <Route path="/problem/:chapter?" element={<Problem />} />

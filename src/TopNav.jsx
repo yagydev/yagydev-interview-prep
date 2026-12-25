@@ -65,7 +65,7 @@ export const MENU = [
 export const DIRECT = [];
 
 // Pages with no Hinglish text yet. The language switch says so before the reader tries it.
-const ENGLISH_ONLY = /^\/($|(book|posters|paths|saved|weak|trail)$|(kit|sprint|story|project)(\/|$)|masterclass$|masterclass\/53-|lab\/bedrock$)/;
+const ENGLISH_ONLY = /^\/($|(book|posters|paths|saved|weak|trail)$|(kit|sprint|story|project)(\/|$)|problem\/story$|masterclass$|masterclass\/53-|lab\/bedrock$)/;
 
 const isOn = (path, to) => {
   if (to === '/masterclass') return (path === '/masterclass' || path.startsWith('/masterclass/')) && !path.startsWith('/masterclass/interview') && !path.startsWith('/masterclass/frontend');

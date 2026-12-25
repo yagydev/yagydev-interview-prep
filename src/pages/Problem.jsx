@@ -11,6 +11,7 @@ import { federatedTopics, federatedPath } from '../data/federatedRag.js';
 import { gatewayTopics, gatewayPath } from '../data/gatewayRouting.js';
 import { cellTopics, cellPath } from '../data/cellExecution.js';
 import { controlPlaneTopics } from '../data/controlPlaneLab.js';
+import { storyParts, storyPath } from '../data/platformStory.js';
 import './problem.css';
 
 const url = (i) => (i ? '/problem/' + i : '/problem');
@@ -55,7 +56,14 @@ function chapterGroups(lang) {
     to: '/problem/control-plane',
     secs: controlPlaneTopics.map(({ id, title }) => [id, title]),
   };
-  return [v3, cp, {
+  const story = {
+    tag: 'Story',
+    heading: 'The complete story · V3 to V5.06',
+    name: lang === 'hi' ? 'Poori kahani' : 'Read the story',
+    to: storyPath,
+    secs: storyParts.map(({ id, label }, i) => [id, label]),
+  };
+  return [v3, story, cp, {
     tag: 'V5.03',
     heading: 'V5.03 · Enterprise cell-based execution',
     name: lang === 'hi' ? 'Saare sections' : 'All sections',
