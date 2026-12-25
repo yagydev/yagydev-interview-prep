@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { verifyAccessCode } from "../services/chatApi";
 import { setAccessCode } from "../services/auth";
+import { AppSearch } from "./AppMatches";
 
 export default function AccessGate({ onUnlock }: { onUnlock: () => void }) {
   const [code, setCode] = useState("");
@@ -60,6 +61,7 @@ export default function AccessGate({ onUnlock }: { onUnlock: () => void }) {
           {checking ? "Checking..." : "Unlock"}
         </button>
       </form>
+      <AppSearch />
     </div>
   );
 }

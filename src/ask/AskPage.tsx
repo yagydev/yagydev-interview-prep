@@ -3,6 +3,7 @@ import { useHinglish } from "../useLang.js";
 import { buildQuery, missingEvidence, type Mode } from "./study";
 import { useEffect, useRef, useState } from "react";
 import AccessGate from "./components/AccessGate";
+import AppMatches from "./components/AppMatches";
 import Composer from "./components/Composer";
 import Header from "./components/Header";
 import MessageBubble from "./components/MessageBubble";
@@ -116,6 +117,8 @@ function Chat({
     setSelection(null);
   };
   const isEmpty = chat.messages.length === 0;
+  const lastUser = [...chat.messages].reverse().find((m) => m.role === "user");
+  const appQuery = !interview && lastUser ? lastUser.content : "";
   const latest = chat.messages.at(-1);
   const previous = chat.messages.at(-2);
   const canSearchAll =
@@ -287,6 +290,7 @@ function Chat({
               ))
             )}
 
+            {appQuery && <AppMatches query={appQuery} />}
             {canSearchAll && !chat.isLoading && (
               <div className="study-controls">
                 <button
