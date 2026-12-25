@@ -4,6 +4,7 @@ import {useEffect,useRef,useState} from 'react';
 import {Link,useLocation} from 'react-router-dom';
 import { mcGroups, mcTopics } from '../dataMc.js';
 import { kitGroups } from '../dataKit.js';
+import './listing.css';
 import './masterclass.css';
 
 // New kit groups ending in Masterclass become series automatically.
@@ -14,8 +15,23 @@ const href=k=>'/masterclass/'+k.id;
 const splitTitle=t=>{const i=t.indexOf(' — ');return i>0?[t.slice(0,i),t.slice(i+3)]:['',t]};
 const feItem=t=>({id:t.id,to:'/masterclass/frontend/'+t.id,badge:t.n,text:t.title});
 function readOpen(){try{return JSON.parse(sessionStorage.getItem('mc-open')||'{}')}catch{return {}}}
+function useHeads(pathname){
+  const [heads,setHeads]=useState([]);
+  useEffect(()=>{
+    setHeads([]);
+    const scan=()=>{
+      const main=document.querySelector('.mc-layout main'); if(!main||main.classList.contains('mc-fullhome'))return;
+      const list=[...main.querySelectorAll('h2')].filter(h=>h.textContent.trim().length>2&&h.getClientRects().length).slice(0,16);
+      list.forEach((h,i)=>{if(!h.id)h.id='mc-sec-'+i});
+      setHeads(list.length>1?list.map(h=>[h.id,h.textContent.trim().replace(/^\d+\s*·\s*/,'')]):[]);
+    };
+    const a=setTimeout(scan,500),b=setTimeout(scan,1800);return()=>{clearTimeout(a);clearTimeout(b)};
+  },[pathname]);
+  return heads;
+}
 function Nav({id,learned,pathname,close,tick}){
   const ref=useRef(null);
+  const heads=useHeads(pathname);
   const [q,setQ]=useState('');
   const [open,setOpen]=useState(readOpen);
   const fe=mcTopics.find(t=>pathname==='/masterclass/frontend/'+t.id);
@@ -39,6 +55,9 @@ function Nav({id,learned,pathname,close,tick}){
   const match=i=>!t||(i.badge+' '+i.text).toLowerCase().includes(t);
   const link=i=><Link key={i.id} to={i.to} className={'mc-item'+(learned.includes(i.id)?' done':'')} aria-current={i.id===activeId?'page':undefined} onClick={close}>
     {i.badge&&<b>{i.badge}</b>}<em>{i.text}</em>{learned.includes(i.id)&&<i aria-label="completed">✓</i>}</Link>;
+  const row=i=>i.id===activeId&&heads.length>1&&!t
+    ?<div key={i.id}>{link(i)}<ul className="ib-secnav" aria-label="On this page">{heads.map(([hid,h])=><li key={hid}><a href={'#'+hid} onClick={close}>{h}</a></li>)}</ul></div>
+    :link(i);
   let shown=0;
   const body=groups.map(g=>{
     const list=g.sub?g.sub.map(x=>({...x,items:x.items.filter(match)})).filter(x=>x.items.length):g.items.filter(match);
@@ -47,10 +66,10 @@ function Nav({id,learned,pathname,close,tick}){
     const isOpen=t?true:!!open[g.key];
     return <section key={g.key} className="mc-grp">
       <button type="button" className="mc-gh" aria-expanded={isOpen} onClick={()=>toggle(g.key)} disabled={!!t}>
-        <span className="mc-chev" aria-hidden="true">{isOpen?'▾':'▸'}</span><strong>{g.name}</strong><small>{t?n:g.count+'/'+g.total}</small></button>
+        <span className="mc-chev" aria-hidden="true">{isOpen?'▾':'▸'}</span><strong>{g.name}</strong><small>{t?n:g.count+'/'+g.total}</small><i className="mc-gp" style={{'--p':(100*g.count/g.total)+'%'}} aria-hidden="true"/></button>
       {isOpen&&<div className="mc-gb">
         {g.sub?<><Link to="/masterclass/frontend" className="mc-item mc-all" aria-current={onFe&&!fe?'page':undefined} onClick={close}><em>Overview of all 24 topics</em></Link>
-          {list.map(x=><div key={x.name}><span className="mc-sub">{x.name}</span>{x.items.map(link)}</div>)}</>:list.map(link)}
+          {list.map(x=><div key={x.name}><span className="mc-sub">{x.name}</span>{x.items.map(row)}</div>)}</>:list.map(row)}
       </div>}
     </section>;
   });
@@ -79,23 +98,35 @@ export function ClassPanel({id,learned}){
     </dialog></>;
 }
 export function ClassHome({learned,toggle,save,error}){
-  return <div className="mc-layout mc-full"><ClassPanel learned={learned}/><main className="mc-fullhome">
+  const [q,setQ]=useState('');
+  const needle=q.trim().toLowerCase();
+  const groups=[
+    ...series.map(g=>({name:g.name,items:g.items.map(k=>{const [badge,text]=splitTitle(k.title);return {id:k.id,to:href(k),badge,text,sum:k.summary}})})),
+    {name:'Frontend and AI architecture',items:mcTopics.map(t=>({id:t.id,to:'/masterclass/frontend/'+t.id,badge:t.n,text:t.title,sum:t.sum}))}
+  ];
+  const all=groups.reduce((n,g)=>n+g.items.length,0), done=groups.reduce((n,g)=>n+g.items.filter(i=>learned.includes(i.id)).length,0);
+  const shown=groups.map(g=>({...g,its:g.items.filter(i=>!needle||(i.badge+' '+i.text+' '+(i.sum||'')).toLowerCase().includes(needle))})).filter(g=>g.its.length);
+  const nextMcp=series[0]?.items.find(k=>!learned.includes(k.id));
+  return <div className="mc-layout mc-full"><ClassPanel learned={learned}/><main className="mc-fullhome ibx">
     <h1 className="page">Masterclass</h1>
-    <p className="lead">Trace a request, inspect the messages and decide how the system should recover.</p>
-    <Progress items={modules} learned={learned} save={save}/>
+    <p className="lead">{all} lessons in {groups.length} tracks. Trace a request, inspect the messages and decide how the system should recover. Mark lessons complete as you go.</p>
+    <div className="ibx-top">
+      <input className="ib-filter" type="search" placeholder="Search all lessons…" aria-label="Search all masterclass lessons" value={q} onChange={e=>setQ(e.target.value)}/>
+      <span className="ibx-stat"><b>{done}</b> / {all} completed</span>
+    </div>
     {error&&<p role="alert">Browser storage unavailable. Changes only last on this page.</p>}
-    {series.map(g=><section key={g.name}><h2>{g.name}</h2>{g.items.map(k=><article key={k.id} className="track-card">
-      <Link to={href(k)}><strong>{k.title} →</strong><span>{k.summary}</span></Link>
-      <label className="mc-check"><input type="checkbox" aria-label={'Completed '+k.title} checked={learned.includes(k.id)} onChange={()=>toggle(k.id)}/>{learned.includes(k.id)?'Completed':'Mark as complete'}</label>
-    </article>)}</section>)}
-    <section><h2>Interview question bank</h2>
-      <article className="track-card"><Link to="/masterclass/interview"><strong>GenAI and agentic AI architect: 11 modules of real interview questions with answers →</strong><span>Company-wise and topic-wise questions from Accenture, EY, Deloitte, TCS, Microsoft and more: RAG, agents, MCP, LLM inference, production failures. With capacity and KV-cache calculators.</span></Link></article>
-    </section>
-    <section><h2>Frontend and AI architecture</h2>
-      <article className="track-card"><Link to="/masterclass/frontend"><strong>24 topics, English and Hinglish →</strong><span>JavaScript internals to agentic AI frontends and system design cases. Every concept has an explanation, a worked example, the AI architect angle and code.</span></Link></article>
-      {mcTopics.map(t=><article key={t.id} className="track-card"><Link to={'/masterclass/frontend/'+t.id}><strong>{t.n} · {t.title} →</strong><span>{t.sum}</span></Link>
-        <label className="mc-check"><input type="checkbox" aria-label={'Completed '+t.title} checked={learned.includes(t.id)} onChange={()=>toggle(t.id)}/>{learned.includes(t.id)?'Completed':'Mark as complete'}</label></article>)}
-    </section>
+    {!needle&&nextMcp&&<Link className="ibx-resume" to={href(nextMcp)}><small>Next lesson</small><b>{nextMcp.title}</b><span>Open →</span></Link>}
+    {!needle&&<Progress items={modules} learned={learned} save={save}/>}
+    {shown.map(g=>{const d=g.items.filter(i=>learned.includes(i.id)).length;return <section key={g.name} className="mc-track"><h2>{g.name} <small>{d}/{g.items.length} completed</small></h2>
+      <div className="ibx-grid">{g.its.map(i=><article key={i.id} className={'ibx-card'+(learned.includes(i.id)?' is-done':'')}>
+        <Link to={i.to}>{i.badge&&<span className="ibx-num">{i.badge}</span>}<strong>{i.text}</strong>{i.sum&&<p>{i.sum}</p>}</Link>
+        <label className="mc-check"><input type="checkbox" aria-label={'Completed '+i.text} checked={learned.includes(i.id)} onChange={()=>toggle(i.id)}/>{learned.includes(i.id)?'Completed':'Mark as complete'}</label>
+        <i style={{'--p':learned.includes(i.id)?'100%':'0%'}} aria-hidden="true"/></article>)}</div></section>;})}
+    {needle&&!shown.length&&<p className="ib-count">No lesson matches “{q}”.</p>}
+    {!needle&&<section className="mc-track"><h2>More</h2><div className="ibx-grid">
+      <article className="ibx-card ibx-guide"><Link to="/masterclass/interview"><span className="ibx-num">Q&amp;A</span><strong>Interview question bank</strong><p>11 modules and 247 real interview questions with architect answers, stories and a mock round for each.</p></Link></article>
+      <article className="ibx-card"><Link to="/masterclass/frontend"><span className="ibx-num">FE</span><strong>Frontend and AI overview</strong><p>24 topics from JavaScript internals to agentic AI frontends and system design cases, in English and Hinglish.</p></Link></article>
+    </div></section>}
   </main></div>;
 }
 
