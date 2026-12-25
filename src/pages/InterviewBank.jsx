@@ -68,17 +68,38 @@ const live = r => !/^Not available/.test(r[1] || '');
 const qOf = m => m.sections.reduce((n, sec) => n + sec.rows.filter(live).length, 0);
 function useIb() { const [, bump] = useState(0); useEffect(() => { const f = () => bump(n => n + 1); window.addEventListener('ib-change', f); window.addEventListener('storage', f); return () => { window.removeEventListener('ib-change', f); window.removeEventListener('storage', f); }; }, []); }
 
-function SideLinks({ id, lang, sub, close }) {
+const rdS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const wrS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage unavailable */ } };
+// Which modules the reader expanded (the current one is always open) and whether the sidebar is hidden.
+function useSideState() {
+  const [open, setOpen] = useState(() => rdS('ib-side-open', {}));
+  const [collapsed, setCollapsed] = useState(() => rdS('ib-side-collapsed', false));
+  const toggle = k => setOpen(o => { const n = { ...o, [k]: !o[k] }; wrS('ib-side-open', n); return n; });
+  const setAll = v => { const n = Object.fromEntries(ibModules.map(m => [m.id, v])); wrS('ib-side-open', n); setOpen(n); };
+  const hide = () => setCollapsed(c => { wrS('ib-side-collapsed', !c); return !c; });
+  return { open, collapsed, toggle, setAll, hide };
+}
+function SideLinks({ id, lang, sub, close, st, menu }) {
   const done = readDone();
+  const { open, toggle, setAll, hide, collapsed } = st;
+  const allOpen = ibModules.every(m => open[m.id] || m.id === id);
   return <>
+    <div className="labs-bar">
+      <strong>Interview bank</strong>
+      <button type="button" className="labs-all" onClick={() => setAll(!allOpen)}>{allOpen ? 'Collapse all' : 'Expand all'}</button>
+      {!menu && <button type="button" className="labs-hide" aria-expanded={!collapsed} aria-label="Collapse the Interview bank sidebar" title="Collapse sidebar" onClick={hide}>«</button>}
+    </div>
     <Link to="/masterclass/interview" onClick={close} className={'ib-all' + (!id ? ' on' : '')} aria-current={!id ? 'page' : undefined}>{LB[lang].all}</Link>
     <h2 className="ib-sh">Question banks</h2>
-    {ibModules.map(m => { const n = qOf(m), d = doneIn(m.id, done), on = m.id === id;
+    {ibModules.map(m => { const n = qOf(m), d = doneIn(m.id, done), on = m.id === id, isOpen = on || !!open[m.id];
       return <div key={m.id} className={'ib-mod' + (on ? ' on' : '')}>
-        <Link to={'/masterclass/interview/' + m.id} onClick={close} aria-current={on ? 'page' : undefined}>
-          <b>{m.num}</b><span>{mt(m, lang)}</span><small>{d}/{n}</small><i style={{ '--p': (100 * d) / n + '%' }} aria-hidden="true" />
-        </Link>
-        {on && <ul className="ib-secnav" aria-label="Sections of this module">{m.sections.map((sec, si) => <li key={si}><a href={'#s-' + si} onClick={close}>{lang === 'hi' && sec.hh ? sec.hh : sec.h}<small>{sec.rows.filter(live).length}</small></a></li>)}</ul>}
+        <div className="ib-mh">
+          <button type="button" className="labs-chev" aria-expanded={isOpen} aria-label={(isOpen ? 'Collapse ' : 'Expand ') + mt(m, lang)} disabled={on} onClick={() => toggle(m.id)}>{isOpen ? '▾' : '▸'}</button>
+          <Link to={'/masterclass/interview/' + m.id} onClick={close} aria-current={on ? 'page' : undefined}>
+            <b>{m.num}</b><span>{mt(m, lang)}</span><small>{d}/{n}</small><i style={{ '--p': (100 * d) / n + '%' }} aria-hidden="true" />
+          </Link>
+        </div>
+        {isOpen && <ul className="ib-secnav" aria-label="Sections of this module">{m.sections.map((sec, si) => <li key={si}><Link to={'/masterclass/interview/' + m.id + '#s-' + si} onClick={close}>{lang === 'hi' && sec.hh ? sec.hh : sec.h}<small>{sec.rows.filter(live).length}</small></Link></li>)}</ul>}
       </div>; })}
     <h2 className="ib-sh">Guides</h2>
     <Link to="/masterclass/interview/principal-guide" onClick={close} className={'ib-guide' + (id === 'principal-guide' ? ' on' : '')} aria-current={id === 'principal-guide' ? 'page' : undefined}><b>★</b><span>Principal Engineer guide</span></Link>
@@ -87,12 +108,15 @@ function SideLinks({ id, lang, sub, close }) {
 }
 export function Side({ id, lang = 'en', sub }) {
   useIb();
+  const st = useSideState();
   const cur = ibModules.find(m => m.id === id);
   const label = cur ? cur.num + ' · ' + mt(cur, lang) : id === 'principal-guide' ? 'Principal Engineer guide' : 'All modules';
   const mref = useRef(null); const close = () => { if (mref.current) mref.current.open = false; };
   return <>
-    <nav className="ib-side" aria-label="Interview modules"><SideLinks id={id} lang={lang} sub={sub} /></nav>
-    <details className="ib-mnav" ref={mref}><summary><span>Modules</span><b>{label}</b></summary><nav aria-label="Interview modules (menu)"><SideLinks id={id} lang={lang} sub={sub} close={close} /></nav></details>
+    {st.collapsed
+      ? <nav className="ib-side is-min" aria-label="Interview modules"><button type="button" className="labs-hide" aria-expanded="false" aria-label="Expand the Interview bank sidebar" title="Expand sidebar" onClick={st.hide}>»</button></nav>
+      : <nav className="ib-side" aria-label="Interview modules"><SideLinks id={id} lang={lang} sub={sub} st={st} /></nav>}
+    <details className="ib-mnav" ref={mref}><summary><span>Modules</span><b>{label}</b></summary><nav aria-label="Interview modules (menu)"><SideLinks id={id} lang={lang} sub={sub} close={close} st={st} menu /></nav></details>
   </>;
 }
 
@@ -165,6 +189,7 @@ export function InterviewPage() {
   useEffect(() => { setQ(''); setOpen(null); setAll(false); setTodo(false); if (!/^#q-/.test(window.location.hash)) window.scrollTo(0, 0); }, [id]);
   // a link like #q-2-5 opens that question and scrolls to it
   useEffect(() => {
+    const sm = /^#s-(\d+)$/.exec(hash); if (sm && m) { const t = setTimeout(() => document.getElementById('s-' + sm[1])?.scrollIntoView({ block: 'start' }), 120); return () => clearTimeout(t); }
     const mm = /^#q-(\d+)-(\d+)$/.exec(hash); if (!mm || !m) return;
     setOpen(mm[1] + ':' + mm[2]); setAll(false);
     const t = setTimeout(() => { const el = document.getElementById('q-' + mm[1] + '-' + mm[2]); if (el) el.scrollIntoView({ block: 'center' }); }, 120);
