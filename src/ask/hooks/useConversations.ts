@@ -1,4 +1,9 @@
-import { buildQuery, type Preferences } from "../study";
+import {
+  buildQuery,
+  contextTurns,
+  isConcept,
+  type Preferences,
+} from "../study";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { streamAnswer } from "../services/workspace";
 import type { Conversation, Message } from "../types";
@@ -130,6 +135,10 @@ export function useConversations() {
         );
         history = start < 0 ? [] : history.slice(start);
       }
+      history =
+        prefs?.mode !== "interview" && isConcept(user.content)
+          ? []
+          : contextTurns(history);
       const query = prefs
         ? buildQuery(user.content, history, prefs)
         : user.content;
@@ -149,12 +158,20 @@ export function useConversations() {
       try {
         const response = await streamAnswer(
           query,
+          user.content,
           search,
           prefs,
           controller.signal,
           (text) => setDrafts((prev) => ({ ...prev, [id]: text })),
         );
         if (controller.signal.aborted) return;
+        if (replaceId && response.evaluation !== "reviewed") {
+          throw new Error(
+            prefs?.hi
+              ? "Naya jawab verify nahi hua. Pehle ka jawab rakha hai."
+              : "The new answer could not be verified. Your previous answer is still shown.",
+          );
+        }
         patch(id, (c) => ({
           ...c,
           messages: [
@@ -163,6 +180,7 @@ export function useConversations() {
               id: makeId(),
               role: "assistant",
               content: response.answer,
+              evaluation: response.evaluation,
               citations: response.citations,
               model: response.model,
               usage: response.usage,

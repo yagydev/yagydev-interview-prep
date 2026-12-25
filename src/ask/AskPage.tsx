@@ -1,6 +1,6 @@
 import Workspace from "./components/Workspace";
 import { useHinglish } from "../useLang.js";
-import { buildQuery, type Mode } from "./study";
+import { buildQuery, missingEvidence, type Mode } from "./study";
 import { useEffect, useRef, useState } from "react";
 import AccessGate from "./components/AccessGate";
 import Composer from "./components/Composer";
@@ -18,7 +18,7 @@ import "./ask.css";
 
 const isMobile = () => window.matchMedia("(max-width: 800px)").matches;
 
-function AskPage() {
+function AskPage({ panel = false, visible = true } = {}) {
   const [unlocked, setUnlocked] = useState(() => Boolean(getAccessCode()));
 
   useEffect(() => {
@@ -36,6 +36,8 @@ function AskPage() {
 
   return (
     <Chat
+      panel={panel}
+      visible={visible}
       onLock={() => {
         clearAccessCode();
         setUnlocked(false);
@@ -44,17 +46,27 @@ function AskPage() {
   );
 }
 
-function Chat({ onLock }: { onLock: () => void }) {
+function Chat({
+  onLock,
+  panel,
+  visible,
+}: {
+  onLock: () => void;
+  panel: boolean;
+  visible: boolean;
+}) {
   const chat = useConversations();
-  const [sidebarOpen, setSidebarOpen] = useState(() => !isMobile());
+  const [sourcesPending, setSourcesPending] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(() => !panel && !isMobile());
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!visible) return;
     endRef.current?.scrollIntoView({ block: "end" });
-  }, [chat.messages, chat.isLoading, chat.activeId, chat.draft]);
+  }, [chat.messages, chat.isLoading, chat.activeId, chat.draft, visible]);
 
   const closeOnMobile = () => {
-    if (isMobile()) setSidebarOpen(false);
+    if (panel || isMobile()) setSidebarOpen(false);
   };
 
   const hi = useHinglish();
@@ -92,18 +104,27 @@ function Chat({ onLock }: { onLock: () => void }) {
   const maxLength = interview
     ? 1050
     : 2000 - overhead - (chat.messages.length ? 300 : 0);
-  const send = (text: string) => {
+  const send = (text: string, documentId = chosen.documentId) => {
     chat.send(text, {
       mode,
       hi,
       diagram,
       model: chosen.model,
-      document: chosen.documentId,
+      document: documentId,
     });
     setSettings(null);
     setSelection(null);
   };
   const isEmpty = chat.messages.length === 0;
+  const latest = chat.messages.at(-1);
+  const previous = chat.messages.at(-2);
+  const canSearchAll =
+    previous?.role === "user" &&
+    !!previous.preferences?.document &&
+    latest?.role === "assistant" &&
+    (latest.evaluation === "unsupported" ||
+      latest.evaluation === "insufficient" ||
+      missingEvidence(latest.content));
 
   return (
     <div className={`ai-root shell ${sidebarOpen ? "sidebar-open" : ""}`}>
@@ -133,6 +154,7 @@ function Chat({ onLock }: { onLock: () => void }) {
 
       <div className="ai-app">
         <Header
+          active={visible}
           title={chat.active?.title ?? "New chat"}
           onToggleSidebar={() => setSidebarOpen((o) => !o)}
           onLock={onLock}
@@ -145,7 +167,7 @@ function Chat({ onLock }: { onLock: () => void }) {
                 type="button"
                 key={value}
                 aria-pressed={mode === value}
-                disabled={chat.isLoading}
+                disabled={chat.isLoading || sourcesPending}
                 onClick={() =>
                   setSelection({ id: chat.activeId, mode: value, diagram })
                 }
@@ -164,7 +186,7 @@ function Chat({ onLock }: { onLock: () => void }) {
                 <input
                   type="checkbox"
                   checked={diagram}
-                  disabled={chat.isLoading}
+                  disabled={chat.isLoading || sourcesPending}
                   onChange={(e) =>
                     setSelection({
                       id: chat.activeId,
@@ -179,6 +201,8 @@ function Chat({ onLock }: { onLock: () => void }) {
             <Workspace
               active={chat.active}
               restore={chat.restore}
+              pending={sourcesPending}
+              setPending={setSourcesPending}
               busy={chat.isLoading}
               model={chosen.model}
               documentId={chosen.documentId}
@@ -188,6 +212,22 @@ function Chat({ onLock }: { onLock: () => void }) {
               }
             />
           </div>
+          {chosen.documentId && (
+            <div className="ask-scope">
+              <span>
+                {hi
+                  ? "Search sirf selected files mein hai."
+                  : "Search is limited to selected files."}
+              </span>
+              <button
+                type="button"
+                disabled={chat.isLoading || sourcesPending}
+                onClick={() => setSettings({ ...chosen, documentId: "" })}
+              >
+                {hi ? "Filter hatao" : "Clear filter"}
+              </button>
+            </div>
+          )}
           <small>
             {hi ? "Hinglish" : "English"} ·{" "}
             {interview
@@ -225,7 +265,7 @@ function Chat({ onLock }: { onLock: () => void }) {
                         )
                     : send
                 }
-                disabled={chat.isLoading}
+                disabled={chat.isLoading || sourcesPending}
               />
             ) : (
               chat.messages.map((m, i) => (
@@ -247,6 +287,19 @@ function Chat({ onLock }: { onLock: () => void }) {
               ))
             )}
 
+            {canSearchAll && !chat.isLoading && (
+              <div className="study-controls">
+                <button
+                  type="button"
+                  disabled={sourcesPending}
+                  onClick={() => send(previous.content, "")}
+                >
+                  {hi
+                    ? "Sabhi sources mein dobara khojo"
+                    : "Retry with all sources"}
+                </button>
+              </div>
+            )}
             {chat.isLoading && chat.draft && (
               <div
                 className="bubble bubble-assistant"
@@ -289,6 +342,7 @@ function Chat({ onLock }: { onLock: () => void }) {
                 : "Ask a question about your documents…"
           }
           onSend={send}
+          sourcesPending={sourcesPending}
           isLoading={chat.isLoading}
           focusKey={chat.activeId}
         />

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildQuery, flowEdges } from "../src/ask/study.ts";
+import { buildQuery, contextTurns, flowEdges } from "../src/ask/study.ts";
 
 const prefs = { mode: "chat", hi: false, diagram: false };
 const pair = (text, preferences = prefs) => [
@@ -56,4 +56,61 @@ test("API budget retains the latest interview question and full answer", () => {
   assert.ok(query.length <= 2000);
   assert.ok(query.startsWith(answer));
   assert.match(query, /What about latency/);
+});
+
+test("a fresh concept drops unrelated history and architect design boilerplate", () => {
+  const architect = { ...prefs, mode: "architect" };
+  for (const question of ["What is Kafka?", "Kafka kya hai?"]) {
+    const query = buildQuery(question, pair("Bedrock"), architect);
+    assert.match(query, /short definition/);
+    assert.doesNotMatch(query, /Bedrock|failure test/);
+  }
+  assert.match(
+    buildQuery("What are its trade-offs?", pair("Kafka"), architect),
+    /reply Kafka/,
+  );
+});
+
+test("declined questions cannot contaminate the next retrieval", () => {
+  const declined = pair("rejected");
+  declined[1].evaluation = "blocked";
+  assert.deepEqual(
+    contextTurns([
+      ...pair("valid"),
+      ...declined,
+      { role: "user", content: "aborted" },
+    ]),
+    pair("valid"),
+  );
+});
+
+test("architect answers follow requested depth and task", () => {
+  const architect = { ...prefs, mode: "architect" };
+  for (const [question, expected] of [
+    ["Explain Kafka in detail", /Explain in depth/],
+    ["What is the refund deadline?", /specific question first/],
+    ["What is the difference between Kafka and SQS?", /Compare both options/],
+    ["What is Kafka used for?", /specific question first/],
+  ]) {
+    const prompt = buildQuery(question, [], architect);
+    assert.match(prompt, expected);
+    assert.doesNotMatch(prompt, /short definition|suggest a failure test/);
+  }
+});
+
+test("short definition requests do not inherit unrelated context", () => {
+  for (const question of [
+    "what attention",
+    "whats transformar",
+    "what's an LLM?",
+  ]) {
+    const query = buildQuery(question, pair("Bedrock"), prefs);
+    assert.match(query, /short definition/);
+    assert.doesNotMatch(query, /Bedrock/);
+  }
+  const old = pair("what attention");
+  old[1].content =
+    "The supplied excerpts do not contain any information about attention.";
+  old[1].evaluation = "reviewed";
+  assert.deepEqual(contextTurns(old), []);
 });
