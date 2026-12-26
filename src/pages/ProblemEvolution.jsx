@@ -5,12 +5,43 @@ import { SectionLayout } from './LabsLayout.jsx';
 import { navigation } from './Problem.jsx';
 import { storyPath } from '../data/platformStory.js';
 import { versions, layers, topics, stack, requestPath, documentPath, failures, numbers, drill, sections } from '../data/problemEvolution.js';
+import { essenceGroups } from '../data/essenceIndex.js';
 import './problem.css';
 
 const tags = versions.map((v) => v.tag);
 
 function Tag({ v, on }) {
   return <span className={'ev-tag' + (on ? ' on' : '')}>{v}</span>;
+}
+
+function EssenceIndex({ sel }) {
+  const [q, setQ] = useState('');
+  const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const match = (r) => words.every((w) => (r.title + ' ' + r.essence).toLowerCase().includes(w));
+  const groups = essenceGroups.filter((g) => sel === 'all' || g.tag === sel).map((g) => ({ ...g, hits: g.rows.filter(match) })).filter((g) => !q || g.hits.length);
+  const total = groups.reduce((n, g) => n + g.hits.length, 0);
+  return (
+    <>
+      <label className="ev-search">
+        <span>Filter sections</span>
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Try: outbox, quota, pre-filter, fencing" />
+      </label>
+      <p className="il-mute" role="status">{total} sections{q ? ' match' : ''}. Each line is the one thing to remember; open the title for the full section.</p>
+      {groups.map((g) => (
+        <details key={g.tag} className="ev-grp" open={Boolean(q) || sel === g.tag}>
+          <summary><Tag v={g.tag} on={sel === g.tag} /> {g.name} <small>({g.hits.length})</small></summary>
+          <ul className="ev-ess">
+            {g.hits.map((r) => (
+              <li key={r.id}>
+                <Link to={r.to}><b>{g.tag === 'V3' ? (r.n ? r.n : '·') : r.n}</b> {r.title}</Link>
+                <span>{r.essence}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))}
+    </>
+  );
 }
 
 function Steps({ rows, sel }) {
@@ -203,6 +234,12 @@ export default function ProblemEvolution() {
               <p>{a}</p>
             </details>
           ))}
+        </section>
+
+        <section id="ev-index">
+          <h2>Section essence index</h2>
+          <p>Every section of every version in one line each: {essenceGroups.reduce((n, g) => n + g.rows.length, 0)} sections. Pick a version above to narrow it, or filter by a word.</p>
+          <EssenceIndex sel={sel} />
         </section>
 
         <section id="ev-pages">

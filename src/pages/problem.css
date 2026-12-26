@@ -294,3 +294,12 @@
   .ev-ladder li a { grid-column: 1 / -1 }
   .ev-steps li { grid-template-columns: 1fr }
 }
+.ev-search { display: grid; gap: 4px; margin: 12px 0 }
+.ev-search input { font: inherit; min-height: 44px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink) }
+.ev-grp { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); margin: 8px 0; padding: 4px 14px }
+.ev-grp summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; gap: 6px; font-weight: 600 }
+.ev-ess { list-style: none; padding: 0; margin: 4px 0 8px }
+.ev-ess li { display: grid; grid-template-columns: minmax(180px, 32%) 1fr; gap: 4px 14px; padding: 8px 0; border-top: 1px solid var(--line) }
+.ev-ess li a b { color: var(--y); margin-right: 4px }
+.ev-ess li span { color: var(--ink) }
+@media (max-width: 720px) { .ev-ess li { grid-template-columns: 1fr } }
