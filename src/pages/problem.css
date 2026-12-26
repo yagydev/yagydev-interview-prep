@@ -303,3 +303,13 @@
 .ev-ess li a b { color: var(--y); margin-right: 4px }
 .ev-ess li span { color: var(--ink) }
 @media (max-width: 720px) { .ev-ess li { grid-template-columns: 1fr } }
+
+/* Problem landing page */
+.ph-paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0 }
+.ph-paths a { display: grid; gap: 6px; padding: 14px 16px; border: 1px solid var(--line); border-left: 4px solid var(--y); border-radius: 10px; background: var(--panel) }
+.ph-paths span { color: var(--mute); font-size: 14px }
+.ph-theme h3 { margin: 22px 0 4px; font-size: 1.1rem }
+.ph-theme h3 small { color: var(--mute); font-weight: 400; margin-left: 6px }
+.ph-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 10px 0 }
+.ph-cards h4 { margin: 0 0 6px; font-size: 1rem; text-transform: none; letter-spacing: 0; color: var(--ink) }
+.ph-read { display: flex; flex-wrap: wrap; gap: 4px 12px }

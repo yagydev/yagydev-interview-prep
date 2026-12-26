@@ -30,6 +30,7 @@ const Problem = lazy(() => import('./pages/Problem.jsx'));
 const PaymentLab = lazy(() => import('./pages/PaymentLab.jsx'));
 const ControlPlaneLab = lazy(() => import('./pages/ControlPlaneLab.jsx'));
 const PlatformStory = lazy(() => import('./pages/PlatformStory.jsx'));
+const ProblemHome = lazy(() => import('./pages/ProblemHome.jsx'));
 const ProblemEvolution = lazy(() => import('./pages/ProblemEvolution.jsx'));
 const ApprovalLab = lazy(() => import('./pages/ApprovalLab.jsx'));
 const GuardrailLab = lazy(() => import('./pages/GuardrailLab.jsx'));
@@ -140,7 +141,9 @@ export default function App() {
         <Route path="/problem/evolution" element={<ProblemEvolution />} />
         <Route path="/problem/control-plane" element={<ControlPlaneLab />} />
         <Route path="/lab/control-plane" element={<Navigate to="/problem/control-plane" replace />} />
-        <Route path="/problem/:chapter?" element={<Problem />} />
+        <Route path="/problem" element={<ProblemHome />} />
+        <Route path="/problem/overview" element={<Problem overview />} />
+        <Route path="/problem/:chapter" element={<Problem />} />
         <Route path="/ai-architect/:lesson?" element={<Architect />} />
         <Route path="/" element={<Home />} />
         <Route path="/ask" element={<AskPage />} />

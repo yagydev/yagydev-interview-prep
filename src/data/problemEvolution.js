@@ -4,7 +4,7 @@ export const evolutionPath = '/problem/evolution';
 
 export const versions = [
   {
-    tag: 'V3', name: 'Enterprise AI Platform V3', to: '/problem', pages: '19 chapters, 35 decisions',
+    tag: 'V3', name: 'Enterprise AI Platform V3', to: '/problem/overview', pages: '19 chapters, 35 decisions',
     question: 'What is the whole shape of the system?',
     changed: ['Starts from five departments that each want one assistant but have different data, rules and risk.', 'Defines 4 gateways, 3 execution cells, 6 knowledge bases, 5 agents, 5+ MCP tool servers and a control plane above them.'],
     why: 'Nothing can be reviewed until the boundaries are named. V3 says what the assistant is not: not a core banking replacement, not an autonomous decider, not a tool with broad cross-domain access.',
@@ -179,4 +179,15 @@ export const sections = [
   ['ev-drill', 'Interview drill'],
   ['ev-index', 'Section essence index'],
   ['ev-pages', 'Go deeper: version pages'],
+];
+
+// The most-asked topics grouped by the question an interviewer is really asking.
+export const themes = [
+  { id: 'govern', name: 'Who sets the rules?', blurb: 'Governance without a bottleneck.', topics: ['Control plane vs data plane', 'Policy: PAP, PDP, PIP, PEP', 'Safe configuration change', 'Quota without a bottleneck'] },
+  { id: 'run', name: 'Where does the work run?', blurb: 'Isolation, routing and scale.', topics: ['Cells and blast radius', 'Cell routing and affinity', 'Capacity and cost'] },
+  { id: 'enter', name: 'How does a request get in?', blurb: 'Identity, admission and streaming.', topics: ['API gateway vs BFF vs router', 'Authentication and authorization', 'Rate limiting vs admission control', 'Streaming and deadlines'] },
+  { id: 'know', name: 'How does it find what it may see?', blurb: 'Retrieval that respects permissions.', topics: ['Federated RAG', 'Hybrid search, RRF, reranking', 'Document-level authorization', 'RAG evaluation'] },
+  { id: 'ingest', name: 'How does knowledge stay correct?', blurb: 'Safe ingestion, versions and deletion.', topics: ['Ingestion pipeline consistency', 'Versioning, ACL sync and deletion'] },
+  { id: 'act', name: 'How does it act and answer?', blurb: 'Tools, models and write safety.', topics: ['MCP tools and risky writes', 'Multi-LLM and model routing'] },
+  { id: 'operate', name: 'How do you run and defend it?', blurb: 'Observe, recover, decide.', topics: ['Observability and SLOs', 'Resilience and disaster recovery', 'Trade-offs and decision records'] },
 ];

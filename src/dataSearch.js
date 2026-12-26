@@ -35,7 +35,7 @@ export const index = [
   ...cellTopics.map(({ id, title, body, story }) => ({ kind: 'Problem', title: 'V5.03 · ' + title, href: cellPath + '#' + id, text: story.join(' ') + ' ' + strip(body) })),
   ...platform.map((section, i) => ({
     kind: 'Problem', title: 'Enterprise AI Platform V3 · ' + section.title,
-    href: i ? '/problem/' + i : '/problem',
+    href: i ? '/problem/' + i : '/problem/overview',
     text: section.blocks.flatMap(block => Object.values(block).flat(2)).join(' '),
   })),
   ...ibModules.map(m => ({ kind: 'Masterclass', title: 'Interview bank ' + m.num + ' · ' + m.title, href: '/masterclass/interview/' + m.id, text: [m.blurb, ...Object.values(m.round).flatMap(round => Object.values(round)), m.hi ? m.hi.t + ' ' + m.hi.b : '', ...m.sections.flatMap(x => x.rows.map(r => r[0] + ' ' + r[1] + ' ' + (r.x ? r.x.join(' ') : '') + ' ' + (r.hi ? r.hi.join(' ') : '') + ' ' + (r.hx ? r.hx.join(' ') : '')))].join(' ') })),
