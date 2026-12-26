@@ -4,6 +4,7 @@ import { gatewayTopics, gatewayPath } from './data/gatewayRouting.js';
 import { cellTopics, cellPath } from './data/cellExecution.js';
 import { controlPlaneTopics } from './data/controlPlaneLab.js';
 import { storyParts, storyPath } from './data/platformStory.js';
+import { evolutionPath, versions as evVersions, topics as evTopics } from './data/problemEvolution.js';
 import platform from './data/platformV3.json';
 import { book, story, glossary, patterns, slug, termId } from './dataCore.js';
 import { ibModules } from './dataInterview.js';
@@ -22,6 +23,9 @@ function sections(md) {
 export const index = [
   ...pg.map(b => ({ kind: 'Masterclass', title: 'Principal Engineer guide · ' + b.title, href: '/masterclass/interview/principal-guide#' + b.id, text: strip(b.parts.map(p => p.md).join(' ')) })),
   ...controlPlaneTopics.map(({ id, title, body }) => ({ kind: 'Problem', title: 'V5.02 · ' + title, href: '/problem/control-plane#' + id, text: strip(body.split('||EN||').pop()) })),
+  { kind: 'Problem', title: 'V3 to V5.06 in one view · What changed in each version', href: evolutionPath + '#ev-versions', text: evVersions.map(v => [v.tag, v.name, v.question, ...v.changed, v.why, ...v.concepts, v.line].join(' ')).join(' ') },
+  { kind: 'Problem', title: 'V3 to V5.06 in one view · Most-asked interview topics', href: evolutionPath + '#ev-topics', text: evTopics.map(t => t.t + ' ' + t.a).join(' ') },
+  { kind: 'Problem', title: 'V3 to V5.06 in one view · Architecture map and technology used', href: evolutionPath + '#ev-map', text: 'architecture map layers experience entry execution cells gateways knowledge control plane stack Spring Boot Kafka PostgreSQL OpenSearch Kubernetes LangGraph' },
   ...storyParts.map(({ id, title, body }) => ({ kind: 'Problem', title: 'The complete story · ' + title, href: storyPath + '#' + id, text: strip(body) })),
   ...ingestionTopics.map(({ id, title, body, story }) => ({ kind: 'Problem', title: 'V5.06 · ' + title, href: ingestionPath + '#' + id, text: story.join(' ') + ' ' + strip(body) })),
   ...federatedTopics.map(({ id, title, body, story }) => ({ kind: 'Problem', title: 'V5.05 · ' + title, href: federatedPath + '#' + id, text: story.join(' ') + ' ' + strip(body) })),

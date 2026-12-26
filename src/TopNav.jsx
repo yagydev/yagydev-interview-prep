@@ -39,6 +39,7 @@ export const MENU = [
   { id: 'design', label: 'Design', items: [
     ['/lab', 'Interactive labs', '18 design problems with simulators and failure cases'],
     ['/problem', 'Enterprise AI Platform V3', 'Banking Copilot architecture design'],
+    ['/problem/evolution', 'V3 to V5.06 in one view', 'What changed in each version and why, architecture map and the most-asked topics'],
     ['/problem/knowledge-ingestion', 'V5.06 Knowledge ingestion and document lifecycle', 'Source connectors, OCR, versioning, indexing and revocation'],
     ['/problem/federated-rag', 'V5.05 Enterprise federated RAG', 'Knowledge bases, ingestion, hybrid retrieval and evaluation'],
     ['/problem/gateway-routing', 'V5.04 API gateway, BFF and intelligent routing', 'Admission control, routing, streaming and capacity'],
@@ -65,7 +66,7 @@ export const MENU = [
 export const DIRECT = [];
 
 // Pages with no Hinglish text yet. The language switch says so before the reader tries it.
-const ENGLISH_ONLY = /^\/($|(book|posters|paths|saved|weak|trail)$|(kit|sprint|story|project)(\/|$)|problem\/story$|masterclass$|masterclass\/53-|lab\/bedrock$)/;
+const ENGLISH_ONLY = /^\/($|(book|posters|paths|saved|weak|trail)$|(kit|sprint|story|project)(\/|$)|problem\/(story|evolution)$|masterclass$|masterclass\/53-|lab\/bedrock$)/;
 
 const isOn = (path, to) => {
   if (to === '/masterclass') return (path === '/masterclass' || path.startsWith('/masterclass/')) && !path.startsWith('/masterclass/interview') && !path.startsWith('/masterclass/frontend');
