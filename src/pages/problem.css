@@ -254,3 +254,43 @@
     max-height: 90px;
   }
 }
+
+/* V3 to V5.06 combined view */
+.ev .dim { opacity: 0.38 }
+.ev-tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; margin: 0 4px 2px 0; border: 1px solid var(--line); border-radius: 999px; color: var(--mute); white-space: nowrap }
+.ev-tag.on { background: var(--y); color: #111; border-color: var(--y) }
+.ev-filter { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px }
+.ev-filter button { font: inherit; min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer }
+.ev-filter button[aria-pressed='true'] { background: var(--y); color: #111; border-color: var(--y); font-weight: 700 }
+.ev-ladder, .ev-steps { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 8px }
+.ev-ladder li, .ev-steps li { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 12px; align-items: baseline; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel) }
+.ev-steps li { grid-template-columns: 70px 150px 1fr }
+.ev-map { display: grid; gap: 10px; margin: 16px 0 }
+.ev-layer { border: 1px solid var(--line); border-left: 4px solid var(--y); border-radius: 10px; background: var(--panel); padding: 12px 16px }
+.ev-layer.ev-control { border-style: dashed; border-left-style: solid }
+.ev-layer-h { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: baseline }
+.ev-layer h3 { margin: 0; font-size: 1.05rem }
+.ev-layer ul { margin: 8px 0 4px; padding-left: 20px }
+.ev-layer p { margin: 4px 0 0; color: var(--mute); font-size: 14px }
+.ev-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 16px 0 }
+.ev-card { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 14px 16px }
+.ev-card header { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline }
+.ev-card h3 { margin: 0; font-size: 1.05rem }
+.ev-card h4 { margin: 12px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mute) }
+.ev-card p, .ev-card ul { margin: 4px 0 }
+.ev-q { font-weight: 700 }
+.ev-chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px }
+.ev-chips li { font-size: 13px; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px }
+.ev-say { border-left: 3px solid var(--y); padding-left: 10px }
+.ev td a { display: block; white-space: nowrap }
+.ev-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 16px 0 }
+.ev-nums div { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 12px 14px }
+.ev-nums dt { font-size: 1.3rem; font-weight: 800; color: var(--y) }
+.ev-nums dd { margin: 4px 0 0; font-size: 14px }
+.ev-qa { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 8px 14px; margin: 8px 0 }
+.ev-qa summary { cursor: pointer; min-height: 32px; font-weight: 600 }
+@media (max-width: 720px) {
+  .ev-ladder li { grid-template-columns: auto 1fr }
+  .ev-ladder li a { grid-column: 1 / -1 }
+  .ev-steps li { grid-template-columns: 1fr }
+}

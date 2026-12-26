@@ -12,6 +12,7 @@ import { gatewayTopics, gatewayPath } from '../data/gatewayRouting.js';
 import { cellTopics, cellPath } from '../data/cellExecution.js';
 import { controlPlaneTopics } from '../data/controlPlaneLab.js';
 import { storyParts, storyPath } from '../data/platformStory.js';
+import { evolutionPath, sections as evolutionSections } from '../data/problemEvolution.js';
 import './problem.css';
 
 const url = (i) => (i ? '/problem/' + i : '/problem');
@@ -63,7 +64,14 @@ function chapterGroups(lang) {
     to: storyPath,
     secs: storyParts.map(({ id, label }, i) => [id, label]),
   };
-  return [v3, story, cp, {
+  const evolution = {
+    tag: 'V3 to V5.06',
+    heading: 'The combined view',
+    name: lang === 'hi' ? 'Sab versions ek jagah' : 'All versions in one view',
+    to: evolutionPath,
+    secs: evolutionSections,
+  };
+  return [evolution, v3, story, cp, {
     tag: 'V5.03',
     heading: 'V5.03 · Enterprise cell-based execution',
     name: lang === 'hi' ? 'Saare sections' : 'All sections',
@@ -294,6 +302,9 @@ export default function Problem() {
                     : 'How can five banking teams share one AI assistant while keeping control of their own data, permissions and approvals?'}
                 </p>
                 <div className="problem-links">
+                  <Link to={evolutionPath}>
+                    V3 to V5.06 in one view: what changed and why →
+                  </Link>
                   <Link to="/problem/1">
                     {hi ? 'Master diagram dekhein' : 'Master architecture'} →
                   </Link>
