@@ -246,7 +246,7 @@ export default function ControlPlaneLab() {
         <Link to="/">Home</Link> › <Link to="/problem">Problem</Link> › V5.02 Control plane
       </Breadcrumb>
       <header className="il-hero">
-        <small>V5.02 · <Link to="/problem">{t('Enterprise AI Platform V3', 'Enterprise AI Platform V3')}</Link> · Principal Architect</small>
+        <small>V5.02 · <Link to="/problem/overview">{t('Enterprise AI Platform V3', 'Enterprise AI Platform V3')}</Link> · Principal Architect</small>
         <h1 className="page">Centralized AI Control Plane Architecture</h1>
         <p className="lead">
           {t(

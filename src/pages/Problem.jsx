@@ -15,7 +15,7 @@ import { storyParts, storyPath } from '../data/platformStory.js';
 import { evolutionPath, sections as evolutionSections } from '../data/problemEvolution.js';
 import './problem.css';
 
-const url = (i) => (i ? '/problem/' + i : '/problem');
+const url = (i) => (i ? '/problem/' + i : '/problem/overview');
 const figures = sections.flatMap((section, chapter) =>
   section.blocks
     .filter((b) => b.figure)
@@ -41,7 +41,7 @@ function chapterGroups(lang) {
     tag: 'V3',
     heading: 'Enterprise AI Platform V3',
     name: lang === 'hi' ? 'Ek nazar mein' : 'Overview',
-    to: '/problem',
+    to: '/problem/overview',
     secs: sections
       .map(({ title }, i) => [
         'chapter-' + i,
@@ -71,7 +71,14 @@ function chapterGroups(lang) {
     to: evolutionPath,
     secs: evolutionSections,
   };
-  return [evolution, v3, story, cp, {
+  const home = {
+    tag: 'Start',
+    heading: 'Start here',
+    name: lang === 'hi' ? 'Sabse zaroori topics' : 'The most-asked topics',
+    to: '/problem',
+    secs: [],
+  };
+  return [home, evolution, v3, story, cp, {
     tag: 'V5.03',
     heading: 'V5.03 · Enterprise cell-based execution',
     name: lang === 'hi' ? 'Saare sections' : 'All sections',
@@ -179,7 +186,7 @@ function DiagramWalk({ figure, caption, hi }) {
         <Link to={'#figure-' + figure}>
           ↑ {hi ? 'Diagram par lautain' : 'Back to diagram'}
         </Link>
-        <Link to="/problem#diagrams">
+        <Link to="/problem/overview#diagrams">
           {hi ? 'Saare diagrams' : 'All diagrams'} →
         </Link>
       </div>
@@ -258,8 +265,9 @@ function Block({ block, hi, id, decisions }) {
   );
 }
 
-export default function Problem() {
-  const { chapter } = useParams();
+export default function Problem({ overview = false }) {
+  const { chapter: param } = useParams();
+  const chapter = overview ? undefined : param;
   const hi = useHinglish();
 
   const n = Number(chapter || 0);
@@ -268,7 +276,7 @@ export default function Problem() {
     !sections[n] ||
     (chapter && String(n) !== chapter)
   )
-    return <Navigate to="/problem" replace />;
+    return <Navigate to="/problem/overview" replace />;
   const title = (i) => (i === 0 && hi ? 'Ek nazar mein' : sections[i].title);
   const label = hi ? 'Chapter chunein' : 'Choose a chapter';
   return (
@@ -281,7 +289,7 @@ export default function Problem() {
     >
       <div className="wrap">
         <Breadcrumb>
-          <Link to="/">Home</Link> › <Link to="/problem">Problem</Link> ›
+          <Link to="/">Home</Link> › <Link to="/problem">Problem</Link> ›{' '}
           Enterprise AI Platform V3{n > 0 ? ' · ' + n : ''}
         </Breadcrumb>
         <div className="problem-reader">

@@ -16,3 +16,8 @@ test('topic links point to real Problem routes and section ids', () => {
 test('section ids are unique', () => {
   assert.equal(new Set(sections.map((s) => s[0])).size, sections.length);
 });
+import { themes } from '../src/data/problemEvolution.js';
+test('landing themes place every most-asked topic exactly once', () => {
+  const placed = themes.flatMap((t) => t.topics).sort();
+  assert.deepEqual(placed, topics.map((t) => t.t).sort());
+});

@@ -9,7 +9,7 @@ import { ingestionTopics, ingestionPath } from './knowledgeIngestion.js';
 
 const rows = (topics, path) => topics.map(({ id, n, title }) => ({ id, n, title, to: path + '#' + id, essence: essence[id] }));
 export const essenceGroups = [
-  { tag: 'V3', name: 'Enterprise AI Platform V3', rows: platform.map((s, i) => ({ id: 'v3-' + i, n: i, title: s.title.replace(/^\d+\s+/, ''), to: i ? '/problem/' + i : '/problem', essence: essence['v3-' + i] })) },
+  { tag: 'V3', name: 'Enterprise AI Platform V3', rows: platform.map((s, i) => ({ id: 'v3-' + i, n: i, title: s.title.replace(/^\d+\s+/, ''), to: i ? '/problem/' + i : '/problem/overview', essence: essence['v3-' + i] })) },
   { tag: 'V5.02', name: 'Centralized AI control plane', rows: rows(controlPlaneTopics, '/problem/control-plane') },
   { tag: 'V5.03', name: 'Cell-based execution', rows: rows(cellTopics, cellPath) },
   { tag: 'V5.04', name: 'API gateway, BFF and routing', rows: rows(gatewayTopics, gatewayPath) },

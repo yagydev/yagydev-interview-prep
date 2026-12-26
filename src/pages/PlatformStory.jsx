@@ -21,7 +21,7 @@ export default function PlatformStory() {
         </Breadcrumb>
         <header className="il-hero">
           <small>
-            <Link to="/problem">Enterprise AI Platform V3</Link> · V5.02 to V5.06 · Principal Architect
+            <Link to="/problem/overview">Enterprise AI Platform V3</Link> · V5.02 to V5.06 · Principal Architect
           </small>
           <h1 className="page">The complete story: one bank, five departments, one governed AI platform</h1>
           <p className="lead">
@@ -47,7 +47,7 @@ export default function PlatformStory() {
           </section>
         ))}
         <p>
-          Continue with <Link to="/problem">V3 overview</Link>, <Link to="/problem/control-plane">V5.02</Link>,{' '}
+          Continue with <Link to="/problem/overview">V3 overview</Link>, <Link to="/problem/control-plane">V5.02</Link>,{' '}
           <Link to="/problem/cell-execution">V5.03</Link>, <Link to="/problem/gateway-routing">V5.04</Link>,{' '}
           <Link to="/problem/federated-rag">V5.05</Link> and <Link to="/problem/knowledge-ingestion">V5.06</Link>.
         </p>

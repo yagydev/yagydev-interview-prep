@@ -90,13 +90,13 @@ export function SectionLayout({ groups, title, picker, sectionPicker, storageKey
       {!collapsed && groups.map((l, gi) => { const on = pathname === l.to || l.secs.some(x => x[2] === pathname), isOpen = !!open[l.to]; return <Fragment key={l.to}>{l.heading && l.heading !== groups[gi - 1]?.heading && <h2 className="labs-top">{l.heading}</h2>}<section className="labs-grp">
         <div className={'labs-gh' + (on ? ' on' : '')}>
           <button type="button" className="labs-chev" aria-expanded={isOpen} aria-label={(isOpen ? 'Collapse ' : 'Expand ') + l.name} onClick={() => toggle(l.to)}>{isOpen ? '▾' : '▸'}</button>
-          <Link to={l.to} aria-current={on ? 'page' : undefined}><span>{l.tag}</span>{l.name}</Link><small>{l.secs.length}</small>
+          <Link to={l.to} aria-current={on ? 'page' : undefined}><span>{l.tag}</span>{l.name}</Link>{l.secs.length > 0 && <small>{l.secs.length}</small>}
         </div>
         {isOpen && <ul className="labs-secs">{l.secs.map(([id, t, href], i) => <li key={id}><Link to={href || l.to + '#' + id} onClick={href ? undefined : e => jump(e, l.to, id)} className={((href ? pathname === href : on && here === id) ? 'active' : '') + ((seen[l.to] || []).includes(id) ? ' seen' : '')} aria-current={(href ? pathname === href : on && here === id) ? 'location' : undefined}><span>{i + 1}</span>{t}</Link></li>)}</ul>}
       </section></Fragment>; })}
     </aside>
     <div className="labs-main" ref={main}>
-      {own && <div className="sec-view">
+      {own && ids.length > 0 && <div className="sec-view">
         <span>{whole ? ids.length + ' sections on one page' : 'Section ' + (at + 1) + ' of ' + ids.length}</span>
         <button type="button" aria-pressed={whole} onClick={() => setView(!whole)}>{whole ? 'One section at a time' : 'Show whole page'}</button>
       </div>}
