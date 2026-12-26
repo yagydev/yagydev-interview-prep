@@ -177,5 +177,6 @@ export const sections = [
   ['ev-failures', 'When things go wrong'],
   ['ev-numbers', 'Numbers worth remembering'],
   ['ev-drill', 'Interview drill'],
+  ['ev-index', 'Section essence index'],
   ['ev-pages', 'Go deeper: version pages'],
 ];
