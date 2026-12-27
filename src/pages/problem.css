@@ -303,3 +303,29 @@
 .ev-ess li a b { color: var(--y); margin-right: 4px }
 .ev-ess li span { color: var(--ink) }
 @media (max-width: 720px) { .ev-ess li { grid-template-columns: 1fr } }
+
+/* Problem landing page */
+.ph-paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0 }
+.ph-paths a { display: grid; gap: 6px; padding: 14px 16px; border: 1px solid var(--line); border-left: 4px solid var(--y); border-radius: 10px; background: var(--panel) }
+.ph-paths span { color: var(--mute); font-size: 14px }
+.ph-theme h3 { margin: 22px 0 4px; font-size: 1.1rem }
+.ph-theme h3 small { color: var(--mute); font-weight: 400; margin-left: 6px }
+.ph-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 10px 0 }
+.ph-cards h4 { margin: 0 0 6px; font-size: 1rem; text-transform: none; letter-spacing: 0; color: var(--ink) }
+.ph-read { display: flex; flex-wrap: wrap; gap: 4px 12px }
+
+/* Architecture notes reader */
+.an-list { list-style: none; padding: 0; margin: 18px 0; display: grid; gap: 10px }
+.an-list a { text-decoration: none; font-weight: 400; display: grid; grid-template-columns: 40px 1fr; gap: 14px; padding: 14px 16px; border: 1px solid var(--line); border-left: 4px solid var(--y); border-radius: 10px; background: var(--panel); color: var(--ink) }
+.an-list a:hover { border-color: var(--y) }
+.an-n { font-size: 1.6rem; font-weight: 800; color: var(--y); line-height: 1 }
+.an-list b { display: block; font-size: 1.05rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px }
+.an-list small { display: block; color: var(--y); margin: 2px 0 4px }
+.an-list em { font-style: normal; color: var(--mute); font-size: 14.5px }
+.an-toc { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 6px 14px; margin: 14px 0 22px }
+.an-toc summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; font-weight: 600 }
+.an-toc ol { margin: 4px 0 10px; padding-left: 22px; columns: 2; column-gap: 28px; font-size: 14.5px; line-height: 1.7 }
+.an .md h2 { margin-top: 34px; scroll-margin-top: 80px }
+.an .md h3 { scroll-margin-top: 80px }
+.an-step { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 30px 0 }
+@media (max-width: 720px) { .an-toc ol { columns: 1 } }
