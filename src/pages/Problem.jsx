@@ -13,6 +13,7 @@ import { cellTopics, cellPath } from '../data/cellExecution.js';
 import { controlPlaneTopics } from '../data/controlPlaneLab.js';
 import { storyParts, storyPath } from '../data/platformStory.js';
 import { evolutionPath, sections as evolutionSections } from '../data/problemEvolution.js';
+import { archNotes, notesPath } from '../data/archNotes.js';
 import './problem.css';
 
 const url = (i) => (i ? '/problem/' + i : '/problem/overview');
@@ -78,7 +79,14 @@ function chapterGroups(lang) {
     to: '/problem',
     secs: [],
   };
-  return [home, evolution, v3, story, cp, {
+  const notes = {
+    tag: 'Notes',
+    heading: 'Architecture notes',
+    name: lang === 'hi' ? 'Architecture notes' : 'Security, resiliency and GenAI',
+    to: notesPath,
+    secs: archNotes.map(({ id, title }) => [id, title, notesPath + '/' + id]),
+  };
+  return [home, evolution, notes, v3, story, cp, {
     tag: 'V5.03',
     heading: 'V5.03 · Enterprise cell-based execution',
     name: lang === 'hi' ? 'Saare sections' : 'All sections',
