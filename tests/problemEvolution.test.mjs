@@ -16,8 +16,13 @@ test('topic links point to real Problem routes and section ids', () => {
 test('section ids are unique', () => {
   assert.equal(new Set(sections.map((s) => s[0])).size, sections.length);
 });
-import { themes } from '../src/data/problemEvolution.js';
-test('landing themes place every most-asked topic exactly once', () => {
-  const placed = themes.flatMap((t) => t.topics).sort();
+import { explorer, essentials, routes } from '../src/data/problemEvolution.js';
+test('landing blocks place every most-asked topic exactly once', () => {
+  const placed = explorer.flatMap((b) => b.topics).sort();
   assert.deepEqual(placed, topics.map((t) => t.t).sort());
+});
+test('essentials and routes point at real topics and pages', () => {
+  const names = topics.map((t) => t.t);
+  for (const [name] of essentials) assert.ok(names.includes(name), name);
+  for (const r of routes) for (const [, to] of r.steps) assert.match(to, /^\/problem(\/[a-z-]+)?(#[a-z-]+)?$/);
 });
