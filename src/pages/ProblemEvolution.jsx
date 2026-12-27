@@ -247,6 +247,7 @@ export default function ProblemEvolution() {
           <div className="problem-links">
             {versions.map((v) => <Link key={v.tag} to={v.to}>{v.tag} · {v.name} →</Link>)}
             <Link to={storyPath}>The complete story, as a narrative →</Link>
+            <Link to="/problem/notes">Architecture notes: security, resiliency and GenAI →</Link>
           </div>
         </section>
       </div>
