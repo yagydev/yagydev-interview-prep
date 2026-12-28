@@ -1,9 +1,10 @@
+import { buildPath } from './curriculum.js';
 // The chapter number connects each exercise to the existing book and poster.
 function lesson(id, chapter, title, minutes, steps, example, question, options, correct, why, prompt) {
   return { id, chapter, title, minutes, steps, example, question, options, correct, why, prompt };
 }
 
-export const rolePaths = {
+const core = {
   architect: {
     name: 'AI Solution Architect',
     goal: 'Design a shared AI assistant and defend the decisions behind it.',
@@ -130,4 +131,9 @@ export const exercises = {
   evaluation: ['Diagnose a bad answer', 'A ticket cites the correct document but states 30 days where the passage says 14. Design a regression test.', 'Freeze the retrieved passage and require the generated deadline to equal 14 days. Track retrieval success separately from factual consistency.'],
   serving: ['Calculate a queue limit', 'One worker serves 10 requests per second. The total budget is 1 second and service takes 100 ms. How much waiting is safe?', 'At most 900 ms remains before other overheads. Nine jobs ahead consume that entire allowance at constant speed. Allow headroom for slower jobs and network time.'],
   production: ['Compare two releases', 'On the same 100 urgent cases, the current model flags 94 and the canary flags 86. The release floor is 90% recall. Decide what to do.', 'Stop expansion and return to the previous bundle. Recall dropped eight percentage points. Inspect slice-level misses and rerun the gate after correcting the issue.']
+};
+
+export const rolePaths = {
+  architect: buildPath('architect', core.architect),
+  engineer: buildPath('engineer', core.engineer)
 };
