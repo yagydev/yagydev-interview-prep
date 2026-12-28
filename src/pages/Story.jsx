@@ -1,8 +1,9 @@
 import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useEffect, useState } from 'react';
-import { Link, NavLink, useParams } from 'react-router-dom';
+import { Link, NavLink, useLocation, useParams } from 'react-router-dom';
 import Markdown from '../Markdown.jsx';
 import { story } from '../dataCore.js';
+import { tabForHash } from '../data/storyTabs.js';
 import { ACTS, STORY_ARCH } from '../data/storyArch.js';
 import { LearningPathsLink, PathwayHint } from './LearningPaths.jsx';
 
@@ -133,8 +134,14 @@ const TABS = [['story', '📖 Story'], ['chain', '⚡ Crisis → fix → cost'],
 export function StoryChapter() {
   const { id } = useParams(); const [read, toggle] = useRead();
   const i = story.findIndex(c => c.id === id); const c = story[i];
+  const { hash } = useLocation();
   const [tab, setTab] = useState('story');
-  useEffect(() => { setTab('story'); window.scrollTo(0, 0); }, [id]);
+  useEffect(() => {
+    const t = c ? tabForHash(hash, c.md) : 'story';
+    setTab(t);
+    if (t === 'story') window.scrollTo(0, 0);
+    else setTimeout(() => document.querySelector('.st-tabs')?.scrollIntoView({ block: 'start' }), 80);
+  }, [id, hash]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!c) return <div className="wrap"><h1 className="page">Chapter not found</h1><Link to="/story">All chapters</Link></div>;
   const prev = story[i - 1], next = story[i + 1];
   const s = STORY_ARCH[c.num]; const act = actOf(c.num); const sec = sections(c.md); const isR = read.includes(c.id);

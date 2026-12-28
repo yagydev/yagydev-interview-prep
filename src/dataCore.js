@@ -13,7 +13,8 @@ export const posterFile = num => (num ? String(num).padStart(2, '0') + '.webp' :
 for (const g of parts) for (const p of g.pats) p.img = p.img.replace(/^\/img\//, IMG);
 export const patterns = parts.flatMap(p => p.pats);
 export const byN = n => patterns[n - 1];
-export const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+import { slug } from './slug.js';
+export { slug };
 export const termId = t => 'g-' + slug(t);
 
 export const bookGroups = [

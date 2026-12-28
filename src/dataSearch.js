@@ -15,6 +15,8 @@ import { ibModules } from './dataInterview.js';
 import { mcTopics } from './dataMc.js';
 import { kit } from './dataKit.js';
 import { parseGuide } from './data/principalGuide.js';
+import { makeSearch } from './searchCore.js';
+import { LAB_NAV } from './data/labsNav.js';
 const pg = parseGuide().blocks;
 
 const strip = md => md.replace(/[*_`>#|]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -48,22 +50,17 @@ export const index = [
   ...ibModules.map(m => ({ kind: 'Masterclass', title: 'Interview bank ' + m.num + ' · ' + m.title, href: '/masterclass/interview/' + m.id, text: [m.blurb, ...Object.values(m.round).flatMap(round => Object.values(round)), m.hi ? m.hi.t + ' ' + m.hi.b : '', ...m.sections.flatMap(x => x.rows.map(r => r[0] + ' ' + r[1] + ' ' + (r.x ? r.x.join(' ') : '') + ' ' + (r.hi ? r.hi.join(' ') : '') + ' ' + (r.hx ? r.hx.join(' ') : '')))].join(' ') })),
   ...book.flatMap(c => sections(c.md).map(s => ({ kind: 'Book', title: (c.num ? c.num + ' · ' : '') + c.title + (s.head ? ' › ' + s.head : ''), href: '/book/' + c.id + (s.head ? '#' + slug(s.head) : ''), text: s.text }))),
   ...story.flatMap(c => sections(c.md).map(s => ({ kind: 'Story', title: (c.num ? 'Chapter ' + c.num + ' · ' : '') + c.title + (s.head ? ' › ' + s.head : ''), href: '/story/' + c.id + (s.head ? '#' + slug(s.head) : ''), text: s.text }))),
-  ...kit.flatMap(c => sections(c.md).map(s => ({ kind: 'Kit', title: c.title + (s.head ? ' › ' + s.head : ''), href: '/kit/' + c.id + (s.head ? '#' + slug(s.head) : ''), text: s.text }))),
+  ...kit.flatMap(c => sections(c.md).map(s => ({ kind: 'Kit', title: c.title + (s.head ? ' › ' + s.head : ''), href: '/kit/' + c.id + (s.head && !/^mcp-(0[3-9]|1[0-2])/.test(c.id) ? '#' + slug(s.head) : ''), text: s.text }))),
   ...mcTopics.map(t => ({ kind: 'Masterclass', title: t.n + ' · ' + t.title, href: '/masterclass/frontend/' + t.id, text: [t.sum, t.hsum, ...['en', 'hi'].flatMap(l => [...(t.best && t.best[l] ? [t.best[l].say, t.best[l].tq, t.best[l].ta, ...t.best[l].pit, t.best[l].ai, t.best[l].take] : []), t[l].story, t[l].ai, t[l].ex, ...t[l].concepts.map(c => c.join(' ')), ...((t.deep && t.deep[l]) || []).map(d => [d.x, d.e, d.a].join(' ')), ...t[l].qa.map(q => q.join(' '))])].join(' ') })),
   ...patterns.map(p => ({ kind: 'Pattern', title: p.n + '. ' + p.name, href: '/patterns/' + p.n, text: [p.what, p.simple, p.story, p.prob, p.how, p.when, p.trade, p.ex].join(' ') })),
+  ...LAB_NAV.flatMap(l => [
+    { kind: 'Lab', title: l.name + ' lab', href: l.to, text: (l.tag || '') + ' ' + (l.secs || []).map(x => (Array.isArray(x) ? x[1] : x && x.title) || '').join(' · ') },
+    ...(l.secs || []).map(x => Array.isArray(x) ? { kind: 'Lab', title: l.name + ' lab › ' + x[1], href: l.to + '#' + x[0], text: l.name + ' ' + x[1] } : null).filter(Boolean),
+  ]),
   ...glossary.map(([t, d]) => ({ kind: 'Term', title: t, href: '/glossary#' + termId(t), text: d })),
 ];
-let prepared = null; // lowercase copies are built once, not on every query
+let run = null;
 export function search(q) {
-  const t = q.trim().toLowerCase(); if (t.length < 2) return [];
-  const words = t.split(/\s+/);
-  if (!prepared) prepared = index.map(e => ({ e, T: e.title.toLowerCase(), X: e.text.toLowerCase() }));
-  const out = [];
-  for (const { e, T, X } of prepared) {
-    if (!words.every(w => T.includes(w) || X.includes(w))) continue;
-    const score = words.reduce((s, w) => s + (T.includes(w) ? 5 : 0) + (X.split(w).length - 1), 0) + (e.kind === 'Term' && T === t ? 50 : 0);
-    const i = X.indexOf(words[0]); const snip = (i > 60 ? '…' : '') + e.text.slice(Math.max(0, i - 60), i + 160) + '…';
-    out.push({ ...e, score, snip });
-  }
-  return out.sort((a, b) => b.score - a.score).slice(0, 60);
+  if (!run) run = makeSearch(index);
+  return run(q);
 }
