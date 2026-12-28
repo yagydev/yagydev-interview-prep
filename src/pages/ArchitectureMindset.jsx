@@ -34,7 +34,7 @@ export default function ArchitectureMindset() {
           </details>
           <Markdown md={mindsetMd} mermaid h2ids />
           <nav className="an-step" aria-label="Next">
-            <span />
+            <Link to="/problem/evolution#ev-lens">← The 22 topics through this lens</Link>
             <Link to={notesPath}>Architecture notes: security, resiliency and GenAI →</Link>
           </nav>
         </article>
