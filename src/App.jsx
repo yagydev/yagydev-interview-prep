@@ -40,6 +40,7 @@ const MemoryLab = lazy(() => import('./pages/MemoryLab.jsx'));
 const ToolLab = lazy(() => import('./pages/ToolLab.jsx'));
 const A2ALab = lazy(() => import('./pages/A2ALab.jsx'));
 const Architect = lazy(() => import('./pages/Architect.jsx'));
+const ArchitectProgram = lazy(() => import('./pages/ArchitectProgram.jsx'));
 const Home = lazy(() => import('./pages/Home.jsx'));
 const BookIndex = lazy(() => import('./pages/Book.jsx').then((m) => ({ default: m.BookIndex })));
 const BookChapter = lazy(() => import('./pages/Book.jsx').then((m) => ({ default: m.BookChapter })));
@@ -195,6 +196,7 @@ export function StudyRoutes({ onReturn }) {
         <Route path="/sprint" element={<SprintHome />} />
         <Route path="/sprint/:n" element={<SprintDay />} />
         <Route path="/paths" element={<LearningPathsPage />} />
+        <Route path="/paths/architect-program" element={<ArchitectProgram />} />
         <Route path="/project" element={<MyProject />} />
         <Route path="/project/:tab" element={<MyProject />} />
         <Route path="/book" element={<BookIndex />} />

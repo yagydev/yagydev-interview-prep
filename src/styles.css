@@ -99,6 +99,20 @@ h2.sec{font-size:26px;margin:36px 0 12px}
 .learning-steps .canonical-step>a{color:var(--y);font-weight:700}
 .learning-steps ul{padding-left:18px;margin:0;display:grid;gap:5px}
 .learning-note{margin:18px 0;color:var(--mute)}
+.learning-paths.program .learning-route:first-of-type{background:var(--panel);color:var(--ink)}
+.program summary{cursor:pointer;color:var(--y);font-size:18px}
+.program summary span{margin-left:10px;color:var(--mute);font-size:13px}
+.program ul{list-style:none;padding:0;margin:14px 0}
+.program li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 16px;padding:10px 0;border-top:1px solid var(--line)}
+.program li small{color:var(--cy)}
+.program li em{margin-left:8px;font-size:12px;font-style:normal;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.program-links{display:flex;flex-wrap:wrap;gap:4px 14px;align-content:start}
+.program-links a{color:var(--ink);text-underline-offset:4px}
+.program-links a:hover{color:var(--y)}
+.program-links span{color:var(--mute)}
+.program-task{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.program-task p{margin:6px 0 0;line-height:1.6}
+@media(max-width:700px){.program li{grid-template-columns:minmax(0,1fr)}}
 .paths-link{margin:12px 0 18px;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--y);border-radius:8px;background:var(--panel)}
 .paths-link a{color:var(--y);text-decoration:none;font-weight:650}
 .path-hint{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:14px 0;padding:11px 14px;background:#211c09;border:1px solid #665412;border-radius:10px}
