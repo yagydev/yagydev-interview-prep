@@ -1,5 +1,6 @@
 // A twelve-week study plan for the principal AI solution architect path.
 // Every week has ten modules, each with the artifact that proves it was done.
+import { links } from './roadmapLinks.js';
 export const roadmapPath = '/problem/roadmap';
 
 export const phases = [
@@ -26,12 +27,6 @@ export const weeks = [
     ],
     assignment: 'A bank wants to cut the time spent searching compliance information by 80%. Discover the requirements and propose three viable solutions, without assuming RAG is required.',
     review: 'Problem brief, stakeholders, measurable outcomes, risk constraints, alternatives and POC acceptance criteria.',
-    challenge: [
-      'Leadership asks for "a GenAI assistant". How do you separate the real need from the proposed solution?',
-      'Which constraint here is a hard limit, and which can be traded?',
-      'What result at the end of a POC would make you recommend stopping?',
-    ],
-    read: [['The mindset page', '/problem/mindset'], ['Discovery questions', '/problem/mindset#the-problem-solving-loop']],
     scenario: {
       setup: 'A global bank has 50,000 employees in several regions. They spend a lot of time searching compliance documents, regulatory policies, operating procedures and past case records. Leadership says: "We want a GenAI-powered compliance assistant that answers employee questions and improves productivity." Nothing else is specified.',
       ask: 'How would you approach this? Cover discovery, stakeholders, requirements, hard constraints, success criteria, and how you decide whether GenAI is appropriate at all. Do not start by picking a vector database, a RAG framework or a model.',
@@ -66,12 +61,6 @@ export const weeks = [
     ],
     assignment: 'Compare centralized, federated and hybrid RAG for a five-department bank.',
     review: 'Decision matrix, isolation and operations analysis, three ADRs and a validation plan.',
-    challenge: [
-      'Federated RAG isolates departments but costs more to run. What evidence tips the decision?',
-      'Which part of your decision is least certain, and what experiment would settle it?',
-      'Six months on, what would trigger a review of this ADR?',
-    ],
-    read: [['Trade-off habit', '/problem/mindset#7-trade-off'], ['Federated RAG (V5.05)', '/problem/federated-rag'], ['Decision records', '/problem/notes/patterns']],
   },
   {
     n: 3, title: 'LLM and inference architecture', objective: 'Know how inference works and what it costs to run.',
@@ -87,14 +76,14 @@ export const weeks = [
       ['Context window optimization', 'Context budget'],
       ['Managed or self-hosted inference', 'Cost comparison'],
     ],
+    interview: [
+      ['/masterclass/interview/m11', 'Interview bank 11: LLM inference, GPU optimisation and production architecture'],
+      ['/kit/17-llm-transformer-140-answers', 'LLM and Transformer: 140 must-read questions'],
+      ['/kit/18-llm-transformer-1000-questions', 'LLM and Transformer: the 1000-question bank'],
+      ['/masterclass/interview/m04', 'Interview bank 04: embeddings, ANN, LoRA and fine-tuning'],
+    ],
     assignment: 'Design an inference platform for 100,000 daily users with strict latency, privacy and cost limits.',
     review: 'Workload model, capacity assumptions, model benchmark plan, latency budget, fallback and cost comparison.',
-    challenge: [
-      'Total token demand is 400 million a day. Why is that not enough to size GPUs?',
-      'When is a smaller model the better choice, and how do you prove it?',
-      'When would you self-host rather than use a managed service?',
-    ],
-    read: [['Scale habit', '/problem/mindset#10-scale-and-performance'], ['Model routing (V5.04)', '/problem/gateway-routing'], ['Capacity and cost', '/problem/notes/master-notes']],
   },
   {
     n: 4, title: 'Enterprise RAG and knowledge architecture', objective: 'Design an authorized, versioned knowledge lifecycle at scale.',
@@ -110,14 +99,14 @@ export const weeks = [
       ['Adaptive and agentic RAG', 'Routing and stopping policy'],
       ['Retrieval and generation evaluation', 'Golden queries and metrics'],
     ],
+    interview: [
+      ['/masterclass/interview/m05', 'Interview bank 05: enterprise RAG, authorisation and scalability'],
+      ['/masterclass/interview/m07', 'Interview bank 07: RAG complete question bank (69 positions)'],
+      ['/masterclass/interview/m01', 'Interview bank 01: RAG, Transformers, guardrails and optimisation'],
+      ['/kit/12-qb-rag', 'Question bank: RAG and retrieval'],
+    ],
     assignment: 'Design a RAG platform for 100 million chunks with document permissions, continuous updates and an embedding migration with no downtime.',
     review: 'High-level design, partitioning and index sizing, publication barrier, authoritative permission checks, dual-index migration and evaluation.',
-    challenge: [
-      'A permission is revoked at 10:00. When must the document stop appearing, and how do you guarantee it?',
-      'Version 3 finishes processing before version 2. What stops the old one going live?',
-      'Vector indexing finished but keyword indexing is at 40%. What do users see, and how does it recover?',
-    ],
-    read: [['Ingestion (V5.06)', '/problem/knowledge-ingestion'], ['Federated RAG (V5.05)', '/problem/federated-rag'], ['Data habit', '/problem/mindset#4-data-centric']],
   },
   {
     n: 5, title: 'MCP and agentic AI', objective: 'Pick a simple workflow or a bounded agent, and connect approved tools.',
@@ -133,14 +122,13 @@ export const weeks = [
       ['Conversation memory', 'Memory lifecycle'],
       ['Human in the loop', 'Approval state machine'],
     ],
+    interview: [
+      ['/masterclass/interview/m02', 'Interview bank 02: agentic AI, all 30 questions'],
+      ['/masterclass/interview/m03', 'Interview bank 03: LangGraph, RAG and ML fundamentals'],
+      ['/kit/13-qb-agents-and-mcp', 'Question bank: agents, tools and MCP'],
+    ],
     assignment: 'Design an agent that investigates failed banking transactions, retrieves policies, calls APIs and recommends a corrective action, without executing anything unauthorized.',
     review: 'State graph, governed tool contracts, approval rules, read-only default, timeouts and evaluation tests.',
-    challenge: [
-      'Why not use a fixed workflow here? What part truly needs dynamic planning?',
-      'A write call timed out. What state is the transaction in, and what do you do next?',
-      'How do you stop the agent looping, and what does it do when the budget runs out?',
-    ],
-    read: [['Risky writes and tools', '/problem/notes/failure-playbook'], ['Failure habit', '/problem/mindset#9-failure-oriented'], ['Policy points', '/problem/control-plane']],
   },
   {
     n: 6, title: 'Security, guardrails and governance', objective: 'Make authorization and accountability enforceable at every trust boundary.',
@@ -156,14 +144,12 @@ export const weeks = [
       ['Model risk management', 'Model risk register'],
       ['Compliance and auditing', 'Audit evidence and ownership'],
     ],
+    interview: [
+      ['/masterclass/interview/principal-guide', 'Principal Engineer guide'],
+      ['/kit/45-identity-security-sso', 'Q&A: identity, security and SSO'],
+    ],
     assignment: 'Threat-model the whole banking AI request, from sign-in to the response and any tool execution.',
     review: 'Trust-boundary diagram, threats, mitigations, tests, fail-closed conditions and owners.',
-    challenge: [
-      'A valid employee token is presented. Why is that not enough to read a document?',
-      'The policy decision service is down. What does each control do, and why?',
-      'A retrieved document contains instructions aimed at the model. Where is that stopped?',
-    ],
-    read: [['Security habit', '/problem/mindset#8-security-first'], ['Security and policy notes', '/problem/notes/patterns'], ['Policy: PAP, PDP, PIP, PEP', '/problem/control-plane']],
   },
   {
     n: 7, title: 'Distributed systems and resiliency', objective: 'Stay safe under retries, partial failures and uncertain outcomes.',
@@ -179,14 +165,12 @@ export const weeks = [
       ['Agent failure recovery', 'Checkpoint and reconciliation flow'],
       ['Disaster recovery and chaos testing', 'RTO, RPO and drill plan'],
     ],
+    interview: [
+      ['/kit/53-distributed-transactions', 'System design: distributed transactions'],
+      ['/masterclass/interview/m08', 'Interview bank 08: advanced production AI, 33 architect-level questions'],
+    ],
     assignment: 'Design recovery for a request that uses three RAG systems and two MCP servers, when the primary model fails halfway.',
     review: 'Failure matrix, bounded retries, fallback rules, partial-result behavior, reconciliation of uncertain side effects and recovery tests.',
-    challenge: [
-      'Three layers each retry three times. How many attempts reach the provider, and how do you prevent it?',
-      'Which failures should return a controlled error rather than a degraded answer?',
-      'How do you prove the recovery plan works before an incident?',
-    ],
-    read: [['Failure playbook', '/problem/notes/failure-playbook'], ['Failure habit', '/problem/mindset#9-failure-oriented'], ['Cells and blast radius (V5.03)', '/problem/cell-execution']],
   },
   {
     n: 8, title: 'Scalability, performance and FinOps', objective: 'Build workload and unit-economics models you can defend.',
@@ -202,14 +186,12 @@ export const weeks = [
       ['Infrastructure cost modeling', 'Total cost worksheet'],
       ['Department-level FinOps', 'Budget and attribution model'],
     ],
+    interview: [
+      ['/kit/14-qb-genai-system-design', 'Question bank: GenAI system design'],
+      ['/masterclass/interview/m11', 'Interview bank 11: inference, GPU and production architecture'],
+    ],
     assignment: 'Work out capacity and cost for one million AI requests a day.',
     review: 'Peak demand, model quotas, retrieval throughput, latency budget, cost per successful task, sensitivity analysis and a load-test plan.',
-    challenge: [
-      'The average is 12 requests a second. Why is that the wrong number to size for?',
-      'Which cost saving would you refuse, because it weakens security or quality?',
-      'What does one successful task cost, and what moves it most?',
-    ],
-    read: [['Cost habit', '/problem/mindset#11-cost-and-finops'], ['Quota and admission (V5.04)', '/problem/gateway-routing'], ['Sizing math', '/problem/notes/master-notes']],
   },
   {
     n: 9, title: 'Evaluation, observability and LLMOps', objective: 'Measure quality systematically and catch regressions.',
@@ -225,14 +207,11 @@ export const weeks = [
       ['Regression tests and release gates', 'Gates and rollback rules'],
       ['Production feedback loops', 'Privacy-aware feedback loop'],
     ],
+    interview: [
+      ['/masterclass/interview/m08', 'Interview bank 08: advanced production AI'],
+    ],
     assignment: 'Design how you would detect and diagnose a quality drop after an embedding, prompt or model change.',
     review: 'Baseline, evaluation suite, release criteria, traces, diagnostic procedure and rollback.',
-    challenge: [
-      'Answers got worse after a change. How do you find which stage is responsible?',
-      'A safe refusal is returned. Does it count against the SLO, and why?',
-      'What goes in the golden set, and how do you keep it from going stale?',
-    ],
-    read: [['Evaluation habit', '/problem/mindset#12-evaluation-driven'], ['Observability habit', '/problem/mindset#13-observability'], ['Observability notes', '/problem/notes/patterns']],
   },
   {
     n: 10, title: 'Enterprise AI platform architecture', objective: 'Design reusable multi-domain capabilities with clear boundaries.',
@@ -248,14 +227,11 @@ export const weeks = [
       ['Department onboarding', 'Onboarding checklist'],
       ['Platform governance', 'Ownership and governance model'],
     ],
+    interview: [
+      ['/kit/54-ai-architect-study-guide', 'AI Architect: complete interview preparation'],
+    ],
     assignment: 'Redesign the five-department bank AI platform from a blank page, without looking at an earlier design.',
     review: 'High-level design, low-level design of key interfaces, data flow, control and execution boundaries, capacity, failure analysis and ADRs.',
-    challenge: [
-      'What must stay central, and what must keep working if the centre is unreachable?',
-      'How does a sixth department join without redesigning anything?',
-      'Where is the largest remaining blast radius in your design?',
-    ],
-    read: [['Control plane (V5.02)', '/problem/control-plane'], ['Cells (V5.03)', '/problem/cell-execution'], ['All versions in one view', '/problem/evolution']],
   },
   {
     n: 11, title: 'Cloud and implementation strategy', objective: 'Turn the architecture into something that can be deployed and operated.',
@@ -271,14 +247,12 @@ export const weeks = [
       ['Canary and shadow deployments', 'Canary evaluation plan'],
       ['Migration and production readiness', 'Migration and rollback checklist'],
     ],
+    interview: [
+      ['/masterclass/interview/m06', 'Interview bank 06: AI/ML engineer loop, GenAI and system design'],
+      ['/kit/48-senior-dotnet-azure', 'Q&A: senior and principal .NET and Azure'],
+    ],
     assignment: 'Design a complete production deployment: networking, security, services, model access and delivery pipelines.',
     review: 'Cloud design, network and identity boundaries, implementation contracts, SLOs, delivery pipeline and readiness checklist.',
-    challenge: [
-      'Which parts need Java and which Python, and why not a single stack?',
-      'How do you release a new model or prompt without risking every department?',
-      'What evidence would you ask for before calling it production-ready?',
-    ],
-    read: [['Production-readiness checklist', '/problem/notes/master-notes'], ['Evolutionary habit', '/problem/mindset#15-evolutionary'], ['Pillars with evidence', '/problem/mindset#twelve-pillars-each-with-the-evidence-it-needs']],
   },
   {
     n: 12, title: 'Architecture reviews and interview mastery', objective: 'Present and defend a production design under challenge.',
@@ -296,14 +270,16 @@ export const weeks = [
     ],
     assignment: 'Present a complete enterprise AI platform design in 45 minutes, then take 30 minutes of architecture challenges.',
     review: 'Business brief, architecture pack, ADRs, quantitative models, evaluation evidence, the presentation and a scored review.',
-    challenge: [
-      'Walk the room through the design in five minutes, then say what you would cut first.',
-      'Name the decision you are least sure about and how you would find out.',
-      'What happens at three in the morning when the primary model provider fails?',
-    ],
-    read: [['Interview questions and answers', '/problem/notes/interview-qa'], ['How to answer a broad design question', '/problem/mindset#how-to-answer-a-broad-design-question'], ['Interview drill', '/problem/evolution#ev-drill']],
   },
-].map((w) => ({ ...w, modules: w.modules.map(([topic, deliverable], i) => ({ id: 'AM' + String(w.n).padStart(2, '0') + '.' + String(i + 1).padStart(2, '0'), topic, deliverable })) }));
+].map((w) => ({ ...w, modules: w.modules.map(([topic, deliverable], i) => { const id = 'AM' + String(w.n).padStart(2, '0') + '.' + String(i + 1).padStart(2, '0'); return { id, topic, deliverable, links: (links[id] || []).map(([kind, href, label, src]) => ({ kind, href, label, src })) }; }) }));
+
+// Everything a week points at, de-duplicated and grouped.
+export function weekResources(w) {
+  const seen = new Set(); const out = { lab: [], read: [], ask: [] };
+  for (const m of w.modules) for (const l of m.links) { if (seen.has(l.href)) continue; seen.add(l.href); out[l.kind].push(l); }
+  for (const [href, label] of w.interview || []) { if (seen.has(href)) continue; seen.add(href); out.ask.push({ kind: 'ask', href, label, src: 'Bank' }); }
+  return out;
+}
 
 export const rhythm = [
   ['1', 'Two topics: concepts and framing the problem'],
