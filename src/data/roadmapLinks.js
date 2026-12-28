@@ -126,7 +126,7 @@ export const links = {
   "AM04.11": [["read","/book/31-oauth-2-and-jwt","31 · OAuth 2 and JWT","Book"],["ask","/kit/45-identity-security-sso","Q&A: identity, security and SSO","Kit"]],
   "AM04.12": [["read","/problem/knowledge-ingestion","Knowledge ingestion and document lifecycle","V5.06"],["read","/problem/9","09  Security and threat model","V3"]],
   "AM04.13": [["read","/problem/knowledge-ingestion","Knowledge ingestion and document lifecycle","V5.06"],["lab","/lab/rag","Enterprise RAG lab","Lab"]],
-  "AM04.14": [],
-  "AM06.11": [],
+  "AM04.14": [["read","/kit/55-structured-data-access","Structured data access: text-to-SQL and APIs","Kit"]],
+  "AM06.11": [["read","/kit/56-responsible-ai","Responsible AI: bias, explainability and transparency","Kit"]],
   "AM09.11": [["read","/book/38-ml-foundations-and-fine-tuning-lora","38 · ML foundations and fine-tuning (LoRA)","Book"],["lab","/lab/observability","AI observability and LLMOps lab","Lab"]]
 };
