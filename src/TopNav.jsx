@@ -40,7 +40,7 @@ export const MENU = [
     ['Build and break', 'Hands-on', ['/lab']],
     ['Enterprise AI Platform', 'Start here, then read the versions', ['/problem', '/problem/overview', '/problem/evolution']],
     ['Go deeper by version', 'One page per layer', ['/problem/control-plane', '/problem/cell-execution', '/problem/gateway-routing', '/problem/federated-rag', '/problem/knowledge-ingestion']],
-    ['Think like an architect', 'Method and study plan', ['/problem/mindset', '/problem/roadmap', '/problem/notes']],
+    ['Think like an architect', 'Method and study plan', ['/problem/mindset', '/problem/roadmap', '/problem/guides', '/problem/notes']],
     ['Patterns and stories', 'The same ideas, told differently', ['/patterns', '/trail', '/story']],
   ], items: [
     ['/lab', 'Interactive labs', '18 design problems with simulators and failure cases'],
@@ -49,6 +49,7 @@ export const MENU = [
     ['/problem/evolution', 'V3 to V5.06 in one view', 'What changed in each version and why, architecture map and the most-asked topics'],
     ['/problem/roadmap', 'Study roadmap', 'Twelve weeks and 128 modules to principal AI solution architect: assignments, deliverables, capstones and mock interviews'],
     ['/problem/mindset', 'Architecture mindset', 'Fifteen architect thinking habits, twelve pillars with evidence, a five-department case and decision tools'],
+    ['/problem/guides', 'Decision guides', 'Twelve guides on regulation, vendors, models, operating model, evaluation, drift, ROI, data, prompts, responsible AI, templates and cloud mapping'],
     ['/problem/notes', 'Architecture notes', 'Cheat sheet, patterns, failure playbook, interview answers and master notes on security, resiliency and GenAI'],
     ['/problem/knowledge-ingestion', 'V5.06 Knowledge ingestion and document lifecycle', 'Source connectors, OCR, versioning, indexing and revocation'],
     ['/problem/federated-rag', 'V5.05 Enterprise federated RAG', 'Knowledge bases, ingestion, hybrid retrieval and evaluation'],
@@ -76,7 +77,7 @@ export const MENU = [
 export const DIRECT = [];
 
 // Pages with no Hinglish text yet. The language switch says so before the reader tries it.
-const ENGLISH_ONLY = /^\/($|(book|posters|paths|saved|weak|trail)$|(kit|sprint|story|project)(\/|$)|problem$|problem\/(story|evolution|notes|mindset|roadmap)(\/|$)|masterclass$|masterclass\/53-|lab\/bedrock$)/;
+const ENGLISH_ONLY = /^\/($|(book|posters|paths|saved|weak|trail)$|(kit|sprint|story|project)(\/|$)|problem$|problem\/(story|evolution|notes|mindset|roadmap|guides)(\/|$)|masterclass$|masterclass\/53-|lab\/bedrock$)/;
 
 const isOn = (path, to) => {
   if (to === '/masterclass') return (path === '/masterclass' || path.startsWith('/masterclass/')) && !path.startsWith('/masterclass/interview') && !path.startsWith('/masterclass/frontend');

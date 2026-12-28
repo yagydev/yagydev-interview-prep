@@ -7,6 +7,7 @@ import { storyParts, storyPath } from './data/platformStory.js';
 import { evolutionPath, versions as evVersions, topics as evTopics } from './data/problemEvolution.js';
 import { essenceGroups } from './data/essenceIndex.js';
 import { archNotes, notesPath } from './data/archNotes.js';
+import { guides, guidesPath } from './data/guides.js';
 import { roadmapPath, weeks as roadmapWeeks } from './data/roadmap.js';
 import { mindsetMd, mindsetPath } from './data/mindsetPage.js';
 import platform from './data/platformV3.json';
@@ -35,6 +36,8 @@ export const index = [
   ...essenceGroups.flatMap(g => g.rows.map(r => ({ kind: 'Problem', title: 'Essence · ' + g.tag + ' ' + (g.tag === 'V3' ? '' : '§' + r.n + ' ') + r.title, href: r.to, text: r.essence }))),
   ...sections(mindsetMd.replace(/^## /gm, '### ')).filter(s => s.head).map(s => ({ kind: 'Problem', title: 'Architecture mindset › ' + s.head, href: mindsetPath + '#' + slug(s.head), text: s.text })),
   ...roadmapWeeks.map(w => ({ kind: 'Problem', title: 'Study roadmap · Week ' + w.n + ' · ' + w.title, href: roadmapPath + '/' + w.n, text: w.objective + ' ' + w.assignment + ' ' + w.modules.map(m => m.id + ' ' + m.topic + ' ' + m.deliverable).join(' ') })),
+  ...guides.map(g => ({ kind: 'Problem', title: 'Decision guides · ' + g.title, href: guidesPath + '/' + g.id, text: g.summary + ' ' + g.toc.map(t => t.title).join(' ') })),
+  ...guides.flatMap(g => sections(g.md.replace(/^## /gm, '### ')).filter(s => s.head).map(s => ({ kind: 'Problem', title: 'Decision guides · ' + g.title + ' › ' + s.head, href: guidesPath + '/' + g.id + '#' + slug(s.head), text: s.text }))),
   ...archNotes.map(n => ({ kind: 'Problem', title: 'Architecture notes · ' + n.title, href: notesPath + '/' + n.id, text: n.summary + ' ' + n.toc.map(t => t.title).join(' ') })),
   ...sections(archNotes[4].md.replace(/^## /gm, '### ')).filter(s => s.head).map(s => ({ kind: 'Problem', title: 'Architecture notes · Master notes › ' + s.head, href: notesPath + '/master-notes#' + slug(s.head), text: s.text })),
   ...storyParts.map(({ id, title, body }) => ({ kind: 'Problem', title: 'The complete story · ' + title, href: storyPath + '#' + id, text: strip(body) })),
