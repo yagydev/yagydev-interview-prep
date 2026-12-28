@@ -13,7 +13,7 @@ import { cellTopics, cellPath } from '../data/cellExecution.js';
 import { controlPlaneTopics } from '../data/controlPlaneLab.js';
 import { storyParts, storyPath } from '../data/platformStory.js';
 import { evolutionPath, sections as evolutionSections } from '../data/problemEvolution.js';
-import { roadmapPath, weeks } from '../data/roadmap.js';
+import { roadmapPath, weeks, moduleCount } from '../data/roadmap.js';
 import { mindsetPath, mindsetToc } from '../data/mindsetPage.js';
 import { archNotes, notesPath } from '../data/archNotes.js';
 import './problem.css';
@@ -91,7 +91,7 @@ function chapterGroups(lang) {
   const roadmap = {
     tag: 'Roadmap',
     heading: 'Study roadmap',
-    name: '12 weeks, 120 modules',
+    name: '12 weeks, ' + moduleCount + ' modules',
     to: roadmapPath,
     secs: weeks.map((w) => ['w' + w.n, 'Week ' + w.n + ' · ' + w.title, roadmapPath + '/' + w.n]),
   };

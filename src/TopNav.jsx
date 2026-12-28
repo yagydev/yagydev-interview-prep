@@ -47,7 +47,7 @@ export const MENU = [
     ['/problem', 'Enterprise AI Platform: the problem and the top topics', 'Start here: the most-asked topics, six versions and where to read each'],
     ['/problem/overview', 'Enterprise AI Platform V3', 'Banking Copilot architecture design'],
     ['/problem/evolution', 'V3 to V5.06 in one view', 'What changed in each version and why, architecture map and the most-asked topics'],
-    ['/problem/roadmap', 'Study roadmap', 'Twelve weeks and 120 modules to principal AI solution architect: assignments, deliverables, capstones and mock interviews'],
+    ['/problem/roadmap', 'Study roadmap', 'Twelve weeks and 128 modules to principal AI solution architect: assignments, deliverables, capstones and mock interviews'],
     ['/problem/mindset', 'Architecture mindset', 'Fifteen architect thinking habits, twelve pillars with evidence, a five-department case and decision tools'],
     ['/problem/notes', 'Architecture notes', 'Cheat sheet, patterns, failure playbook, interview answers and master notes on security, resiliency and GenAI'],
     ['/problem/knowledge-ingestion', 'V5.06 Knowledge ingestion and document lifecycle', 'Source connectors, OCR, versioning, indexing and revocation'],
