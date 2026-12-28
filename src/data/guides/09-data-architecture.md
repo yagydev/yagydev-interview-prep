@@ -98,5 +98,6 @@ Result: answers state their sources and revisions, and when a manual is supersed
 ## Related in this app
 
 - [Knowledge ingestion and document lifecycle (V5.06)](/problem/knowledge-ingestion) and [Enterprise federated RAG (V5.05)](/problem/federated-rag)
+- [Structured data access: text-to-SQL and APIs (kit lesson)](/kit/55-structured-data-access)
 - [Enterprise RAG lab](/lab/rag)
 - [Embeddings, hybrid search and vector databases (book chapter)](/book/36-embeddings-hybrid-search-and-vector-databases)

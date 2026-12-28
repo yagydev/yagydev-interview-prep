@@ -76,5 +76,6 @@ A hypothetical lender uses an assistant to prepare applicant summaries for under
 ## Related in this app
 
 - [Guardrails and safety lab](/lab/guardrails) and [Human-in-the-loop approvals lab](/lab/approvals)
+- [Responsible AI: bias, explainability and transparency (kit lesson)](/kit/56-responsible-ai)
 - [Regulation and compliance](/problem/guides/regulation-and-compliance)
 - [Evaluation from golden set to feedback loop](/problem/guides/evaluation-end-to-end)
