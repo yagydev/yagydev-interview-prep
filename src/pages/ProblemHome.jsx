@@ -1,94 +1,151 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Breadcrumb } from '../Breadcrumb.jsx';
 import { SectionLayout } from './LabsLayout.jsx';
 import { navigation } from './Problem.jsx';
-import { storyPath } from '../data/platformStory.js';
-import { evolutionPath, versions, topics, themes } from '../data/problemEvolution.js';
-import './problem.css';
+import { evolutionPath, versions, topics, explorer, essentials, routes } from '../data/problemEvolution.js';
+import { essenceGroups } from '../data/essenceIndex.js';
+import './problemHome.css';
 
-const byTitle = Object.fromEntries(topics.map((t) => [t.t, t]));
+const topic = Object.fromEntries(topics.map((t) => [t.t, t]));
+const block = Object.fromEntries(explorer.map((b) => [b.id, b]));
+const sectionCount = essenceGroups.reduce((n, g) => n + g.rows.length, 0);
+
+function Block({ id, on, set, className = '', children }) {
+  return (
+    <button type="button" className={'pn-b ' + className + (on === id ? ' on' : '')} aria-pressed={on === id} onClick={() => set(id)}>
+      {children}
+    </button>
+  );
+}
 
 export default function ProblemHome() {
-  const [theme, setTheme] = useState('all');
-  const shown = themes.filter((t) => theme === 'all' || t.id === theme);
+  const [on, setOn] = useState('control');
+  const panel = useRef(null);
+  const pick = (id) => {
+    setOn(id);
+    if (window.matchMedia('(max-width: 1280px)').matches) panel.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  const b = block[on];
+  const [showAll, setShowAll] = useState(false);
   return (
     <SectionLayout groups={navigation.en} storageKey="problem-side" title="Problem" picker="Choose a chapter" sectionPicker="Choose a section">
-      <div className="wrap il ev ph" style={{ overflowWrap: 'anywhere' }}>
+      <div className="wrap pn" style={{ overflowWrap: 'anywhere' }}>
         <Breadcrumb><Link to="/">Home</Link> › Problem</Breadcrumb>
-        <header className="il-hero">
-          <small>Enterprise AI Platform · Principal Architect</small>
-          <h1 className="page">One assistant for five bank departments, each with its own rules</h1>
-          <p className="lead">
-            How do five teams share one AI assistant while each keeps control of its own data, permissions and approvals?
-            This section answers it in six layers, and this page starts with the topics interviewers ask about most.
-          </p>
-          <p className="problem-summary">
-            <strong>The answer in one line.</strong> Centralize governance, distribute execution, isolate failures, and
-            never let convenience weaken security.
-          </p>
+
+        <header className="pn-hero">
+          <div>
+            <p className="pn-kicker">Enterprise AI Platform · Principal Architect</p>
+            <h1 className="page">Five departments, one assistant, each with its own rules</h1>
+            <p className="pn-lead">
+              How do five bank teams share one AI assistant while each keeps control of its own data, permissions and
+              approvals? Six layers of design answer it. Pick a part of the system below to see the topics that matter.
+            </p>
+          </div>
+          <aside className="pn-formula" aria-label="The design in one line">
+            <b>Centralize governance</b>
+            <b>Distribute execution</b>
+            <b>Isolate failures</b>
+            <b>Never let convenience weaken security</b>
+          </aside>
+          <ul className="pn-stats" aria-label="What is in this section">
+            <li><b>6</b> versions</li>
+            <li><b>{sectionCount}</b> sections</li>
+            <li><b>{topics.length}</b> core topics</li>
+            <li><b>35</b> decisions</li>
+          </ul>
         </header>
 
-        <section aria-labelledby="ph-start">
-          <h2 id="ph-start">Start here</h2>
-          <div className="ph-paths">
-            <Link to={evolutionPath}><b>See it all in one view</b><span>Architecture map, what changed in each version and why, and a one-line essence of all 248 sections.</span></Link>
-            <Link to={storyPath}><b>Read it as a story</b><span>One bank, five departments, six layers told as a single narrative.</span></Link>
-            <Link to="/problem/overview"><b>Open the V3 design</b><span>The full baseline: 19 chapters, diagrams and 35 decision records.</span></Link>
-          </div>
-        </section>
+        <section aria-labelledby="pn-map-h" className="pn-explore">
+          <h2 id="pn-map-h">Explore the system</h2>
+          <div className="pn-grid">
+            <div className="pn-map" role="group" aria-label="System map. Choose a part.">
+              <Block id="experience" on={on} set={pick} className="pn-wide"><span>Experience</span><small>React copilot · SSE</small></Block>
+              <Block id="entry" on={on} set={pick} className="pn-wide"><span>Entry and routing</span><small>Gateway · BFF · router</small></Block>
+              <Block id="cells" on={on} set={pick} className="pn-wide pn-cells">
+                <span>Execution cells</span>
+                <i><em>A</em> Risk and Compliance</i><i><em>B</em> Protection</i><i><em>C</em> Support and Feedback</i>
+              </Block>
+              <div className="pn-trio">
+                <Block id="rag" on={on} set={pick}><span>G02 RAG</span><small>Knowledge</small></Block>
+                <Block id="mcp" on={on} set={pick}><span>G03 MCP</span><small>Tools</small></Block>
+                <Block id="llm" on={on} set={pick}><span>G04 LLM</span><small>Models</small></Block>
+              </div>
+              <Block id="ingest" on={on} set={pick} className="pn-wide"><span>Ingestion</span><small>Connectors · events · versions · deletion</small></Block>
+              <Block id="cross" on={on} set={pick} className="pn-wide pn-cross"><span>Across everything</span><small>Evaluation · observability · recovery · trade-offs</small></Block>
+              <Block id="control" on={on} set={pick} className="pn-control"><span>Control plane</span><small>Rules, config and quota. Not on the request path.</small></Block>
+            </div>
 
-        <section aria-labelledby="ph-topics">
-          <h2 id="ph-topics">The most-asked topics</h2>
-          <p>Twenty-two topics, grouped by the question behind them. Each has the short answer and where to read more.</p>
-          <div className="ev-filter" role="group" aria-label="Choose a question">
-            <button type="button" aria-pressed={theme === 'all'} onClick={() => setTheme('all')}>All questions</button>
-            {themes.map((t) => (
-              <button type="button" key={t.id} aria-pressed={theme === t.id} onClick={() => setTheme(theme === t.id ? 'all' : t.id)}>{t.name}</button>
-            ))}
-          </div>
-          {shown.map((th) => (
-            <div key={th.id} className="ph-theme">
-              <h3>{th.name} <small>{th.blurb}</small></h3>
-              <div className="ph-cards">
-                {th.topics.map((name) => {
-                  const t = byTitle[name];
+            <div className="pn-panel" ref={panel} tabIndex={-1} aria-live="polite">
+              <p className="pn-ver">{b.ver}</p>
+              <h3>{b.name}</h3>
+              <p>{b.what}</p>
+              <ul className="pn-topics">
+                {b.topics.map((name) => {
+                  const t = topic[name];
                   return (
-                    <article key={name} className="ev-card">
+                    <li key={name}>
                       <h4>{t.t}</h4>
                       <p>{t.a}</p>
-                      <p>{t.v.map((v) => <span className="ev-tag" key={v}>{v}</span>)}</p>
-                      <p className="ph-read">{t.l.map(([label, to]) => <Link key={to} to={to}>{label} →</Link>)}</p>
-                    </article>
+                      <p className="pn-links">{t.l.map(([label, to]) => <Link key={to} to={to}>{label} →</Link>)}</p>
+                    </li>
                   );
                 })}
-              </div>
+              </ul>
             </div>
-          ))}
+          </div>
         </section>
 
-        <section aria-labelledby="ph-versions">
-          <h2 id="ph-versions">Six versions, one question each</h2>
-          <ol className="ev-ladder">
-            {versions.map((v) => (
-              <li key={v.tag}>
-                <span className="ev-tag">{v.tag}</span>
-                <span>{v.question}</span>
-                <Link to={v.to === '/problem' ? '/problem/overview' : v.to}>{v.name} →</Link>
+        <section aria-labelledby="pn-ess-h">
+          <h2 id="pn-ess-h">Learn these first</h2>
+          <ol className="pn-ess">
+            {essentials.map(([name, say]) => (
+              <li key={name}>
+                <b>{name}</b>
+                <span>{say}</span>
               </li>
             ))}
           </ol>
+          <button type="button" className="pn-more" aria-expanded={showAll} onClick={() => setShowAll(!showAll)}>
+            {showAll ? 'Hide the full list' : 'See all ' + topics.length + ' core topics'}
+          </button>
+          {showAll && (
+            <ul className="pn-all">
+              {topics.map((t) => (
+                <li key={t.t}><b>{t.t}</b> <span>{t.a}</span> {t.l.map(([label, to]) => <Link key={to} to={to}>{label}</Link>)}</li>
+              ))}
+            </ul>
+          )}
         </section>
 
-        <section aria-labelledby="ph-practice">
-          <h2 id="ph-practice">Then practise</h2>
-          <div className="problem-links">
-            <Link to={evolutionPath + '#ev-drill'}>Interview drill: 12 questions →</Link>
-            <Link to={evolutionPath + '#ev-request'}>One request, end to end →</Link>
-            <Link to={evolutionPath + '#ev-failures'}>When things go wrong →</Link>
-            <Link to="/problem/overview#diagrams">Diagram walkthroughs →</Link>
+        <section aria-labelledby="pn-route-h">
+          <h2 id="pn-route-h">Pick a study route</h2>
+          <div className="pn-routes">
+            {routes.map((r) => (
+              <div key={r.name} className="pn-route">
+                <h3>{r.name} <small>{r.for}</small></h3>
+                <ol>{r.steps.map(([label, to]) => <li key={to}><Link to={to}>{label}</Link></li>)}</ol>
+              </div>
+            ))}
           </div>
-          <p className="il-mute">All decisions are proposals and all numbers are illustrative. Examples use an invented bank.</p>
+        </section>
+
+        <section aria-labelledby="pn-ver-h">
+          <h2 id="pn-ver-h">How the design grew</h2>
+          <ol className="pn-time">
+            {versions.map((v) => (
+              <li key={v.tag}>
+                <Link to={v.to}>
+                  <b>{v.tag}</b>
+                  <span>{v.question}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+          <p className="pn-note">
+            <Link to={evolutionPath}>See every version side by side →</Link> All decisions are proposals and all numbers
+            are illustrative. Examples use an invented bank.
+          </p>
         </section>
       </div>
     </SectionLayout>

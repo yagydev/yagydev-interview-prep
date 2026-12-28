@@ -181,13 +181,33 @@ export const sections = [
   ['ev-pages', 'Go deeper: version pages'],
 ];
 
-// The most-asked topics grouped by the question an interviewer is really asking.
-export const themes = [
-  { id: 'govern', name: 'Who sets the rules?', blurb: 'Governance without a bottleneck.', topics: ['Control plane vs data plane', 'Policy: PAP, PDP, PIP, PEP', 'Safe configuration change', 'Quota without a bottleneck'] },
-  { id: 'run', name: 'Where does the work run?', blurb: 'Isolation, routing and scale.', topics: ['Cells and blast radius', 'Cell routing and affinity', 'Capacity and cost'] },
-  { id: 'enter', name: 'How does a request get in?', blurb: 'Identity, admission and streaming.', topics: ['API gateway vs BFF vs router', 'Authentication and authorization', 'Rate limiting vs admission control', 'Streaming and deadlines'] },
-  { id: 'know', name: 'How does it find what it may see?', blurb: 'Retrieval that respects permissions.', topics: ['Federated RAG', 'Hybrid search, RRF, reranking', 'Document-level authorization', 'RAG evaluation'] },
-  { id: 'ingest', name: 'How does knowledge stay correct?', blurb: 'Safe ingestion, versions and deletion.', topics: ['Ingestion pipeline consistency', 'Versioning, ACL sync and deletion'] },
-  { id: 'act', name: 'How does it act and answer?', blurb: 'Tools, models and write safety.', topics: ['MCP tools and risky writes', 'Multi-LLM and model routing'] },
-  { id: 'operate', name: 'How do you run and defend it?', blurb: 'Observe, recover, decide.', topics: ['Observability and SLOs', 'Resilience and disaster recovery', 'Trade-offs and decision records'] },
+// The system as clickable blocks for the /problem page. Every most-asked topic sits under exactly one block.
+export const explorer = [
+  { id: 'experience', name: 'Experience', ver: 'V3, V5.04', what: 'The React copilot. The browser holds a session cookie, never a raw token, and receives released answers as a stream.', topics: ['Streaming and deadlines'] },
+  { id: 'entry', name: 'Entry and routing', ver: 'V5.04', what: 'Gateway for the perimeter, BFF for the session and API contract, router for domain, cell and strategy after admission checks.', topics: ['API gateway vs BFF vs router', 'Authentication and authorization', 'Rate limiting vs admission control'] },
+  { id: 'cells', name: 'Execution cells', ver: 'V5.03', what: 'Three independent failure and security boundaries: Risk and Compliance, Protection, Support and Feedback. Each owns its state, credentials and capacity.', topics: ['Cells and blast radius', 'Cell routing and affinity', 'Capacity and cost'] },
+  { id: 'rag', name: 'G02 RAG and knowledge', ver: 'V5.05', what: 'Evidence the caller may see, from six domain-owned knowledge bases, through hybrid search with permission checks on every answer.', topics: ['Federated RAG', 'Hybrid search, RRF, reranking', 'Document-level authorization'] },
+  { id: 'mcp', name: 'G03 MCP tools', ver: 'V3, V5.03', what: 'Business actions behind reviewed tools. Reads are cheap; writes need approval, idempotency and reconciliation.', topics: ['MCP tools and risky writes'] },
+  { id: 'llm', name: 'G04 LLM', ver: 'V3, V5.04', what: 'Approved model profiles chosen from a local snapshot, spending from a local quota lease.', topics: ['Multi-LLM and model routing'] },
+  { id: 'ingest', name: 'Ingestion', ver: 'V5.06', what: 'The offline half of RAG: connectors, events, quarantine, OCR, versions, permissions and provable deletion.', topics: ['Ingestion pipeline consistency', 'Versioning, ACL sync and deletion'] },
+  { id: 'control', name: 'Control plane', ver: 'V5.02', what: 'Registries, policy, approved configuration and quota leases published as signed snapshots. Never on the request path.', topics: ['Control plane vs data plane', 'Policy: PAP, PDP, PIP, PEP', 'Safe configuration change', 'Quota without a bottleneck'] },
+  { id: 'cross', name: 'Across everything', ver: 'V3 to V5.06', what: 'Quality, visibility, recovery and the honest list of trade-offs that every layer shares.', topics: ['RAG evaluation', 'Observability and SLOs', 'Resilience and disaster recovery', 'Trade-offs and decision records'] },
+];
+
+// The topics to learn first, in order, each with the sentence to say.
+export const essentials = [
+  ['Control plane vs data plane', 'A control plane decides and distributes; the data plane executes. The request path never calls head office.'],
+  ['Cells and blast radius', 'A cell is a proven security and failure boundary, not a namespace. Three balances isolation against fixed cost.'],
+  ['API gateway vs BFF vs router', 'Perimeter, session and contract, and cell choice are three jobs. Admission is token-aware.'],
+  ['Authentication and authorization', 'A valid JWT is not permission. Check each resource and action, and recheck near the data.'],
+  ['Federated RAG', 'Domain-owned knowledge, shared standards, one gateway. Similarity finds candidates; it never grants access.'],
+  ['Ingestion pipeline consistency', 'Outbox, idempotent stages, fencing and atomic publication, so a half-written version is never visible.'],
+  ['Resilience and disaster recovery', 'Fail closed on security, degrade on convenience, reconcile whatever is uncertain.'],
+  ['Trade-offs and decision records', 'Everything here is a proposal with illustrative numbers. Production approval needs evidence.'],
+];
+
+export const routes = [
+  { name: '30 minutes', for: 'The night before', steps: [['The map and the formula', '/problem/evolution#ev-glance'], ['What changed in each version', '/problem/evolution#ev-versions'], ['The most-asked topics', '/problem/evolution#ev-topics'], ['Interview drill', '/problem/evolution#ev-drill']] },
+  { name: '2 hours', for: 'A week to go', steps: [['Read the story', '/problem/story'], ['One request, one document', '/problem/evolution#ev-request'], ['Every section in one line', '/problem/evolution#ev-index'], ['Failures and numbers', '/problem/evolution#ev-failures']] },
+  { name: 'Deep dive', for: 'Full preparation', steps: [['V3 design and decisions', '/problem/overview'], ['V5.02 control plane', '/problem/control-plane'], ['V5.03 to V5.04 cells and entry', '/problem/cell-execution'], ['V5.05 to V5.06 knowledge', '/problem/federated-rag']] },
 ];
