@@ -171,6 +171,7 @@ export const sections = [
   ['ev-map', 'Architecture map'],
   ['ev-versions', 'What changed in each version'],
   ['ev-topics', 'Most-asked topics'],
+  ['ev-lens', 'Topics through an architect\'s lens'],
   ['ev-request', 'One request, end to end'],
   ['ev-document', 'One document, end to end'],
   ['ev-stack', 'What is used in the system'],

@@ -4,6 +4,7 @@ import { Breadcrumb } from '../Breadcrumb.jsx';
 import { SectionLayout } from './LabsLayout.jsx';
 import { navigation } from './Problem.jsx';
 import { storyPath } from '../data/platformStory.js';
+import { lens, habits, habitLink } from '../data/topicLens.js';
 import { versions, layers, topics, stack, requestPath, documentPath, failures, numbers, drill, sections } from '../data/problemEvolution.js';
 import { essenceGroups } from '../data/essenceIndex.js';
 import './problem.css';
@@ -164,6 +165,35 @@ export default function ProblemEvolution() {
                     <td>{t.l.map(([name, to]) => <Link key={to} to={to}>{name}</Link>)}</td>
                   </tr>
                 ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="ev-lens">
+          <h2>The same topics through an architect's lens</h2>
+          <p>
+            For each topic: the question to ask first, the trap that catches people, and the evidence that proves the design.
+            The habit column links to the <Link to="/problem/mindset">mindset page</Link>.
+          </p>
+          <div className="problem-table" role="region" aria-label="Topics through the architect's lens" tabIndex={0}>
+            <table>
+              <thead>
+                <tr><th scope="col">Topic</th><th scope="col">Ask first</th><th scope="col">The trap</th><th scope="col">Evidence</th><th scope="col">Habit</th></tr>
+              </thead>
+              <tbody>
+                {topics.filter((t) => hit(t.v)).map((t) => {
+                  const x = lens[t.t];
+                  return (
+                    <tr key={t.t}>
+                      <th scope="row">{t.t}</th>
+                      <td>{x.ask}</td>
+                      <td>{x.trap}</td>
+                      <td>{x.ev}</td>
+                      <td><Link to={habitLink(x.h)}>{x.h}. {habits[x.h - 1]}</Link><br /><span className="il-mute">{x.p}</span></td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

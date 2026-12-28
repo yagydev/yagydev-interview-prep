@@ -36,11 +36,19 @@ export const MENU = [
     ['/paths', 'Learning paths', 'Recommended routes from a concept to practice'],
     ['/glossary', 'Glossary', 'Every technical term in plain words'],
   ] },
-  { id: 'design', label: 'Design', items: [
+  { id: 'design', label: 'Design', sections: [
+    ['Build and break', 'Hands-on', ['/lab']],
+    ['Enterprise AI Platform', 'Start here, then read the versions', ['/problem', '/problem/overview', '/problem/evolution']],
+    ['Go deeper by version', 'One page per layer', ['/problem/control-plane', '/problem/cell-execution', '/problem/gateway-routing', '/problem/federated-rag', '/problem/knowledge-ingestion']],
+    ['Think like an architect', 'Method and study plan', ['/problem/mindset', '/problem/roadmap', '/problem/notes']],
+    ['Patterns and stories', 'The same ideas, told differently', ['/patterns', '/trail', '/story']],
+  ], items: [
     ['/lab', 'Interactive labs', '18 design problems with simulators and failure cases'],
     ['/problem', 'Enterprise AI Platform: the problem and the top topics', 'Start here: the most-asked topics, six versions and where to read each'],
     ['/problem/overview', 'Enterprise AI Platform V3', 'Banking Copilot architecture design'],
     ['/problem/evolution', 'V3 to V5.06 in one view', 'What changed in each version and why, architecture map and the most-asked topics'],
+    ['/problem/roadmap', 'Study roadmap', 'Twelve weeks and 120 modules to principal AI solution architect: assignments, deliverables, capstones and mock interviews'],
+    ['/problem/mindset', 'Architecture mindset', 'Fifteen architect thinking habits, twelve pillars with evidence, a five-department case and decision tools'],
     ['/problem/notes', 'Architecture notes', 'Cheat sheet, patterns, failure playbook, interview answers and master notes on security, resiliency and GenAI'],
     ['/problem/knowledge-ingestion', 'V5.06 Knowledge ingestion and document lifecycle', 'Source connectors, OCR, versioning, indexing and revocation'],
     ['/problem/federated-rag', 'V5.05 Enterprise federated RAG', 'Knowledge bases, ingestion, hybrid retrieval and evaluation'],
@@ -68,7 +76,7 @@ export const MENU = [
 export const DIRECT = [];
 
 // Pages with no Hinglish text yet. The language switch says so before the reader tries it.
-const ENGLISH_ONLY = /^\/($|(book|posters|paths|saved|weak|trail)$|paths\/|(kit|sprint|story|project)(\/|$)|problem$|problem\/(story|evolution|notes)(\/|$)|masterclass$|masterclass\/53-|lab\/bedrock$)/;
+const ENGLISH_ONLY = /^\/($|(book|posters|paths|saved|weak|trail)$|paths\/|(kit|sprint|story|project)(\/|$)|problem$|problem\/(story|evolution|notes|mindset|roadmap)(\/|$)|masterclass$|masterclass\/53-|lab\/bedrock$)/;
 
 const isOn = (path, to) => {
   if (to === '/masterclass') return (path === '/masterclass' || path.startsWith('/masterclass/')) && !path.startsWith('/masterclass/interview') && !path.startsWith('/masterclass/frontend');
@@ -120,7 +128,15 @@ export function TopBar({ trailRef }) {
         onClick={() => setLang(code)}>{code === 'en' ? 'English' : 'Hinglish'}</button>)}
     </div>
   );
-  const list = g => <ul>{g.items.map(row)}</ul>;
+  const list = g => {
+    if (!g.sections) return <ul>{g.items.map(row)}</ul>;
+    const by = new Map(g.items.map(i => [i[0], i]));
+    return <div className="dd-cols">{g.sections.map(([h, hint, paths]) => (
+      <div key={h} className={'dd-sec' + (paths.length > 4 ? ' compact' : '')}>
+        <h4>{h}<small>{hint}</small></h4>
+        <ul>{paths.map(p => by.get(p)).filter(Boolean).map(row)}</ul>
+      </div>))}</div>;
+  };
   return (
     <header className={'top' + (open === 'all' ? ' menu-open' : '')} ref={ref}><div className="in">
       <Link to="/" className="brand"><i />Interview Prep</Link>
@@ -131,7 +147,7 @@ export function TopBar({ trailRef }) {
       <nav className="nav" aria-label="Main">
         {MENU.map(g => g.to ? directLink(g) : <div className="grp-wrap" key={g.id}>
           <button type="button" className={'grp' + (groupOn(loc.pathname, g) ? ' active' : '')} aria-expanded={open === g.id} aria-controls={'dd-' + g.id} onClick={() => setOpen(open === g.id ? null : g.id)}>{label(g)} <span aria-hidden="true">▾</span></button>
-          {open === g.id && <div className="dd" id={'dd-' + g.id}>{list(g)}</div>}
+          {open === g.id && <div className={'dd' + (g.sections ? ' dd-wide' : '')} id={'dd-' + g.id}>{list(g)}</div>}
         </div>)}
         {DIRECT.map(([to, t]) => <NavLink key={to} to={to} className={({ isActive }) => (isActive ? 'active' : '')}>{t}</NavLink>)}
       </nav>
