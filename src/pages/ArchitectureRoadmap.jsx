@@ -3,7 +3,7 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { Breadcrumb } from '../Breadcrumb.jsx';
 import { SectionLayout } from './LabsLayout.jsx';
 import { navigation } from './Problem.jsx';
-import { roadmapPath, phases, weeks, weekResources, rhythm, timeSplit, levels, capstones, capstoneChecklist, interviewScore, protocol } from '../data/roadmap.js';
+import { roadmapPath, phases, weeks, moduleCount, weekResources, rhythm, timeSplit, levels, capstones, capstoneChecklist, interviewScore, protocol } from '../data/roadmap.js';
 import './problem.css';
 
 const KEY = 'roadmap-done';
@@ -17,7 +17,7 @@ function useDone() {
 }
 const count = (w, done) => w.modules.filter((m) => done.has(m.id)).length;
 const KIND = { read: 'Learn', lab: 'Practise', ask: 'Interview' };
-const nextWeek = (done) => weeks.find((w) => count(w, done) < 10) || null;
+const nextWeek = (done) => weeks.find((w) => count(w, done) < w.modules.length) || null;
 const nextModule = (w, done) => w.modules.find((m) => !done.has(m.id));
 function Links({ links }) {
   if (!links.length) return <p className="il-mute">No dedicated lesson for this yet. Use the week's resources above.</p>;
@@ -57,24 +57,24 @@ function Index() {
   return (
     <Shell>
       <header className="il-hero">
-        <small>12 weeks · 120 modules · 60 to 90 minutes a day</small>
+        <small>12 weeks · {moduleCount} modules · 60 to 90 minutes a day</small>
         <h1 className="page">Study roadmap: from senior engineer to principal AI solution architect</h1>
         <p className="lead">
           Twelve weeks, one page each. Every module ends in something you can show: a diagram, a table, a decision record or a
           number. Finishing a module is not the same as mastering it, so each week ends with an assignment you defend aloud.
         </p>
-        <p className="il-mute">A proposed schedule, not a promise of mastery. Adapt it to your real week.</p>
+        <p className="il-mute">A proposed schedule, not a promise of mastery. Adapt it to your real week. At 60 to 90 minutes a day, allow 16 to 18 weeks; Week 4 is the heaviest.</p>
       </header>
 
       <div className="rm-progress" role="group" aria-label="Your progress">
-        <div className="rm-bar"><i style={{ width: (total / 1.2) + '%' }} /></div>
-        <p><b>{total}</b> of 120 modules marked done · saved in this browser only
+        <div className="rm-bar"><i style={{ width: (total / moduleCount * 100) + '%' }} /></div>
+        <p><b>{total}</b> of {moduleCount} modules marked done · saved in this browser only
           {total > 0 && <button type="button" className="rm-link" onClick={() => { if (window.confirm('Clear all progress?')) reset(); }}>Clear</button>}
         </p>
       </div>
 
       {(() => {
-        const w = nextWeek(done); if (!w) return <p className="core"><b>All 120 modules marked done.</b> Go back to the weeks you marked done fastest and retest them on a new scenario.</p>;
+        const w = nextWeek(done); if (!w) return <p className="core"><b>All {moduleCount} modules marked done.</b> Go back to the weeks you marked done fastest and retest them on a new scenario.</p>;
         const m = nextModule(w, done);
         return (
           <div className="rm-next">
@@ -98,7 +98,7 @@ function Index() {
                     <span className="an-n">{n}</span>
                     <span>
                       <b>{w.title}</b>
-                      <small>Week {n} · {count(w, done)} of 10 done · {(() => { const r = weekResources(w); return r.lab.length + ' labs · ' + r.read.length + ' lessons · ' + r.ask.length + ' Q&A pages'; })()}</small>
+                      <small>Week {n} · {count(w, done)} of {w.modules.length} done · {(() => { const r = weekResources(w); return r.lab.length + ' labs · ' + r.read.length + ' lessons · ' + r.ask.length + ' Q&A pages'; })()}</small>
                       <em>{w.objective}</em>
                     </span>
                   </Link>
@@ -214,7 +214,7 @@ function Week({ n }) {
       </section>
 
       <section id="rm-modules">
-        <h2>Ten modules <small>{c} of 10 done</small></h2>
+        <h2>Modules <small>{c} of {w.modules.length} done</small></h2>
         <p>Open a module to see what to study in this app. Tick it only when you have produced its artifact.</p>
         {w.modules.map((m) => (
           <details key={m.id} id={m.id} className={'rm-mod' + (done.has(m.id) ? ' on' : '')} open={!done.has(m.id) && m === nextModule(w, done)}>
@@ -222,6 +222,7 @@ function Week({ n }) {
               <input type="checkbox" checked={done.has(m.id)} onClick={(e) => e.stopPropagation()} onChange={() => toggle(m.id)} aria-label={'Mark ' + m.id + ' ' + m.topic + ' as done'} />
               <span className="rm-id">{m.id}</span>
               <b>{m.topic}</b>
+              {m.note && <em className="rm-note">{m.note}</em>}
               <span className="rm-chips">{['lab', 'read', 'ask'].map((k) => { const n = m.links.filter((l) => l.kind === k).length; return n ? <i key={k} className={'k-' + k}>{n} {KIND[k].toLowerCase()}</i> : null; })}</span>
             </summary>
             <p className="rm-art"><b>Produce:</b> {m.deliverable}</p>
@@ -233,6 +234,7 @@ function Week({ n }) {
       <section id="rm-assignment">
         <h2>The weekly assignment</h2>
         <p>{w.assignment}</p>
+        {w.before && <p><b>Before you start.</b> {w.before}</p>}
         <p><b>What to hand in for review.</b> {w.review}</p>
       </section>
 

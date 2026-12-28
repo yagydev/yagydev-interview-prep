@@ -363,6 +363,7 @@
 .rm-chips i { font-style: normal; font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--mute) }
 .rm-chips i.k-lab { color: var(--y); border-color: var(--y) }
 .rm-art { margin: 4px 0 8px }
+.rm-note { font-style: normal; font-size: 12px; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line); color: var(--mute) }
 .rm-res { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 4px 24px; padding-bottom: 12px }
 .rm-res h4 { margin: 8px 0 2px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--y) }
 .rm-res ul { margin: 0; padding-left: 18px; line-height: 1.55 }

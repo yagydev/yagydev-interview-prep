@@ -1,5 +1,5 @@
 // A twelve-week study plan for the principal AI solution architect path.
-// Every week has ten modules, each with the artifact that proves it was done.
+// Each module has the artifact that proves it was done. AM ids never change once published: progress is saved against them.
 import { links } from './roadmapLinks.js';
 export const roadmapPath = '/problem/roadmap';
 
@@ -25,6 +25,7 @@ export const weeks = [
       ['Business value and ROI', 'ROI hypothesis with sensitivity'],
       ['Architecture scope', 'Scope and exclusions'],
     ],
+    before: 'First define how search time is measured today. Without a baseline the 80% target cannot be tested.',
     assignment: 'A bank wants to cut the time spent searching compliance information by 80%. Discover the requirements and propose three viable solutions, without assuming RAG is required.',
     review: 'Problem brief, stakeholders, measurable outcomes, risk constraints, alternatives and POC acceptance criteria.',
     scenario: {
@@ -82,6 +83,7 @@ export const weeks = [
       ['/kit/18-llm-transformer-1000-questions', 'LLM and Transformer: the 1000-question bank'],
       ['/masterclass/interview/m04', 'Interview bank 04: embeddings, ANN, LoRA and fine-tuning'],
     ],
+    before: 'State requests per user, peak factor, input and output tokens, and a latency target before sizing.',
     assignment: 'Design an inference platform for 100,000 daily users with strict latency, privacy and cost limits.',
     review: 'Workload model, capacity assumptions, model benchmark plan, latency budget, fallback and cost comparison.',
   },
@@ -190,6 +192,7 @@ export const weeks = [
       ['/kit/14-qb-genai-system-design', 'Question bank: GenAI system design'],
       ['/masterclass/interview/m11', 'Interview bank 11: inference, GPU and production architecture'],
     ],
+    before: 'One million a day averages about 12 requests a second. State the peak rate and token sizes, because they drive capacity.',
     assignment: 'Work out capacity and cost for one million AI requests a day.',
     review: 'Peak demand, model quotas, retrieval throughput, latency budget, cost per successful task, sensitivity analysis and a load-test plan.',
   },
@@ -271,7 +274,42 @@ export const weeks = [
     assignment: 'Present a complete enterprise AI platform design in 45 minutes, then take 30 minutes of architecture challenges.',
     review: 'Business brief, architecture pack, ADRs, quantitative models, evaluation evidence, the presentation and a scored review.',
   },
-].map((w) => ({ ...w, modules: w.modules.map(([topic, deliverable], i) => { const id = 'AM' + String(w.n).padStart(2, '0') + '.' + String(i + 1).padStart(2, '0'); return { id, topic, deliverable, links: (links[id] || []).map(([kind, href, label, src]) => ({ kind, href, label, src })) }; }) }));
+];
+
+// Modules added after the first 120, as [topic, deliverable].
+const added = {
+  'AM03.11': ['Prompting, RAG or fine-tuning', 'Decision table with evidence'],
+  'AM03.12': ['Prompt and context engineering', 'Versioned prompt and context plan'],
+  'AM04.11': ['Identity, RBAC and ABAC basics', 'Access model sketch'],
+  'AM04.12': ['Data quality, lineage, classification and residency', 'Data inventory with rules'],
+  'AM04.13': ['Parsing PDFs, tables and scans', 'Parsing quality checks'],
+  'AM04.14': ['Structured data access: text-to-SQL and APIs', 'Query safety rules'],
+  'AM06.11': ['Responsible AI: bias, explainability and transparency', 'Impact assessment'],
+  'AM09.11': ['ML lifecycle: training, drift and retraining', 'Drift and retraining policy'],
+};
+
+// Weeks whose study order differs from the numbering, by AM number.
+const order = {
+  3: '03.01 03.02 03.03 03.04 03.05 03.06 03.07 03.08 03.09 03.10 03.11 03.12',
+  4: '04.01 04.11 04.12 04.02 04.03 04.04 04.13 04.05 04.06 04.14 04.07 04.08 04.09 09.02 09.03 04.10',
+  6: '06.01 06.02 06.03 06.04 06.05 06.06 06.07 06.08 06.09 06.10 06.11',
+  9: '09.01 09.04 09.05 09.06 09.07 09.08 09.09 09.10 09.11',
+};
+
+const amId = (week, i) => 'AM' + String(week).padStart(2, '0') + '.' + String(i + 1).padStart(2, '0');
+const catalog = new Map(weeks.flatMap((w) => w.modules.map((m, i) => [amId(w.n, i), m])));
+Object.entries(added).forEach(([id, m]) => catalog.set(id, m));
+
+for (const w of weeks) {
+  const ids = order[w.n] ? order[w.n].split(' ').map((n) => 'AM' + n) : w.modules.map((_, i) => amId(w.n, i));
+  w.modules = ids.map((id) => {
+    const [topic, deliverable] = catalog.get(id);
+    const note = added[id] ? 'Added' : Number(id.slice(2, 4)) !== w.n ? 'Moved from week ' + Number(id.slice(2, 4)) : '';
+    return { id, topic, deliverable, note, links: (links[id] || []).map(([kind, href, label, src]) => ({ kind, href, label, src })) };
+  });
+}
+
+export const moduleCount = weeks.reduce((n, w) => n + w.modules.length, 0);
 
 // Everything a week points at, de-duplicated and grouped.
 export function weekResources(w) {
