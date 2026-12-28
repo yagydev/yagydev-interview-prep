@@ -37,6 +37,7 @@ export default function StudyReader({ source, onClose }) {
     // A separate root keeps the resource router independent of BrowserRouter.
     // The lesson stays mounted, including any answer in progress.
     const container = document.createElement('div');
+    container.className = 'study-host';
     host.current.append(container);
     const root = createRoot(container);
     root.render(<LanguageProvider>
@@ -51,6 +52,6 @@ export default function StudyReader({ source, onClose }) {
   }, [source]);
   return createPortal(<dialog ref={dialog} aria-label="Study resource" className="study-reader" onClose={onClose}>
     <form method="dialog"><button>← Return to lesson</button></form>
-    <div ref={host}/>
+    <div className="study-mount" ref={host}/>
   </dialog>, document.body);
 }
