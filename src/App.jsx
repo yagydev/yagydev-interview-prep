@@ -131,6 +131,24 @@ export default function App() {
       <PageSave />
       <CommandPalette />
       <div data-route-root>
+      <StudyRoutes />
+      </div>
+      </BreadcrumbTarget.Provider>
+      <Overlays />
+      <SiteFooter />
+    </LanguageProvider>
+  );
+}
+
+
+function ReturnToLesson({ onReturn }) {
+  useEffect(onReturn, [onReturn]);
+  return null;
+}
+
+// The lesson reader uses the same lazy pages with its own in-memory history.
+export function StudyRoutes({ onReturn }) {
+  return (
       <RoutedBoundary>
       <Suspense fallback={<PageFallback />}>
       <Routes>
@@ -148,7 +166,7 @@ export default function App() {
         <Route path="/problem/overview" element={<Problem overview />} />
         <Route path="/problem/:chapter" element={<Problem />} />
         <Route path="/ai-architect/:lesson?" element={<Architect />} />
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={onReturn ? <ReturnToLesson onReturn={onReturn}/> : <Home />} />
         <Route path="/ask" element={<AskPage />} />
         <Route path="/saved" element={<Saved />} />
         <Route path="/review" element={<Review />} />
@@ -206,10 +224,5 @@ export default function App() {
       </Routes>
       </Suspense>
       </RoutedBoundary>
-      </div>
-      </BreadcrumbTarget.Provider>
-      <Overlays />
-      <SiteFooter />
-    </LanguageProvider>
   );
 }
