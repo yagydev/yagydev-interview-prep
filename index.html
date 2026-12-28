@@ -9,6 +9,8 @@
 <meta name="theme-color" content="#161c23">
 <link rel="manifest" href="/manifest.webmanifest">
 <script>try{var d=document.documentElement,t=localStorage.getItem("ud-theme")||"dark",f=localStorage.getItem("ud-fs")||"md";d.dataset.theme=t==="auto"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):t;d.dataset.fs=f}catch(e){}</script>
+<!-- A 404 for a built file can be cached for a year (vercel.json). If one fails to load, fetch the files again past the cache, then reload. Each file is retried once per tab. -->
+<script id="asset-guard">addEventListener("error",function(e){var t=e.target,u=t&&(t.src||t.href);if(!u||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK")||u.indexOf(location.origin+"/assets/")!==0)return;try{var tried=JSON.parse(sessionStorage.getItem("asset-retry")||"[]");if(tried.indexOf(u)>-1)return;sessionStorage.setItem("asset-retry",JSON.stringify(tried.concat(u)))}catch(x){return}var all=[u];document.querySelectorAll('script[src^="/assets/"],link[href^="/assets/"]').forEach(function(n){var v=n.src||n.href;if(v!==u)all.push(v)});Promise.all(all.map(function(v){return fetch(v,{cache:"reload"}).then(function(r){return r.arrayBuffer()})})).then(function(){location.reload()},function(){})},true)</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Interview Prep · AI Architect & Solution Architect">
 <meta property="og:description" content="247 interview questions, 18 interactive labs, 47 design patterns, a 15-day plan and a plain-English glossary, in English and Hinglish.">
