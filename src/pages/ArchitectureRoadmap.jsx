@@ -3,7 +3,7 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { Breadcrumb } from '../Breadcrumb.jsx';
 import { SectionLayout } from './LabsLayout.jsx';
 import { navigation } from './Problem.jsx';
-import { roadmapPath, phases, weeks, rhythm, timeSplit, levels, capstones, capstoneChecklist, interviewScore, protocol } from '../data/roadmap.js';
+import { roadmapPath, phases, weeks, weekResources, rhythm, timeSplit, levels, capstones, capstoneChecklist, interviewScore, protocol } from '../data/roadmap.js';
 import './problem.css';
 
 const KEY = 'roadmap-done';
@@ -16,6 +16,25 @@ function useDone() {
   return [done, toggle, () => setDone(new Set())];
 }
 const count = (w, done) => w.modules.filter((m) => done.has(m.id)).length;
+const KIND = { read: 'Learn', lab: 'Practise', ask: 'Interview' };
+const nextWeek = (done) => weeks.find((w) => count(w, done) < 10) || null;
+const nextModule = (w, done) => w.modules.find((m) => !done.has(m.id));
+function Links({ links }) {
+  if (!links.length) return <p className="il-mute">No dedicated lesson for this yet. Use the week's resources above.</p>;
+  return (
+    <div className="rm-res">
+      {['lab', 'read', 'ask'].map((k) => {
+        const xs = links.filter((l) => l.kind === k);
+        return xs.length ? (
+          <div key={k}>
+            <h4>{KIND[k]}</h4>
+            <ul>{xs.map((l) => <li key={l.href}><Link to={l.href}>{l.label}</Link> <span className="rm-src">{l.src}</span></li>)}</ul>
+          </div>
+        ) : null;
+      })}
+    </div>
+  );
+}
 
 function Shell({ children, crumb }) {
   return (
@@ -34,6 +53,7 @@ function Shell({ children, crumb }) {
 function Index() {
   const [done, , reset] = useDone();
   const total = weeks.reduce((a, w) => a + count(w, done), 0);
+  const thin = weeks.flatMap((w) => w.modules.filter((m) => m.links.length <= 1).map((m) => ({ ...m, week: w.n })));
   return (
     <Shell>
       <header className="il-hero">
@@ -53,6 +73,18 @@ function Index() {
         </p>
       </div>
 
+      {(() => {
+        const w = nextWeek(done); if (!w) return <p className="core"><b>All 120 modules marked done.</b> Go back to the weeks you marked done fastest and retest them on a new scenario.</p>;
+        const m = nextModule(w, done);
+        return (
+          <div className="rm-next">
+            <small>{total === 0 ? 'Start here' : 'Continue where you left off'}</small>
+            <b>Week {w.n} · {m.id} {m.topic}</b>
+            <Link to={roadmapPath + '/' + w.n + '#' + m.id}>Open the module →</Link>
+          </div>
+        );
+      })()}
+
       {phases.map((p, pi) => (
         <section key={p.name} aria-labelledby={'rm-ph' + pi}>
           <h2 id={'rm-ph' + pi}>Phase {pi + 1} · {p.name}</h2>
@@ -66,7 +98,7 @@ function Index() {
                     <span className="an-n">{n}</span>
                     <span>
                       <b>{w.title}</b>
-                      <small>Week {n} · {count(w, done)} of 10 modules done</small>
+                      <small>Week {n} · {count(w, done)} of 10 done · {(() => { const r = weekResources(w); return r.lab.length + ' labs · ' + r.read.length + ' lessons · ' + r.ask.length + ' Q&A pages'; })()}</small>
                       <em>{w.objective}</em>
                     </span>
                   </Link>
@@ -76,6 +108,15 @@ function Index() {
           </ol>
         </section>
       ))}
+
+      <section id="rm-thin">
+        <h2>Where this app is thin</h2>
+        <p>
+          Every module links to what the app already teaches. These {thin.length} have one link or fewer, so they lean on the week's
+          resources and on your own artifact. They are the best places to add content next.
+        </p>
+        <ul className="rm-thin">{thin.map((m) => <li key={m.id}><Link to={roadmapPath + '/' + m.week + '#' + m.id}>{m.id}</Link> {m.topic}</li>)}</ul>
+      </section>
 
       <section id="rm-method">
         <h2>How to study each week</h2>
@@ -149,32 +190,50 @@ function Week({ n }) {
         <p className="lead"><b>Objective.</b> {w.objective}</p>
       </header>
 
+      <section id="rm-resources">
+        <h2>This week at a glance</h2>
+        {(() => {
+          const r = weekResources(w);
+          return (
+            <div className="rm-glance">
+              <div><b>{r.lab.length}</b><span>interactive labs</span></div>
+              <div><b>{r.read.length}</b><span>lessons and references</span></div>
+              <div><b>{r.ask.length}</b><span>interview Q&A pages</span></div>
+            </div>
+          );
+        })()}
+        {weekResources(w).ask.length > 0 && (
+          <details className="rm-bank">
+            <summary>Interview practice for this week ({weekResources(w).ask.length})</summary>
+            <ul>{weekResources(w).ask.map((l) => <li key={l.href}><Link to={l.href}>{l.label}</Link> <span className="rm-src">{l.src}</span></li>)}</ul>
+          </details>
+        )}
+        {weekResources(w).lab.length > 0 && (
+          <p className="rm-labs">Start with the {weekResources(w).lab.map((l, i) => <span key={l.href}>{i > 0 && ', '}<Link to={l.href}>{l.label}</Link></span>)}.</p>
+        )}
+      </section>
+
       <section id="rm-modules">
         <h2>Ten modules <small>{c} of 10 done</small></h2>
-        <p>Tick a module only when you have produced its artifact.</p>
-        <div className="tbl"><table className="rm-mods">
-          <thead><tr><th>Done</th><th>Module</th><th>Topic</th><th>Artifact that proves it</th></tr></thead>
-          <tbody>
-            {w.modules.map((m) => (
-              <tr key={m.id} className={done.has(m.id) ? 'on' : ''}>
-                <td><input type="checkbox" checked={done.has(m.id)} onChange={() => toggle(m.id)} aria-label={'Mark ' + m.id + ' ' + m.topic + ' as done'} /></td>
-                <td>{m.id}</td><td>{m.topic}</td><td>{m.deliverable}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table></div>
+        <p>Open a module to see what to study in this app. Tick it only when you have produced its artifact.</p>
+        {w.modules.map((m) => (
+          <details key={m.id} id={m.id} className={'rm-mod' + (done.has(m.id) ? ' on' : '')} open={!done.has(m.id) && m === nextModule(w, done)}>
+            <summary>
+              <input type="checkbox" checked={done.has(m.id)} onClick={(e) => e.stopPropagation()} onChange={() => toggle(m.id)} aria-label={'Mark ' + m.id + ' ' + m.topic + ' as done'} />
+              <span className="rm-id">{m.id}</span>
+              <b>{m.topic}</b>
+              <span className="rm-chips">{['lab', 'read', 'ask'].map((k) => { const n = m.links.filter((l) => l.kind === k).length; return n ? <i key={k} className={'k-' + k}>{n} {KIND[k].toLowerCase()}</i> : null; })}</span>
+            </summary>
+            <p className="rm-art"><b>Produce:</b> {m.deliverable}</p>
+            <Links links={m.links} />
+          </details>
+        ))}
       </section>
 
       <section id="rm-assignment">
         <h2>The weekly assignment</h2>
         <p>{w.assignment}</p>
         <p><b>What to hand in for review.</b> {w.review}</p>
-      </section>
-
-      <section id="rm-challenge">
-        <h2>Questions to defend aloud</h2>
-        <p>Answer each in two minutes, in English, without notes. Then check your answer against the evidence you recorded.</p>
-        <ol>{w.challenge.map((q) => <li key={q}>{q}</li>)}</ol>
       </section>
 
       {w.scenario && (
@@ -194,10 +253,8 @@ function Week({ n }) {
         </section>
       )}
 
-      <section id="rm-read">
-        <h2>Read next on this site</h2>
-        <ul>{w.read.map(([label, to]) => <li key={to}><Link to={to}>{label}</Link></li>)}</ul>
-        <h3>Weekly retrospective</h3>
+      <section id="rm-retro">
+        <h2>Weekly retrospective</h2>
         <ul>
           <li>What business problem did I solve?</li>
           <li>Which decision changed after evidence or a challenge?</li>
