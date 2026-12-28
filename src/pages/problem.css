@@ -372,3 +372,5 @@
 .rm-bank { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 2px 14px; margin: 10px 0 }
 .rm-bank summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600 }
 .rm-bank ul { margin: 4px 0 10px; padding-left: 20px; line-height: 1.6 }
+.gd-group h2 { font-size: 1.15rem; margin: 26px 0 6px }
+.gd-group h2 small { display: block; font-size: 14px; font-weight: 400; color: var(--mute); margin-top: 2px }

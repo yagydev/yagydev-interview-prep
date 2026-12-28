@@ -34,6 +34,7 @@ const ProblemHome = lazy(() => import('./pages/ProblemHome.jsx'));
 const ArchitectureRoadmap = lazy(() => import('./pages/ArchitectureRoadmap.jsx'));
 const ArchitectureMindset = lazy(() => import('./pages/ArchitectureMindset.jsx'));
 const ArchitectureNotes = lazy(() => import('./pages/ArchitectureNotes.jsx'));
+const ArchitectureGuides = lazy(() => import('./pages/ArchitectureGuides.jsx'));
 const ProblemEvolution = lazy(() => import('./pages/ProblemEvolution.jsx'));
 const ApprovalLab = lazy(() => import('./pages/ApprovalLab.jsx'));
 const GuardrailLab = lazy(() => import('./pages/GuardrailLab.jsx'));
@@ -163,6 +164,8 @@ export function StudyRoutes({ onReturn }) {
         <Route path="/problem/mindset" element={<ArchitectureMindset />} />
         <Route path="/problem/roadmap" element={<ArchitectureRoadmap />} />
         <Route path="/problem/roadmap/:n" element={<ArchitectureRoadmap />} />
+        <Route path="/problem/guides" element={<ArchitectureGuides />} />
+        <Route path="/problem/guides/:id" element={<ArchitectureGuides />} />
         <Route path="/problem/notes" element={<ArchitectureNotes />} />
         <Route path="/problem/notes/:id" element={<ArchitectureNotes />} />
         <Route path="/problem/control-plane" element={<ControlPlaneLab />} />

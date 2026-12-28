@@ -16,6 +16,7 @@ import { evolutionPath, sections as evolutionSections } from '../data/problemEvo
 import { roadmapPath, weeks, moduleCount } from '../data/roadmap.js';
 import { mindsetPath, mindsetToc } from '../data/mindsetPage.js';
 import { archNotes, notesPath } from '../data/archNotes.js';
+import { guides, guidesPath } from '../data/guides.js';
 import './problem.css';
 
 const url = (i) => (i ? '/problem/' + i : '/problem/overview');
@@ -95,6 +96,13 @@ function chapterGroups(lang) {
     to: roadmapPath,
     secs: weeks.map((w) => ['w' + w.n, 'Week ' + w.n + ' · ' + w.title, roadmapPath + '/' + w.n]),
   };
+  const guidesGroup = {
+    tag: 'Guides',
+    heading: 'Decision guides',
+    name: guides.length + ' guides beyond the build',
+    to: guidesPath,
+    secs: guides.map(({ id, title }) => [id, title, guidesPath + '/' + id]),
+  };
   const notes = {
     tag: 'Notes',
     heading: 'Architecture notes',
@@ -102,7 +110,7 @@ function chapterGroups(lang) {
     to: notesPath,
     secs: archNotes.map(({ id, title }) => [id, title, notesPath + '/' + id]),
   };
-  return [home, mindset, roadmap, evolution, notes, v3, story, cp, {
+  return [home, mindset, roadmap, guidesGroup, evolution, notes, v3, story, cp, {
     tag: 'V5.03',
     heading: 'V5.03 · Enterprise cell-based execution',
     name: lang === 'hi' ? 'Saare sections' : 'All sections',
