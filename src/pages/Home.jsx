@@ -5,6 +5,7 @@ import ProgressPanel from '../ProgressPanel.jsx';
 import { companions } from '../data/lessonResources.js';
 import { MENU } from '../TopNav.jsx';
 import StudyReader from './StudyReader.jsx';
+import { LearningTree, Concept } from './LearningTree.jsx';
 import './home.css';
 
 const Reading = lazy(() => import('./HomeReading.jsx'));
@@ -27,25 +28,6 @@ function restore() {
     };
   }
   return state;
-}
-
-function Blueprint() {
-  return <svg className="rh-art" viewBox="0 0 390 200" aria-hidden="true">
-    <defs>
-      <pattern id="rh-grid" width="44" height="22" patternUnits="userSpaceOnUse"><path d="M0 11 22 0 44 11 22 22Z" fill="none" stroke="#8fb6bd" opacity=".19"/></pattern>
-      <linearGradient id="rh-glass" x2="1" y2="1"><stop stopColor="#c5ffed"/><stop offset="1" stopColor="#4cbba9"/></linearGradient>
-    </defs>
-    <rect width="390" height="200" fill="url(#rh-grid)"/>
-    <g fill="none" stroke="#8ce1cb" strokeWidth="1.5"><path d="M29 97 84 124 144 94M343 132 297 109 237 139M96 39 136 59M344 45 292 71 248 49"/></g>
-    {[[29,97],[343,132],[96,39],[344,45]].map(([x,y])=><circle key={x} cx={x} cy={y} r="5" fill="#ffb36d" stroke="#162e37" strokeWidth="2"/>)}
-    {[125,92,59].map((y,i)=><g key={y} transform={'translate(198 '+y+')'} stroke="#a9eddd" strokeLinejoin="round">
-      <path d="M-99 0 0 49 99 0V13L0 62 -99 13Z" fill="#204e54"/>
-      <path d="M0 49V62L99 13V0Z" fill="#286c69"/>
-      <path d="M-99 0 0 -49 99 0 0 49Z" fill={i===2?'url(#rh-glass)':'#388a84'}/>
-      <path d="M-78 16l14 7m6 3 5 2" stroke="#ffc58a" strokeWidth="3"/>
-    </g>)}
-    <g fill="#154348">{[-1,0,1].flatMap(i=>[-1,0,1].map(j=><path key={i+','+j} transform={'translate('+(198+19*(i-j))+' '+(59+9.5*(i+j))+')'} d="M-15 0 0 -7.5 15 0 0 7.5Z" fill={i===0&&j===0?'#ff994c':undefined}/>))}</g>
-  </svg>;
 }
 
 function Experiment({ role }) {
@@ -150,7 +132,14 @@ export default function Home() {
   const [temporary, setTemporary] = useState(false);
   const heading = useRef(null);
   const [source, show] = useState('');
-  const [filter, setFilter] = useState('');
+  const [concepts, setConcepts] = useState({});
+  const [selected, setSelected] = useState(null);
+  useEffect(()=>{
+    import('../dataBook.js').then(({bookTopics})=>{
+      setConcepts(Object.fromEntries(Object.entries(bookTopics).map(([chapter,data])=>
+        [chapter,data.groups.flatMap(g=>g.items)])));
+    }).catch(()=>setConcepts(null));
+  },[]);
   useEffect(()=>{
     try { localStorage.setItem(storageKey, JSON.stringify(state)); }
     catch { setTemporary(true); }
@@ -161,15 +150,12 @@ export default function Home() {
   const index = path.lessons.findIndex(l=>l.id===current);
   const lesson = path.lessons[index];
   const unit = path.modules.find(m=>m.lessons.includes(lesson));
-  const query = filter.trim().toLowerCase();
-  const matches = l => [l.title,l.example,l.question,...companions(l.id).map(c=>c.title)].join(' ').toLowerCase().includes(query);
-  const moduleMatches = m => (m.title+' '+m.level).toLowerCase().includes(query);
+  const topics = concepts?.[lesson.chapter] || [];
+  const concept = topics.find(c=>c.id===selected);
   const update = patch => setState(prev=>({...prev,[role]:{...prev[role],...patch}}));
-  const outline = useRef(null);
-  function select(id) {
-    outline.current.open = false;
-    setFilter('');
-    move(0, {current:id});
+  function select(id, topic = null) {
+    setSelected(topic);
+    move(id===current ? stage : 0, {current:id});
   }
   function move(stage, extra = {}) {
     update({stage, ...extra});
@@ -183,47 +169,40 @@ export default function Home() {
         <div className="rh-label">AI interview prep</div>
         <h1>Your learning path</h1>
         <div className="rh-roles" role="group" aria-label="Choose your role">
-          {Object.entries(rolePaths).map(([key,p])=><button key={key} aria-pressed={role===key} onClick={()=>{setFilter('');setState(prev=>({...prev,role:key}));}}>{p.name}</button>)}
+          {Object.entries(rolePaths).map(([key,p])=><button key={key} aria-pressed={role===key} onClick={()=>{setSelected(null);setState(prev=>({...prev,role:key}));}}>{p.name}</button>)}
         </div>
         <p>{path.goal}</p>
       </div>
-      <Blueprint/>
+      <div className="rh-progress">
+        <span>{path.modules.length} topics · {done.length}/{path.lessons.length} lessons complete</span>
+        <progress value={done.length} max={path.lessons.length} aria-label="Lessons completed"/>
+      </div>
     </header>
-    <div className="rh-progress">
-      <button onClick={()=>{
-        outline.current.open=true;
-        outline.current.querySelector('summary').focus();
-        outline.current.scrollIntoView({block:'start'});
-      }}>View {path.modules.length} modules ↓</button>
-      <progress value={done.length} max={path.lessons.length} aria-label="Lessons completed"/>
-      <small>{done.length}/{path.lessons.length} complete</small>
-    </div>
+    <div className="lt-layout">
+    <LearningTree key={role} path={path} lesson={lesson} done={done} concepts={concepts || {}} selected={selected} select={select}/>
+    <div className="lt-main">
     <section className="rh-lesson">
-      <div className="rh-module">{unit.level} · {unit.title}</div>
+      <div className="rh-module">{unit.level} › {unit.title}{concept && ' › '+lesson.title}</div>
       <div className="rh-label">Lesson {index+1} of {path.lessons.length} · {lesson.minutes} min {done.includes(current) && ' · Complete'}</div>
-      <h2 ref={heading} tabIndex={-1}>{lesson.title}</h2>
+      <h2 ref={heading} tabIndex={-1}>{concept?.name || lesson.title}</h2>
+      {concept && <Concept key={concept.id} item={concept} back={()=>select(current)}/>}
+      <div hidden={!!concept}>
       <Lesson key={role+current} open={show} role={role} lesson={lesson} stage={stage} move={move} next={next} select={select}
         pass={() => move(3, {done: done.includes(current) ? done : [...done, current]})}/>
+      </div>
     </section>
-    <details className="rh-outline" ref={outline} key={role}>
-      <summary>Course outline · {done.length} of {path.lessons.length} complete</summary>
-
-      <input type="search" placeholder="Find a lesson or module" aria-label="Search course outline" value={filter} onChange={e=>setFilter(e.target.value)}/>
-      {!path.modules.some(m=>moduleMatches(m)||m.lessons.some(matches)) && <p role="status">No lessons found. Try a shorter phrase.</p>}
-      {path.modules.map((m,i)=>{
-        const rows = moduleMatches(m) ? m.lessons : m.lessons.filter(matches);
-        if (!rows.length) return null;
-        return <details key={m.title+current} open={!!filter || m===unit} className="rh-unit">
-          <summary>{i+1}. {m.title} <small>{m.level} · {m.lessons.filter(l=>done.includes(l.id)).length}/{m.lessons.length}</small></summary>
-          <ol>{rows.map(l=><li key={l.id}><button aria-current={current===l.id?'step':undefined} onClick={()=>select(l.id)}>
-            <span>{done.includes(l.id)?<span aria-label="Completed">✓</span>:path.lessons.indexOf(l)+1}</span>{l.title}
-          </button></li>)}</ol>
-        </details>;
-      })}
-    </details>
+    {!concepts && <p role="status">Related topics could not load. Refresh to try again.</p>}
+    {topics.length>0 && <section className="lt-related">
+      <h3>Related subtopics</h3>
+      <div>{topics.map(c=><button key={c.id} aria-pressed={c.id===selected} onClick={()=>select(current,c.id)}>
+        <strong>{c.name}</strong><span>{c.tag}</span>
+      </button>)}</div>
+    </section>}
     <Reference key={role+current} chapter={lesson.chapter} show={show}/>
     {source && <StudyReader source={source} onClose={()=>show('')}/>}
     <small>{temporary?'Progress lasts for this session.':'Your place is saved automatically in this browser.'}</small>
     <ProgressPanel collapsible/>
+    </div>
+    </div>
   </div>;
 }
