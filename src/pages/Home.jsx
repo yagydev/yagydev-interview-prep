@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { exercises, rolePaths } from '../data/rolePaths.js';
 import ProgressPanel from '../ProgressPanel.jsx';
+
 import './home.css';
 
 const Reading = lazy(() => import('./HomeReading.jsx'));
@@ -12,9 +13,11 @@ function restore() {
   for (const [key, path] of Object.entries(rolePaths)) {
     const old = saved?.[key];
     const ids = path.lessons.map(l => l.id);
+    const done = ids.filter(id => Array.isArray(old?.done) && old.done.includes(id));
     state[key] = {
       current: ids.includes(old?.current) ? old.current : ids[0],
-      done: ids.filter(id => Array.isArray(old?.done) && old.done.includes(id))
+      stage: ids.includes(old?.current) && [1, 2, 3].includes(old.stage) && (old.stage !== 3 || done.includes(old.current)) ? old.stage : 0,
+      done
     };
   }
   return state;
@@ -42,8 +45,8 @@ function Blueprint() {
 function Experiment({ role }) {
   const architecture = role === 'architect';
   const [value, setValue] = useState(architecture ? 40 : 16);
-  return <details className="rh-lab">
-    <summary>Mini lab · {architecture ? 'Size the token budget' : 'Explore recall and precision'}</summary>
+  return <div className="rh-lab">
+    <b>Mini lab · {architecture ? 'Size the token budget' : 'Explore recall and precision'}</b>
     <p>{architecture ? 'Each request makes two calls of 2,000 tokens each. The provider allows 12 million tokens per minute.' : 'Of 1,000 tickets, 20 are urgent. Keep 4 false alarms fixed and vary the number of urgent tickets detected.'}</p>
     <label>{architecture ? 'Requests per second' : 'True positives'} · <b>{value}</b>
       <input type="range" min={architecture ? 1 : 0} max={architecture ? 100 : 20} value={value} onChange={e=>setValue(+e.target.value)}/>
@@ -52,39 +55,58 @@ function Experiment({ role }) {
       ? (value * 0.24).toFixed(2) + 'M tokens/min · ' + (value > 50 ? 'Over budget' : value === 50 ? 'At capacity' : 'Within budget')
       : 'Recall ' + value * 5 + '% · Precision ' + Math.round(100 * value / (value + 4)) + '% · Missed ' + (20-value)}</output>
     <small>{architecture ? 'Demand = requests/sec × 60 × calls/request × tokens/call.' : 'Recall = true positives / 20. Precision = true positives / all flagged tickets.'}</small>
-  </details>;
+  </div>;
 }
 
-function Lesson({ lesson, role, complete, advance, saved, last }) {
-  const [mode, setMode] = useState('Lesson');
-  const [answer, setAnswer] = useState(null);
-  const correct = answer === lesson.correct;
+const stages = ['Learn', 'Try it', 'Check', 'Recap'];
+
+function Lesson({ lesson, role, stage, move, pass, next, select }) {
+  const [miss, setMiss] = useState(null);
+  const exercise = exercises[lesson.id];
   return <>
-    <div className="rh-tabs" role="group" aria-label="Study mode">
-      {['Lesson','Practice','Deep dive'].map(m=><button key={m} aria-pressed={mode===m} onClick={()=>setMode(m)}>{m}</button>)}
-    </div>
-    {mode === 'Lesson' && <>
-      <div className="rh-flow">{lesson.steps.map(step=><span key={step}>{step}</span>)}</div>
+    <ol className="rh-stages" aria-label="Lesson steps">
+      {stages.map((label, i) => <li key={label} aria-current={stage === i ? 'step' : undefined}>
+        {i < stage ? '✓' : i + 1} {label}
+      </li>)}
+    </ol>
+    {stage === 0 && <>
+      <div className="rh-flow">{lesson.steps.map(step => <span key={step}>{step}</span>)}</div>
       <p>{lesson.example}</p>
-      {exercises[lesson.id] ? <div className="rh-lab">
-        <b>{exercises[lesson.id][0]}</b>
-        <p>{exercises[lesson.id][1]}</p>
-        <details><summary>Compare your approach</summary><p>{exercises[lesson.id][2]}</p></details>
+      <button className="rh-action" onClick={() => move(1)}>Try the exercise →</button>
+    </>}
+    {stage === 1 && <>
+      {exercise ? <div className="rh-lab">
+        <b>{exercise[0]}</b>
+        <p>{exercise[1]}</p>
+        <details><summary>Compare your approach</summary><p>{exercise[2]}</p></details>
       </div> : <Experiment role={role}/>}
-      <button className="rh-action" onClick={()=>setMode('Practice')}>Try the question →</button>
+      <button className="rh-action" onClick={() => move(2)}>Check my understanding →</button>
     </>}
-    {mode === 'Practice' && <>
+    {stage === 2 && <>
       <h3>{lesson.question}</h3>
-      {lesson.options.map((item,i)=><button key={item} className="rh-option" aria-pressed={answer===i} onClick={()=>{
-        setAnswer(i);
-        if (i===lesson.correct && !complete) saved();
-      }}><b>{'ABC'[i]}</b>{item}</button>)}
-      <div role="status">{answer!==null && <p><strong>{correct?'Correct. ':'Try again. '}</strong>{lesson.why}</p>}</div>
-      {correct && <p><b>Explain it aloud</b> · {lesson.prompt}</p>}
-      {correct && (last ? <b>Path complete. Revisit any lesson to practise again.</b> : <button className="rh-action" onClick={advance}>Next lesson →</button>)}
+      {lesson.options.map((item, i) => <button key={item} className="rh-option" aria-pressed={miss === i}
+        onClick={() => i === lesson.correct ? pass() : setMiss(i)}>
+        <b>{'ABC'[i]}</b>{item}
+      </button>)}
+      <div role="status">{miss !== null && <p><strong>Try again. </strong>{lesson.why}</p>}</div>
     </>}
-    {mode === 'Deep dive' && <Suspense fallback={<p>Loading reading…</p>}><Reading chapter={lesson.chapter}/></Suspense>}
+    {stage === 3 && <>
+      <h3>{next ? 'Correct. Lesson complete.' : 'You completed the path!'}</h3>
+      <p>{lesson.why}</p>
+      <p><b>Explain it aloud</b> · {lesson.prompt}</p>
+      {next ? <button className="rh-action" onClick={() => select(next.id)}>Next · {next.title} →</button>
+        : <p>Use the outline to review a lesson or choose the other role above.</p>}
+    </>}
+    {stage > 0 && <button className="rh-back" onClick={() => { setMiss(null); move(stage - 1); }}>← Back</button>}
   </>;
+}
+
+function Reference({ chapter }) {
+  const [open, setOpen] = useState(false);
+  return <details className="rh-extra" onToggle={event => setOpen(event.currentTarget.open)}>
+    <summary>Optional reading and question bank</summary>
+    {open && <Suspense fallback={<p>Loading reading…</p>}><Reading chapter={chapter}/></Suspense>}
+  </details>;
 }
 
 export default function Home() {
@@ -97,12 +119,17 @@ export default function Home() {
   },[state]);
   const { role } = state;
   const path = rolePaths[role];
-  const { current, done } = state[role];
+  const { current, done, stage } = state[role];
   const index = path.lessons.findIndex(l=>l.id===current);
   const lesson = path.lessons[index];
   const update = patch => setState(prev=>({...prev,[role]:{...prev[role],...patch}}));
+  const outline = useRef(null);
   function select(id) {
-    update({current:id});
+    outline.current.open = false;
+    move(0, {current:id});
+  }
+  function move(stage, extra = {}) {
+    update({stage, ...extra});
     heading.current.focus({preventScroll:true});
     heading.current.scrollIntoView({block:'start'});
   }
@@ -119,24 +146,21 @@ export default function Home() {
       </div>
       <Blueprint/>
     </header>
-    <div className="rh-grid">
-      <section className="rh-outline" aria-label="Learning path">
-        <div><b>Course outline</b><span>{done.length} / {path.lessons.length} passed</span></div>
-        <progress value={done.length} max={path.lessons.length} aria-label="Lessons passed"/>
-        <select aria-label="Choose lesson" value={current} onChange={e=>update({current:e.target.value})}>
-          {path.lessons.map((l,i)=><option key={l.id} value={l.id}>{i+1}. {l.title}{done.includes(l.id)?' ✓':''}</option>)}
-        </select>
-        <ol>{path.lessons.map((l,i)=><li key={l.id}><button aria-current={current===l.id?'step':undefined} onClick={()=>select(l.id)}>
-          <span>{done.includes(l.id)?<span aria-label="Passed">✓</span>:i+1}</span>{l.title}
-        </button></li>)}</ol>
-        <small>{temporary?'Progress lasts for this session.':'Progress saved in this browser.'}</small>
-      </section>
-      <section className="rh-lesson">
-        <div className="rh-label">Lesson {index+1} of {path.lessons.length} · {lesson.minutes} min {done.includes(current)&&' · Passed'}</div>
-        <h2 ref={heading} tabIndex={-1}>{lesson.title}</h2>
-        <Lesson key={current} role={role} lesson={lesson} complete={done.includes(current)} saved={()=>update({done:[...done,current]})} last={!next} advance={()=>select(next.id)}/>
-      </section>
-    </div>
-    <ProgressPanel/>
+    <section className="rh-lesson">
+      <div className="rh-label">Lesson {index+1} of {path.lessons.length} · {lesson.minutes} min {done.includes(current) && ' · Passed'}</div>
+      <h2 ref={heading} tabIndex={-1}>{lesson.title}</h2>
+      <Lesson key={current} role={role} lesson={lesson} stage={stage} move={move} next={next} select={select}
+        pass={() => move(3, {done: done.includes(current) ? done : [...done, current]})}/>
+    </section>
+    <details className="rh-outline" ref={outline} key={role}>
+      <summary>Course outline · {done.length} of {path.lessons.length} passed</summary>
+      <progress value={done.length} max={path.lessons.length} aria-label="Lessons passed"/>
+      <ol>{path.lessons.map((l,i)=><li key={l.id}><button aria-current={current===l.id?'step':undefined} onClick={()=>select(l.id)}>
+        <span>{done.includes(l.id)?<span aria-label="Passed">✓</span>:i+1}</span>{l.title}
+      </button></li>)}</ol>
+    </details>
+    <Reference key={current} chapter={lesson.chapter}/>
+    <small>{temporary?'Progress lasts for this session.':'Your place is saved automatically in this browser.'}</small>
+    <ProgressPanel collapsible/>
   </div>;
 }

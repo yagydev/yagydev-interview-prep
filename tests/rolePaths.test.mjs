@@ -14,7 +14,7 @@ test('each role has unique lessons with a matching chapter, activity and graded 
       assert.ok(chapters.some(c => Number(c.num) === l.chapter && c.md));
       assert.ok(l.options[l.correct] && l.why && l.prompt);
       assert.equal(new Set(l.options).size, 3);
-      if (!['scope', 'sizing', 'baseline'].includes(l.id)) assert.equal(exercises[l.id].length, 3);
+      if (!['sizing', 'baseline'].includes(l.id)) assert.equal(exercises[l.id].length, 3);
     }
   }
 });

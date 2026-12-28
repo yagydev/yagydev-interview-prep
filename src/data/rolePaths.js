@@ -116,6 +116,7 @@ export const rolePaths = {
 
 // Each activity asks for a concrete deliverable before revealing a worked example.
 export const exercises = {
+  scope: ['Write one testable requirement', 'A support agent says, “I need fast answers I can trust.” Turn that into one measurable target and a rule for missing evidence.', 'At 50 requests per second, return 95% of answers within 3 seconds. Cite the active refund policy. If the system cannot verify it, route the case to a reviewer.'],
   boundaries: ['Map a failure boundary', 'Draw a request from the browser to the model. Mark what survives a failure in the feedback team’s cell.', 'Browser → gateway → router → support cell → model gateway. Support can continue if its state, quotas and credentials are independent. Test the shared provider and gateway separately.'],
   identity: ['Trace a permission change', 'An agent loses access while a case summary is generating. Decide where to stop the response.', 'Invalidate cached permissions and recheck the case before release. If current access cannot be confirmed, withhold the summary and record the decision.'],
   retrieval: ['Check a publication', 'Revision 4 has 80 of 100 chunks in keyword search and 100 in vector search. Write the recovery sequence.', 'Keep revision 4 staged. Retry the 20 missing chunks by ID, verify both sets and permissions, then atomically switch the active revision.'],

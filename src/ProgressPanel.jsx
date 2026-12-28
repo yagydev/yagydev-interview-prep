@@ -37,7 +37,7 @@ export function computeRows() {
   return { rows, latest };
 }
 
-export default function ProgressPanel() {
+export default function ProgressPanel({ collapsible = false }) {
   const [, bump] = useState(0);
   useUserData();
   useEffect(() => { const f = () => bump(n => n + 1); window.addEventListener('progress-change', f); return () => window.removeEventListener('progress-change', f); }, []);
@@ -51,7 +51,7 @@ export default function ProgressPanel() {
   const cont = lab && labTs > (latest ? latest.ts : 0)
     ? { to: lab.to + (lab.id ? '#' + lab.id : ''), label: (LAB_NAV.find(l => l.to === lab.to) || {}).name }
     : latest ? { to: latest.p, label: t || latest.p.replace(/^\//, '').replace(/[-/]/g, ' ') } : null;
-  return (
+  const panel = (
     <section className="pp" aria-label="Your progress">
       <div className="pp-head"><h2 className="sec">Your progress</h2><button type="button" onClick={() => { resetPages(); }}>Reset page history</button></div>
       <p className="sec-sub">Saved in this browser only. A page counts once you stay on it for a few seconds.</p>
@@ -75,4 +75,5 @@ export default function ProgressPanel() {
       </div>
     </section>
   );
+  return collapsible ? <details className="rh-extra"><summary>Progress across the site</summary>{panel}</details> : panel;
 }
