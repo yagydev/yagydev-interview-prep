@@ -13,6 +13,7 @@ import { cellTopics, cellPath } from '../data/cellExecution.js';
 import { controlPlaneTopics } from '../data/controlPlaneLab.js';
 import { storyParts, storyPath } from '../data/platformStory.js';
 import { evolutionPath, sections as evolutionSections } from '../data/problemEvolution.js';
+import { roadmapPath, weeks } from '../data/roadmap.js';
 import { mindsetPath, mindsetToc } from '../data/mindsetPage.js';
 import { archNotes, notesPath } from '../data/archNotes.js';
 import './problem.css';
@@ -87,6 +88,13 @@ function chapterGroups(lang) {
     to: mindsetPath,
     secs: mindsetToc.map(({ id, title }) => [id, title, mindsetPath + '#' + id]),
   };
+  const roadmap = {
+    tag: 'Roadmap',
+    heading: 'Study roadmap',
+    name: '12 weeks, 120 modules',
+    to: roadmapPath,
+    secs: weeks.map((w) => ['w' + w.n, 'Week ' + w.n + ' · ' + w.title, roadmapPath + '/' + w.n]),
+  };
   const notes = {
     tag: 'Notes',
     heading: 'Architecture notes',
@@ -94,7 +102,7 @@ function chapterGroups(lang) {
     to: notesPath,
     secs: archNotes.map(({ id, title }) => [id, title, notesPath + '/' + id]),
   };
-  return [home, mindset, evolution, notes, v3, story, cp, {
+  return [home, mindset, roadmap, evolution, notes, v3, story, cp, {
     tag: 'V5.03',
     heading: 'V5.03 · Enterprise cell-based execution',
     name: lang === 'hi' ? 'Saare sections' : 'All sections',

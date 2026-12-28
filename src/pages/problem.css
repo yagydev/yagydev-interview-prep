@@ -329,3 +329,18 @@
 .an .md h3 { scroll-margin-top: 80px }
 .an-step { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 30px 0 }
 @media (max-width: 720px) { .an-toc ol { columns: 1 } }
+
+/* Study roadmap */
+.rm-progress { margin: 18px 0 8px }
+.rm-bar { height: 10px; border-radius: 6px; background: var(--line); overflow: hidden }
+.rm-bar i { display: block; height: 100%; background: var(--y); transition: width .2s }
+.rm-link { margin-left: 12px; background: none; border: 0; color: var(--y); text-decoration: underline; cursor: pointer; min-height: 40px; padding: 0 8px }
+.rm-mods td:first-child { width: 56px; text-align: center }
+.rm-mods input { width: 22px; height: 22px; cursor: pointer }
+.rm-mods tr.on td:not(:first-child) { color: var(--mute) }
+.rm h2 small { font-size: 14px; font-weight: 500; color: var(--y); margin-left: 8px }
+.rm-cap { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 4px 14px; margin: 8px 0 }
+.rm-cap summary { cursor: pointer; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px }
+.rm-cap summary span { color: var(--mute); font-size: 14.5px }
+.rm-check { padding-left: 20px }
+.rm .core { border-left: 4px solid var(--y); padding: 10px 16px; background: var(--panel); border-radius: 0 10px 10px 0; margin: 28px 0 }
