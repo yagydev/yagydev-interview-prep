@@ -7,6 +7,7 @@ import { storyParts, storyPath } from './data/platformStory.js';
 import { evolutionPath, versions as evVersions, topics as evTopics } from './data/problemEvolution.js';
 import { essenceGroups } from './data/essenceIndex.js';
 import { archNotes, notesPath } from './data/archNotes.js';
+import { mindsetMd, mindsetPath } from './data/mindsetPage.js';
 import platform from './data/platformV3.json';
 import { book, story, glossary, patterns, slug, termId } from './dataCore.js';
 import { ibModules } from './dataInterview.js';
@@ -29,6 +30,7 @@ export const index = [
   { kind: 'Problem', title: 'V3 to V5.06 in one view · Most-asked interview topics', href: evolutionPath + '#ev-topics', text: evTopics.map(t => t.t + ' ' + t.a).join(' ') },
   { kind: 'Problem', title: 'V3 to V5.06 in one view · Architecture map and technology used', href: evolutionPath + '#ev-map', text: 'architecture map layers experience entry execution cells gateways knowledge control plane stack Spring Boot Kafka PostgreSQL OpenSearch Kubernetes LangGraph' },
   ...essenceGroups.flatMap(g => g.rows.map(r => ({ kind: 'Problem', title: 'Essence · ' + g.tag + ' ' + (g.tag === 'V3' ? '' : '§' + r.n + ' ') + r.title, href: r.to, text: r.essence }))),
+  ...sections(mindsetMd.replace(/^## /gm, '### ')).filter(s => s.head).map(s => ({ kind: 'Problem', title: 'Architecture mindset › ' + s.head, href: mindsetPath + '#' + slug(s.head), text: s.text })),
   ...archNotes.map(n => ({ kind: 'Problem', title: 'Architecture notes · ' + n.title, href: notesPath + '/' + n.id, text: n.summary + ' ' + n.toc.map(t => t.title).join(' ') })),
   ...sections(archNotes[4].md.replace(/^## /gm, '### ')).filter(s => s.head).map(s => ({ kind: 'Problem', title: 'Architecture notes · Master notes › ' + s.head, href: notesPath + '/master-notes#' + slug(s.head), text: s.text })),
   ...storyParts.map(({ id, title, body }) => ({ kind: 'Problem', title: 'The complete story · ' + title, href: storyPath + '#' + id, text: strip(body) })),

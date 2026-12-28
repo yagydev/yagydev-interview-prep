@@ -31,6 +31,7 @@ const PaymentLab = lazy(() => import('./pages/PaymentLab.jsx'));
 const ControlPlaneLab = lazy(() => import('./pages/ControlPlaneLab.jsx'));
 const PlatformStory = lazy(() => import('./pages/PlatformStory.jsx'));
 const ProblemHome = lazy(() => import('./pages/ProblemHome.jsx'));
+const ArchitectureMindset = lazy(() => import('./pages/ArchitectureMindset.jsx'));
 const ArchitectureNotes = lazy(() => import('./pages/ArchitectureNotes.jsx'));
 const ProblemEvolution = lazy(() => import('./pages/ProblemEvolution.jsx'));
 const ApprovalLab = lazy(() => import('./pages/ApprovalLab.jsx'));
@@ -158,6 +159,7 @@ export function StudyRoutes({ onReturn }) {
         <Route path="/problem/cell-execution" element={<CellExecution />} />
         <Route path="/problem/story" element={<PlatformStory />} />
         <Route path="/problem/evolution" element={<ProblemEvolution />} />
+        <Route path="/problem/mindset" element={<ArchitectureMindset />} />
         <Route path="/problem/notes" element={<ArchitectureNotes />} />
         <Route path="/problem/notes/:id" element={<ArchitectureNotes />} />
         <Route path="/problem/control-plane" element={<ControlPlaneLab />} />

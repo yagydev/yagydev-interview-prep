@@ -41,6 +41,7 @@ export const MENU = [
     ['/problem', 'Enterprise AI Platform: the problem and the top topics', 'Start here: the most-asked topics, six versions and where to read each'],
     ['/problem/overview', 'Enterprise AI Platform V3', 'Banking Copilot architecture design'],
     ['/problem/evolution', 'V3 to V5.06 in one view', 'What changed in each version and why, architecture map and the most-asked topics'],
+    ['/problem/mindset', 'Architecture mindset', 'Fifteen architect thinking habits, twelve pillars with evidence, a five-department case and decision tools'],
     ['/problem/notes', 'Architecture notes', 'Cheat sheet, patterns, failure playbook, interview answers and master notes on security, resiliency and GenAI'],
     ['/problem/knowledge-ingestion', 'V5.06 Knowledge ingestion and document lifecycle', 'Source connectors, OCR, versioning, indexing and revocation'],
     ['/problem/federated-rag', 'V5.05 Enterprise federated RAG', 'Knowledge bases, ingestion, hybrid retrieval and evaluation'],
@@ -68,7 +69,7 @@ export const MENU = [
 export const DIRECT = [];
 
 // Pages with no Hinglish text yet. The language switch says so before the reader tries it.
-const ENGLISH_ONLY = /^\/($|(book|posters|paths|saved|weak|trail)$|(kit|sprint|story|project)(\/|$)|problem$|problem\/(story|evolution|notes)(\/|$)|masterclass$|masterclass\/53-|lab\/bedrock$)/;
+const ENGLISH_ONLY = /^\/($|(book|posters|paths|saved|weak|trail)$|(kit|sprint|story|project)(\/|$)|problem$|problem\/(story|evolution|notes|mindset)(\/|$)|masterclass$|masterclass\/53-|lab\/bedrock$)/;
 
 const isOn = (path, to) => {
   if (to === '/masterclass') return (path === '/masterclass' || path.startsWith('/masterclass/')) && !path.startsWith('/masterclass/interview') && !path.startsWith('/masterclass/frontend');
