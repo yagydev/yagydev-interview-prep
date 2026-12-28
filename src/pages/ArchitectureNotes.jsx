@@ -65,7 +65,7 @@ export default function ArchitectureNotes() {
                 ))}
               </ol>
             </details>
-            <Markdown md={note.md.replace(/^# .+\n/, '')} mermaid h2ids />
+            <Markdown md={note.md.replace(/^# .+\n/, '').replace(/^# (?=PART )/gm, '## ')} mermaid h2ids />
             <nav className="an-step" aria-label="Notes">
               {at > 0 ? <Link to={notesPath + '/' + archNotes[at - 1].id}>← {archNotes[at - 1].title}</Link> : <span />}
               {at < archNotes.length - 1 && <Link to={notesPath + '/' + archNotes[at + 1].id}>{archNotes[at + 1].title} →</Link>}
