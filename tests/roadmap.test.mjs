@@ -24,8 +24,7 @@ test('every module points at content that exists in this app', () => {
   assert.ok(labs.size >= 18);
   const ok = /^\/(lab|book|kit|story|patterns|masterclass|problem)(\/|$)/;
   for (const w of weeks) for (const m of w.modules) {
-    // Two added topics have no lesson in the app yet.
-    if (!['AM04.14', 'AM06.11'].includes(m.id)) assert.ok(m.links.length >= 1, m.id + ' has no resources');
+    assert.ok(m.links.length >= 1, m.id + ' has no resources');
     for (const l of m.links) {
       assert.ok(['read', 'lab', 'ask'].includes(l.kind), m.id + ' kind');
       assert.ok(ok.test(l.href) && l.label, m.id + ' ' + l.href);
