@@ -113,6 +113,7 @@ h2.sec{font-size:26px;margin:36px 0 12px}
 .md h4{color:var(--cy);margin:24px 0 8px}
 .md p,.md li{font-size:16.5px}
 .md strong{color:#e6ebf0}
+html[data-theme=light] .md strong{color:var(--ink)}
 .md code{background:var(--panel2);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}
 .md pre{background:var(--panel);padding:14px;border-radius:10px;overflow-x:auto}.md pre code{background:none;padding:0}
 .md blockquote{margin:12px 0;padding:12px 18px;background:#14212a;border-left:4px solid var(--cy);border-radius:0 10px 10px 0}

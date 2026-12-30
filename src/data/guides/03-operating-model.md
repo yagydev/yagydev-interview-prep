@@ -80,4 +80,5 @@ A hypothetical bank has three assistants built by three teams, each with its own
 - [Architecture mindset](/problem/mindset) for the habits behind these choices
 - Operating model section of the [V3 platform](/problem/15)
 - [Architecture templates](/problem/guides/templates)
+- [Technical strategy and engineering leadership](/problem/guides/technical-strategy-and-leadership)
 - [Vetting an AI tool: approve, approve with conditions, or block](/problem/guides/vetting-ai-tools)

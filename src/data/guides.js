@@ -1,4 +1,4 @@
-// Fourteen decision guides for the topics an AI solution architect is asked about beyond the build itself:
+// Fifteen decision guides for the topics an AI solution architect is asked about beyond the build itself:
 // rules, vendors, people, models, measurement, money and communication.
 import g1 from './guides/01-regulation-and-compliance.md?raw';
 import g2 from './guides/02-build-vs-buy.md?raw';
@@ -14,6 +14,7 @@ import g11 from './guides/11-templates.md?raw';
 import g12 from './guides/12-cloud-mapping.md?raw';
 import g13 from './guides/13-prompt-injection-and-red-teaming.md?raw';
 import g14 from './guides/14-vetting-ai-tools.md?raw';
+import g15 from './guides/15-technical-strategy-and-leadership.md?raw';
 import { slug } from '../slug.js';
 
 export const guidesPath = '/problem/guides';
@@ -40,6 +41,8 @@ const meta = [
     summary: 'Design by capability, map to services second, and know the questions that differ by provider.' },
   { id: 'operating-model', group: 'decide', title: 'Operating model and adoption: who owns what after launch', md: g3,
     summary: 'Team shapes, decision rights, funding, run budget and an adoption plan that changes the work, not just the tool.' },
+  { id: 'technical-strategy-and-leadership', group: 'decide', title: 'Technical strategy and engineering leadership for an AI platform', md: g15,
+    summary: 'Evidence, principles with their trade-offs, sequencing, review triggers and how to lead engineers without line authority, with a four-quarter worked example.' },
   { id: 'regulation-and-compliance', group: 'prove', title: 'Regulation and compliance: turning rules into controls', md: g1,
     summary: 'Classify the use case by risk, map each obligation to a control, owner and evidence, and design for audit from day one.' },
   { id: 'evaluation-end-to-end', group: 'prove', title: 'Evaluation from golden set to feedback loop', md: g5,

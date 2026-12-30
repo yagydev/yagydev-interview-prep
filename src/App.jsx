@@ -79,6 +79,7 @@ const FrontendLab = lazy(() => import('./pages/FrontendLab.jsx'));
 const AgentLab = lazy(() => import('./pages/AgentLab.jsx'));
 const LearningPathsPage = lazy(() => import('./pages/LearningPaths.jsx').then((m) => ({ default: m.LearningPathsPage })));
 const Competencies = lazy(() => import('./pages/Competencies.jsx'));
+const RoleMap = lazy(() => import('./pages/RoleMap.jsx'));
 
 function PageFallback() {
   return <div className="wrap" role="status" aria-live="polite"><p className="il-mute">Loading…</p></div>;
@@ -205,6 +206,7 @@ export function StudyRoutes({ onReturn }) {
         <Route path="/sprint/:n" element={<SprintDay />} />
         <Route path="/paths" element={<LearningPathsPage />} />
         <Route path="/paths/rag" element={<Competencies />} />
+        <Route path="/paths/role-map" element={<RoleMap />} />
         <Route path="/project" element={<MyProject />} />
         <Route path="/project/:tab" element={<MyProject />} />
         <Route path="/book" element={<BookIndex />} />
