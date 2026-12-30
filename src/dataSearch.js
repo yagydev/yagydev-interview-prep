@@ -19,6 +19,7 @@ import { parseGuide } from './data/principalGuide.js';
 import { makeSearch } from './searchCore.js';
 import { LAB_NAV } from './data/labsNav.js';
 import { DOMAINS } from './data/competencies.js';
+import { ROLE_MAP } from './data/roleMap.js';
 const pg = parseGuide().blocks;
 
 const strip = md => md.replace(/[*_`>#|]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -33,6 +34,8 @@ export const index = [
     { kind: 'Path', title: d.title + ' competencies', href: d.path, text: d.description },
     ...d.competencies.map(c => ({ kind: 'Path', title: d.title + ' competencies › ' + c.title, href: d.path + '#' + c.id, text: c.outcomes.join(' ') })),
   ]),
+  { kind: 'Path', title: ROLE_MAP.title, href: ROLE_MAP.path, text: ROLE_MAP.description },
+  ...ROLE_MAP.areas.map(a => ({ kind: 'Path', title: 'Role map › ' + a.title, href: ROLE_MAP.path + '#' + a.id, text: [a.expertise, ...a.rows.flatMap(r => [...r.skills, ...r.aliases])].join(' ') })),
   ...pg.map(b => ({ kind: 'Masterclass', title: 'Principal Engineer guide · ' + b.title, href: '/masterclass/interview/principal-guide#' + b.id, text: strip(b.parts.map(p => p.md).join(' ')) })),
   ...controlPlaneTopics.map(({ id, title, body }) => ({ kind: 'Problem', title: 'V5.02 · ' + title, href: '/problem/control-plane#' + id, text: strip(body.split('||EN||').pop()) })),
   { kind: 'Problem', title: 'V3 to V5.06 in one view · What changed in each version', href: evolutionPath + '#ev-versions', text: evVersions.map(v => [v.tag, v.name, v.question, ...v.changed, v.why, ...v.concepts, v.line].join(' ')).join(' ') },

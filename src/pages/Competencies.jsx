@@ -87,6 +87,7 @@ export default function Competencies() {
       <ul className="comp-more">
         <li><Link to={roadmapPath + '/' + domain.week}>Study roadmap week {domain.week}: the full module list, with tick boxes</Link></li>
         <li><Link to="/paths">All learning paths</Link></li>
+        <li><Link to="/paths/role-map">AI Solution Architect role map</Link></li>
         {domain.more.map((m) => <li key={m.href}><Link to={m.href}>{m.label}</Link></li>)}
         <li><Link to="/masterclass/interview">Interview question bank</Link></li>
       </ul>

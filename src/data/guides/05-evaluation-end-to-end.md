@@ -83,3 +83,4 @@ A hypothetical policy assistant has a golden set of 240 questions: 150 routine, 
 - [Hallucination-resistant assistant lab](/lab/hallucination) and [Tool selection and evaluation lab](/lab/tool-selection)
 - [Drift, monitoring and AI service levels](/problem/guides/monitoring-and-slos)
 - [Prompt injection, data exfiltration and red teaming](/problem/guides/prompt-injection-and-red-teaming)
+- [Working an nDCG example](/book/36-embeddings-hybrid-search-and-vector-databases#working-an-ndcg-example)

@@ -7,12 +7,12 @@ const files = readdirSync(dir).filter((f) => f.endsWith('.md')).sort();
 const read = (f) => readFileSync(new URL(f, dir), 'utf8');
 const meta = readFileSync(new URL('../src/data/guides.js', import.meta.url), 'utf8');
 
-test('fourteen guides, each registered in guides.js', () => {
-  assert.equal(files.length, 14);
+test('fifteen guides, each registered in guides.js', () => {
+  assert.equal(files.length, 15);
   for (const f of files) assert.ok(meta.includes("'./guides/" + f + "?raw'"), f + ' is not imported');
   const ids = [...meta.matchAll(/id: '([a-z-]+)', group:/g)].map((m) => m[1]);
-  assert.equal(ids.length, 14);
-  assert.equal(new Set(ids).size, 14);
+  assert.equal(ids.length, 15);
+  assert.equal(new Set(ids).size, 15);
   for (const f of files) assert.ok(ids.includes(f.replace(/^\d+-|\.md$/g, '')), f + ' has no matching id');
 });
 test('each guide has the same working parts', () => {
