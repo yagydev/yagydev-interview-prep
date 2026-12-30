@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import { Breadcrumb } from '../Breadcrumb.jsx';
 import { SectionLayout } from './LabsLayout.jsx';
 import { navigation } from './Problem.jsx';
 import { roadmapPath, phases, weeks, moduleCount, weekResources, rhythm, timeSplit, levels, capstones, capstoneChecklist, interviewScore, protocol } from '../data/roadmap.js';
+import { DOMAINS } from '../data/competencies.js';
 import './problem.css';
 
 const KEY = 'roadmap-done';
@@ -182,6 +183,14 @@ function Week({ n }) {
   const w = weeks[n - 1];
   const [done, toggle] = useDone();
   const c = count(w, done);
+  // A link to #AM04.07 opens that module. It only sets `open`, so ticking and manual open or close work as before.
+  const { hash, key } = useLocation();
+  useEffect(() => {
+    const id = hash.slice(1);
+    if (!w.modules.some((m) => m.id === id)) return;
+    const el = document.getElementById(id);
+    if (el) el.open = true;
+  }, [w, hash, key]);
   return (
     <Shell crumb={'Week ' + n}>
       <header className="il-hero">
@@ -189,6 +198,7 @@ function Week({ n }) {
         <h1 className="page">{w.title}</h1>
         <p className="lead"><b>Objective.</b> {w.objective}</p>
       </header>
+      {DOMAINS.filter((d) => d.week === n).map((d) => <p key={d.id} className="paths-link comp-entry"><Link to={d.path}>{d.title} competencies in order →</Link></p>)}
 
       <section id="rm-resources">
         <h2>This week at a glance</h2>

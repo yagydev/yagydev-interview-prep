@@ -1,6 +1,7 @@
 // After the Vite build: give each menu page and lab its own title and description (link previews
 // do not run JavaScript), and write sitemap.xml and robots.txt.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { DOMAINS } from '../src/data/competencies.js';
 
 const site = (process.env.SITE_URL || 'https://yagydev-interview-prep.vercel.app').replace(/\/$/, '');
 const root = new URL('..', import.meta.url);
@@ -9,6 +10,7 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, 
 
 const nav = read('src/TopNav.jsx');
 const pages = new Map([...nav.matchAll(/\['(\/[^']*)', '([^']+)', '([^']+)'\]/g)].map(m => [m[1], [m[2], m[3]]]));
+for (const d of DOMAINS) pages.set(d.path, [d.title + ' competencies', d.description]);
 const shell = read('dist/index.html').replace('content="/og.png"', `content="${site}/og.png"`);
 const set = (html, attr, value) => html.replace(new RegExp(`(<meta ${attr} content=")[^"]*(")`), (_, a, b) => a + esc(value) + b);
 
