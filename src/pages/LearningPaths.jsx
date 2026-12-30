@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { LEARNING_PATHS, learningPathFor } from '../data/learningPaths.js';
+import { DOMAINS } from '../data/competencies.js';
 
 function RouteLinks({ items }) {
   return <ul>{items.map(item => <li key={item.href}><Link to={item.href}>{item.title}</Link></li>)}</ul>;
@@ -13,7 +14,10 @@ export function LearningPathsPage() {
       <section className="learning-route"><header><h2><Link to="/ai-architect">AI Architect · Interactive course →</Link></h2><p>Explore 17 lessons, test architecture decisions and rehearse 40 interview answers.</p></header></section>
       <section className="learning-route"><header><h2><Link to="/problem/roadmap">12-week AI architect roadmap →</Link></h2><p>Follow weekly modules and assignments from business discovery to a principal architect mock interview, with progress saved in this browser.</p></header></section>
       {LEARNING_PATHS.map(path => <section className="learning-route" key={path.id}>
-        <header><h2>{path.title}</h2><p>{path.intro}</p></header>
+        <header>
+          <h2>{path.title}</h2><p>{path.intro}</p>
+          {DOMAINS.filter(d => d.id === path.id).map(d => <p key={d.id} className="comp-entry"><Link to={d.path}>{d.title} competencies in order →</Link></p>)}
+        </header>
         <div className="learning-steps">
           <article className="canonical-step"><small>Learn this first · canonical page</small><Link to={path.canonical.href}>{path.canonical.title}</Link></article>
           <article><small>Go deeper</small><RouteLinks items={path.deeper} /></article>

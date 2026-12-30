@@ -101,6 +101,7 @@ h2.sec{font-size:26px;margin:36px 0 12px}
 .learning-note{margin:18px 0;color:var(--mute)}
 .paths-link{margin:12px 0 18px;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--y);border-radius:8px;background:var(--panel)}
 .paths-link a{color:var(--y);text-decoration:none;font-weight:650}
+.comp-entry a{display:inline-flex;align-items:center;min-height:40px}
 .path-hint{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:14px 0;padding:11px 14px;background:#211c09;border:1px solid #665412;border-radius:10px}
 .path-hint div{display:grid;gap:3px}.path-hint b{color:var(--y)}.path-hint span{font-size:13px;color:var(--mute)}
 .path-hint a{color:var(--ink)}.path-hint .path-hint-go{font-weight:700;color:var(--y);text-decoration:none}
@@ -845,7 +846,8 @@ section.oneline{max-width:none}
 .arch2 .refc{margin:16px 0 6px;color:var(--cy);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
 
 @media screen {
-  body:has(.learning-paths) {
+  html[data-theme=light] body:has(.learning-paths) {--path-selected:#dff0ec;--path-heading:#161c23}
+  html:not([data-theme=light]) body:has(.learning-paths) {
     --bg:#161c23;
     --panel:#1e2731;
     --panel2:#263240;

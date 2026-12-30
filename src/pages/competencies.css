@@ -1,0 +1,18 @@
+.competencies{overflow-wrap:anywhere}
+.competencies .comp-cards{list-style:none;padding:0}
+/* the first card is highlighted as the start; keep its text the normal colour */
+.learning-paths.competencies .learning-route{color:var(--ink);scroll-margin-top:8px}
+.competencies .learning-route h3{margin:0 0 8px;font-size:20px;color:var(--y)}
+.competencies .comp-order a,.competencies .comp-before a,.competencies .comp-more a,.competencies .comp-start a,
+.competencies .learning-steps a,.competencies summary{min-height:40px}
+.competencies .comp-order a,.competencies .comp-before a,.competencies .comp-more a,.competencies .comp-start a,
+.competencies .learning-steps a{display:inline-flex;align-items:center}
+.competencies .comp-order a,.competencies .comp-before a,.competencies .comp-more a,.competencies .comp-start a{color:var(--y)}
+.competencies .comp-before ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;column-gap:20px}
+.competencies .comp-outcomes{display:grid;gap:6px;line-height:1.6}
+.competencies summary{cursor:pointer;padding:9px 0;font-weight:700}
+.competencies details .learning-steps{margin-top:6px}
+.competencies .comp-seen{display:inline-block;margin-left:8px;padding:0 8px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--gr);white-space:nowrap}
+.competencies .comp-gap{margin:12px 0 0;color:var(--mute)}
+.competencies .learning-steps a{color:var(--y);text-decoration:underline;text-underline-offset:3px}
+.competencies .comp-order{display:grid;gap:8px}
