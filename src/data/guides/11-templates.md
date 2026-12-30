@@ -86,3 +86,4 @@ ADRs record decisions; the design review summarises them; the risk register trac
 - [Architecture notes: patterns and decisions](/problem/notes/patterns)
 - [Business discovery, ROI and cost per successful task](/problem/guides/discovery-roi)
 - [Regulation and compliance](/problem/guides/regulation-and-compliance)
+- [Vetting an AI tool: approve, approve with conditions, or block](/problem/guides/vetting-ai-tools)

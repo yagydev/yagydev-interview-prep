@@ -197,3 +197,4 @@ Regulatory expectations for adversarial testing differ by region and sector and 
 - [Drift, monitoring and AI service levels](/problem/guides/monitoring-and-slos)
 - [Responsible AI you can show](/problem/guides/responsible-ai) and [Prompt, model and config management](/problem/guides/prompt-management)
 - [Gateway guardrails section](/problem/gateway-routing#gw-25)
+- [Vetting an AI tool: approve, approve with conditions, or block](/problem/guides/vetting-ai-tools)

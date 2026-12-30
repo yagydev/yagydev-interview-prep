@@ -49,7 +49,7 @@ export const MENU = [
     ['/problem/evolution', 'V3 to V5.06 in one view', 'What changed in each version and why, architecture map and the most-asked topics'],
     ['/problem/roadmap', 'Study roadmap', 'Twelve weeks and 128 modules to principal AI solution architect: assignments, deliverables, capstones and mock interviews'],
     ['/problem/mindset', 'Architecture mindset', 'Fifteen architect thinking habits, twelve pillars with evidence, a five-department case and decision tools'],
-    ['/problem/guides', 'Decision guides', 'Decision guides on regulation, vendors, models, operating model, evaluation, security testing, drift, ROI, data, prompts, responsible AI, templates and cloud mapping'],
+    ['/problem/guides', 'Decision guides', 'Decision guides on regulation, vendors, AI tool approval, models, operating model, evaluation, security testing, drift, ROI, data, prompts, responsible AI, templates and cloud mapping'],
     ['/problem/notes', 'Architecture notes', 'Cheat sheet, patterns, failure playbook, interview answers and master notes on security, resiliency and GenAI'],
     ['/problem/knowledge-ingestion', 'V5.06 Knowledge ingestion and document lifecycle', 'Source connectors, OCR, versioning, indexing and revocation'],
     ['/problem/federated-rag', 'V5.05 Enterprise federated RAG', 'Knowledge bases, ingestion, hybrid retrieval and evaluation'],

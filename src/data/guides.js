@@ -1,4 +1,4 @@
-// Thirteen decision guides for the topics an AI solution architect is asked about beyond the build itself:
+// Fourteen decision guides for the topics an AI solution architect is asked about beyond the build itself:
 // rules, vendors, people, models, measurement, money and communication.
 import g1 from './guides/01-regulation-and-compliance.md?raw';
 import g2 from './guides/02-build-vs-buy.md?raw';
@@ -13,6 +13,7 @@ import g10 from './guides/10-responsible-ai.md?raw';
 import g11 from './guides/11-templates.md?raw';
 import g12 from './guides/12-cloud-mapping.md?raw';
 import g13 from './guides/13-prompt-injection-and-red-teaming.md?raw';
+import g14 from './guides/14-vetting-ai-tools.md?raw';
 import { slug } from '../slug.js';
 
 export const guidesPath = '/problem/guides';
@@ -33,6 +34,8 @@ const meta = [
     summary: 'A method that picks the cheapest model that clears your bar, and when open-weight, sovereignty or reasoning models are the right call.' },
   { id: 'build-vs-buy', group: 'decide', title: 'Build, buy or borrow: choosing a vendor and keeping an exit', md: g2,
     summary: 'Decide layer by layer, score vendors on your own evaluation, compare three-year cost, and write the exit plan at selection time.' },
+  { id: 'vetting-ai-tools', group: 'decide', title: 'Vetting an AI tool: approve, approve with conditions, or block', md: g14,
+    summary: 'Block if a hard gate fails. Approve with conditions if gaps can be closed by named controls with an owner and a date. Approve only for the stated plan, use and data.' },
   { id: 'cloud-mapping', group: 'decide', title: 'Mapping one design across AWS, Azure and Google Cloud', md: g12,
     summary: 'Design by capability, map to services second, and know the questions that differ by provider.' },
   { id: 'operating-model', group: 'decide', title: 'Operating model and adoption: who owns what after launch', md: g3,
