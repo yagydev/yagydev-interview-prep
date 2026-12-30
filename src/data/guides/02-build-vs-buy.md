@@ -90,3 +90,4 @@ A hypothetical retailer compares a managed assistant platform against a build on
 - [Multi-LLM gateway lab](/lab/gateway) and [LLM gateway pattern](/patterns/44)
 - [Choosing a model](/problem/guides/model-selection)
 - [Business discovery and cost per successful task](/problem/guides/discovery-roi)
+- [Vetting an AI tool: approve, approve with conditions, or block](/problem/guides/vetting-ai-tools)

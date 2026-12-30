@@ -1464,4 +1464,4 @@ html:has(#ask-drawer[open]){overflow:hidden}
 .rh-table th[scope=row]{white-space:nowrap}
 
 .an .md table{overflow-wrap:normal;word-break:normal}
-@media(max-width:700px){.an .md table{min-width:600px;font-size:14px}}
+@media(max-width:700px){.an .md table{font-size:14px}.an .md table:has(th:nth-child(4)){min-width:600px}}

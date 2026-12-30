@@ -77,3 +77,4 @@ A hypothetical insurer wants an assistant that summarises claim files and sugges
 - [Architecture notes: patterns and decisions](/problem/notes/patterns)
 - [Guardrails and safety lab](/lab/guardrails) and [Human-in-the-loop approvals lab](/lab/approvals)
 - [Observability and LLMOps lab](/lab/observability) for the audit trail
+- [Vetting an AI tool: approve, approve with conditions, or block](/problem/guides/vetting-ai-tools)
