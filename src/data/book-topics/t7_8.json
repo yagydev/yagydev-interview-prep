@@ -588,7 +588,7 @@
        "design": "The model predicts the next token from context, so quality depends on what you put in the window. The trade-off is flexibility against no built-in truth check.",
        "example": "Generating 300 tokens means 300 sequential steps; at 30 ms each that is 9 seconds, which is why output length drives latency.",
        "question": "Why can a model be confidently wrong?",
-       "answer": "It produces plausible next tokens, not verified facts. Grounding in retrieved sources and checking claims reduces this.",
+       "answer": "It optimises for plausible next tokens, not verified facts. Ground answers with retrieval and citations, and check claims with deterministic validation where you can.",
        "failures": [
         {
          "n": "Treating output as fact",
@@ -602,7 +602,23 @@
          "n": "Assuming memory",
          "r": "The model sees only the context you send."
         }
-       ]
+       ],
+       "flow": [
+        "Prompt",
+        "Tokenise",
+        "Attend and score",
+        "Sample",
+        "Repeat"
+       ],
+       "lens": {
+        "title": "Architect's lens: where latency comes from",
+        "points": [
+         "Prefill reads the whole prompt in parallel. It is compute-bound and sets the time to first token (TTFT).",
+         "Decode writes the answer one token at a time. It is memory-bandwidth-bound and sets the time per output token (TPOT).",
+         "300 output tokens at 30 ms each is 9 seconds. Output length, not prompt size, usually dominates what the user feels."
+        ],
+        "decision": "So stream the response, cap max_tokens, and send easy drafts to a smaller model before you shrink the prompt."
+       }
       },
       "hi": {
        "summary": "Model text ko tokens mein todta hai, har ek ko position ke saath embed karta hai, transformer layers chalata hai (self-attention phir feed-forward network, darjano baar), vocabulary ke har token ki probability banata hai, ek sample karta hai, use jodta hai aur stop condition tak dohrata hai.",

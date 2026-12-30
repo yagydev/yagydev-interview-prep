@@ -74,7 +74,16 @@ function Lesson({ lesson, role, stage, move, pass, next, select, open }) {
     </ol>
     {stage === 0 && <>
       {lesson.steps && <div className="rh-flow">{lesson.steps.map(step => <span key={step}>{step}</span>)}</div>}
-      <p>{lesson.example}</p>
+      {lesson.learn ? <>
+        <p>{lesson.learn.lead}</p>
+        <div className="rh-table"><table>
+          <thead><tr>{lesson.learn.head.map(h => <th key={h}>{h}</th>)}</tr></thead>
+          <tbody>{lesson.learn.rows.map(r => <tr key={r[0]}>{r.map((c, i) => i ? <td key={i}>{c}</td> : <th scope="row" key={i}>{c}</th>)}</tr>)}</tbody>
+        </table></div>
+        <p className="rh-tip"><b>Interview tip.</b> {lesson.learn.tip}</p>
+        <p>{lesson.learn.task}</p>
+        <details><summary>Read the full explanation</summary><p>{lesson.example}</p></details>
+      </> : <p>{lesson.example}</p>}
 
       <button className="rh-action" onClick={() => move(1)}>Try the exercise →</button>
     </>}
@@ -182,7 +191,7 @@ export default function Home() {
     <LearningTree key={role} path={path} lesson={lesson} done={done} concepts={concepts || {}} selected={selected} select={select}/>
     <div className="lt-main">
     <section className="rh-lesson">
-      <div className="rh-module">{unit.level} › {unit.title}{concept && ' › '+lesson.title}</div>
+      <div className="rh-module">{unit.level} › {unit.title}{concept && <> › {lesson.title} › <b>{concept.name}</b> <small>(subtopic)</small></>}</div>
       <div className="rh-label">Lesson {index+1} of {path.lessons.length} · {lesson.minutes} min {done.includes(current) && ' · Complete'}</div>
       <h2 ref={heading} tabIndex={-1}>{concept?.name || lesson.title}</h2>
       {concept && <Concept key={concept.id} item={concept} back={()=>select(current)}/>}
@@ -195,7 +204,7 @@ export default function Home() {
     {topics.length>0 && <section className="lt-related">
       <h3>Related subtopics</h3>
       <div>{topics.map(c=><button key={c.id} aria-pressed={c.id===selected} onClick={()=>select(current,c.id)}>
-        <strong>{c.name}</strong><span>{c.tag}</span>
+        <strong>{c.name}</strong><span>{c.tag}</span>{c.id===selected && <em className="lt-here">You are here</em>}
       </button>)}</div>
     </section>}
     <Reference key={role+current} chapter={lesson.chapter} show={show}/>

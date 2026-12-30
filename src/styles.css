@@ -1436,3 +1436,29 @@ html:has(#ask-drawer[open]){overflow:hidden}
 .dd-sec.compact span{display:none}
 .dd-sec.compact a{padding:7px 12px}
 @media(max-width:1180px){.dd-cols{column-count:1}.mnav .dd-sec{border:0;padding:0}.mnav .dd-sec h4{margin-top:10px}.dd-sec.compact span{display:block}}
+
+/* Review feedback: calmer language control, folded footer, room for the floating Ask AI button */
+.lang-wrap.en-only .langtog{opacity:.6}
+.en-badge{border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:11px;letter-spacing:.04em;cursor:help}
+.sm-col summary{cursor:pointer;list-style:none;min-height:36px;display:flex;align-items:center}
+.sm-col summary::-webkit-details-marker{display:none}
+.sm-col summary h4{margin:0;flex:1}
+.sm-col summary h4 small{font-weight:400;color:var(--mute);margin-left:4px}
+.sm-col summary::after{content:'+';color:var(--mute);font-size:18px}
+.sm-col[open] summary::after{content:'−'}
+@media(min-width:701px){.sm-col summary{pointer-events:none;cursor:default}.sm-col summary::after{content:none}}
+@media(max-width:700px){.sm-grid{gap:6px}.sm-col{border-bottom:1px solid var(--line)}}
+.lt-main{padding-bottom:88px}
+.lt-here{display:inline-block;margin-top:4px;font-style:normal;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--y);border:1px solid var(--y);border-radius:999px;padding:1px 8px}
+.lt-lens{border:1px solid var(--line);border-left:3px solid var(--y);border-radius:10px;background:var(--panel);padding:10px 16px;margin:12px 0}
+.lt-lens ul{margin:6px 0;padding-left:20px;line-height:1.55}
+.rh-table{overflow-x:auto;margin:10px 0}
+.rh-table table{border-collapse:collapse;width:100%;min-width:520px}
+.rh-table th,.rh-table td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.rh-table thead th{background:var(--panel2)}
+.rh-tip{border-left:3px solid var(--y);padding-left:12px}
+.pp-actions{display:flex;flex-wrap:wrap;gap:8px}
+.pp-msg{min-height:1.2em;margin:2px 0}
+.pp-how{margin:6px 0 10px}
+.pp-how summary{cursor:pointer;color:var(--y)}
+.rh-table th[scope=row]{white-space:nowrap}

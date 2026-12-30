@@ -165,20 +165,30 @@ export function TopBar({ trailRef }) {
         <span ref={trailRef} />
         <span className="default-trail"><DefaultTrail /></span>
       </div>
-      <div className="lang-wrap">
+      <div className={'lang-wrap' + (ENGLISH_ONLY.test(loc.pathname) ? ' en-only' : '')}>
         {langToggle('Language')}
-        {ENGLISH_ONLY.test(loc.pathname) && <small className="lang-note">{hi ? 'Yeh page sirf English mein hai' : 'This page is English only'}</small>}
+        {ENGLISH_ONLY.test(loc.pathname) && <small className="lang-note en-badge" title={hi ? 'Yeh page sirf English mein hai' : 'This page is English only. Hinglish is on the labs, patterns, book and most of the course.'}><span aria-hidden="true">EN only</span><span className="sr-only">{hi ? 'Yeh page sirf English mein hai' : 'This page is English only'}</span></small>}
       </div>
     </div></header>
   );
+}
+
+const FOOT_TIER = { learn: 'Start here', design: 'Deep dives' };
+// A footer column that is open on wide screens and folded on phones, so the bottom of the page is not a wall of links.
+function FooterCol({ title, count, children }) {
+  const [open, setOpen] = useState(() => typeof window === 'undefined' || !window.matchMedia('(max-width:700px)').matches);
+  return <details className="sm-col" open={open} onToggle={e => setOpen(e.currentTarget.open)}>
+    <summary><h4>{title} <small>{count}</small></h4></summary>
+    <div>{children}</div>
+  </details>;
 }
 
 export function SiteFooter() {
   return (
     <footer className="sitemap">
       <div className="sm-grid">
-        {MENU.map(g => <div key={g.id}><h4>{g.label}</h4>{g.items.map(([to, t]) => <Link key={to} to={to}>{t}</Link>)}</div>)}
-        <div><h4>Labs</h4>{LABS.map(([to, t]) => <Link key={to} to={to}>{t}</Link>)}<Link to="/">Home</Link></div>
+        {MENU.map(g => <FooterCol key={g.id} title={FOOT_TIER[g.id] ? FOOT_TIER[g.id] + ' · ' + g.label : g.label} count={g.items.length}>{g.items.map(([to, t]) => <Link key={to} to={to}>{t}</Link>)}</FooterCol>)}
+        <FooterCol title="Hands-on labs" count={LABS.length}>{LABS.map(([to, t]) => <Link key={to} to={to}>{t}</Link>)}<Link to="/">Home</Link></FooterCol>
       </div>
       <DisplayControls />
       <p>Interview Prep · AI Architect, Solution Architect, FDE · yagydev.com · <button type="button" className="cp-hint" onClick={() => window.dispatchEvent(new Event('open-palette'))}>Quick jump (Ctrl/⌘ K)</button></p>

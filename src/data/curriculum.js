@@ -5,6 +5,7 @@ import cases from '../pages/architectCases.js';
 import notes from '../pages/architectNotes.js';
 import { DRILLS } from '../pages/architectLab.js';
 import { workshops, projects } from './pathWorkshops.js';
+import { LEARN } from './lessonLearn.js';
 
 // b = book, a = architect case, s = sprint, w = lab, p = role project.
 // Existing lesson IDs are kept intact so prior completions still count.
@@ -88,7 +89,7 @@ function buildLesson(id, role, core) {
     options.splice(correct,0,right);
     return { id, chapter:caseBooks[i], title:'Case · '+title, minutes:15, example:notes[i][0][1],
       activity:[notes[i][0][0],drill[0],drill[1]], question, options, correct, why,
-      prompt:DRILLS[i][2][0], source:'/ai-architect/' + n };
+      prompt:DRILLS[i][2][0], source:'/ai-architect/' + n, learn:LEARN[id] };
   }
   if (/^[wp]\d+$/.test(id)) {
     const lab = id[0] === 'w';
