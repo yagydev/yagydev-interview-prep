@@ -73,7 +73,7 @@ export default function ProgressPanel({ collapsible = false }) {
           <input ref={file} type="file" accept="application/json,.json" hidden onChange={load} aria-label="Choose a backup file" />
         </span></div>
       <p role="status" className="il-mute pp-msg">{msg}</p>
-      <p className="sec-sub">Saved in this browser only. A page counts once you stay on it for a few seconds. Export a backup before you clear your browser data.</p>
+      <p className="sec-sub">Saved in this browser only. A page counts once you stay on it for a few seconds. Export a backup before you clear your browser data. It leaves out your Ask AI chats and access code.</p>
       <details className="pp-how"><summary>How these bars fit together</summary>
         <p>The learning path on the home page is the spine: each lesson points to a book chapter, a lab, a case or a sprint day. Finishing a lesson is saved on the path. Opening a chapter, lab or question page fills the matching bar below. The two are counted separately, so the numbers can differ.</p>
       </details>
