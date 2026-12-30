@@ -24,7 +24,7 @@ export default function ArchitectureGuides() {
               <small>Principal Architect · Decision guides</small>
               <h1 className="page">Decision guides: the questions beyond the build</h1>
               <p className="lead">
-                Twelve short guides on what architects are asked once the design is drawn: is it worth it, which model and vendor,
+                Short guides on what architects are asked once the design is drawn: is it worth it, which model and vendor,
                 who runs it, how do we prove it, and how do we keep it safe and cheap. Each has a method, a worked example with
                 invented numbers, common mistakes and interview questions.
               </p>

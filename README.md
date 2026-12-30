@@ -10,7 +10,7 @@ A React web app for interview preparation, served at **prep.yagydev.com**.
 - **System design patterns**: 47 patterns in 9 parts, each with what it is, simple words, an analogy, a KisaanMela story, a flowchart, problem / how / when / trade-offs / example, links to connected patterns, and the technical terms explained.
 - **Story trail**: all 47 patterns as one connected journey.
 - **The KisaanMela story**: every interview topic told as one product growing from one server to a national AI platform.
-- **Glossary**: 182 terms in plain words, linked to where they are used.
+- **Glossary**: 188 terms in plain words, linked to where they are used.
 - **Search** across everything.
 
 ## Run locally

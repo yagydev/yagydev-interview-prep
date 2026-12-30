@@ -78,3 +78,4 @@ A hypothetical support assistant gets a new rule: "offer a refund only after che
 - [Multi-LLM gateway lab](/lab/gateway)
 - [Python AI orchestration lab](/lab/python)
 - [Blue-green deployment](/patterns/36) and [Canary release](/patterns/37)
+- [Prompt injection, data exfiltration and red teaming](/problem/guides/prompt-injection-and-red-teaming)
