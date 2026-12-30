@@ -1,4 +1,4 @@
-// Twelve decision guides for the topics an AI solution architect is asked about beyond the build itself:
+// Thirteen decision guides for the topics an AI solution architect is asked about beyond the build itself:
 // rules, vendors, people, models, measurement, money and communication.
 import g1 from './guides/01-regulation-and-compliance.md?raw';
 import g2 from './guides/02-build-vs-buy.md?raw';
@@ -12,6 +12,7 @@ import g9 from './guides/09-data-architecture.md?raw';
 import g10 from './guides/10-responsible-ai.md?raw';
 import g11 from './guides/11-templates.md?raw';
 import g12 from './guides/12-cloud-mapping.md?raw';
+import g13 from './guides/13-prompt-injection-and-red-teaming.md?raw';
 import { slug } from '../slug.js';
 
 export const guidesPath = '/problem/guides';
@@ -19,7 +20,7 @@ export const guidesPath = '/problem/guides';
 export const guideGroups = [
   { id: 'justify', name: 'Frame and justify', line: 'Is it worth doing, and how do you say so.' },
   { id: 'decide', name: 'Decide', line: 'Models, vendors, clouds and who runs it.' },
-  { id: 'prove', name: 'Prove and keep safe', line: 'Rules, measurement, fairness and drift.' },
+  { id: 'prove', name: 'Prove and keep safe', line: 'Rules, measurement, security, fairness and drift.' },
   { id: 'run', name: 'Run it', line: 'Data and change control after launch.' },
 ];
 
@@ -40,6 +41,8 @@ const meta = [
     summary: 'Classify the use case by risk, map each obligation to a control, owner and evidence, and design for audit from day one.' },
   { id: 'evaluation-end-to-end', group: 'prove', title: 'Evaluation from golden set to feedback loop', md: g5,
     summary: 'Golden sets, regression gates, agent trajectory checks, online sampling and the loop that keeps the test set honest.' },
+  { id: 'prompt-injection-and-red-teaming', group: 'prove', title: 'Prompt injection, data exfiltration and red teaming', md: g13,
+    summary: 'Assume the model will be tricked: close the exfiltration channels, cap what the model can do, red-team it with a regression suite and know the first hour of an incident.' },
   { id: 'responsible-ai', group: 'prove', title: 'Responsible AI you can show: fairness, explanation and human oversight', md: g10,
     summary: 'Make each principle observable: per-segment quality, checkable explanations, oversight that works and a system card.' },
   { id: 'monitoring-and-slos', group: 'prove', title: 'Drift, monitoring and AI service levels', md: g6,

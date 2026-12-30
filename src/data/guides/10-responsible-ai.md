@@ -79,3 +79,4 @@ A hypothetical lender uses an assistant to prepare applicant summaries for under
 - [Responsible AI: bias, explainability and transparency (kit lesson)](/kit/56-responsible-ai)
 - [Regulation and compliance](/problem/guides/regulation-and-compliance)
 - [Evaluation from golden set to feedback loop](/problem/guides/evaluation-end-to-end)
+- [Prompt injection, data exfiltration and red teaming](/problem/guides/prompt-injection-and-red-teaming)

@@ -82,3 +82,4 @@ A hypothetical policy assistant has a golden set of 240 questions: 150 routine, 
 - [Evaluation in practice (book chapter)](/book/37-evaluation-in-practice) and [Evaluation loop pattern](/patterns/47)
 - [Hallucination-resistant assistant lab](/lab/hallucination) and [Tool selection and evaluation lab](/lab/tool-selection)
 - [Drift, monitoring and AI service levels](/problem/guides/monitoring-and-slos)
+- [Prompt injection, data exfiltration and red teaming](/problem/guides/prompt-injection-and-red-teaming)

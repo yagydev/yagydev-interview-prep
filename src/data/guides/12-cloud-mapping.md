@@ -76,4 +76,5 @@ The orchestration code, prompts, evaluation set and gateway rules are the same. 
 
 - [Amazon Bedrock masterclass lab](/lab/bedrock) and [AWS services for GenAI (book chapter)](/book/23-aws-services-for-genai)
 - [Build, buy or borrow](/problem/guides/build-vs-buy)
+- [Prompt injection, data exfiltration and red teaming](/problem/guides/prompt-injection-and-red-teaming)
 - [Q&A: senior and principal .NET and Azure](/kit/48-senior-dotnet-azure)

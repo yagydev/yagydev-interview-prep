@@ -1462,3 +1462,6 @@ html:has(#ask-drawer[open]){overflow:hidden}
 .pp-how{margin:6px 0 10px}
 .pp-how summary{cursor:pointer;color:var(--y)}
 .rh-table th[scope=row]{white-space:nowrap}
+
+.an .md table{overflow-wrap:normal;word-break:normal}
+@media(max-width:700px){.an .md table{min-width:600px;font-size:14px}}
