@@ -4,4 +4,7 @@ dist
 .env
 .env.*
 !.env.example
-.claude/
+.claude/*
+!.claude/agents/
+!.claude/commands/
+.agent-work/
