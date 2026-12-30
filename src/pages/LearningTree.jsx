@@ -96,7 +96,11 @@ export function Concept({ item, back }) {
   const detail = item.en;
   return <section className="lt-detail">
     <button onClick={back}>← Return to lesson</button>
+    {detail.flow && <div className="rh-flow" aria-label="Flow">{detail.flow.map((step, i) => <span key={step}>{i + 1}. {step}</span>)}</div>}
     <p>{detail.summary}</p>
+    {detail.lens && <aside className="lt-lens"><b>{detail.lens.title}</b>
+      <ul>{detail.lens.points.map(point => <li key={point}>{point}</li>)}</ul>
+      <p>{detail.lens.decision}</p></aside>}
     <h3>How it works</h3>
     <p>{detail.understand}</p>
     <ul>{detail.points.map(point=><li key={point}>{point}</li>)}</ul>

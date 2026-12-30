@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { book, story, patterns } from './dataCore.js';
 import { readVisits, resetPages, leafOf, streak } from './progress.js';
 import { readSeen, readLast } from './labProgress.js';
 import { LAB_NAV } from './data/labsNav.js';
-import { daysLeft, dueCount, useUserData } from './userData.js';
+import { daysLeft, dueCount, useUserData, exportAll, importAll } from './userData.js';
 import { doneTotal } from './interviewStore.js';
 import { mCount, qCount } from './dataInterviewCount.js';
 
@@ -39,7 +39,19 @@ export function computeRows() {
 
 export default function ProgressPanel({ collapsible = false }) {
   const [, bump] = useState(0);
+  const [msg, setMsg] = useState('');
+  const file = useRef(null);
   useUserData();
+  const download = () => {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([exportAll()], { type: 'application/json' }));
+    a.download = 'interview-prep-backup-' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    setMsg('Backup downloaded.');
+  };
+  const load = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try { const n = await importAll(await f.text()); setMsg('Restored ' + n + ' items. Reload the page to see everything.'); } catch (err) { setMsg('Could not restore: ' + err.message); }
+    e.target.value = '';
+  };
   useEffect(() => { const f = () => bump(n => n + 1); window.addEventListener('progress-change', f); return () => window.removeEventListener('progress-change', f); }, []);
   const { rows, latest } = computeRows();
   const sum = rows.reduce((n, r) => n + r.done, 0);
@@ -53,8 +65,18 @@ export default function ProgressPanel({ collapsible = false }) {
     : latest ? { to: latest.p, label: t || latest.p.replace(/^\//, '').replace(/[-/]/g, ' ') } : null;
   const panel = (
     <section className="pp" aria-label="Your progress">
-      <div className="pp-head"><h2 className="sec">Your progress</h2><button type="button" onClick={() => { resetPages(); }}>Reset page history</button></div>
-      <p className="sec-sub">Saved in this browser only. A page counts once you stay on it for a few seconds.</p>
+      <div className="pp-head"><h2 className="sec">Your progress</h2>
+        <span className="pp-actions">
+          <button type="button" onClick={download}>Export backup</button>
+          <button type="button" onClick={() => file.current && file.current.click()}>Import backup</button>
+          <button type="button" onClick={() => { resetPages(); }}>Reset page history</button>
+          <input ref={file} type="file" accept="application/json,.json" hidden onChange={load} aria-label="Choose a backup file" />
+        </span></div>
+      <p role="status" className="il-mute pp-msg">{msg}</p>
+      <p className="sec-sub">Saved in this browser only. A page counts once you stay on it for a few seconds. Export a backup before you clear your browser data.</p>
+      <details className="pp-how"><summary>How these bars fit together</summary>
+        <p>The learning path on the home page is the spine: each lesson points to a book chapter, a lab, a case or a sprint day. Finishing a lesson is saved on the path. Opening a chapter, lab or question page fills the matching bar below. The two are counted separately, so the numbers can differ.</p>
+      </details>
       {(left != null || due > 0 || st > 1) && (
         <div className="pp-today">
           {left != null && left >= 0 && <span><b>{left}</b> day{left === 1 ? '' : 's'} to your interview{left >= 1 && left <= 15 ? <> · suggested today: <Link to={'/sprint/' + (16 - left)}>plan day {16 - left}</Link></> : null}</span>}
