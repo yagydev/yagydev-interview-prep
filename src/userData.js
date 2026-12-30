@@ -1,5 +1,6 @@
 // Your own data, kept in this browser: saved pages with notes, spaced-repetition cards and the interview date.
 import { useEffect, useState } from 'react';
+import { inBackup } from './backupKeys.js';
 const SAVED = 'ud-saved-v1', SRS = 'ud-srs-v1', DATE = 'ud-date-v1';
 const rd = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage unavailable */ } window.dispatchEvent(new Event('ud-change')); };
@@ -29,14 +30,14 @@ export function useUserData() {
   useEffect(() => { const f = () => bump(n => n + 1); window.addEventListener('ud-change', f); window.addEventListener('storage', f); return () => { window.removeEventListener('ud-change', f); window.removeEventListener('storage', f); }; }, []);
 }
 
-// Backup of everything this site keeps in the browser (progress, labs, notes, cards, language).
+// Backup of the learning data in this browser (progress, labs, notes, cards, language). Never the Ask AI access code or chats.
 export function exportAll() {
-  const data = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); data[k] = localStorage.getItem(k); }
+  const data = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (inBackup(k)) data[k] = localStorage.getItem(k); }
   return JSON.stringify({ app: 'interview-prep', version: 1, saved: new Date().toISOString(), data }, null, 1);
 }
 export function importAll(text) {
   const j = JSON.parse(text);
-  if (!j || j.app !== 'interview-prep' || typeof j.data !== 'object') throw new Error('This is not a backup file from this site.');
-  let n = 0; for (const [k, v] of Object.entries(j.data)) { if (typeof v === 'string' && k.length < 100) { localStorage.setItem(k, v); n++; } }
+  if (!j || j.app !== 'interview-prep' || !j.data || typeof j.data !== 'object') throw new Error('This is not a backup file from this site.');
+  let n = 0; for (const [k, v] of Object.entries(j.data)) { if (typeof v === 'string' && inBackup(k)) { localStorage.setItem(k, v); n++; } }
   window.dispatchEvent(new Event('ud-change')); window.dispatchEvent(new Event('progress-change')); return n;
 }

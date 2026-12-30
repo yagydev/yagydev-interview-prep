@@ -51,7 +51,7 @@ export default function Saved() {
 
       <section className="sv-card">
         <h2>Backup</h2>
-        <p>Download everything this site keeps for you (progress, notes, review cards, language) or restore it on another device.</p>
+        <p>Download your learning data (progress, notes, review cards, language) or restore it on another device. Ask AI chats and your access code are left out.</p>
         <div className="ps-row"><button type="button" onClick={download}>Download backup</button><button type="button" onClick={() => file.current.click()}>Restore from file</button></div>
         <input ref={file} type="file" accept="application/json,.json" hidden onChange={load} />
         <p role="status" className="il-mute">{msg}</p>
