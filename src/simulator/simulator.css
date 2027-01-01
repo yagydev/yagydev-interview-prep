@@ -548,3 +548,27 @@
   .sim-guides article {padding-inline: 8px}
   .sim-visual-card {padding: 10px}
 }
+
+.guide-player {
+  display:flex;
+  gap:5px;
+  flex-wrap:wrap;
+  align-items:center;
+  margin-top:12px;
+}
+.guide-player button {padding-inline:9px}
+.guide-player small {margin-left:auto;font-variant-numeric:tabular-nums}
+.guide-phase:not(:empty) {margin-top:8px;color:var(--cy);font-size:14px}
+.guide-target rect {stroke-width:2.5;fill-opacity:.36}
+.guide-focus {stroke:var(--ink);stroke-width:2;fill:var(--cy);fill-opacity:.14}
+.guide-route {stroke:var(--ink);stroke-width:2.5;opacity:1}
+@media (prefers-reduced-motion: no-preference) {
+  .sim-visual[data-running="true"] .guide-route {
+    stroke-dasharray: 16 5;
+    animation: guide-travel 1.4s linear infinite;
+  }
+  .sim-visual[data-running="true"] .guide-focus {
+    transition: x .36s ease, y .36s ease, width .36s ease, height .36s ease;
+  }
+}
+@keyframes guide-travel {to {stroke-dashoffset:-105}}
