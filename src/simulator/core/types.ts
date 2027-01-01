@@ -84,6 +84,7 @@ export interface ExecutionStep {
   next?: string[]; // outgoing edge IDs, default to all non-loop edges
 }
 export interface Architecture<C> {
+  topic?: string;
   nodes: ArchitectureNode[];
   edges: ArchitectureEdge[];
   start: string;

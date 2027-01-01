@@ -55,3 +55,11 @@ Use the Architecture selector or open a deep link. Each example has a fixed illu
 ## Interview lab
 
 Choose timed (ten minutes) or untimed practice. Questions use the architecture's default success and first incident traces, independent of playback settings. Four questions have computed answers. Three spoken challenges use self-assessment. Completing all seven marks a study day and saves the best combined score locally for this architecture. Switching architectures or leaving the lab discards an unfinished attempt. No microphone or transcript is used.
+
+## Streaming enterprise and distributed workflows
+
+In development, select an architecture such as Kafka, choose Local SSE demo, select the incident and connect. The Vite service uses the same scenario plan as simulation. It measures synthetic waits with OpenTelemetry, runs simultaneous siblings together and sends completed spans in sequence order. Timing is illustrative. External brokers, models and tools are never contacted. Replay uses the received history.
+
+For production, set `VITE_SIMULATOR_WORKFLOW_PATH` to a same-origin gateway prefix such as `/telemetry/workflows`. The viewer appends the selected architecture ID, for example `/telemetry/workflows/kafka`. The existing inference endpoint stays separate. Production never uses the development demo as a fallback.
+
+Apply the live stream contract above. Include the matching `topic` in every workflow frame. Use the node and edge IDs from `build(topic)` in `src/simulator/workflows/build.ts`. For example the first Kafka span uses `"topic":"kafka","nodeId":"s0","sequence":0` in addition to the required span fields. A mismatched or missing workflow topic terminates playback. The original inference stream accepts an omitted topic or `llm-inference`.

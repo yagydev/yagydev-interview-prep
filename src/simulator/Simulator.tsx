@@ -23,13 +23,19 @@ const config = [
   ['inputPrice', 'Input $ / million', 0, 20, 0.5],
   ['outputPrice', 'Output $ / million', 0, 40, 0.5],
 ] as const;
-const endpoint = import.meta.env.VITE_SIMULATOR_SSE_PATH;
+const workflowBase = import.meta.env.VITE_SIMULATOR_WORKFLOW_PATH;
 export default function Simulator() {
   const { topic } = useParams();
   const item = catalog.find((row) => row[0] === topic) ?? catalog[0];
   return <Player key={item[0]} topic={item[0]} />;
 }
 function Player({ topic }: { topic: Topic }) {
+  const endpoint =
+    topic === 'llm-inference'
+      ? import.meta.env.VITE_SIMULATOR_SSE_PATH
+      : workflowBase
+        ? workflowBase.replace(/\/$/, '') + '/' + topic
+        : undefined;
   const navigate = useNavigate();
   const [, title, related, description] = catalog.find((row) => row[0] === topic)!;
   const example = topic === 'llm-inference' ? null : cases[topic];
@@ -123,7 +129,10 @@ function Player({ topic }: { topic: Topic }) {
   function start() {
     reset();
     if (live) {
-      const url = mode === 'reference' ? '/__simulator/trace' : endpoint;
+      const url =
+        mode === 'reference'
+          ? '/__simulator/trace' + (example ? '/' + topic + '/' + scenarios[scenario].id : '')
+          : endpoint;
       if (!url) return notify('Live gateway is not configured.');
       store.setState({ live: true, playing: true, connected: true });
       try {
@@ -164,9 +173,15 @@ function Player({ topic }: { topic: Topic }) {
     !live || completed.some((e) => e.metrics[key] !== undefined);
   const badges = example
     ? [
-        ['Elapsed', Math.max(0, ...completed.map((e) => e.start + e.metrics.durationMs)) + ' ms'],
+        [
+          'Elapsed',
+          Math.max(0, ...completed.map((e) => e.start + e.metrics.durationMs)).toFixed(1) + ' ms',
+        ],
         ['Successful steps', completed.filter((e) => e.status === 'success').length],
-        ['Faults', completed.filter((e) => e.error && e.status !== 'skipped').length],
+        [
+          'Faults',
+          completed.filter((e) => (e.error || e.status === 'failed') && e.status !== 'skipped').length,
+        ],
       ]
     : [
         ['First token', summary.ttft === null ? '—' : summary.ttft.toFixed(0) + ' ms'],
@@ -206,7 +221,7 @@ function Player({ topic }: { topic: Topic }) {
               {lab ? 'Back to simulator' : 'Interview lab'}
             </button>
           )}
-          {!example && !lab && (
+          {!lab && (
             <select
               aria-label="Execution mode"
               value={mode}
@@ -241,7 +256,7 @@ function Player({ topic }: { topic: Topic }) {
       ) : (
         <>
           <p className="sim-note">
-            {example
+            {example && !live
               ? description + ' · Illustrative simulation with synthetic data.'
               : mode === 'reference'
                 ? 'Local OpenTelemetry spans · measured synthetic work, no model calls.'
@@ -302,8 +317,29 @@ function Player({ topic }: { topic: Topic }) {
             </>
           ) : (
             <div className="sim-bar">
+              {mode === 'reference' && example && (
+                <select
+                  aria-label="Demo scenario"
+                  disabled={connected}
+                  value={scenario}
+                  onChange={(e) => {
+                    reset();
+                    pick(+e.target.value);
+                  }}
+                >
+                  {scenarios.map((s, i) => (
+                    <option key={s.id} value={i}>
+                      {s.name}
+                    </option>
+                  ))}
+                </select>
+              )}
               {mode === 'live' && !endpoint ? (
-                <p>Disconnected · configure VITE_SIMULATOR_SSE_PATH to receive authorized traces.</p>
+                <p>
+                  Disconnected · configure{' '}
+                  {example ? 'VITE_SIMULATOR_WORKFLOW_PATH' : 'VITE_SIMULATOR_SSE_PATH'} to receive
+                  authorized traces.
+                </p>
               ) : (
                 <button className="sim-primary" onClick={connected ? reset : start}>
                   {connected ? 'Disconnect' : 'Connect stream'}
@@ -424,7 +460,7 @@ function Player({ topic }: { topic: Topic }) {
               </div>
             ))}
           </div>
-          {example ? (
+          {example && !live ? (
             <div className="sim-response" aria-live="polite">
               <strong>Latest result </strong>
               {String(completed.at(-1)?.response.result ?? displayed?.error ?? '—')}

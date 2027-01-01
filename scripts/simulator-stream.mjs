@@ -3,7 +3,7 @@ import { BasicTracerProvider } from '@opentelemetry/sdk-trace-base';
 import { trace, ROOT_CONTEXT } from '@opentelemetry/api';
 import { setTimeout as wait } from 'node:timers/promises';
 const tracer = new BasicTracerProvider().getTracer('reference-service');
-export async function referenceStream(req, res) {
+export async function referenceStream(req, res, plan) {
   if (req.headers['last-event-id']) {
     res.writeHead(204);
     res.end();
@@ -34,26 +34,42 @@ export async function referenceStream(req, res) {
     'output',
     'stream',
   ];
+  const steps =
+    plan ??
+    stages.map((nodeId, sequence) => ({
+      nodeId,
+      sequence,
+      start: sequence,
+      status: 'success',
+      edgeId: sequence ? stages[sequence - 1] + '-' + nodeId : undefined,
+      workMs: nodeId === 'prefill' ? 650 : 260,
+    }));
   try {
-    for (const [sequence, nodeId] of stages.entries()) {
-      if (res.destroyed) break;
-      const span = tracer.startSpan(nodeId, {}, trace.setSpan(ROOT_CONTEXT, root));
-      const at = performance.now();
-      await wait(nodeId === 'prefill' ? 650 : 260);
-      span.end();
-      const { spanId, traceId } = span.spanContext();
-      const event = {
-        spanId,
-        traceId,
-        parentSpanId: root.spanContext().spanId,
-        nodeId,
-        sequence,
-        start: at - start,
-        durationMs: performance.now() - at,
-        status: 'success',
-        edgeId: sequence ? stages[sequence - 1] + '-' + nodeId : undefined,
-      };
-      res.write('id: ' + sequence + '\ndata: ' + JSON.stringify(event) + '\n\n');
+    // Start parallel siblings together and emit their measurements in sequence order.
+    for (let i = 0; i < steps.length && !res.destroyed;) {
+      const first = i++;
+      while (i < steps.length && steps[i].start === steps[first].start) i++;
+      const batch = await Promise.all(
+        steps.slice(first, i).map(async ({ workMs, start: logicalStart, ...step }) => {
+          const span = tracer.startSpan(step.nodeId, {}, trace.setSpan(ROOT_CONTEXT, root));
+          const at = performance.now();
+          if (workMs) await wait(workMs);
+          span.end();
+          const { spanId, traceId } = span.spanContext();
+          return {
+            ...step,
+            spanId,
+            traceId,
+            parentSpanId: root.spanContext().spanId,
+            start: at - start,
+            durationMs: performance.now() - at,
+          };
+        }),
+      );
+      if (res.destroyed) return;
+      for (const event of batch) {
+        res.write('id: ' + event.sequence + '\ndata: ' + JSON.stringify(event) + '\n\n');
+      }
     }
     res.end('event: complete\ndata: {}\n\n');
   } finally {
