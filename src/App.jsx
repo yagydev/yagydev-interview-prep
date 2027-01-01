@@ -15,6 +15,7 @@ import RouteA11y from './RouteA11y.jsx';
 const FrameworksPanel = lazy(() => import('./FrameworksPanel.jsx'));
 const EdgeTab = lazy(() => import('./FrameworksPanel.jsx').then((m) => ({ default: m.EdgeTab })));
 const HotDialog = lazy(() => import('./HotTopics.jsx').then((m) => ({ default: m.HotDialog })));
+const Simulator = lazy(() => import('./simulator/Simulator.tsx'));
 const LabsLayout = lazy(() => import('./pages/LabsLayout.jsx'));
 const BedrockLab = lazy(() => import('./pages/BedrockLab.jsx'));
 const PrincipalGuide = lazy(() => import('./pages/PrincipalGuide.jsx'));
@@ -181,6 +182,8 @@ export function StudyRoutes({ onReturn }) {
         <Route path="/saved" element={<Saved />} />
         <Route path="/review" element={<Review />} />
         <Route path="/weak" element={<Weak />} />
+        <Route path="/simulator" element={<Simulator />} />
+        <Route path="/simulator/llm-inference" element={<Simulator />} />
         <Route path="/lab" element={<LabsIndex />} />
         <Route element={<LabsLayout />}>
           <Route path="/lab/inference" element={<InferenceLab />} />

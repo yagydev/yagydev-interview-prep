@@ -30,6 +30,7 @@ function sections(md) {
   return out;
 }
 export const index = [
+  { kind: 'Lab', title: 'Interactive architecture simulator · LLM inference', href: '/simulator/llm-inference', text: 'Tokenization sampling prefill KV cache decode streaming trace waterfall OpenTelemetry provider fallback GPU rate limits' },
   ...DOMAINS.flatMap(d => [
     { kind: 'Path', title: d.title + ' competencies', href: d.path, text: d.description },
     ...d.competencies.map(c => ({ kind: 'Path', title: d.title + ' competencies › ' + c.title, href: d.path + '#' + c.id, text: c.outcomes.join(' ') })),
