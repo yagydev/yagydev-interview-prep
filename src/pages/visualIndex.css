@@ -1,0 +1,26 @@
+.visual-index {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));
+  gap:12px;
+  margin:20px 0;
+}
+.visual-index a {
+  display:grid;
+  align-content:center;
+  gap:10px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--panel);
+  padding:16px;
+  text-decoration:none;
+  color:var(--ink);
+  font-size:14px;
+}
+.visual-index a:is(:hover,:focus-visible) {border-color:var(--cy)}
+.visual-index strong {font-size:17px}
+.visual-index small {margin-right:10px;color:var(--cy)}
+.visual-index a>span {display:flex;flex-wrap:wrap;gap:6px}
+.visual-index span span {background:var(--panel2);padding:5px 8px;border-radius:6px}
+.visual-index i {margin-right:6px;font-style:normal;color:var(--cy)}
+.visual-index a:last-child strong {color:var(--y)}
+main:has(> .visual-index) .meta .learn {min-height:40px}

@@ -66,6 +66,9 @@ export const MENU = [
   { id: 'practise', label: 'Practise', items: [
     ['/masterclass/interview', 'Interview question bank', '247 real questions with architect answers, stories and use cases'],
     ['/masterclass/interview/principal-guide', 'Principal Engineer guide', '18 questions with English answers and Hinglish deep dives, code and a 7-day plan'],
+    ['/kit/visual-1-inference', 'LLM inference speed', 'Five optimizations for memory, throughput and latency'],
+    ['/kit/visual-2-frameworks', 'AI agent frameworks', 'Compare twelve frameworks on one support case'],
+    ['/kit/visual-3-caching', 'LLM caching', 'KV, prefix, managed prompt and semantic response caches'],
     ['/kit', 'Interview kit', 'FDE loop, role plays, question banks and hands-on builds'],
     ['/ask', 'Ask AI', 'Private assistant, needs an access code'],
     ['/project', 'My project', 'Your project stories and architecture'],
