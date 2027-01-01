@@ -30,6 +30,13 @@ function sections(md) {
   return out;
 }
 export const index = [
+  { kind: 'Lab', title: 'Enterprise AI system design', href: '/agent-flows?view=platform', text: 'Request flow access denied governance orchestration MCP model ingestion observability policy update' },
+  { kind: 'Lab', title: 'Improve AI agents', href: '/agent-flows?view=improve', text: 'Fine-tuning LoRA agentic RAG skills reinforcement learning Agent Lightning' },
+  { kind: 'Lab', title: 'Precision, recall and nDCG', href: '/agent-flows?view=metrics', text: 'RAG retrieval evaluation ranking quality top K search relevance discounted cumulative gain' },
+  { kind: 'Lab', title: '8 AI model families', href: '/agent-flows?view=models', text: 'LLM LCM LAM MoE VLM SLM MLM SAM mixture of experts masked language segmentation' },
+  { kind: 'Lab', title: 'Data engineering system design', href: '/agent-flows?view=engineering', text: 'Data pipeline capacity planning ingestion streaming quality lineage dashboard' },
+  { kind: 'Lab', title: 'Prototype vs production agent', href: '/agent-flows?view=production', text: 'Recovery restart timeout observability permissions testing reliability' },
+  { kind: 'Lab', title: '10 RAG architectures', href: '/agent-flows?view=rag', text: 'Interactive retrieval workflows standard agentic memory self-RAG adaptive corrective attention hybrid cost constrained explainable RAG' },
   { kind: 'Lab', title: 'Animated agent flows', href: '/agent-flows', text: 'Interactive architecture diagram banking workflow data flow agent to agent A2A MCP tools data pipeline payment investigation' },
   ...DOMAINS.flatMap(d => [
     { kind: 'Path', title: d.title + ' competencies', href: d.path, text: d.description },
