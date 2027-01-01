@@ -86,7 +86,7 @@ export function simulate<C>(
     log.push(event);
     let next = step.next ?? graph.edges.filter((e) => e.source === node && !e.loop).map((e) => e.id);
     if (fail) {
-      if (fail.recovery === 'retry' && attempt <= fail.retries) {
+      if (fail.recovery !== 'stop' && attempt <= fail.retries) {
         event.status = 'retrying';
         event.response.delayMs = fail.delay;
         tasks.push({ ...task, at: end(event) + fail.delay, attempt: attempt + 1, parent: spanId });

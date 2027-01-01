@@ -42,3 +42,16 @@ Sequence starts at zero. Use lowercase hexadecimal nonzero trace and span IDs. S
 ## Validation
 
 `npm run ci` checks the simulator TypeScript project, executes the Node suite, builds the app and checks existing size budgets. The reference stream integration test binds an ephemeral loopback port. Verify keyboard focus, desktop and 375 px layouts, fullscreen, reduced motion, light and dark themes, failure injection, provider routing and replay in the browser.
+
+## Enterprise AI and distributed systems
+
+Use the Architecture selector or open a deep link. Each example has a fixed illustrative request, a successful trace and an incident. Select a scenario before running or inject it before the affected step. Inspect the timeline to compare payloads and logical time. These simulations do not call external services or measure production latency.
+
+- Open `/simulator/rag` to compare parallel keyword and semantic retrieval. Revoke access at the join to see why the application withholds an answer.
+- Open `/simulator/agentic-rag` to inspect the second search for a missing exception. Compare `/simulator/mcp` tool discovery with `/simulator/a2a` task delegation.
+- Open `/simulator/kafka` and select the invalid event. Follow the first attempt and two retries through durable dead-letter publication and offset advancement.
+- Compare compensation in `/simulator/saga` with degraded service in `/simulator/resilience`. The latter trace includes the background cooldown and probe after the cached response.
+
+## Interview lab
+
+Choose timed (ten minutes) or untimed practice. Questions use the architecture's default success and first incident traces, independent of playback settings. Four questions have computed answers. Three spoken challenges use self-assessment. Completing all seven marks a study day and saves the best combined score locally for this architecture. Switching architectures or leaving the lab discards an unfinished attempt. No microphone or transcript is used.

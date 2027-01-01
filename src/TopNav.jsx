@@ -45,7 +45,7 @@ export const MENU = [
     ['Patterns and stories', 'The same ideas, told differently', ['/patterns', '/trail', '/story']],
   ], items: [
     ['/agent-flows', 'Animated agent flows', 'Trace a banking workflow, agent delegation, MCP calls and a data pipeline'],
-    ['/simulator', 'Architecture simulator', 'Run an LLM request, inspect tokens and traces, inject provider failures and replay recovery'],
+    ['/simulator', 'Architecture simulator', 'Trace enterprise AI and distributed systems, inject failures and practice timed interviews'],
     ['/lab', 'Interactive labs', '18 design problems with simulators and failure cases'],
     ['/problem', 'Enterprise AI Platform: the problem and the top topics', 'Start here: the most-asked topics, six versions and where to read each'],
     ['/problem/overview', 'Enterprise AI Platform V3', 'Banking Copilot architecture design'],
