@@ -1,5 +1,4 @@
 /* /problem landing page: system explorer */
-.pn { max-width: 1120px }
 .pn h2 { font-size: 1.3rem; margin: 40px 0 14px }
 .pn-hero { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px 32px; align-items: center; padding: 8px 0 4px }
 .pn-kicker { color: var(--y); text-transform: uppercase; letter-spacing: .08em; font-size: 13px; margin: 0 }

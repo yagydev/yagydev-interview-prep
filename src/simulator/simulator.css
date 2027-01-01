@@ -1,6 +1,4 @@
 .sim {
-  max-width: 1580px;
-  margin: auto;
   padding: 20px var(--gutter) 100px;
   overflow-wrap: anywhere;
   --surface: var(--panel);
