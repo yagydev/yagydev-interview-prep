@@ -185,7 +185,7 @@ export function StudyRoutes({ onReturn }) {
         <Route path="/review" element={<Review />} />
         <Route path="/weak" element={<Weak />} />
         <Route path="/simulator" element={<Simulator />} />
-        <Route path="/simulator/llm-inference" element={<Simulator />} />
+        <Route path="/simulator/:topic" element={<Simulator />} />
         <Route path="/lab" element={<LabsIndex />} />
         <Route element={<LabsLayout />}>
           <Route path="/lab/inference" element={<InferenceLab />} />

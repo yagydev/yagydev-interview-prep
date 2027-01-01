@@ -1,17 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { build } from './workflows/build';
+import { cases } from './workflows/cases';
+import { catalog, type Topic } from './workflows/catalog';
+import { Interview } from './ui/Interview';
+import { Link, useParams, useNavigate } from 'react-router-dom';
 import { useStore } from 'zustand';
 import { motion, useReducedMotion } from 'motion/react';
 import { createPlayer, project } from './core/store';
 import { simulate } from './core/engine';
-import {
-  inference as graph,
-  defaults,
-  scenarios,
-  summarize,
-  pieces,
-  type Settings,
-} from './inference/model';
+import { inference, defaults, summarize, pieces, type Settings } from './inference/model';
 import { Canvas } from './ui/Canvas';
 import { Inspector, Timeline } from './ui/Inspector';
 import { subscribe } from './telemetry/stream';
@@ -28,6 +25,17 @@ const config = [
 ] as const;
 const endpoint = import.meta.env.VITE_SIMULATOR_SSE_PATH;
 export default function Simulator() {
+  const { topic } = useParams();
+  const item = catalog.find((row) => row[0] === topic) ?? catalog[0];
+  return <Player key={item[0]} topic={item[0]} />;
+}
+function Player({ topic }: { topic: Topic }) {
+  const navigate = useNavigate();
+  const [, title, related, description] = catalog.find((row) => row[0] === topic)!;
+  const example = topic === 'llm-inference' ? null : cases[topic];
+  const [graph] = useState(() => (topic === 'llm-inference' ? inference : build(topic)));
+  const { scenarios } = graph;
+  const [lab, setLab] = useState(false);
   const [store] = useState(createPlayer);
   const state = useStore(store);
   const { events, index, playing, speed, seek, connected } = state;
@@ -130,7 +138,8 @@ export default function Simulator() {
       return;
     }
     activeConfig.current = settings;
-    const chosen = pieces(settings).length + settings.max > 512 ? scenarios[3] : scenarios[scenario];
+    const chosen =
+      !example && pieces(settings).length + settings.max > 512 ? scenarios[3] : scenarios[scenario];
     if (chosen !== scenarios[scenario])
       notify('Context exceeds 512 positions. Showing overflow instead.');
     state.load(simulate(graph, settings, chosen, 'run-' + ++run.current));
@@ -153,34 +162,64 @@ export default function Simulator() {
   const name = (key: string) => graph.nodes.find((n) => n.id === key)?.label;
   const measured = (key: 'generated' | 'input' | 'delivered' | 'approved') =>
     !live || completed.some((e) => e.metrics[key] !== undefined);
-  const badges = [
-    ['First token', summary.ttft === null ? '—' : summary.ttft.toFixed(0) + ' ms'],
-    ['Delivery', summary.tps === null ? '—' : summary.tps.toFixed(1) + ' tok/s'],
-    ['Input', !measured('input') ? '—' : summary.input],
-    ['Generated', !measured('generated') ? '—' : summary.generated],
-    ['Approved', !measured('approved') ? '—' : summary.approved],
-    ['Delivered', !measured('delivered') ? '—' : summary.delivered],
-    ['Est. cost', live ? '—' : '$' + summary.cost.toFixed(6)],
-  ];
+  const badges = example
+    ? [
+        ['Elapsed', Math.max(0, ...completed.map((e) => e.start + e.metrics.durationMs)) + ' ms'],
+        ['Successful steps', completed.filter((e) => e.status === 'success').length],
+        ['Faults', completed.filter((e) => e.error && e.status !== 'skipped').length],
+      ]
+    : [
+        ['First token', summary.ttft === null ? '—' : summary.ttft.toFixed(0) + ' ms'],
+        ['Delivery', summary.tps === null ? '—' : summary.tps.toFixed(1) + ' tok/s'],
+        ['Input', !measured('input') ? '—' : summary.input],
+        ['Generated', !measured('generated') ? '—' : summary.generated],
+        ['Approved', !measured('approved') ? '—' : summary.approved],
+        ['Delivered', !measured('delivered') ? '—' : summary.delivered],
+        ['Est. cost', live ? '—' : '$' + summary.cost.toFixed(6)],
+      ];
   return (
     <main ref={ref} className={'sim' + (wide ? ' sim-wide' : '')}>
       <header className="sim-heading">
         <div>
-          <Link to="/lab/inference">Inference lab</Link> / Architecture simulator<h1>LLM inference</h1>
+          <Link to={related}>{example ? 'Related lesson' : 'Inference lab'}</Link> / Architecture
+          simulator<h1>{title}</h1>
         </div>
         <div className="sim-bar">
           <select
-            aria-label="Execution mode"
-            value={mode}
-            onChange={(e) => {
-              reset();
-              modeSet(e.target.value as typeof mode);
-            }}
+            aria-label="Architecture"
+            value={topic}
+            onChange={(e) => navigate('/simulator/' + e.target.value)}
           >
-            <option value="simulation">Simulation</option>
-            {import.meta.env.DEV && <option value="reference">Local SSE demo</option>}
-            <option value="live">Live execution</option>
+            {catalog.map(([id, label]) => (
+              <option key={id} value={id}>
+                {label}
+              </option>
+            ))}
           </select>
+          {!live && (
+            <button
+              onClick={() => {
+                state.play(false);
+                setLab(!lab);
+              }}
+            >
+              {lab ? 'Back to simulator' : 'Interview lab'}
+            </button>
+          )}
+          {!example && !lab && (
+            <select
+              aria-label="Execution mode"
+              value={mode}
+              onChange={(e) => {
+                reset();
+                modeSet(e.target.value as typeof mode);
+              }}
+            >
+              <option value="simulation">Simulation</option>
+              {import.meta.env.DEV && <option value="reference">Local SSE demo</option>}
+              <option value="live">Live execution</option>
+            </select>
+          )}
           <button
             onClick={async () => {
               if (document.fullscreenElement) await document.exitFullscreen();
@@ -197,220 +236,245 @@ export default function Simulator() {
           </button>
         </div>
       </header>
-      <p className="sim-note">
-        {mode === 'reference'
-          ? 'Local OpenTelemetry spans · measured synthetic work, no model calls.'
-          : live
-            ? 'Live · gateway measurements only. Payloads are redacted. Pausing freezes the viewer, not the server.'
-            : 'Simulated · teaching tokenizer, synthetic logits and illustrative prices. The sample reply is independent of prompt meaning.'}
-      </p>
-      {!live ? (
+      {lab ? (
+        <Interview graph={graph} topic={topic} />
+      ) : (
         <>
-          <div className="sim-request">
-            <label>
-              Request
-              <input
-                maxLength={1024}
-                value={settings.prompt}
-                onChange={(e) => update({ ...settings, prompt: e.target.value })}
-              />
-            </label>
-            <label>
-              Scenario
-              <select value={scenario} onChange={(e) => pick(+e.target.value)}>
-                {scenarios.map((s, i) => (
-                  <option value={i} key={s.id}>
-                    {s.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <button className="sim-primary" disabled={!settings.prompt.trim()} onClick={start}>
-              Run request
-            </button>
-          </div>
-          <details>
-            <summary>Sampling and pricing · next run</summary>
-            <div className="sim-options">
-              {config.map(([key, label, min, max, step]) => (
-                <label key={key}>
-                  {label} · {settings[key]}
+          <p className="sim-note">
+            {example
+              ? description + ' · Illustrative simulation with synthetic data.'
+              : mode === 'reference'
+                ? 'Local OpenTelemetry spans · measured synthetic work, no model calls.'
+                : live
+                  ? 'Live · gateway measurements only. Payloads are redacted. Pausing freezes the viewer, not the server.'
+                  : 'Simulated · teaching tokenizer, synthetic logits and illustrative prices. The sample reply is independent of prompt meaning.'}
+          </p>
+          {!live ? (
+            <>
+              <div className="sim-request">
+                <label>
+                  Request
                   <input
-                    type="range"
-                    min={min}
-                    max={max}
-                    step={step}
-                    value={settings[key]}
-                    onChange={(e) => update({ ...settings, [key]: +e.target.value })}
+                    maxLength={1024}
+                    readOnly={!!example}
+                    value={example?.request ?? settings.prompt}
+                    onChange={(e) => update({ ...settings, prompt: e.target.value })}
                   />
                 </label>
-              ))}
-            </div>
-            <small>
-              512-position window. One illustrative output piece per step, up to eight. Prices apply to
-              logical tokens and exclude retry charges.
-            </small>
-          </details>
-        </>
-      ) : (
-        <div className="sim-bar">
-          {mode === 'live' && !endpoint ? (
-            <p>Disconnected · configure VITE_SIMULATOR_SSE_PATH to receive authorized traces.</p>
+                <label>
+                  Scenario
+                  <select value={scenario} onChange={(e) => pick(+e.target.value)}>
+                    {scenarios.map((s, i) => (
+                      <option value={i} key={s.id}>
+                        {s.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <button className="sim-primary" disabled={!settings.prompt.trim()} onClick={start}>
+                  Run request
+                </button>
+              </div>
+              {!example && (
+                <details>
+                  <summary>Sampling and pricing · next run</summary>
+                  <div className="sim-options">
+                    {config.map(([key, label, min, max, step]) => (
+                      <label key={key}>
+                        {label} · {settings[key]}
+                        <input
+                          type="range"
+                          min={min}
+                          max={max}
+                          step={step}
+                          value={settings[key]}
+                          onChange={(e) => update({ ...settings, [key]: +e.target.value })}
+                        />
+                      </label>
+                    ))}
+                  </div>
+                  <small>
+                    512-position window. One illustrative output piece per step, up to eight. Prices
+                    apply to logical tokens and exclude retry charges.
+                  </small>
+                </details>
+              )}
+            </>
           ) : (
-            <button className="sim-primary" onClick={connected ? reset : start}>
-              {connected ? 'Disconnect' : 'Connect stream'}
-            </button>
+            <div className="sim-bar">
+              {mode === 'live' && !endpoint ? (
+                <p>Disconnected · configure VITE_SIMULATOR_SSE_PATH to receive authorized traces.</p>
+              ) : (
+                <button className="sim-primary" onClick={connected ? reset : start}>
+                  {connected ? 'Disconnect' : 'Connect stream'}
+                </button>
+              )}
+            </div>
           )}
-        </div>
-      )}
-      <div className="sim-bar sim-toolbar">
-        <button disabled={index <= 0} onClick={() => seek(index - 1)}>
-          ← Previous
-        </button>
-        <button className="sim-primary" disabled={!events.length} onClick={() => state.play(!playing)}>
-          {playing
-            ? 'Pause'
-            : last && events.length && !connected && !state.suspended
-              ? 'Replay'
-              : 'Play'}
-        </button>
-        <button disabled={last} onClick={() => seek(index + 1)}>
-          Next →
-        </button>
-        <button onClick={reset}>Reset</button>
-        <select
-          aria-label="Playback speed"
-          disabled={connected}
-          value={speed}
-          onChange={(e) => store.setState({ speed: +e.target.value })}
-        >
-          {[0.5, 1, 2, 4].map((x) => (
-            <option key={x} value={x}>
-              {x}×
-            </option>
-          ))}
-        </select>
-        <button onClick={() => rotate(!vertical)}>{vertical ? 'Vertical' : 'Horizontal'} ⇄</button>
-        <button aria-pressed={technical} onClick={() => toggle(!technical)}>
-          Technical view
-        </button>
-        {!live && (
-          <>
-            <select
-              aria-label="Failure to inject"
-              value={fault}
-              onChange={(e) => setFault(+e.target.value)}
+          <div className="sim-bar sim-toolbar">
+            <button disabled={index <= 0} onClick={() => seek(index - 1)}>
+              ← Previous
+            </button>
+            <button
+              className="sim-primary"
+              disabled={!events.length}
+              onClick={() => state.play(!playing)}
             >
-              {scenarios.slice(1).map((s, i) => (
-                <option value={i + 1} key={s.id}>
-                  {s.name}
+              {playing
+                ? 'Pause'
+                : last && events.length && !connected && !state.suspended
+                  ? 'Replay'
+                  : 'Play'}
+            </button>
+            <button disabled={last} onClick={() => seek(index + 1)}>
+              Next →
+            </button>
+            <button onClick={reset}>Reset</button>
+            <select
+              aria-label="Playback speed"
+              disabled={connected}
+              value={speed}
+              onChange={(e) => store.setState({ speed: +e.target.value })}
+            >
+              {[0.5, 1, 2, 4].map((x) => (
+                <option key={x} value={x}>
+                  {x}×
                 </option>
               ))}
             </select>
-            <button disabled={!events.length || last || events.some((e) => e.error)} onClick={inject}>
-              Inject failure
+            <button onClick={() => rotate(!vertical)}>{vertical ? 'Vertical' : 'Horizontal'} ⇄</button>
+            <button aria-pressed={technical} onClick={() => toggle(!technical)}>
+              Technical view
             </button>
-          </>
-        )}
-      </div>
-      {notice && <p role="status">{notice}</p>}
-      {live && events[0]?.sequence > 0 && (
-        <p>Showing the latest 500 spans. Metrics cover this window only.</p>
-      )}
-      {events.length > 0 && (
-        <input
-          className="sim-scrub"
-          aria-label="Execution position"
-          type="range"
-          min={0}
-          max={events.length - 1}
-          value={index}
-          onChange={(e) => seek(+e.target.value)}
-        />
-      )}
-      <div className="sim-message" aria-live="polite">
-        <strong>
-          {status} · {index + 1}/{events.length}
-        </strong>
-        {displayed ? (
-          <span>
-            {path && name(path.source) + ' → '}
-            {name(displayed.nodeId)} · {path?.protocol ?? 'Internal'} ·{' '}
-            {displayed.metrics.durationMs.toFixed(1)} ms {displayed.error}
-          </span>
-        ) : (
-          <span>Select a component to explore it.</span>
-        )}
-      </div>
-      <section className="sim-work">
-        <Canvas
-          graph={graph}
-          frame={frame}
-          selected={id}
-          select={select}
-          vertical={vertical}
-          speed={speed}
-          playing={playing}
-        />
-        <Inspector
-          nodes={graph.nodes}
-          id={id}
-          event={event}
-          status={states.get(id) ?? 'idle'}
-          technical={technical}
-          select={select}
-        />
-      </section>
-      <div className="sim-metrics">
-        {badges.map(([label, value]) => (
-          <div key={label}>
-            <small>{label}</small>
-            <b>{value}</b>
+            {!live && (
+              <>
+                <select
+                  aria-label="Failure to inject"
+                  value={fault}
+                  onChange={(e) => setFault(+e.target.value)}
+                >
+                  {scenarios.slice(1).map((s, i) => (
+                    <option value={i + 1} key={s.id}>
+                      {s.name}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  disabled={!events.length || last || events.some((e) => e.error)}
+                  onClick={inject}
+                >
+                  Inject failure
+                </button>
+              </>
+            )}
           </div>
-        ))}
-      </div>
-      {!live && (
-        <div className="sim-response">
-          <strong>Response </strong>
-          {completed
-            .filter((e) => e.metrics.delivered)
-            .map((e) => (
-              <motion.span
-                key={e.runId + e.sequence}
-                initial={{ opacity: reduced ? 1 : 0 }}
-                animate={{ opacity: 1 }}
-              >
-                {String(e.response.piece)}
-              </motion.span>
+          {notice && <p role="status">{notice}</p>}
+          {live && events[0]?.sequence > 0 && (
+            <p>Showing the latest 500 spans. Metrics cover this window only.</p>
+          )}
+          {events.length > 0 && (
+            <input
+              className="sim-scrub"
+              aria-label="Execution position"
+              type="range"
+              min={0}
+              max={events.length - 1}
+              value={index}
+              onChange={(e) => seek(+e.target.value)}
+            />
+          )}
+          <div className="sim-message" aria-live="polite">
+            <strong>
+              {status} · {index + 1}/{events.length}
+            </strong>
+            {displayed ? (
+              <span>
+                {path && name(path.source) + ' → '}
+                {name(displayed.nodeId)} · {path?.protocol ?? 'Internal'} ·{' '}
+                {displayed.metrics.durationMs.toFixed(1)} ms {displayed.error}
+              </span>
+            ) : (
+              <span>Select a component to explore it.</span>
+            )}
+          </div>
+          <section className="sim-work">
+            <Canvas
+              graph={graph}
+              frame={frame}
+              selected={id}
+              select={select}
+              vertical={vertical}
+              speed={speed}
+              playing={playing}
+            />
+            <Inspector
+              nodes={graph.nodes}
+              id={id}
+              event={event}
+              status={states.get(id) ?? 'idle'}
+              technical={technical}
+              select={select}
+            />
+          </section>
+          <div className="sim-metrics">
+            {badges.map(([label, value]) => (
+              <div key={label}>
+                <small>{label}</small>
+                <b>{value}</b>
+              </div>
             ))}
-          {!summary.text && '—'}
-        </div>
-      )}
-      {technical && event && (
-        <details className="sim-detail">
-          <summary>
-            Current exchange · {name(id)} · span {event.spanId}
-          </summary>
-          <div className="sim-payload">
-            <pre>{JSON.stringify(event.request, null, 2)}</pre>
-            <pre>{JSON.stringify(event.response, null, 2)}</pre>
           </div>
-          <p>
-            {event.security
-              ? event.security.decision + ' · ' + event.security.rule
-              : 'No policy decision reported'}{' '}
-            · attempt {event.attempt} · {event.error ?? 'No error'}
-          </p>
-        </details>
+          {example ? (
+            <div className="sim-response" aria-live="polite">
+              <strong>Latest result </strong>
+              {String(completed.at(-1)?.response.result ?? displayed?.error ?? '—')}
+            </div>
+          ) : (
+            !live && (
+              <div className="sim-response">
+                <strong>Response </strong>
+                {completed
+                  .filter((e) => e.metrics.delivered)
+                  .map((e) => (
+                    <motion.span
+                      key={e.runId + e.sequence}
+                      initial={{ opacity: reduced ? 1 : 0 }}
+                      animate={{ opacity: 1 }}
+                    >
+                      {String(e.response.piece)}
+                    </motion.span>
+                  ))}
+                {!summary.text && '—'}
+              </div>
+            )
+          )}
+          {technical && event && (
+            <details className="sim-detail">
+              <summary>
+                Current exchange · {name(id)} · span {event.spanId}
+              </summary>
+              <div className="sim-payload">
+                <pre>{JSON.stringify(event.request, null, 2)}</pre>
+                <pre>{JSON.stringify(event.response, null, 2)}</pre>
+              </div>
+              <p>
+                {event.security
+                  ? event.security.decision + ' · ' + event.security.rule
+                  : 'No policy decision reported'}{' '}
+                · attempt {event.attempt} · {event.error ?? 'No error'}
+              </p>
+            </details>
+          )}
+          <Timeline
+            processing={frame.pending}
+            events={events}
+            index={index}
+            nodes={graph.nodes}
+            edges={graph.edges}
+            seek={seek}
+          />
+        </>
       )}
-      <Timeline
-        processing={frame.pending}
-        events={events}
-        index={index}
-        nodes={graph.nodes}
-        edges={graph.edges}
-        seek={seek}
-      />
     </main>
   );
 }
