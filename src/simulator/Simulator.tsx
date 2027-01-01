@@ -1,3 +1,4 @@
+import { architectAnswers } from './workflows/architectAnswers';
 import { useEffect, useRef, useState } from 'react';
 import { build } from './workflows/build';
 import { cases } from './workflows/cases';
@@ -38,6 +39,7 @@ function Player({ topic }: { topic: Topic }) {
         : undefined;
   const navigate = useNavigate();
   const [, title, related, description] = catalog.find((row) => row[0] === topic)!;
+  const answer = architectAnswers[topic];
   const example = topic === 'llm-inference' ? null : cases[topic];
   const [graph] = useState(() => (topic === 'llm-inference' ? inference : build(topic)));
   const { scenarios } = graph;
@@ -251,6 +253,30 @@ function Player({ topic }: { topic: Topic }) {
           </button>
         </div>
       </header>
+      {!lab && (
+        <section className="sim-answer" aria-label="AI architect answer">
+          <p>{answer.definition}</p>
+          <details>
+            <summary>
+              <strong>AI architect answer</strong> {answer.question}
+            </summary>
+            <div>
+              <section>
+                <h3>Design choice</h3>
+                <p>{answer.design}</p>
+              </section>
+              <section>
+                <h3>Trade-offs and failure handling</h3>
+                <p>{answer.risk}</p>
+              </section>
+              <section>
+                <h3>How to verify it</h3>
+                <p>{answer.measure}</p>
+              </section>
+            </div>
+          </details>
+        </section>
+      )}
       {lab ? (
         <Interview graph={graph} topic={topic} />
       ) : (

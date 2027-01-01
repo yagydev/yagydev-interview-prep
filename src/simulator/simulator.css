@@ -439,3 +439,38 @@
     top: 0;
   }
 }
+
+.sim-answer {
+  margin: 14px 0;
+  padding: 14px 18px 4px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.sim-answer p {
+  margin: 0;
+  line-height: 1.6;
+}
+.sim-answer summary {
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.sim-answer summary strong {
+  color: var(--cy);
+  margin-right: 8px;
+}
+.sim-answer details > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  border-top: 1px solid var(--line);
+  padding-bottom: 14px;
+  font-size: 15px;
+}
+@media (max-width: 940px) {
+  .sim-answer details > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

@@ -1,3 +1,4 @@
+import { architectAnswers } from './simulator/workflows/architectAnswers.ts';
 import { catalog } from './simulator/workflows/catalog.ts';
 import { ingestionTopics, ingestionPath } from './data/knowledgeIngestion.js';
 import { federatedTopics, federatedPath } from './data/federatedRag.js';
@@ -39,8 +40,8 @@ export const index = [
   { kind: 'Lab', title: 'Prototype vs production agent', href: '/agent-flows?view=production', text: 'Recovery restart timeout observability permissions testing reliability' },
   { kind: 'Lab', title: '10 RAG architectures', href: '/agent-flows?view=rag', text: 'Interactive retrieval workflows standard agentic memory self-RAG adaptive corrective attention hybrid cost constrained explainable RAG' },
   { kind: 'Lab', title: 'Animated agent flows', href: '/agent-flows', text: 'Interactive architecture diagram banking workflow data flow agent to agent A2A MCP tools data pipeline payment investigation' },
-  ...catalog.slice(1).map(([id, name, , description]) => ({ kind: 'Lab', title: 'Simulator · ' + name, href: '/simulator/' + id, text: description + ' interview trace' })),
-  { kind: 'Lab', title: 'Interactive architecture simulator · LLM inference', href: '/simulator/llm-inference', text: 'Tokenization sampling prefill KV cache decode streaming trace waterfall OpenTelemetry provider fallback GPU rate limits' },
+  ...catalog.slice(1).map(([id, name, , description]) => ({ kind: 'Lab', title: 'Simulator · ' + name, href: '/simulator/' + id, text: [description, 'interview trace', ...Object.values(architectAnswers[id])].join(' ') })),
+  { kind: 'Lab', title: 'Interactive architecture simulator · LLM inference', href: '/simulator/llm-inference', text: 'Tokenization sampling prefill KV cache decode streaming trace waterfall OpenTelemetry provider fallback GPU rate limits ' + Object.values(architectAnswers['llm-inference']).join(' ') },
   ...DOMAINS.flatMap(d => [
     { kind: 'Path', title: d.title + ' competencies', href: d.path, text: d.description },
     ...d.competencies.map(c => ({ kind: 'Path', title: d.title + ' competencies › ' + c.title, href: d.path + '#' + c.id, text: c.outcomes.join(' ') })),
