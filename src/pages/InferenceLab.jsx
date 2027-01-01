@@ -1,3 +1,4 @@
+import { toyTokens } from '../simulator/inference/tokens.js';
 import { Breadcrumb } from '../Breadcrumb.jsx';
 import { useHinglish } from '../useLang.js';
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
@@ -43,17 +44,6 @@ function Journey() {
 }
 
 /* 3 · toy tokenizer + token budget */
-function toyTokens(s) {
-  const out = [];
-  for (const m of s.match(/[A-Za-z]+|\d+|\s+|[^\sA-Za-z\d]/g) || []) {
-    if (/^\s+$/.test(m)) continue;
-    if (/^[A-Za-z]+$/.test(m)) { if (m.length <= 6) out.push(m); else for (let k = 0; k < m.length; k += 4) out.push(m.slice(k, k + 4)); }
-    else if (/^\d+$/.test(m)) for (let k = 0; k < m.length; k += 3) out.push(m.slice(k, k + 3));
-    else if (/^[\x00-\x7f]$/.test(m)) out.push(m);
-    else { out.push(m); out.push('·'); }
-  }
-  return out;
-}
 function Tokens() {
   const H = useH();
   const [t, setT] = useState('Why did trade TRD-1024 fail?');
@@ -300,7 +290,7 @@ export default function InferenceLab() {
   return (
     <LangCtx.Provider value={hi}><WalkCtx.Provider value="inference"><div className="wrap il">
       <Breadcrumb><Link to="/">{H("Home")}</Link>{' '}{H("› Inference lab")}</Breadcrumb>
-      <header className="il-hero"><small>{H("P01.03 · Foundation → Principal Architect")}</small><h1 className="page">{H("LLM inference internals: an interactive lab")}</h1>
+      <header className="il-hero"><Link style={{display:'flex',alignItems:'center',minHeight:44}} to="/simulator/llm-inference">Open interactive simulator →</Link><small>{H("P01.03 · Foundation → Principal Architect")}</small><h1 className="page">{H("LLM inference internals: an interactive lab")}</h1>
         <p className="lead">{H("From a user prompt to the last streamed token: tokens, attention, sampling, prefill and decode, the KV cache, GPU memory, batching, cost and capacity. Every number is yours to change.")}</p>
         <p className="il-mute">{H("All banking examples, token IDs, prices and performance numbers are fictional or illustrative. Code is a study skeleton, not production code.")}</p>
         <p className="il-note">{hi ? 'Settlement close hone mein das minute hain. Meera poochti hai, “TRD-1024 reject kyun hua?” Aisa system design karo jo peak load mein bhi verified wajah aur policy clause dikhaye. Evidence missing ho toh manual review ka raasta do.' : 'Ten minutes before settlement closes, Meera asks, “Why was TRD-1024 rejected?” Design a service that returns the verified reason and policy clause even at peak load. If evidence is missing, give her a path to manual review.'}</p>

@@ -9,21 +9,34 @@
     "preview": "vite preview",
     "check:size": "node scripts/check-bundle.mjs",
     "build:check": "npm run build && node scripts/check-bundle.mjs",
-    "test": "node --test tests/*.test.mjs",
-    "ci": "npm test && npm run build:check"
+    "test": "npm run typecheck && node --import tsx --test tests/*.test.mjs",
+    "ci": "npm test && npm run build:check",
+    "typecheck": "tsc -p tsconfig.simulator.json"
   },
   "dependencies": {
+    "@dagrejs/dagre": "^3.1.5",
+    "@xyflow/react": "^13.1.0",
     "mermaid": "^11.17.2",
+    "motion": "^15.1.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-markdown": "^9.0.1",
     "react-router-dom": "^7.18.8",
     "rehype-raw": "^7.0.0",
     "rehype-sanitize": "^6.0.0",
-    "remark-gfm": "^4.0.0"
+    "remark-gfm": "^4.0.0",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.1"
   },
   "devDependencies": {
+    "@opentelemetry/api": "^1.9.1",
+    "@opentelemetry/sdk-trace-base": "^2.12.2",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^4.3.4",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2",
     "vite": "^5.4.11"
   },
   "engines": {

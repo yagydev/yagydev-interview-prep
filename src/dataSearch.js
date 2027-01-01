@@ -38,6 +38,7 @@ export const index = [
   { kind: 'Lab', title: 'Prototype vs production agent', href: '/agent-flows?view=production', text: 'Recovery restart timeout observability permissions testing reliability' },
   { kind: 'Lab', title: '10 RAG architectures', href: '/agent-flows?view=rag', text: 'Interactive retrieval workflows standard agentic memory self-RAG adaptive corrective attention hybrid cost constrained explainable RAG' },
   { kind: 'Lab', title: 'Animated agent flows', href: '/agent-flows', text: 'Interactive architecture diagram banking workflow data flow agent to agent A2A MCP tools data pipeline payment investigation' },
+  { kind: 'Lab', title: 'Interactive architecture simulator · LLM inference', href: '/simulator/llm-inference', text: 'Tokenization sampling prefill KV cache decode streaming trace waterfall OpenTelemetry provider fallback GPU rate limits' },
   ...DOMAINS.flatMap(d => [
     { kind: 'Path', title: d.title + ' competencies', href: d.path, text: d.description },
     ...d.competencies.map(c => ({ kind: 'Path', title: d.title + ' competencies › ' + c.title, href: d.path + '#' + c.id, text: c.outcomes.join(' ') })),
