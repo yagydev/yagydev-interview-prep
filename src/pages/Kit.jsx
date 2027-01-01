@@ -1,3 +1,4 @@
+import VisualIndex from './VisualIndex.jsx';
 import { Breadcrumb } from '../Breadcrumb.jsx';
 import Guide,{guides} from './McpGuide.jsx';
 import {Lab,hasLab} from './McpTrack.jsx';
@@ -165,6 +166,7 @@ export function KitPage({masterclass=false}) {
       {k.id==='mcp-01-foundations' &&<Foundations/>}
       {k.id==='mcp-02-lifecycle'&&<McpLifecycle/>}
       {['10-project-bugflow-mcp','13-qb-agents-and-mcp'].includes(k.id)&&<p><Link to="/masterclass">MCP Masterclass</Link> · <Link to="/masterclass/mcp-01-foundations">01 Foundations</Link> · <Link to="/masterclass/mcp-02-lifecycle">02 Lifecycle and Capability Negotiation</Link></p>}
+      {k.group === 'Visual guides' && <VisualIndex md={k.md} />}
       <PathwayHint href={'/kit/' + k.id} />
       {['52-ai-architect-complete-preparation','54-ai-architect-study-guide'].includes(k.id) && <p><Link to="/ai-architect">Open the interactive AI Architect course →</Link></p>}
       <div className="kit-top">{deep && <ChapterDeepButton id={deep} />}<Refs id={k.id} /></div>
