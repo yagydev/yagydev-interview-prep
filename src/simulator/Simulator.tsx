@@ -1,3 +1,4 @@
+import { VisualGuides } from './ui/VisualGuides';
 import { architectAnswers } from './workflows/architectAnswers';
 import { useEffect, useRef, useState } from 'react';
 import { build } from './workflows/build';
@@ -277,6 +278,7 @@ function Player({ topic }: { topic: Topic }) {
           </details>
         </section>
       )}
+      {!lab && <VisualGuides />}
       {lab ? (
         <Interview graph={graph} topic={topic} />
       ) : (

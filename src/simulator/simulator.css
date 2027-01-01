@@ -474,3 +474,42 @@
     gap: 0;
   }
 }
+
+.sim-guides {
+  margin: 12px 0;
+}
+.sim-guides .sim-bar strong {
+  margin-right: 8px;
+}
+.sim-guides button[aria-expanded='true'] {
+  color: var(--cy);
+  border-color: currentColor;
+}
+.sim-guides article {
+  margin-top: 10px;
+  padding: 4px 18px 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  line-height: 1.6;
+}
+.sim-guides details {
+  border-top: 1px solid var(--line);
+}
+.sim-guides summary {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+}
+.sim-guides details strong {
+  color: var(--cy);
+}
+.sim-guides article button {
+  margin-top: 10px;
+}
+@media (max-width: 560px) {
+  .sim-guides .sim-bar > * {
+    flex: 1 0 100%;
+    text-align: left;
+  }
+}
