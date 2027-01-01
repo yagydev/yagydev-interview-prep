@@ -30,6 +30,7 @@ export function build(topic: keyof typeof cases): Architecture<Settings> {
   }
   if (c.repeat) link(...c.repeat, 'repeat');
   return {
+    topic,
     nodes: all.map(([label, protocol, , output, logic], i) => ({
       id: id(i),
       label,

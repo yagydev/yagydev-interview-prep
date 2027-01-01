@@ -3,6 +3,7 @@ import type { ExecutionEvent, ArchitectureNode, ArchitectureEdge } from '../core
 const number = z.number().finite().nonnegative();
 const id = z.string().regex(/^(?!0+$)[a-f0-9]{16}$/);
 const frame = z.object({
+  topic: z.string().optional(),
   traceId: z.string().regex(/^(?!0+$)[a-f0-9]{32}$/),
   spanId: id,
   parentSpanId: id.optional(),
@@ -23,14 +24,15 @@ const frame = z.object({
 // Only keep explicitly allowed attributes. Never pass arbitrary OTLP attributes to the UI.
 export function normalize(
   raw: string,
-  graph: { nodes: ArchitectureNode[]; edges: ArchitectureEdge[] },
+  graph: { topic?: string; nodes: ArchitectureNode[]; edges: ArchitectureEdge[] },
   source: 'live' | 'reference',
 ): ExecutionEvent {
   if (raw.length > 16384) throw Error('Oversize event');
-  const { durationMs, input, generated, delivered, approved, decision, ...span } = frame.parse(
+  const { topic, durationMs, input, generated, delivered, approved, decision, ...span } = frame.parse(
     JSON.parse(raw),
   );
   if (
+    (graph.topic ? topic !== graph.topic : topic !== undefined && topic !== 'llm-inference') ||
     !graph.nodes.some((n) => n.id === span.nodeId) ||
     (span.edgeId && !graph.edges.some((e) => e.id === span.edgeId && e.target === span.nodeId))
   )
