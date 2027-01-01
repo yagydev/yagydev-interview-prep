@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { sequences, inferenceSteps } from '../workflows/guideMotion';
 import { flows } from '../workflows/diagrams';
 
 const colors = ['var(--cy)', 'var(--gr)', 'var(--pu)', 'var(--or)'];
@@ -22,7 +23,7 @@ function box(x: number, y: number, label: string, color = 0, w = 86, h = 32) {
   );
 }
 
-function FlowChart({ name }: { name: string }) {
+function FlowChart({ name, edges }: { name: string; edges: string[] }) {
   const { cells, arrows } = flows[name];
   const marker = React.useId().replace(/:/g, '');
   const x = (i: number) => 54 + 116 * (i % 3);
@@ -49,6 +50,8 @@ function FlowChart({ name }: { name: string }) {
         const offset = arrows.some(([u, v]) => u === b && v === a) ? Math.sign(dx) * 5 : 0;
         return (
           <line
+            className={edges.includes(String(a) + b) ? 'guide-route' : undefined}
+            pathLength={100}
             key={a + '-' + b}
             x1={x(a) + dx * ratio}
             y1={y(a) + dy * ratio + offset}
@@ -60,7 +63,14 @@ function FlowChart({ name }: { name: string }) {
           />
         );
       })}
-      {cells.map((label, i) => label && box(x(i), y(i), label, Math.floor(i / 3)))}
+      {cells.map(
+        (label, i) =>
+          label && (
+            <g key={i} className={edges.some((e) => e[1] === String(i)) ? 'guide-target' : ''}>
+              {box(x(i), y(i), label, Math.floor(i / 3))}
+            </g>
+          ),
+      )}
     </>
   );
 }
@@ -75,10 +85,11 @@ function Matrix({ x, values }: { x: number; values: string[] }) {
   );
 }
 
+const slots = [0, 5, 2, 3, 1, 6];
 const inference = {
   Quantization: {
     caption: 'Illustrative scale 0.01. Round each weight divided by the scale to store an integer.',
-    art: (
+    art: (step: number) => (
       <>
         <text x="84" y="28">
           FP16 · 16 bits
@@ -103,7 +114,7 @@ const inference = {
   'Paged attention': {
     caption:
       'Logical sequences A and B occupy scattered physical blocks. Free blocks can serve new tokens.',
-    art: (
+    art: (step: number) => (
       <>
         <text x="76" y="22">
           Logical KV
@@ -114,11 +125,13 @@ const inference = {
         {[0, 1, 2, 3, 4, 5].map((i) => {
           const x = 33 + (i % 3) * 40,
             y = 57 + Math.floor(i / 3) * 55;
-          const slot = [0, 5, 2, 3, 1, 6][i];
+          const slot = slots[i];
           return (
             <path
               key={i}
-              d={`M${x} ${y + 14} v${4 + i % 3 * 3} H${142 + i * 6} V${34 + Math.floor(slot / 3) * 43} H${210 + slot % 3 * 42} v6`}
+              className={step === i ? 'guide-route' : undefined}
+              pathLength={100}
+              d={`M${x} ${y + 14} v${4 + (i % 3) * 3} H${142 + i * 6} V${34 + Math.floor(slot / 3) * 43} H${210 + (slot % 3) * 42} v6`}
               stroke={colors[Math.floor(i / 3)]}
               fill="none"
               opacity=".45"
@@ -144,7 +157,7 @@ const inference = {
   FlashAttention: {
     caption:
       'Process one tile at a time and update the running result. The attention calculation remains dense.',
-    art: (
+    art: (step: number) => (
       <>
         <text x="82" y="23">
           Full scores
@@ -156,13 +169,20 @@ const inference = {
           Array.from({ length: 64 }, (_, i) => (
             <rect
               key={x + i}
+
               x={x + (i % 8) * 14}
               y={36 + Math.floor(i / 8) * 14}
               width="12"
               height="12"
               rx="2"
               fill={x === 28 ? colors[0] : colors[1]}
-              opacity={x === 28 ? 0.35 + (i % 6) / 10 : i % 8 < 4 && i >= 32 ? 1 : 0.16}
+              opacity={
+                x === 28
+                  ? 0.35 + (i % 6) / 10
+                  : Math.floor(i / 32) * 2 + Math.floor((i % 8) / 4) === (step < 0 ? 2 : step)
+                    ? 1
+                    : 0.16
+              }
             />
           )),
         )}
@@ -175,7 +195,7 @@ const inference = {
   'Continuous batching': {
     caption:
       'When B finishes, D fills its slot at the next step. A keeps generating without waiting.',
-    art: (
+    art: (step: number) => (
       <>
         <text x="170" y="24">
           Decode steps →
@@ -196,7 +216,7 @@ const inference = {
   'Speculative decoding': {
     caption:
       'The target accepts the first two draft tokens. After a rejection it corrects the next token and discards the suffix.',
-    art: (
+    art: (step: number) => (
       <>
         {['Draft', 'Verify', 'Output'].map((v, i) => (
           <text key={v} x="40" y={38 + i * 49}>
@@ -217,16 +237,110 @@ const inference = {
   },
 };
 
-export function TopicDiagram({ name }: { name: string }) {
+function InferenceFocus({ name, step }: { name: string; step: number }) {
+  const ring = (x: number, y: number, w: number, h: number) => (
+    <rect x={x} y={y} width={w} height={h} rx="6" className="guide-focus" />
+  );
+  switch (name) {
+    case 'Quantization':
+      return (
+        <>
+          {ring(14, 45 + step * 30, 140, 30)}
+          {ring(186, 45 + step * 30, 140, 30)}
+        </>
+      );
+    case 'Paged attention': {
+      const slot = slots[step];
+      return (
+        <>
+          {ring(14 + (step % 3) * 40, 41 + Math.floor(step / 3) * 55, 38, 32)}
+          {ring(190 + (slot % 3) * 42, 38 + Math.floor(slot / 3) * 43, 40, 34)}
+        </>
+      );
+    }
+    case 'FlashAttention':
+      return ring(202 + (step % 2) * 56, 34 + Math.floor(step / 2) * 56, 58, 58);
+    case 'Continuous batching':
+      return ring(58 + step * 38, 37, 36, 112);
+    case 'Speculative decoding':
+      return [
+        ring(75, 15, 250, 38),
+        ring(75, 64, 124, 38),
+        ring(201, 64, 124, 38),
+        ring(75, 113, 187, 38),
+      ][step];
+  }
+  return null;
+}
+
+interface DiagramProps {
+  name: string;
+  playing?: boolean;
+  setPlaying?: (name: string | null) => void;
+}
+export function TopicDiagram({ name, playing = false, setPlaying }: DiagramProps) {
+  const [step, setStep] = useState(-1);
   const diagram = inference[name as keyof typeof inference];
   const caption = diagram?.caption ?? flows[name]?.caption;
+  const phases = sequences[name];
+  const count = phases?.length ?? inferenceSteps[name]?.length;
+  const finished = step === count - 1;
+  useEffect(() => {
+    if (!playing) return;
+    if (finished) {
+      setPlaying?.(null);
+      return;
+    }
+    const timer = window.setTimeout(() => setStep((i) => i + 1), 2200);
+    return () => window.clearTimeout(timer);
+  }, [playing, step, finished, setPlaying]);
   if (!caption) return null;
+  const message = phases?.[step]?.[1] ?? inferenceSteps[name]?.[step];
   return (
-    <figure className="sim-visual">
-      <svg viewBox="0 0 340 168" role="img" aria-label={name + ' — ' + caption}>
-        {diagram?.art ?? <FlowChart name={name} />}
+    <figure className="sim-visual" data-running={playing}>
+      <svg viewBox="0 0 340 168" role="img" aria-label={name + ' — ' + caption} data-step={step}>
+        {diagram?.art(step) ?? <FlowChart name={name} edges={phases[step]?.[0].split(' ') ?? []} />}
+        {diagram && step >= 0 && <InferenceFocus name={name} step={step} />}
       </svg>
       <figcaption>{caption}</figcaption>
+      <div className="guide-player" role="group" aria-label={name + ' playback'}>
+        <button
+          type="button"
+          className="sim-primary"
+          onClick={() => {
+            if (step < 0 || finished) setStep(0);
+            setPlaying?.(playing ? null : name);
+          }}
+        >
+          {playing ? 'Pause' : finished ? 'Replay' : step < 0 ? 'Play' : 'Resume'}
+        </button>
+        <button
+          type="button"
+          disabled={finished}
+          onClick={() => {
+            if (playing) setPlaying?.(null);
+            setStep(step + 1);
+          }}
+        >
+          Step
+        </button>
+        <button
+          type="button"
+          disabled={step < 0}
+          onClick={() => {
+            if (playing) setPlaying?.(null);
+            setStep(-1);
+          }}
+        >
+          Reset
+        </button>
+        <small>
+          {step + 1}/{count}
+        </small>
+      </div>
+      <div className="guide-phase" aria-live="polite">
+        {message}
+      </div>
     </figure>
   );
 }

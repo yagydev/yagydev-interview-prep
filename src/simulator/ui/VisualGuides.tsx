@@ -14,6 +14,7 @@ const guides = [
 
 export function VisualGuides() {
   const [active, setActive] = useState<number | null>(null);
+  const [playing, setPlaying] = useState<string | null>(null);
   const guide = active === null ? null : guides[active];
   return (
     <section className="sim-guides" aria-label="Visual guides">
@@ -25,7 +26,10 @@ export function VisualGuides() {
             type="button"
             aria-expanded={active === i}
             aria-controls="sim-guide-content"
-            onClick={() => setActive(active === i ? null : i)}
+            onClick={() => {
+              setPlaying(null);
+              setActive(active === i ? null : i);
+            }}
           >
             {label} · {sections.length - 1}
           </button>
@@ -47,7 +51,11 @@ export function VisualGuides() {
                     <h3>
                       {String(i + 1).padStart(2, '0')} · {heading}
                     </h3>
-                    <TopicDiagram name={heading} />
+                    <TopicDiagram
+                      name={heading}
+                      playing={playing === heading}
+                      setPlaying={setPlaying}
+                    />
                     <details>
                       <summary aria-label={'Explanation for ' + heading}>Explanation</summary>
                       <ReactMarkdown>{body}</ReactMarkdown>
@@ -56,7 +64,13 @@ export function VisualGuides() {
                 ),
               )}
             </div>
-            <button type="button" onClick={() => setActive(null)}>
+            <button
+              type="button"
+              onClick={() => {
+                setPlaying(null);
+                setActive(null);
+              }}
+            >
               Close guide
             </button>
           </article>
