@@ -146,3 +146,4 @@ body:has(.lt-drawer[open]) {overflow:hidden}
 @media(max-width:520px){
   .rh .rh-action {width:auto;max-width:calc(100% - 76px);padding-inline:12px}
 }
+.rh-head a.rh-flow{display:flex;align-items:center;min-height:42px;color:#99e3cd;font-weight:600;width:fit-content}

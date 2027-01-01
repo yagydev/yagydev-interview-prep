@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { exercises, rolePaths } from '../data/rolePaths.js';
 import ProgressPanel from '../ProgressPanel.jsx';
@@ -181,6 +182,7 @@ export default function Home() {
           {Object.entries(rolePaths).map(([key,p])=><button key={key} aria-pressed={role===key} onClick={()=>{setSelected(null);setState(prev=>({...prev,role:key}));}}>{p.name}</button>)}
         </div>
         <p>{path.goal}</p>
+        <Link to="/agent-flows" className="rh-flow">▶ Explore animated agent flows →</Link>
       </div>
       <div className="rh-progress">
         <span>{path.modules.length} topics · {done.length}/{path.lessons.length} lessons complete</span>

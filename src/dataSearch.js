@@ -30,6 +30,7 @@ function sections(md) {
   return out;
 }
 export const index = [
+  { kind: 'Lab', title: 'Animated agent flows', href: '/agent-flows', text: 'Interactive architecture diagram banking workflow data flow agent to agent A2A MCP tools data pipeline payment investigation' },
   ...DOMAINS.flatMap(d => [
     { kind: 'Path', title: d.title + ' competencies', href: d.path, text: d.description },
     ...d.competencies.map(c => ({ kind: 'Path', title: d.title + ' competencies › ' + c.title, href: d.path + '#' + c.id, text: c.outcomes.join(' ') })),
