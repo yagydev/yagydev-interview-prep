@@ -1,3 +1,4 @@
+import { TopicDiagram } from './TopicDiagram';
 import { useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import inference from '../../data/kit/visual-1-inference.md?raw';
@@ -34,13 +35,30 @@ export function VisualGuides() {
         {guide && (
           <article key={guide.label}>
             <ReactMarkdown>{guide.intro}</ReactMarkdown>
-            {guide.sections.map(({ heading, body }, i) => (
-              <details key={heading} open={i === 0}>
-                <summary>{heading}</summary>
-                <ReactMarkdown>{body}</ReactMarkdown>
-              </details>
-            ))}
-            <button type="button" onClick={() => setActive(null)}>Close guide</button>
+            <div className="sim-visual-grid">
+              {guide.sections.map(({ heading, body }, i) =>
+                heading === 'Interview drill' ? (
+                  <details key={heading} className="sim-drill">
+                    <summary>{heading}</summary>
+                    <ReactMarkdown>{body}</ReactMarkdown>
+                  </details>
+                ) : (
+                  <section className="sim-visual-card" key={heading}>
+                    <h3>
+                      {String(i + 1).padStart(2, '0')} · {heading}
+                    </h3>
+                    <TopicDiagram name={heading} />
+                    <details>
+                      <summary aria-label={'Explanation for ' + heading}>Explanation</summary>
+                      <ReactMarkdown>{body}</ReactMarkdown>
+                    </details>
+                  </section>
+                ),
+              )}
+            </div>
+            <button type="button" onClick={() => setActive(null)}>
+              Close guide
+            </button>
           </article>
         )}
       </div>

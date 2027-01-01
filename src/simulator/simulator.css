@@ -513,3 +513,38 @@
     text-align: left;
   }
 }
+.sim-visual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.sim-visual-card {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+}
+.sim-visual-card h3 {margin: 0 0 10px; font-size: 18px}
+.sim-visual-card .sim-visual {
+  margin: 0 0 10px;
+  background: transparent;
+  padding: 0;
+  border: none;
+}
+.sim-visual svg {
+  display: block;
+  margin: auto;
+  width: 100%;
+  max-width: 440px;
+  font: 600 12px system-ui, sans-serif;
+  fill: var(--ink);
+  text-anchor: middle;
+}
+.sim-visual figcaption {font-size: 15px; margin-top: 10px}
+.sim-guides .sim-visual-card summary {color: var(--cy); font-size: 15px}
+.sim-drill {grid-column: 1 / -1}
+@media (max-width: 560px) {
+  .sim-guides article {padding-inline: 8px}
+  .sim-visual-card {padding: 10px}
+}
