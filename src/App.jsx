@@ -41,6 +41,7 @@ const GuardrailLab = lazy(() => import('./pages/GuardrailLab.jsx'));
 const ObsLab = lazy(() => import('./pages/ObsLab.jsx'));
 const MemoryLab = lazy(() => import('./pages/MemoryLab.jsx'));
 const ToolLab = lazy(() => import('./pages/ToolLab.jsx'));
+const AgentFlows = lazy(() => import('./pages/AgentFlows.jsx'));
 const A2ALab = lazy(() => import('./pages/A2ALab.jsx'));
 const Architect = lazy(() => import('./pages/Architect.jsx'));
 const Home = lazy(() => import('./pages/Home.jsx'));
@@ -172,6 +173,7 @@ export function StudyRoutes({ onReturn }) {
         <Route path="/problem/notes/:id" element={<ArchitectureNotes />} />
         <Route path="/problem/control-plane" element={<ControlPlaneLab />} />
         <Route path="/lab/control-plane" element={<Navigate to="/problem/control-plane" replace />} />
+        <Route path="/agent-flows" element={<AgentFlows />} />
         <Route path="/problem" element={<ProblemHome />} />
         <Route path="/problem/overview" element={<Problem overview />} />
         <Route path="/problem/:chapter" element={<Problem />} />

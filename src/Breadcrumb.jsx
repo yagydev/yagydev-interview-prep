@@ -11,6 +11,7 @@ export function Breadcrumb({ children }) {
 }
 
 const names = {
+  'agent-flows': 'Animated agent flows',
   'ai-architect': 'AI Architect course', paths: 'Learning paths',
   project: 'My project', sprint: '15-day sprint', book: 'The Poster Book',
   posters: 'Posters', masterclass: 'MCP Masterclass', kit: 'Interview kit',
