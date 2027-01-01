@@ -38,12 +38,13 @@ export const MENU = [
     ['/glossary', 'Glossary', 'Every technical term in plain words'],
   ] },
   { id: 'design', label: 'Design', sections: [
-    ['Build and break', 'Hands-on', ['/lab', '/simulator']],
+    ['Build and break', 'Hands-on', ['/lab', '/agent-flows', '/simulator']],
     ['Enterprise AI Platform', 'Start here, then read the versions', ['/problem', '/problem/overview', '/problem/evolution']],
     ['Go deeper by version', 'One page per layer', ['/problem/control-plane', '/problem/cell-execution', '/problem/gateway-routing', '/problem/federated-rag', '/problem/knowledge-ingestion']],
     ['Think like an architect', 'Method and study plan', ['/problem/mindset', '/problem/roadmap', '/problem/guides', '/problem/notes']],
     ['Patterns and stories', 'The same ideas, told differently', ['/patterns', '/trail', '/story']],
   ], items: [
+    ['/agent-flows', 'Animated agent flows', 'Trace a banking workflow, agent delegation, MCP calls and a data pipeline'],
     ['/simulator', 'Architecture simulator', 'Run an LLM request, inspect tokens and traces, inject provider failures and replay recovery'],
     ['/lab', 'Interactive labs', '18 design problems with simulators and failure cases'],
     ['/problem', 'Enterprise AI Platform: the problem and the top topics', 'Start here: the most-asked topics, six versions and where to read each'],
@@ -79,7 +80,7 @@ export const MENU = [
 export const DIRECT = [];
 
 // Pages with no Hinglish text yet. The language switch says so before the reader tries it.
-const ENGLISH_ONLY = /^\/($|(book|posters|saved|weak|trail)$|(simulator|kit|sprint|story|project|paths)(\/|$)|problem$|problem\/(story|evolution|notes|mindset|roadmap|guides)(\/|$)|masterclass$|masterclass\/53-|lab\/bedrock$)/;
+const ENGLISH_ONLY = /^\/($|(agent-flows|book|posters|saved|weak|trail)$|(simulator|kit|sprint|story|project|paths)(\/|$)|problem$|problem\/(story|evolution|notes|mindset|roadmap|guides)(\/|$)|masterclass$|masterclass\/53-|lab\/bedrock$)/;
 
 const isOn = (path, to) => {
   if (to === '/masterclass') return (path === '/masterclass' || path.startsWith('/masterclass/')) && !path.startsWith('/masterclass/interview') && !path.startsWith('/masterclass/frontend');
